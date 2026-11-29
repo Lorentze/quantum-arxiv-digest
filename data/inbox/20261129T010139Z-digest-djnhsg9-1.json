@@ -1,0 +1,354 @@
+{
+  "analyses": [
+    {
+      "id": "2610.38401",
+      "version": 1,
+      "analysis": {
+        "summary": "用RoM dual structure校准的state-space distance可表达magic量，并扩展为input-dependent directed conversion deficiency。相同RoM不表示相同自由可转换性。",
+        "problem": "如何将magic的标量资源量扩展为给定input到target的可达性判据。",
+        "setting": "C_F定义为target到free-reachable states集合的特定距离，free set为stabilizer states。",
+        "main_results": [
+          "作者给RoM到free set距离的exact representation，并将conversion residual的最小stabilizer quasiprobability weight联系到1+2C_F。",
+          "single-qubit mixed states存在连续族，RoM相同而convertibility不对称；C_F可检测传统RoM bounds看不到的obstruction。"
+        ],
+        "techniques": [
+          "dual witnesses、resource-calibrated geometry和reachable-set optimization。"
+        ],
+        "assumptions": [
+          "距离不是默认trace distance；free-operation class及其closure条件需遵照正文。"
+        ],
+        "limitations": [
+          "摘要未给optimization complexity、multicopy或catalytic conversion保证，不从单copy几何补造distillation结论。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "直接连接magic conversion和资源可用性。"
+        ],
+        "follow_up": [
+          "读者建议：对具体states固定free-operation class后比较RoM与C_F的可转换性预测。"
+        ],
+        "relevance_score": 95,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-11-29T01:01:21Z",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2610.38401v1"
+      }
+    },
+    {
+      "id": "2610.38340",
+      "version": 1,
+      "analysis": {
+        "summary": "Einstein-metric geometry的短距离不一定反映quantum gate complexity。作者在modulo local unitaries/permutations的空间中比较invariant Einstein和非Einstein metrics，指出曲率美观与控制成本之间的错位。",
+        "problem": "几何control distance能否忠实表示实现generic unitary的two-qubit gate cost。",
+        "setting": "M_n=(PU(2)^n⋊S_n)\\PU(2^n)，足够大n，按two-qubit costs归一化。",
+        "main_results": [
+          "作者证明up to scaling恰有两种PU(2^n)-invariant Einstein metrics，归一化后diameter uniformly bounded，然而Haar-typical unitary需exponential two-qubit gates。",
+          "另构造non-Einstein、nonnegative Ricci curvature且typical control distances指数增长的family，并给sharp curvature threshold。"
+        ],
+        "techniques": [
+          "homogeneous-space metrics、curvature与control-distance比较。"
+        ],
+        "assumptions": [
+          "geometric quotient免费去掉local controls/permutations，需与实际architecture成本对应。"
+        ],
+        "limitations": [
+          "摘要未给一般circuits的更强gate-count lower bound，也未给ancilla/locality资源定理。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "具体联系unitary control geometry能否代表circuit complexity。"
+        ],
+        "follow_up": [
+          "读者建议：在固定gate set下检验所选metric与可实现线路成本的上下界，避免仅由Ricci性质判断复杂度。"
+        ],
+        "relevance_score": 80,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-11-29T01:01:21Z",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2610.38340v1"
+      }
+    },
+    {
+      "id": "2610.38322",
+      "version": 1,
+      "analysis": {
+        "summary": "local causal cone给shared-parameter energy slice有限Fourier bandwidth，从而减少exact gradient所需distinct circuit settings。settings数节省不自动等于总shots节省。",
+        "problem": "共享layer angle涉及多个terms时，能否避免按全部terms逐一shift。",
+        "setting": "commuting local generators的layered ansatz；frequencies在已知lattice时用discrete-sine-transform multipoint shift，QAOA bounded-degree graphs为例。",
+        "main_results": [
+          "fixed depth和bounded degree下，对应derivative的distinct settings从O(m)降O(1)，其中geometry由interaction-line-graph contact region控制。"
+        ],
+        "techniques": [
+          "Heisenberg light cones、Fourier bandlimit和exact signal recovery。"
+        ],
+        "assumptions": [
+          "严格light cone、local commuting structure、known frequency lattice与fixed-depth/degree是必要条件。"
+        ],
+        "limitations": [
+          "摘要未给noisy finite-shot variance、shift coefficients的conditioning或总target calls；exact expectation evaluation不能视为exact实验读数。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "与measurement/circuit-setting资源核算有具体方法联系，非一般QAOA performance推荐。"
+        ],
+        "follow_up": [
+          "读者建议：计入shift coefficients引起的variance amplification与每个setting所需shots后再比较总成本。"
+        ],
+        "relevance_score": 78,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-11-29T01:01:21Z",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2610.38322v1"
+      }
+    },
+    {
+      "id": "2610.38261",
+      "version": 1,
+      "analysis": {
+        "summary": "通过选择性local drive调整subradiant-mode overlap，可加快emitter-array的reset和Dicke target preparation。收益是给定参数下的控制协议，不是任意many-body state的高效制备定理。",
+        "problem": "slow-decaying modes拖慢reset，怎样主动改变初始/演化mode weights。",
+        "setting": "waveguide-coupled atomic array、low-excitation regime，以non-Hermitian biorthogonal modes分析；reset用有限时间local drive，Dicke preparation先留一site不驱动再恢复。",
+        "main_results": [
+          "作者报告达到固定residual-excitation threshold的reset time最多缩短约25%，target-preparation time最多缩短约45%且耗drive energy更少。",
+          "directional coupling的skin effect帮助选择local-control site。"
+        ],
+        "techniques": [
+          "mode-overlap engineering、two-step driving和chirality-dependent relaxation。"
+        ],
+        "assumptions": [
+          "low-excitation approximation、target definition、drive constraints和chosen parameters限制比较。"
+        ],
+        "limitations": [
+          "摘要未给general depth lower bound、ancilla cost或SPAM-robust final-state certificate；preparation time与fidelity条件不能省略。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "有明确state-preparation/reset与有限控制资源的联系。"
+        ],
+        "follow_up": [
+          "读者建议：固定target error和drive energy，检验不均匀参数或readout误差下time savings是否保留。"
+        ],
+        "relevance_score": 77,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-11-29T01:01:21Z",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2610.38261v1"
+      }
+    },
+    {
+      "id": "2610.38193",
+      "version": 1,
+      "analysis": {
+        "summary": "coherent LCU的interference不必抹去单branch training signal；single-pass与反复ancilla mixing必须分开。可达Lie algebra并不自动说明实际sampler已形成Haar concentration。",
+        "problem": "coherent sums会如何改变loss/gradient variance，ancilla control扩大表达空间是否必然带来barren plateaus。",
+        "setting": "single-pass independent zero-mean branch ensembles，以及repeated branch/ancilla interleaving with full special-unitary ancilla control。",
+        "main_results": [
+          "single-pass total variance至少为differentiated branch variance乘其coefficient magnitude四次方，且不需Haar assumption。",
+          "relative-phase interference term在ensemble对iI乘法不变时消失，matchgate例中可不为零。",
+          "repeated interleaving的generated Lie algebra由branch associative algebra及central phases决定；concentration仍需额外sampling assumptions。"
+        ],
+        "techniques": [
+          "exact loss/gradient expansion、Lie-algebra control和moment/error bounds。"
+        ],
+        "assumptions": [
+          "independence、zero matrix means、coefficient normalization与postselection条件参与界。"
+        ],
+        "limitations": [
+          "摘要未给任意trainable quantum model的polynomial-gradient保证；postselection成功率和shot cost需另计。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "具体联系ancilla/coherent processing、random moments与training signal资源。"
+        ],
+        "follow_up": [
+          "读者建议：比较单pass与反复interleaving时保持相同postselection budget，区分expressibility与实际mixing rate。"
+        ],
+        "relevance_score": 90,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-11-29T01:01:21Z",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2610.38193v1"
+      }
+    },
+    {
+      "id": "2610.38148",
+      "version": 1,
+      "analysis": {
+        "summary": "随机encoding/decoding的error-resilience transition在超导处理器上以mitigated observables观察；finite-depth encoders和error mitigation显著影响临界角推断。",
+        "problem": "Haar-like random encoding何时失去对local coherent noise的保护，hardware是否能看见理论transition。",
+        "setting": "最多26 qubits的Heron r3 experiment，测fidelity、Rényi-2 entanglement entropy和stabilizer Rényi-2 entropy；后两项用randomized estimators，三项均用ZNE与M3 SPAM mitigation。",
+        "main_results": [
+          "joint Gaussian-process finite-size collapse给αc≈1.01，理论reference≈1.14；同样分析noiseless finite-depth circuits得≈1.05。",
+          "raw unmitigated data不能被该模型充分识别critical behavior；作者将主要偏差解释为encoding depth不足以达到Haar regime。"
+        ],
+        "techniques": [
+          "randomized measurement、mitigation和joint finite-size scaling。"
+        ],
+        "assumptions": [
+          "critical angle依noise parametrization、encoder ensemble、finite sizes和fit model，不能把数值当作universal threshold。"
+        ],
+        "limitations": [
+          "摘要未给complete proof、raw-data certificate、shot costs或systematic mitigation bias analysis；noiseless comparison支持解释但不独立排除所有实验误差。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "直接连接random encoding、QEC-like information protection和magic observables。"
+        ],
+        "follow_up": [
+          "读者建议：先对compiled encoder量化design mismatch，再用不同mitigation/fit choices评估critical-angle稳定性。"
+        ],
+        "relevance_score": 94,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-11-29T01:01:21Z",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2610.38148v1"
+      }
+    },
+    {
+      "id": "2610.37991",
+      "version": 1,
+      "analysis": {
+        "summary": "Majorana entangling ancilla的purification增加一层stabilizer-sign product comparison，使accepted wrong output的最低fault order从2升至3。更便宜的预处理可降低进入recurrence的raw-copy成本，但sufficient fidelity threshold依理想操作和even parity承诺。",
+        "problem": "braiding并不universal，非Gaussian ancilla制备缺乏同等保护，怎样降低purification overhead。",
+        "setting": "保留原braid-and-fusion elementary comparison，改变outputs组合；另把processed block与同源fresh copy配对。",
+        "main_results": [
+          "accepted preparation error由quadratic变cubic，改善asymptotic raw-copy overhead。",
+          "independent even-parity inputs、ideal operations和free Gaussian twirling下，作者给sufficient distillability fidelity59.95%；不是所有operations下的necessary threshold。",
+          "common source fidelity下预处理expected cost相对本文balanced baseline降低超过7个数量级；effective syndrome-noise model中leading operation-error coefficient不变但存在error floor。"
+        ],
+        "techniques": [
+          "extra parity comparison、unbalanced preliminary recurrence和syndrome-noise analysis。"
+        ],
+        "assumptions": [
+          "independence、even-parity support、free twirling及所选baseline必须保留。"
+        ],
+        "limitations": [
+          "摘要未给全部recurrence constants、gate counts或real-deviceerror correlations，不能把巨大cost ratio推广到所有source fidelities。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "直接相关nonGaussian/magic ancilla resources与fault-tolerant overhead。"
+        ],
+        "follow_up": [
+          "读者建议：在固定output infidelity和操作noise floor下比较expected copies、acceptance probability与braiding/fusion count。"
+        ],
+        "relevance_score": 97,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-11-29T01:01:21Z",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2610.37991v1"
+      }
+    },
+    {
+      "id": "2610.37840",
+      "version": 1,
+      "analysis": {
+        "summary": "cat-qubit架构对X/Z访问的非对称成本促使重新编译block-encoding和magic injection。FeMoco资源数字是强noise-bias与reaction-time假设下的single phase-estimation run估计，非化学计算实测。",
+        "problem": "如何把electronic-structure block encoding的algorithmic costs转成repetition-cat/LDPC-cat的可实现layouts和factories。",
+        "setting": "sum-of-squares block encoding，X-basis algorithmic qubits，QROM/Swap/Phaseup closed-form compilations，|i〉和Toffoli-like resource distillation。",
+        "main_results": [
+          "cycle1μs、reaction10μs、precision1mHa、pZ=5×10^(−4)且negligible bit flips时，FeMoco54需<7500 cat qubits、expected runtime<一天的一次phase-estimation run。",
+          "若允许pX=10^(−11)并加elevator-code layer，估计升至约13000 cat qubits。"
+        ],
+        "techniques": [
+          "noise-biased compilation、subroutine-specific injection gadgets与global layouts。"
+        ],
+        "assumptions": [
+          "数字依precision、phase-estimation repetitions定义、bias、factory schedule和hardware timing。"
+        ],
+        "limitations": [
+          "摘要未给全成功probability/campaign成本或对较大bit-flip noise的鲁棒性；不以标题较精确数字覆盖摘要条件化范围。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "具体连接magic factories、ancilla与spacetime compilation，不是单纯chemistry benchmark。"
+        ],
+        "follow_up": [
+          "读者建议：统一总success probability后计入重复phase estimation、reaction delays与factory outputs，再比较bias assumptions。"
+        ],
+        "relevance_score": 94,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-11-29T01:01:21Z",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2610.37840v1"
+      }
+    },
+    {
+      "id": "2610.37807",
+      "version": 1,
+      "analysis": {
+        "summary": "作者称扩展既有bound-magic论证并给non-distillable region的lower bound。摘要没有说明protocol长度、自由操作和copy量词，因此不能把它写成对任意多copies及完整stabilizer operations的unrestricted no-go。",
+        "problem": "怎样定量界定stabilizer octahedron之外、给定distillation框架仍不能利用的区域。",
+        "setting": "single-qubit magic-state distillation背景，扩展Campbell–Browne式论证。",
+        "main_results": [
+          "摘要只声明扩大/下界化该region，未给显式boundary或数值参数。"
+        ],
+        "techniques": [
+          "已有bound-magic proof的扩展，具体证明机制需正文确认。"
+        ],
+        "assumptions": [
+          "single-qubit mixed-state membership、universal computation可用性与指定protocol下distillability是不同命题；摘要不能消除这些区别。"
+        ],
+        "limitations": [
+          "未读proof和operation-class定义，不声称所有octahedron外states都可或不可蒸馏；也不引用摘要的宽泛“哪些states有magic未知”作为精确分类结论。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "与magic distillation密切相关，但证据有限，保持简短报告。"
+        ],
+        "follow_up": [
+          "读者建议：先核对finite-block/asymptotic与free operations，再与多qubit tensor-stable bound-magic证书比较。"
+        ],
+        "relevance_score": 91,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-11-29T01:01:21Z",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2610.37807v1"
+      }
+    },
+    {
+      "id": "2610.37791",
+      "version": 1,
+      "analysis": {
+        "summary": "symmetry-enriched toric code在不同syndrome sectors的threshold变化方向不同。一个sector改善不等于整码logical performance统一改善。",
+        "problem": "如何从independent X/Z noise下的classical model映射求topological-code thresholds。",
+        "setting": "independent bit-flip和phase-flip channel，vertex与plaquette syndromes分开映射spin-glass models。",
+        "main_results": [
+          "X/Z equally probable时vertex threshold比toric reference高30%，plaquette threshold反而降低。",
+          "Z component较少时两threshold提高；Z完全缺失时达0.5，作者给special-case analytical proof和vertex threshold的Peierls-type lower bound。"
+        ],
+        "techniques": [
+          "classical spin-glass mapping与disordered Peierls argument。"
+        ],
+        "assumptions": [
+          "独立Pauli components与所定义code/noise probabilities参与，不能替换成circuit-level correlated noise。"
+        ],
+        "limitations": [
+          "摘要未给通用decoder latency、完整logical failure曲线或general hardware threshold。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "直接相关logical QEC、biased noise和threshold comparisons。"
+        ],
+        "follow_up": [
+          "读者建议：在相同channel定义下比较两syndrome sectors的bottleneck，而非只报提升的sector。"
+        ],
+        "relevance_score": 92,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-11-29T01:01:21Z",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2610.37791v1"
+      }
+    }
+  ]
+}
