@@ -1,0 +1,342 @@
+{
+  "analyses": [
+    {
+      "id": "2610.37772",
+      "version": 1,
+      "analysis": {
+        "summary": "Grover iteration终点magic可保持intensive，而逐gate synthesis过程可能产生更大nonstabilizerness。已知solution时能编译得便宜，不等于未知solution的search algorithm也能免费使用该编译。",
+        "problem": "query advantage与实际oracle synthesis产生的magic成本是否一致。",
+        "setting": "以stabilizer Rényi entropy量化iteration endpoints及elementary-gate路径，并比较solution-aware/agnostic implementations。",
+        "main_results": [
+          "作者解析计算iteration-endpoint magic，称其随system size保持intensive。",
+          "known solution时存在bounded-magic decomposition，即使用extensive Toffolis；agnostic implementations预期有volume-law magic，3SAT例给支持。"
+        ],
+        "techniques": [
+          "analytic magic trajectory和oracle decomposition比较。"
+        ],
+        "assumptions": [
+          "resource measure是所选stabilizer Rényi entropy，不能自动等于T-count、distillable magic或任意simulator runtime。"
+        ],
+        "limitations": [
+          "摘要未给所有agnostic implementations的unconditional volume-law theorem或所有classical simulation的lower bound；证据针对stabilizer-based methods。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "直接联系magic、query versus gate resources与oracle compilation。"
+        ],
+        "follow_up": [
+          "读者建议：以不知solution的可执行compiler比较peak magic、T-count和oracle-call count，避免使用知道答案的benchmark shortcut。"
+        ],
+        "relevance_score": 95,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-11-29T01:01:21Z",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2610.37772v1"
+      }
+    },
+    {
+      "id": "2610.37755",
+      "version": 1,
+      "analysis": {
+        "summary": "phase-space disorder通过relative majorization限制photonic state conversion，覆盖probabilistic exact与approximate preparation。非Gaussian resource的可转换性依allowed operations，不能只比较Wigner negativity的一个scalar。",
+        "problem": "由简单optical inputs制备squeezed/cat/GKP/Fock states时，哪些success/accuracy tradeoffs是根本限制。",
+        "setting": "weak fully relative majorization比较phase-space functions；multimode Wigner setting并可针对operation sets调整。",
+        "main_results": [
+          "作者给exact/approximate conversion的rigorous no-go和tradeoff，既得新bounds亦recover已知tight例。摘要未列数值公式。"
+        ],
+        "techniques": [
+          "phase-space majorization与probabilistic resource conversion。"
+        ],
+        "assumptions": [
+          "operation class、error metric和success probability convention必须固定。"
+        ],
+        "limitations": [
+          "摘要未给所有GKP approximations的finite-energy成本或universal conversion rates，不补造formula。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "具体连接state-preparation resource与nonGaussian信息处理。"
+        ],
+        "follow_up": [
+          "读者建议：对目标finite-energy state固定trace-distance tolerance与success rate，再对照相应allowed-operation bound。"
+        ],
+        "relevance_score": 90,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-11-29T01:01:21Z",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2610.37755v1"
+      }
+    },
+    {
+      "id": "2610.37660",
+      "version": 1,
+      "analysis": {
+        "summary": "Liouvillian exceptional points可改善detection time的prefactor，但在有限维、unique steady state和nonzero gap条件下不改善weak-perturbation强度对应的时间scaling。spectral sensitivity与operational discrimination不能等同。",
+        "problem": "EP增强谱响应是否转化成可靠quantum detection的fundamental advantage。",
+        "setting": "finite-dimensional Lindblad dynamics，比较same decay rate的EP/non-EP reference；optomechanical cavity-output weak-force例。",
+        "main_results": [
+          "作者证明所述regularity条件下observation-time exponent无fundamental改善；选择增强QFI rate的perturbation可缩短给定accuracy所需时间。"
+        ],
+        "techniques": [
+          "quantum discrimination、QFI rate与open-system asymptotics。"
+        ],
+        "assumptions": [
+          "unique stationary state、nonzero relaxation gap和matched decay rate限制结论；不能外推gap closing或nonstationary regimes。"
+        ],
+        "limitations": [
+          "摘要未给explicit exponent、optimalmeasurement circuit或finite-shot constants，不从sensing图景推导通用magic/ancilla优势。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "明确属于quantum discrimination与information-access任务，区别于仅spectroscopy。"
+        ],
+        "follow_up": [
+          "读者建议：统一输入energy、输出measurement access与false-positive/negative条件后比较detection times。"
+        ],
+        "relevance_score": 91,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-11-29T01:01:21Z",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2610.37660v1"
+      }
+    },
+    {
+      "id": "2610.37347",
+      "version": 1,
+      "analysis": {
+        "summary": "universal preservation of measurement incompatibility等价于channel具有full-output-dimension的noiseless code subspace，将measurement resource与exact QEC直接连接。有限binary-family的compatibility threshold也可成为这种结构的证书。",
+        "problem": "怎样由measurement incompatibility preservation推出可恢复quantum subspace，而不只作qualitative channel分类。",
+        "setting": "任意finite input/output dimensions，rank-one MIC及invertible dual operator；比较full measurement family与finite binary test families。",
+        "main_results": [
+          "作者证明universal incompatibility preservation当且仅当input含output dimension大小的noiseless code。",
+          "每d≥2存在binary family，full-space incompatible、压缩到任意proper subspace后compatible。",
+          "给explicit exact encoding；sufficiently small compatibility-threshold shift时approximate encoding transmission error≤constant×shift²，常数与适用范围摘要未列。"
+        ],
+        "techniques": [
+          "MIC duality、compression behavior与compatibility-threshold witnessing。"
+        ],
+        "assumptions": [
+          "universal preservation、specified finite family和approximate threshold shifts是不同层级；error metric应按正文，不擅自叫diamond error。"
+        ],
+        "limitations": [
+          "摘要未给measurement-setting/shots复杂度、SPAM tolerance或full dimension-dependent constant。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "高度契合QEC、measurement incompatibility与operational certification。"
+        ],
+        "follow_up": [
+          "读者建议：核对finite family所需settings与threshold estimation误差，再评估quadratic bound是否可用作实际code certificate。"
+        ],
+        "relevance_score": 98,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-11-29T01:01:21Z",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2610.37347v1"
+      }
+    },
+    {
+      "id": "2610.36700",
+      "version": 1,
+      "analysis": {
+        "summary": "ancestor lifting把folded additive-code dual words转移到更长QC code，并通过多重验证给exact quantum distances。作者区分certified members与只经heuristic screening的candidates，这一区分应保留。",
+        "problem": "怎样从composite-length结构构造self-orthogonal additive codes，并可靠证明quantum distance而非只给搜索发现。",
+        "setting": "F4 trace-inner-product self-orthogonal additive codes与binary stabilizer correspondence，1-generator(1,2)-QC families，length n=ℓm。",
+        "main_results": [
+          "作者报告21个record-breaking codes覆盖20个table entries，certified members共28；propagation另改善34 entries，三个GV table-tying缺构造项得到显式construction。",
+          "六个additional candidates仅有rigorous upper bounds与heuristic evidence，未称exact distance certified。"
+        ],
+        "techniques": [
+          "ancestor lifting、ℓ=2 two-layer decomposition、odd-ℓ CRT、palindromic self-orthogonality，ISD screening再用Brouwer–Zimmermann和independent witnesses验证。"
+        ],
+        "assumptions": [
+          "record比较依作者使用的code-table snapshot；本报告没有独立核对当前records。"
+        ],
+        "limitations": [
+          "摘要未列全部[[n,k,d]]、decoder或circuit-noise performance，不据table records推断hardware最优。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "直接连接stabilizer-code construction与distance certification。"
+        ],
+        "follow_up": [
+          "读者建议：下载可复现构造后先验证commutation和distance witnesses，再评估locality与syndrome overhead。"
+        ],
+        "relevance_score": 94,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-11-29T01:01:21Z",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2610.36700v1"
+      }
+    },
+    {
+      "id": "2610.38344",
+      "version": 1,
+      "analysis": {
+        "summary": "本文研究hierarchical QAOA的MaxCut优化，与当前研究问题的具体匹配不足。",
+        "problem": "hierarchical QAOA的MaxCut优化的理论或数值分析。",
+        "setting": "parity-sector contraction与divide-and-merge，有限qubit variational circuits。",
+        "main_results": [
+          "作者给repair-risk bound并报告有限instances近优objective。"
+        ],
+        "techniques": [],
+        "assumptions": [],
+        "limitations": [
+          "一般classical combinatorial optimization与heuristic variational benchmark，未连接当前certification/QEC/magic或quantum-data task；浅层本身不够。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "低相关：一般classical combinatorial optimization与heuristic variational benchmark，未连接当前certification/QEC/magic或quantum-data task；浅层本身不够。"
+        ],
+        "follow_up": [],
+        "relevance_score": 40,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-11-29T01:01:21Z",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2610.38344v1"
+      }
+    },
+    {
+      "id": "2610.38281",
+      "version": 1,
+      "analysis": {
+        "summary": "本文研究ReLU network depth的bounded-arithmetic refutation，与当前研究问题的具体匹配不足。",
+        "problem": "ReLU network depth的bounded-arithmetic refutation的理论或数值分析。",
+        "setting": "integer/rational-weight classical networks计算maximum。",
+        "main_results": [
+          "作者把classical depth obstruction做成可验证refuter并给certified construction。"
+        ],
+        "techniques": [],
+        "assumptions": [],
+        "limitations": [
+          "纯classical ML/logic，与quantum resources无具体联系。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "低相关：纯classical ML/logic，与quantum resources无具体联系。"
+        ],
+        "follow_up": [],
+        "relevance_score": 2,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-11-29T01:01:21Z",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2610.38281v1"
+      }
+    },
+    {
+      "id": "2610.37116",
+      "version": 1,
+      "analysis": {
+        "summary": "本文研究quantum extreme learning的classical generative distributions，与当前研究问题的具体匹配不足。",
+        "problem": "quantum extreme learning的classical generative distributions的理论或数值分析。",
+        "setting": "latent-angle encoding、fixed Clifford或Haar reservoir与linear output layer。",
+        "main_results": [
+          "Pauli propagation揭示Clifford不新增feature functions，所测一/二维生成任务无系统性magic gain。"
+        ],
+        "techniques": [],
+        "assumptions": [],
+        "limitations": [
+          "classical-data quantum ML，没有rigorous quantum-data guarantee；magic关键词不自动通过范围门槛。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "低相关：classical-data quantum ML，没有rigorous quantum-data guarantee；magic关键词不自动通过范围门槛。"
+        ],
+        "follow_up": [],
+        "relevance_score": 35,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-11-29T01:01:21Z",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2610.37116v1"
+      }
+    },
+    {
+      "id": "2610.38189",
+      "version": 1,
+      "analysis": {
+        "summary": "随机化可同时降低 Toffoli 的 magic 成本和额外 qubit 成本，但误差保证针对 freshly sampled branches 的 averaged channel。本文把 sampled parity 原地写到 controls，再借用闲置 controls 完成小 Toffoli，从而不额外申请 ancillas；它没有让每个 branch 都成为接近目标的 unitary。",
+        "problem": "exact Clifford+T Toffoli 在至少四 qubits 时有 determinant obstruction，直接 randomized parity sampler 又常需每 bit precision 一个 extra qubit。如何在保留低 T-count 时移除全部额外系统。",
+        "setting": "Toff_n 为 n−1 controls 加一个 target；一般 Boolean oracle Uf 则对 n-bit input 和一个 target 作用。branches 是无 measurement、无 adaptation 的 unitary Clifford+T circuits。cost 为 branch 的最大 T-count，error 为 averaged channel 的 diamond distance。设 ℓ=ceil(log₂(4/ε))，fresh randomness 每次调用重新采样。",
+        "main_results": [
+          "n≥ceil(3ℓ/2) 时，每 branch 用8ℓ−8个T，无额外 qubit、无 measurement；较弱 n≥ℓ+2 时上界16ℓ−32。borrowed controls 必须被恢复，不能把借用解释成不计状态损伤。",
+          "独立 sampled parities 的共同零点组成维数 n−1−ℓ 的 subspace；当ℓ≤n−2时 flip inputs 数为偶数，因此 branch 的 determinant obstruction 消失。CNOT basis change 原地存储 parities，小多控门借 idle controls 作 workspace。",
+          "无测量 unitary mixtures 的下界至少 min{n−1,log₂((1−ε)/ε)}−2个T，允许额外系统；在适用精度范围，构造到 optimal 的差距为常数 factor8加 additive terms。exact-gate 或带 measurement 模型的其他下界须分别看待。"
+        ],
+        "techniques": [
+          "从随机 parity testing 的 classical error 推到 mixed-channel diamond guarantee，再将 parity basis change 与 borrowed-qubit exact synthesis 组合。",
+          "J个 affine-subspace indicator 的 XOR 可逐项分配 ε/J；T成本约8J ceil(log₂(4J/ε))，并需满足对应 input-size conditions。"
+        ],
+        "assumptions": [
+          "成本独立于 n 仅指 T gates，不是总 CNOT count、depth、随机数或 classical synthesis time 全独立。",
+          "在N次 oracle calls 中以 telescoping error budget 分配每次约ε/N，ℓ随log(N/ε)增长；有限系统下 ancilla-free 条件可能不再成立。"
+        ],
+        "limitations": [
+          "本次核对 model、main constructions、lower-bound statements 和 affine decomposition，未审计全部 mixed-channel proof、random-set counting 或最优 exact-Toffoli 常数。",
+          "不允许用某一固定 branch 重复调用取代 fresh randomized protocol 并仍声称相同 averaged-channel 保证。",
+          "没有突破 exact unitary Toffoli 的 determinant obstruction，也没有给所有 Boolean oracles 的低 magic 实现；random exceptional sets 可非常昂贵。",
+          "本报告阅读指定 v1 的 HTML 正文节选，提取文本至多 60000 字符；未逐项核查全部证明、附录和图表，公式宏与图中文字可能提取不完整。作者结论不等于独立证明核验。"
+        ],
+        "relevance": [
+          "直接契合 ancilla/magic tradeoff、Boolean oracle compilation 与区分 exact、unitary approximation 和 channel mixture 的误差资源。"
+        ],
+        "follow_up": [
+          "读者建议：把一个具体算法的 calls、total error 和 input width 代入条件，再比较 T-count、Clifford depth、branch randomness 与 clean-ancilla factories 的真实成本。"
+        ],
+        "relevance_score": 99,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-11-29T01:01:21Z",
+        "evidence_level": "full_text_excerpt",
+        "source_url": "https://arxiv.org/html/2610.38189v1"
+      }
+    },
+    {
+      "id": "2610.38028",
+      "version": 1,
+      "analysis": {
+        "summary": "论文把 quantum measurement data 的生成学习误差分成模型截断造成的 representation bias 与 finite-data estimation excess。对 local autoregressive histogram learner，条件互信息给 exact bias，而 rare contexts 决定何时参数计数近似失效。这是固定测量分布的学习分析，不是完整 quantum-state tomography。",
+        "problem": "为什么类似 quantum measurement datasets 的 learning curves 有时随样本数幂律改善，有时只随 log N 缓慢改善；应如何由数据量选择 context capacity。",
+        "setting": "固定 POVM 的 Born distribution p(x)，N份独立 measurement records；目标为 expected population KL D(p∥q)，单位nats。capacity s 指 model family 和 learner，local autoregression 中是保留R个 preceding bits 的 radius。经典学习成本与 quantum measurement access 分开。",
+        "main_results": [
+          "总期望误差 E(s,N)=B(s)+V(s,N)。V是mean excess error，包含learner引入的偏差，并非字面上的单个估计量 variance；well-sampled fixed-capacity regime 才有 V=[NC(s)]^(−1)+O(N^(−2))。",
+          "local autoregressive class 的最佳 q 为真实 truncated conditionals 的乘积；B(R)=Σ_i I(X_i:discarded past∣retained context)。R=0给 total correlation，R=n−1时bias为零；该恒等式本身对任意 classical distribution 成立。",
+          "smoothed histogram 的 asymptotic parameter law 为 V≈d_R/(2N)，d_R=(n−R+1)2^R−1，C(R)=2/d_R。作者另给 exact finite-sample cost 处理 rare/unseen contexts，不把well-sampled formula强行应用到未观察contexts。"
+        ],
+        "techniques": [
+          "以KL chain rule求representation optimum，再对KT-smoothed context histograms分析finite-sample risk；用 marginal bias decrease 与 estimation cost increase 平衡选择R。",
+          "当B∼exp(−αR)、C∼exp(−βR)，optimal error∼N^(−α/(α+β))；若bias代数下降、C仍指数下降，则可能只以log N的逆幂改善。"
+        ],
+        "assumptions": [
+          "scaling templates 要求所假设的B、C规律与 competing capacities 上的渐近近似成立。模型容量随N增长时不能只引用 fixed-R expansion 而不核对 uniform validity。",
+          "TFIM Born-distribution 的gapped/critical数据支持相应预测，不等于任意critical quantum states都服从同一指数。"
+        ],
+        "limitations": [
+          "本次阅读定义、bias identity、capacity templates 与 learner setup，未审计全部 finite-context formulas、TFIM numerics 或附录 remainder control。",
+          "单一测量basis的KL小不等于原quantum state trace distance小，也不自动保证任意observable prediction。",
+          "optimal sample allocation未说明classical training/runtime也optimal；提高radius的表大小仍指数增长。",
+          "本报告阅读指定 v1 的 HTML 正文节选，提取文本至多 60000 字符；未逐项核查全部证明、附录和图表，公式宏与图中文字可能提取不完整。作者结论不等于独立证明核验。"
+        ],
+        "relevance": [
+          "具体连接 quantum-data learning、single-copy readout 数据结构和总measurement records的需求，避免把模型设置数改善误称为quantum样本优势。"
+        ],
+        "follow_up": [
+          "读者建议：固定measurement basis和目标loss后，用rare-context corrected risk选择R，再检验所学分布对实际所需observables是否足够。"
+        ],
+        "relevance_score": 96,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-11-29T01:01:21Z",
+        "evidence_level": "full_text_excerpt",
+        "source_url": "https://arxiv.org/html/2610.38028v1"
+      }
+    }
+  ]
+}
