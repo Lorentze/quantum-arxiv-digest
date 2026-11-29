@@ -1,0 +1,84 @@
+{
+  "analyses": [
+    {
+      "id": "2610.37122",
+      "version": 1,
+      "analysis": {
+        "summary": "论文把 matrix averaging sampler 与 quantum-proof extractor 的对应显式化，用 quantum side information 的安全性控制 operator-norm sampling error。改进的是随机种子开销与sample count的同时权衡；这些samples是矩阵函数的评估点，不能直接解释成测未知量子态的copies。",
+        "problem": "independent matrix concentration 的sample count好，但每个point需m个fresh random bits；低随机性构造又可能付polynomial D成本。如何同时靠近随机性和samples下界。",
+        "setting": "f:{0,1}^m→C^(D×D)，每点operator norm≤1；估计mean的operator-norm error≤ε，failure≤δ。strong sampler允许每个sample position对应不同f_i。extractor是classical function，但安全性对quantum side information成立；bounded-storage与conditional-min-entropy模型在对应中需区分。",
+        "main_results": [
+          "fixed α>0、0<δ≤ε≤1/2时，explicit strong sampler randomness为m+Oα(log(D/δ))。摘要给sample上界Oα(ε^(−2−α)log^(1+α)(D/δ))；正文Theorem1.6还给除以log(Λ/ε)的改进，Λ=log₂(2D/δ)，logs按正文至少取1。",
+          "高entropy extractor对Hmin(X∣E)≥n−a，output≥n−Oα(a+log(1/η))，seed≤(1+α)log a+(2+α)log(1/η)+Oα(1)。有意义的大output需要相应entropy regime，不能在a≈n时宣称仍输出几乎n bits。",
+          "任意固定entropy rate μ>0，足够大n且log(n/η)≤cμn时，可达seed Oμ(log(n/η))、output Ωμ(n)；exponentially small error中的常数依μ，不是任意大指数。"
+        ],
+        "techniques": [
+          "坏的sampler输入集合可组成一个source，给每个input附上Hermitian dilation误差矩阵的极值eigenvector作为side information，从而构造违反extractor guarantee的measurement。",
+          "反向将区分extractor输出的binary measurements编码成matrix tests，获得bounded-storage extractor；再通过quantum-proof constructions实现sampler参数。"
+        ],
+        "assumptions": [
+          "extractor seed独立均匀；strong要求seed可公开仍安全。operator norm是同时控制全部向量方向，不等于entrywise误差。",
+          "explicitness指相应classical map可在多项式时间计算；不能因此免计输出全部samples或matrix evaluation成本。"
+        ],
+        "limitations": [
+          "本次阅读definitions、correspondence、Theorems1.6–1.8和proof overview，未逐项审计全部extractor components和error reduction。",
+          "α固定且隐常数可依α，不能取α→0便宣称完全最优samples。",
+          "矩阵sampling的随机数节省与quantum-state sample complexity是不同任务，本文没有给fermionic single-copy readout的直接scaling优势。",
+          "本报告阅读指定 v1 的 HTML 正文节选，提取文本至多 60000 字符；未逐项核查全部证明、附录和图表，公式宏与图中文字可能提取不完整。作者结论不等于独立证明核验。"
+        ],
+        "relevance": [
+          "高度相关quantum side information、randomness与noncommutative concentration，可作为design随机种子或安全randomness extraction的工具。"
+        ],
+        "follow_up": [
+          "读者建议：对具体matrix-observable task先计函数评估成本，再比较optimal-sample expander walk与短seed sampler的总资源。"
+        ],
+        "relevance_score": 98,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-11-29T01:01:21Z",
+        "evidence_level": "full_text_excerpt",
+        "source_url": "https://arxiv.org/html/2610.37122v1"
+      }
+    },
+    {
+      "id": "2610.38283",
+      "version": 1,
+      "analysis": {
+        "summary": "MMM利用two-qubit gate处的correlated atom loss，为每个loss readout构造weighted scenario mixture，再交普通BP decoder。loss flags只说明哪些atoms在终测时缺失，不能直接给发生时间；结合gate-sharing graph可显著缩小可能情形。",
+        "problem": "delayed heralding使loss后的gates失效，错误效应非线性，且lost qubit可能有很长lifecycle。已有uniform lifecycle mixtures不充分利用成对loss correlations，精确ILP又昂贵。",
+        "setting": "[[144,12,12]] Gross-code syndrome circuits，background Pauli noise与delayed heralded loss。每gate loss probability pα，给定loss时both-lost概率η、single-side各(1−η)/2；相应scenario概率近似忽略previous-loss conditioning，small-loss assumption参与。",
+        "main_results": [
+          "given readout的lost-qubit graph以shared gates为edges，maximum matchings覆盖dominant conditional mass；MMM保留高相关pair scenarios，按noise model加权并通过Pauli-envelope DEMs组合。摘要给最多相对loss-unaware约25倍、相对loss-aware uniform-mixture约2倍logical-error改善，均为所测regime结果。",
+          "periodic data teleportation把loss detection delay限制在tp syndrome rounds内，需fresh ancilla、CNOT、X readout与classical Z correction；更频繁teleportation也引入额外gate noise。",
+          "Pauli envelope不保证所有loss patterns都exactly相同。正文对两轮Gross code的3312个single-loss事件，66% rank相同、34% envelope多一个generator；tested extra generator无observable flip。该检查不是任意code任意multi-loss的exactness theorem。"
+        ],
+        "techniques": [
+          "利用每个gate的成对loss概率构造conditional scenario graph，结合maximum matching和weighted hypergraph mixture，避免general-purpose ILP。",
+          "用Pauli envelope将loss scenario转为decoder可接受的DEM，再接BP。这是conditional mixture，不声称原始loss events如Pauli faults一样线性相加。"
+        ],
+        "assumptions": [
+          "收益依赖correlation strength、readout、teleportation period、noise和decoder settings。small-loss approximation与discarded scenario mass需在所选regime成立。",
+          "fresh atoms/reset/readout可辨别absence是显式资源；不能把delayed loss等同immediately heralded erasure。"
+        ],
+        "limitations": [
+          "本次阅读模型、teleportation、Pauli-envelope验证与主要decoder机制，未复现全部Monte Carlo failure rates、matching enumeration或decoder runtime。",
+          "maximum matching与任意maximal matching不同；MMM名称中的maximal不能代替数学上的maximum-cardinality条件。",
+          "未报告所有噪声下统一25倍gain，也没有从simulation得到硬件logical memory demonstration。",
+          "本报告阅读指定 v1 的 HTML 正文节选，提取文本至多 60000 字符；未逐项核查全部证明、附录和图表，公式宏与图中文字可能提取不完整。作者结论不等于独立证明核验。"
+        ],
+        "relevance": [
+          "高度相关qLDPC logical fidelity、syndrome side information与correlated/loss noise的建模，直接提示decoder评估需记录herald时序。"
+        ],
+        "follow_up": [
+          "读者建议：在固定gadget、η、missed-loss readout与tp下分别计logical errors、per-shot construction latency和teleportation ancillas，检验收益是否抵消额外gate noise。"
+        ],
+        "relevance_score": 98,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-11-29T01:01:21Z",
+        "evidence_level": "full_text_excerpt",
+        "source_url": "https://arxiv.org/html/2610.38283v1"
+      }
+    }
+  ]
+}
