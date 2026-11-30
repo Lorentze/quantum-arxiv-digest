@@ -1,0 +1,84 @@
+{
+  "analyses": [
+    {
+      "id": "2610.35099",
+      "version": 1,
+      "analysis": {
+        "summary": "weighted 3D surface code保留局部几何和stabilizer supports，却让local dimension q随system size增长，从而在指定small-shift thermal dynamics下获得双sector长memory time。它不解决fixed-dimensional 3D self-correction的一般难题；growing q和Lee-metric noise是不可省略的资源承诺。",
+        "problem": "ordinary 3D surface code的string-like logical sector热不稳定，能否只改Pauli powers而不增加interaction support，仍获得能垒或动力学保护。",
+        "setting": "odd q的Z_q CSS code，x/y方向ordinary repetition complex，z方向helical complex。logical string powers沿z取1,2,4,… modq。每步random single-site X^±1或Z^±1更新，energy用Lee metric计量，Metropolis acceptance=min{1,e^(−βΔE)}。",
+        "main_results": [
+          "存在与L,q无关常数和βc，β>βc、足够大L、odd q≥cL³时，两sector memory times≥exp(c_A L)。physical qudits N=Θ(L³)，因此为exp(Ω(N^(1/3)))。",
+          "memory time定义为相应bottleneck-decoder failure probability首次达到1/4的时间。正文Z sector从arbitrary codeword起步，X sector从thermal encoding起步；这两个初态量词不同，不能都声称对任意physical initial state成立。",
+          "数值β=2、q≈L³给exp(0.360L)与exp(1.510L) fits支持主要结论。更一般q依赖的log t≈min{q,N^(1/3)}是numerical suggestion，不与q≥cL³的rigorous theorem混同。"
+        ],
+        "techniques": [
+          "X sector以大connected syndrome cluster的Boltzmann suppression对抗几何entropy。",
+          "Z sector把dynamics lift到integers，在每codeword周围建cylinder：纵向逃逸需指数多small steps，侧向逃逸需Lee syndrome达O(q)，低温下罕见；modq映射在退出前保持可控。"
+        ],
+        "assumptions": [
+          "noise只允许unit Pauli exponent shifts，不是任意single-qudit nonzero X^a/Z^b等概率的Hamming/depolarizing model。每步energy change虽bounded，但q-level control与energy resolution仍是实现条件。",
+          "按Hilbert dimension换算，N个q≈N qudits相当Θ(N log N) qubits；这不自动给bounded-local-dimension qubit Hamiltonian保留同一noise model。"
+        ],
+        "limitations": [
+          "本次核对construction、dynamics、memory-time定义和proof sketch，未逐项审计appendix bottleneck probabilities或模拟。",
+          "memory proof分sector进行，未提供所有coherent/correlated hardware errors的容错保证，也未给通用logical computation。",
+          "不能只报3D/local geometry而省略growing q、oddness与thermal encoding要求。",
+          "本报告阅读指定 v1 的 HTML 正文节选，提取文本至多 60000 字符；未逐项核查全部证明、附录和图表，公式宏与图中文字可能提取不完整。作者结论不等于独立证明核验。"
+        ],
+        "relevance": [
+          "直接连接logical memory、thermal noise假设与local-dimension资源tradeoff，是检验self-correction声明量词的明确例子。"
+        ],
+        "follow_up": [
+          "读者建议：对物理qudit实现估计large-shift errors和q-dependent control costs，再比较其memory benefit是否在更现实bath下存续。"
+        ],
+        "relevance_score": 98,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-11-30T01:00:20Z",
+        "evidence_level": "full_text_excerpt",
+        "source_url": "https://arxiv.org/html/2610.35099v1"
+      }
+    },
+    {
+      "id": "2610.35498",
+      "version": 1,
+      "analysis": {
+        "summary": "rare-event splitting的可信度取决于MCMC能否跨越不同logical-failure sectors。本文结合locally balanced one-bit proposals与fixed-weight cluster exchange，在十二个code-capacity benchmarks中减少trapping。速度提升主要直接测的是fault-conditioned mean weight的time-to-accuracy，logical-error-rate加速另有条件化估计。",
+        "problem": "direct Monte Carlo在极小PL时需约1/(ε²PL) samples；splitting虽绕开rare events，却可能因single-bit chain困在不同logical sectors而偏置。怎样同时检查mixing和sampling correctness。",
+        "setting": "independent bit-flip code-capacity noise，surface/toric、asymmetric toric、concatenated Steane、HGP和BB codes共十二个。用枚举或按weight uniform sampling给MCMC-independent reference，physical p从10^(−1)到10^(−5)。",
+        "main_results": [
+          "新kernel在所有tested codes的mean fault weight与reference一致；某些one-bit baseline依初态被困。benchmark测达到mean weight 2% relative accuracy的computation time，p=10^(−5)时对所有codes快于direct MC，部分超过10⁴倍。",
+          "作者在额外assumptions下估计这种优势可转化为splitting估PL的成本改善，最低p下十二codes都约至少10倍。不能把mean-weight的10⁴倍直接当作已实测PL估计加速。",
+          "mean weight agreement是unbiased sampling的必要诊断，不证明整个distribution正确；有限budget内未见trapping不是general rapid-mixing theorem。"
+        ],
+        "techniques": [
+          "locally balanced proposals减少不可能accept的浪费；cluster exchange在fixed weight上移动errors，帮助跨sector而无需攀升high-weight barriers。",
+          "splitting将PL写为高p值乘一串相邻p的ratios，conditional faulty-configuration samples估每个ratio；因此任何level的偏置会影响最终PL。"
+        ],
+        "assumptions": [
+          "noise、decoder和failure-set定义固定；同一code的different logical sectors可能有不同minimum weights，这与baseline trapping相关。",
+          "计算时间依hardware实现、sample autocorrelation与reference精度，不能仅用accepted-step counts比较。"
+        ],
+        "limitations": [
+          "本次阅读splitting机制、benchmarks、reference设计与main results，未复现kernels、autocorrelation estimates或全部cost extrapolation。",
+          "没有证明所有quantum codes都高效采样；从code-capacity推广到circuit-level/Pauli-mixture noise需重建proposal与reference checks。",
+          "PL本身依所用decoder，不能把更快simulation称为physical logical fidelity的提升。",
+          "本报告阅读指定 v1 的 HTML 正文节选，提取文本至多 60000 字符；未逐项核查全部证明、附录和图表，公式宏与图中文字可能提取不完整。作者结论不等于独立证明核验。"
+        ],
+        "relevance": [
+          "具体连接logical-error-rate认证与rare-event numerical evidence的可靠性；是QEC方法而非纯simulator排名。"
+        ],
+        "follow_up": [
+          "读者建议：对新code先用小system或fixed-weight enumeration校准mean与sector occupancy，再用多初态/independent chains检验splitting各level偏置。"
+        ],
+        "relevance_score": 96,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-11-30T01:00:20Z",
+        "evidence_level": "full_text_excerpt",
+        "source_url": "https://arxiv.org/html/2610.35498v1"
+      }
+    }
+  ]
+}
