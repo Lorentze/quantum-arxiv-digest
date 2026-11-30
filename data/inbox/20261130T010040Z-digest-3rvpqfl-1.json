@@ -1,0 +1,356 @@
+{
+  "analyses": [
+    {
+      "id": "2610.36680",
+      "version": 1,
+      "analysis": {
+        "summary": "CORDIC先把binary real/imaginary inputs转为polar representation，再编码magnitude和phase，可减少complex-amplitude loading的normalization损失。成本改善针对有明确binary input access的primitive，不是免费读取任意classical vector。",
+        "problem": "分别编码real/imaginary再用LCU组合可能引入较大的normalization，增加amplitude amplification。",
+        "setting": "输入为z=x+iy的binary registers，目标制备近似z/α的amplitude；n为文中precision相关规模。",
+        "main_results": [
+          "作者给O(n²) T gates、O(n) additional qubits。reversible in-place multiplier清除temporary workspace，使coordinate updates保持fixed precision。",
+          "某些输入/normalization条件下α可比separate LCU更小，polar representation还可留给后续arithmetic。"
+        ],
+        "techniques": [
+          "CORDIC magnitude/argument计算、amplitude encoding和phase gates。"
+        ],
+        "assumptions": [
+          "需要binary registers与适当normalization；smaller α是conditional possibility，不是所有inputs统一改善。"
+        ],
+        "limitations": [
+          "摘要未给完整error accumulation、success probability、depth或data-loading cost，不能补造总体state-preparation复杂度。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "明确连接state preparation的magic/ancilla及normalization资源。"
+        ],
+        "follow_up": [
+          "读者建议：把binary input loading、precision与amplitude amplification统一计入，再比较LCU baseline。"
+        ],
+        "relevance_score": 94,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-11-30T01:00:20Z",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2610.36680v1"
+      }
+    },
+    {
+      "id": "2610.36076",
+      "version": 1,
+      "analysis": {
+        "summary": "Pauli expectation quadratic invariants可同时刻画pure-state purity constraints、某些Pauli-channel输出性质和symplectic design结构。complex projective state2-design与unitary/symplectic2-design的对象不同，需保留区分。",
+        "problem": "哪些Pauli quadratics给state-independent constraints，进一步要求state-update stability会选出什么algebra。",
+        "setting": "n-qubit pure states的Bloch density representation，symplectic polar spaces、quadratic refinements和Arf invariant。",
+        "main_results": [
+          "作者分类state-independent purity invariants，并把动态稳定子族对应到Pauli-generated sp(2^(n−1))⊂su(2^n) embeddings。",
+          "应用包括Pauli variance uncertainty relations，以及output fidelity/output purity均state-independent的Pauli channels。",
+          "proper Clifford subgroups的pure-state orbits在n≥2时形成complex projective state2-designs，unitary lifts形成symplectic2-designs。"
+        ],
+        "techniques": [
+          "Pauli algebra、symplectic/orthogonal区分和quaternionic structures。"
+        ],
+        "assumptions": [
+          "subgroup orbit design不等于该subgroup就是full-unitary design；pure-state identities不直接扩为mixed-state certification。"
+        ],
+        "limitations": [
+          "摘要未给sampling circuits、depth、ancilla、shots或全部normalization，未核查分类proofs。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "直接连接Pauli channel characterization、Clifford subgroup structure与designs。"
+        ],
+        "follow_up": [
+          "读者建议：明确desired moment space后再构造sampler，检查这些orbits是否提供更便宜的readout或channel test。"
+        ],
+        "relevance_score": 96,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-11-30T01:00:20Z",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2610.36076v1"
+      }
+    },
+    {
+      "id": "2610.36070",
+      "version": 1,
+      "analysis": {
+        "summary": "equilibrium learning把compilation objective编码成FK Hamiltonian的ground-state observables，得到faithful但nonlinear重塑的infidelity cost。两qubit优化sweeps减少不等于完整quantum运行成本减少。",
+        "problem": "能否把目标unitary/state compilation转为equilibrium-observable estimation，并改变优化landscape。",
+        "setting": "parametrized circuit嵌入Feynman–Kitaev history Hamiltonian，以output clamping或target-dependent cyclic clock施加目标。",
+        "main_results": [
+          "ground energies和ground/free-history-state overlaps给faithful costs；从free history state出发QPE可用polynomial resources制备/估计相关量。",
+          "two-qubit benchmarks许多instances达到固定fidelity threshold的sweeps更少。"
+        ],
+        "techniques": [
+          "history-state embedding、clamping/cyclic boundary和QPE。"
+        ],
+        "assumptions": [
+          "polynomial resources依Hamiltonian encoding、overlaps、precision与spectral conditions；摘要未列其具体多项式。"
+        ],
+        "limitations": [
+          "未给通用optimization convergence guarantee或所有target的gate-saving；每sweep的QPE/ground preparation不能忽略。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "具体连接gate compilation、measurement-defined objective与state-preparation resources。"
+        ],
+        "follow_up": [
+          "读者建议：固定target access和total precision，比较每sweep的实际calls/ancillas而非只看sweep数。"
+        ],
+        "relevance_score": 84,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-11-30T01:00:20Z",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2610.36070v1"
+      }
+    },
+    {
+      "id": "2610.36029",
+      "version": 1,
+      "analysis": {
+        "summary": "AlgebrasTQD以exact arithmetic计算twisted-double的condensable algebras与interfaces，并含某些non-Abelian surface-code non-Clifford gates的构造。这一logical-gate联系超出纯软件编排，但不表示通用高效的fault-tolerant compiler。",
+        "problem": "如何从finite group/cocycle系统识别boundaries、anyon interfaces与可用logical operations。",
+        "setting": "GAP实现D^ω(G)，分类A(H,F,γ,ε) algebras、isomorphism classes及same-anyon-decomposition的twins。",
+        "main_results": [
+          "计算subalgebra Hasse relations、nonmaximal-algebra reduced topological order与anyon maps；给dihedral-double Clifford-hierarchy gate例。"
+        ],
+        "techniques": [
+          "finite-group algebra、cocycle data与exact categorical computation。"
+        ],
+        "assumptions": [
+          "arbitrary finite group可输入不等于polytime；time与size明确限制计算。"
+        ],
+        "limitations": [
+          "摘要未给code distance、physical error rates、gate circuits资源或完整fault-tolerance验证，未运行code。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "具体连接non-Clifford logical gates与topological codes，按该方法联系入选。"
+        ],
+        "follow_up": [
+          "读者建议：对具体group先核对anyon map与logical action，再估measurement schedule和protection条件。"
+        ],
+        "relevance_score": 84,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-11-30T01:00:20Z",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2610.36029v1"
+      }
+    },
+    {
+      "id": "2610.35824",
+      "version": 1,
+      "analysis": {
+        "summary": "sparse Carleman embedding把forced quadratic dynamics转成quantum linear-system history problem，显式区分iteration count、truncation degree与input access。收益依稳定性和final norm承诺，不是任意非线性系统的高效模拟。",
+        "problem": "离散lift即使original coefficients稀疏也会变dense，如何维持truncation-error control与query-efficient state preparation。",
+        "setting": "forced quadratic discrete systems，target为归一化nth iterate quantum state，coherent input access。",
+        "main_results": [
+          "在stability/initial-state assumptions下truncation error随degree几何下降并对iterations uniform。",
+          "auxiliary linear representation逐tensor factor应用coefficient maps，使row/column sparsity不随degree增大；rescaled history condition number随n线性。",
+          "固定sparsity/stability和已知final norm正下界时，query complexity对n线性、inverse accuracy为polylog，并有constant success。"
+        ],
+        "techniques": [
+          "Carleman truncation、sparse tensor-factor linearization和history-system rescaling。"
+        ],
+        "assumptions": [
+          "final norm下界、coherent access、stability固定至关重要；n为iterations不是qubits。"
+        ],
+        "limitations": [
+          "摘要未给全gate/runtime costs、state readout或任意unstable dynamics保证；query bound不能替代完整classical output。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "有明确state-preparation/query资源联系，相关度低于QEC/design主线。"
+        ],
+        "follow_up": [
+          "读者建议：统一input-oracle构建和final norm后，核算制备state的实际成本及可读observables。"
+        ],
+        "relevance_score": 78,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-11-30T01:00:20Z",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2610.35824v1"
+      }
+    },
+    {
+      "id": "2610.35735",
+      "version": 1,
+      "analysis": {
+        "summary": "DAWG在full与sparsified Tanner graphs间传递BP posteriors，结合ensemble和schedule随机化减少昂贵postprocessing的调用。较少调用暗示latency tails改善，但未直接证明所有实时deadlines可达。",
+        "problem": "qLDPC BP postprocessing成本与tail latency可能阻碍online decoding，如何用更小graph维持accuracy。",
+        "setting": "serial minimum-sum BP ensemble，full DEM graph先迭代，再经各自transfer matrix到sparsified graph，接LSD-0。",
+        "main_results": [
+          "BB codes和superdense color-code circuits中表现接近Relay BP与Vibe；同ensemble size下LSD-0调用比Vibe少一个数量级。",
+          "LSD-0在full graph一部分大小的sparsified graph运行，降低specialized hardware资源需求。"
+        ],
+        "techniques": [
+          "weighted graph sparsification、ensemble posterior transfer与random serial schedules。"
+        ],
+        "assumptions": [
+          "结果依tested codes、DEM和postprocessor；posterior transfer不能任意改变noise probabilities。"
+        ],
+        "limitations": [
+          "摘要未给具体p99 latency、power或hardware closed-loop demo；调用次数不是完整latency distribution。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "直接相关logical QEC、syndrome decoding和实时classical resources。"
+        ],
+        "follow_up": [
+          "读者建议：在相同logical error target测end-to-end latency tails与资源，计full/sparse切换和transfer开销。"
+        ],
+        "relevance_score": 94,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-11-30T01:00:20Z",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2610.35735v1"
+      }
+    },
+    {
+      "id": "2610.35660",
+      "version": 1,
+      "analysis": {
+        "summary": "通过single-ancilla估imaginary-temperature partition function，再用DFT重建degeneracies，适用已知equally-spaced energy grid。exact reconstruction指noiseless且grid条件满足，不等于generic spectrum的精确quantum spectroscopy。",
+        "problem": "如何从可测partition-function samples恢复energy multiplicities和thermodynamic quantities。",
+        "setting": "spin systems已知energy lattice，commuting interactions和Eulerian circuit ordering；Kagome Ising antiferromagnets至36 spins的IBM experiment。",
+        "main_results": [
+          "作者在noiseless on-grid情形给无spectral leakage的exact inverse-DFT reconstruction。",
+          "hardware noisy/deep circuits仍保留dominant spectral features，heat capacities重现主要temperature dependence。"
+        ],
+        "techniques": [
+          "ancilla interferometry、partition-function sampling与finite Fourier inversion。"
+        ],
+        "assumptions": [
+          "grid spacing、range和measurement sampling需匹配，single ancilla不意味着总shots或circuit depth低。"
+        ],
+        "limitations": [
+          "摘要未给robust reconstruction theorem、spectral multiplicity误差界或总target-call complexity。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "有具体information-extraction与measurement primitive联系，而非单纯材料谱测量。"
+        ],
+        "follow_up": [
+          "读者建议：固定grid与frequency samples后传播shot/noise uncertainty到degeneracy和heat capacity，避免只比较视觉谱峰。"
+        ],
+        "relevance_score": 83,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-11-30T01:00:20Z",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2610.35660v1"
+      }
+    },
+    {
+      "id": "2610.35513",
+      "version": 1,
+      "analysis": {
+        "summary": "operator-algebraic fiber-bundle框架把generalized Knill–Laflamme条件联系到flat connection，并将GKP moduli geometry连接到code-space projection生成magic states。几何平坦不等于任意logical implementation都免噪声。",
+        "problem": "怎样统一描述fault-tolerant code deformations的几何结构，并从GKP families得到非Gaussian资源。",
+        "setting": "operator-algebraic formulation，GKP固定polarization type的moduli space与regularized distribution space。",
+        "main_results": [
+          "generalized KL conditions推出相应connection flat。",
+          "GKP moduli可smooth embed到finite-dimensional-subspace Grassmannian。",
+          "Jacobians相关GKP codes对Gaussian states作code-space projection可得magic，作者识别一个CCZ-type state。"
+        ],
+        "techniques": [
+          "fiber bundles、operator algebra、GKP geometry和projection-induced resource generation。"
+        ],
+        "assumptions": [
+          "projection和regularization是显式条件；Gaussian input不表示整个resource-generation protocol免费Gaussian operations。"
+        ],
+        "limitations": [
+          "摘要未给finite-energy error、postselection success、ancilla或shots，未审计geometric proofs。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "高度契合logical QEC、GKP与magic generation机制。"
+        ],
+        "follow_up": [
+          "读者建议：把projection替换成finite-energy executable protocol，核算success probability、output magic quality和fault-tolerant measurement成本。"
+        ],
+        "relevance_score": 96,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-11-30T01:00:20Z",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2610.35513v1"
+      }
+    },
+    {
+      "id": "2610.35377",
+      "version": 1,
+      "analysis": {
+        "summary": "固定tripartition的完整Schmidt spectra已稳定，multipartite local-unitary invariants仍可演化；ordinary entanglement equilibration未穷尽information dynamics。QEC construction可分开调节local scrambling与logical-bath coupling timescales。",
+        "problem": "bipartite entanglement静止是否意味着所有multipartite结构都已equilibrated。",
+        "setting": "self-dual kicked Ising中finite window的exact result、Haar-random circuits的asymptotic result，以及弱logical-bath coupling的QEC example。",
+        "main_results": [
+          "作者展示Schmidt spectra stationary但multipartite correlations持续重组。",
+          "locally scrambling bath使ordinary entanglement快平衡，而weak logical coupling驱动较慢结构变化，代表不同physical channels而非仅同一过程的先后。"
+        ],
+        "techniques": [
+          "local-unitary invariants、random circuits与encoded degrees of freedom。"
+        ],
+        "assumptions": [
+          "fixed partition、specified dynamics和asymptotic/window regimes需区分；not arbitrary stationary spectrum implies ongoing dynamics。"
+        ],
+        "limitations": [
+          "摘要未给可扩展estimator、shots、design-order条件或实际memory lifetime。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "直接连接random scrambling、logical information和measurements可见性的差异。"
+        ],
+        "follow_up": [
+          "读者建议：为相同partition选可测multipartite invariant，计copies成本并与Schmidt-spectrum diagnostics比较。"
+        ],
+        "relevance_score": 93,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-11-30T01:00:20Z",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2610.35377v1"
+      }
+    },
+    {
+      "id": "2610.35227",
+      "version": 1,
+      "analysis": {
+        "summary": "FDM将parallel quantum gates共享microwave infrastructure，并用gate-error comparison检验multiplexing是否额外损害控制。线路数节省不等于logical QEC overhead已实证下降。",
+        "problem": "dedicated control lines难以扩至大规模，two-qubit gates是否也可纳入all-microwave frequency multiplexing。",
+        "setting": "polychromatic pulses和band-pass filters的hybrid architecture，1:4 superconducting demonstration。",
+        "main_results": [
+          "作者预计control-line count降低1–2个数量级；parallel FDM CZ average error(6.4±0.2)×10^(−3)，XY(π/2) error(10.6±0.2)×10^(−4)。",
+          "作者未观察到statistically significant multiplexing-induced degradation；这不等于证明degradation恰为零。"
+        ],
+        "techniques": [
+          "parallel-gate characterization、frequency multiplexing与filtering。"
+        ],
+        "assumptions": [
+          "comparison依calibration、crosstalk、gate metric和实验power constraints；future large-scale projection与当前1:4 demo分开。"
+        ],
+        "limitations": [
+          "摘要未给SPAM-robust certification方法、完整noise correlations或logical-threshold提升，不把wiring估计当作FTQC实现。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "具体连接并行gate characterization，按实测误差比较入选而非一般hardware宣传。"
+        ],
+        "follow_up": [
+          "读者建议：核对error metric/SPAM assumptions，并在simultaneous-gate workload下测correlations与drift。"
+        ],
+        "relevance_score": 82,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-11-30T01:00:20Z",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2610.35227v1"
+      }
+    }
+  ]
+}
