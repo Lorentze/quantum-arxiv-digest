@@ -1,0 +1,343 @@
+{
+  "analyses": [
+    {
+      "id": "2611.37362",
+      "version": 1,
+      "analysis": {
+        "summary": "QMIEP通过permutation与diagonal phase使unitary呈antipodal spectrum，用于ancilla-free CNOT synthesis。普遍成立的analytic3.4% reduction与依赖heuristic/conjecture的6.8%必须分开。",
+        "problem": "generic unitary decomposition的exponential leading CNOT overhead能否进一步压低常数。",
+        "setting": "给定U，求P、D使DPU spectrum antipodal；比较optimized Block-ZXZ。",
+        "main_results": [
+          "fully analytic construction对every unitary适用，asymptotic CNOT count降3.4%。",
+          "heuristic求得所需QMIEP instances时可降6.8%；every unitary均可解是conjecture，不能写成已证。"
+        ],
+        "techniques": [
+          "spectral pairing、diagonal/permutation transformations和recursive synthesis。"
+        ],
+        "assumptions": [
+          "constant-factor improvement不是降低exponential scaling；P/D implementation费用已需按construction统一计。"
+        ],
+        "limitations": [
+          "摘要未给locality、T-count、numerical conditioning或noise robustness。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "直接契合ancilla-free gate compilation与exact/heuristic保证区分。"
+        ],
+        "follow_up": [
+          "读者建议：对目标gate family验证QMIEP instance与compiled counts，再按hardware connectivity计routing成本。"
+        ],
+        "relevance_score": 94,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-01T01:07:48Z",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2611.37362v1"
+      }
+    },
+    {
+      "id": "2611.37135",
+      "version": 1,
+      "analysis": {
+        "summary": "scrambling Mpemba inversion使不同initial entanglement states的mutual-information排序在ballistic window内反转。annealed analyticresult与quenched/state-vector evidence是不同平均约定。",
+        "problem": "多大initial pair entanglement是否总意味着非localcorrelations消失更慢。",
+        "setting": "1Dperiodic Haar-random circuits，antipodal entangled pairs以pair Rényi-2 entropy参数化；另测mixed-field Ising至26spins。",
+        "main_results": [
+          "exactfinite-qtwo-copyHaartransfer给localentanglementsaturation与antipodalcorrelationdecay两个ballistictimescales。",
+          "不同nonzero pair entropies的annealedRényi2MI在pre-saturationwindow反序，first crossing由less-entangledstate的local saturation time决定，后续gap来自O(1)boundary memory。",
+          "quenchedRényi2/vonNeumannsimulations与nonintegrablespinchain观察类似反序。"
+        ],
+        "techniques": [
+          "two-copy transfer、boundary memory和Krylovnumerics。"
+        ],
+        "assumptions": [
+          "nonzero entropies、finite-q与window/averaging条件限制结论；不把annealedlog-average当作average-log。"
+        ],
+        "limitations": [
+          "摘要未给measurementshots、design-ordercomplexity或generalmanybodysystemtheorem。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "具体联系randomcircuits、nonlocalinformation和scramblingdiagnostics。"
+        ],
+        "follow_up": [
+          "读者建议：固定MIaverageconvention与observables后比较实验可测timescales，计finite-samplebias。"
+        ],
+        "relevance_score": 90,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-01T01:07:48Z",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2611.37135v1"
+      }
+    },
+    {
+      "id": "2611.36879",
+      "version": 1,
+      "analysis": {
+        "summary": "论文声称4Dtoric self-correction在weak local perturbations下保持，前提是local dynamics并处thermal equilibrium。它把稳定性联系到local erasure与local invisibility两条件，而不是声称任意非平衡control/noise都能自动纠错。",
+        "problem": "ideal commuting code的thermal memory能否扩展到Hamiltonian附近的openparameterregion。",
+        "setting": "4Dtoriccode与满足两个localproperties的stabilizer codes，weak local perturbations、low temperature和local equilibrium dynamics。",
+        "main_results": [
+          "作者证明perturbation-induced quantum fluctuations降低spanning excitation cost但不移除其随length增长，低温下此类excitation仍exponentially rare。",
+          "作者把论证推广到excitations可localerase且logicalinformation对localoperators不可见的codes。"
+        ],
+        "techniques": [
+          "localexcitationstructure、perturbation stability与thermal bottleneck。"
+        ],
+        "assumptions": [
+          "“weak”“local”“thermal equilibrium”是关键，不假定任意实验bath均满足；4Dgeometricresource不可忽略。"
+        ],
+        "limitations": [
+          "摘要未列perturbationnorm、temperaturethreshold、memorydefinition或prefactors，不补出explicitlifetimebound或generalnonequilibriumguarantee。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "直接契合robustlogicalmemory与physical-noiseassumptions。"
+        ],
+        "follow_up": [
+          "读者建议：核对locality、equilibrium及encodingconditions，再与activefault-tolerance或fixed-dimension3Dmemory区分。"
+        ],
+        "relevance_score": 98,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-01T01:07:48Z",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2611.36879v1"
+      }
+    },
+    {
+      "id": "2611.36772",
+      "version": 1,
+      "analysis": {
+        "summary": "two-photon Raman optimalcontrol在J≥1条件下给high-dimensional angular-momentum manifolds的universal control，另提出encodedlogical-qubit entanglingprotocol。可控性与可高效、低误差实现不是同一结论。",
+        "problem": "manifolddimension增大时，如何不逐transition独立控制而实现desiredunitaries。",
+        "setting": "nearly degenerate adjacent Zeeman splittings，integer/half-integer spins，trapped ions/neutral atoms；ions利用spin-motion coupling。",
+        "main_results": [
+          "作者证明所述条件下universal control，并数值展示arbitrary-statepreparation和unitaryevolution，errors由photon scattering限制。",
+          "提出manifold内encodedlogicalqubits的nativeentanglinggates。"
+        ],
+        "techniques": [
+          "optimalRaman pulses、controllability和spin-motion coupling。"
+        ],
+        "assumptions": [
+          "J≥1与manifoldstructure不可删除；“arbitrary dimension”不等于runtime或controlprecision与dimension无关。"
+        ],
+        "limitations": [
+          "摘要未给QECfault-tolerance、logical error、resource-optimaldepth或hardware demonstration。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "有具体encodedlogicalgate与state-preparation 方法联系。"
+        ],
+        "follow_up": [
+          "读者建议：将scattering、motion和pulseprecision计入encoded gate error，再核对control time随dimension的增长。"
+        ],
+        "relevance_score": 82,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-01T01:07:48Z",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2611.36772v1"
+      }
+    },
+    {
+      "id": "2611.36617",
+      "version": 1,
+      "analysis": {
+        "summary": "作者证明magic-square correlation在最小perfectnonlocalstrategy中的地位，限制一方仅三measurements、每measurement至多三outputs的bipartitenonlocal correlations。结论针对nonlocalperfectstrategy，不包括trivial classically winnable games。",
+        "problem": "perfectpseudo-telepathy需要多少inputs/outputs，magic-square是否最简。",
+        "setting": "arbitrary shared states、measurements和Hilbertdimensions，bipartitecorrelations；研究measurement/outcome数限制。",
+        "main_results": [
+          "作者证明所述smallmeasurement/outcomescenario不能有perfect winningnonlocalquantumcorrelation，从而解决magic-square最小性猜想。"
+        ],
+        "techniques": [
+          "dimension-independentnonlocalcorrelationconstraints，具体proof需正文。"
+        ],
+        "assumptions": [
+          "只排除perfect winning，不排除非localviolation或高但非一success；magic-square名称不意味着必须nonstabilizermagic。"
+        ],
+        "limitations": [
+          "摘要未给near-perfectrobustbound、finite-shot self-test或resource-efficientverificationprotocol。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "直接连接nonlocal games、stabilizer-compatiblequantum advantage与measurement complexity。"
+        ],
+        "follow_up": [
+          "读者建议：寻找near-perfectrobustversion，比较实测winningprobability与有限statisticalconfidence。"
+        ],
+        "relevance_score": 96,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-01T01:07:48Z",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2611.36617v1"
+      }
+    },
+    {
+      "id": "2611.37440",
+      "version": 1,
+      "analysis": {
+        "summary": "本文研究variationalarchitecturesearch的heuristicimprovements，当前研究范围匹配不足。",
+        "problem": "variationalarchitecturesearch的heuristicimprovements的建模或实验比较。",
+        "setting": "DQASconstraints、gate memory和surrogate neural ranking。",
+        "main_results": [
+          "作者在unitary approximation、MaxCut和molecularbenchmarks给gate/evaluation数经验改善。"
+        ],
+        "techniques": [],
+        "assumptions": [],
+        "limitations": [
+          "主要classicaloptimization/frameworkbenchmark，没有当前quantum-data保证或depth/magic最优定理，不能把empiricalscaling当通用复杂度。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "低相关：主要classicaloptimization/frameworkbenchmark，没有当前quantum-data保证或depth/magic最优定理，不能把empiricalscaling当通用复杂度。"
+        ],
+        "follow_up": [],
+        "relevance_score": 40,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-01T01:07:48Z",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2611.37440v1"
+      }
+    },
+    {
+      "id": "2611.37024",
+      "version": 1,
+      "analysis": {
+        "summary": "本文研究general classical generative solvability，当前研究范围匹配不足。",
+        "problem": "general classical generative solvability的建模或实验比较。",
+        "setting": "finite worlds、program menus和Chernoff coverage。",
+        "main_results": [
+          "作者给resource coverage与reliability frontier。"
+        ],
+        "techniques": [],
+        "assumptions": [],
+        "limitations": [
+          "没有quantum-state或quantummeasurement任务；samplecomplexity关键词不足以入选。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "低相关：没有quantum-state或quantummeasurement任务；samplecomplexity关键词不足以入选。"
+        ],
+        "follow_up": [],
+        "relevance_score": 3,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-01T01:07:48Z",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2611.37024v1"
+      }
+    },
+    {
+      "id": "2611.36787",
+      "version": 1,
+      "analysis": {
+        "summary": "本文研究LLMagent的laboratory maintenance orchestration，当前研究范围匹配不足。",
+        "problem": "LLMagent的laboratory maintenance orchestration的建模或实验比较。",
+        "setting": "neutral-atomlab的Skills、instrument control和deterministic checks。",
+        "main_results": [
+          "作者报告90-day 部署与850余engagements。"
+        ],
+        "techniques": [],
+        "assumptions": [],
+        "limitations": [
+          "核心是software/agentworkflow；虽执行calibration任务，摘要没有新的SPAMcertification方法或quantified gate-improvement证据。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "低相关：核心是software/agentworkflow；虽执行calibration任务，摘要没有新的SPAMcertification方法或quantified gate-improvement证据。"
+        ],
+        "follow_up": [],
+        "relevance_score": 42,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-01T01:07:48Z",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2611.36787v1"
+      }
+    },
+    {
+      "id": "2611.36847",
+      "version": 1,
+      "analysis": {
+        "summary": "KAK canonical structure把任意two-qubit gate的PTM拆为四个小sector，使spectral tomography与echo decay分别提取互补信息。SEB仅在被测sector取消理想演化，不需构造完整trusted inverse；但echo estimate不是所有coherent noise下的exact native fidelity。本文明确使用fitting和固定SPAM，不能宣传成无拟合或抗任意逐shot漂移。",
+        "problem": "任意non-Clifford gates的谱信号可能多模且难分辨，单凭implemented-channel spectrum又不能唯一确定relative target fidelity。怎样只靠ideal local auxiliaries同时降低spectral complexity并改善fidelity estimation。",
+        "setting": "target U=LAR，A=exp[−i(cxXX+cyYY+czZZ)]。local gates ideal，implemented target以fixed CPTP noise model表示，PTM假设diagonalizable；fidelity是process/entanglement fidelity F=TrΛ/16，不是average gate fidelity。local conjugation得到canonical implementation，噪声也相应变换。",
+        "main_results": [
+          "KST用S={II,XX,YY,ZZ} twirling隔离four 4-dimensional sectors，再以Pauli filters和matrix-pencil重建各自最多四个modes。它读到twirled implemented channel的谱，不是直接读noise-only Λ spectrum。",
+          "SEB对非零sector每echo用两次target、加IX/IY/IZ local conjugation，再outer Pauli twirl，产生single-exponential signal；V0每unit只需一次target。固定SPAM进入prefactor，而不是decay eigenvalue，但可见amplitude与repeatability仍重要。",
+          "pure Cartan-angle errors可使r_echo=0而真实r>0。hybrid加δx²+δy²+δz²；在coherent strength ε、dissipative strength κ的小误差展开中，余项O(ε³+εκ+κ²)，不是任意CPTP noise的exact identity。"
+        ],
+        "techniques": [
+          "KAK commuting canonical generators让local echo仅在指定sector为identity；S twirling保留block结构，Pauli twirling使echo diagonal。",
+          "spectrum phases补echo遗漏的coherent Cartan terms，同时需fit/matching reliability checks；closely spaced modes可仍无法逐个resolve。"
+        ],
+        "assumptions": [
+          "auxiliary gates ideal、fixed/repeatable target/SPAM noise与diagonalizable PTM是实际承诺。谱一致不保证fidelity一致，spectral corrections依小error model和成功的phase matching。",
+          "shots、sequence length与target calls分别计：数值每protocol每depth分配15×16×4 random strings×32 shots=30720 shots；最大m=K时非零sector线路有2K target calls。"
+        ],
+        "limitations": [
+          "本次核对model、SEB algorithm、hybrid expansion和simulation budgets，未独立审计全部appendix perturbation proofs或fit checks。",
+          "数值含coherent、amplitude damping和Pauli noise，固定SPAM；不是hardware demonstration，也不是对nonrepeatable SPAM的保证。",
+          "不把single-exponential fitting写成无需拟合，不把sector echo写成整个ideal unitary circuit恒等。",
+          "本报告阅读指定 v1 的 HTML 正文节选，提取文本至多 60000 字符；未逐项核查全部证明、附录和图表，公式宏与图中文字可能提取不完整。作者结论不等于独立证明核验。"
+        ],
+        "relevance": [
+          "直接契合arbitrary-gate SPAM-resistant characterization，尤其给native fidelity与complete-word decay之间的coherent blind spot一个明确例子。"
+        ],
+        "follow_up": [
+          "读者建议：在目标实验的drift budget下分别测phase与decay的稳定性，记录shots、最大target sequence与总calls，再判断hybrid bias是否小于统计误差。"
+        ],
+        "relevance_score": 99,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-01T01:07:48Z",
+        "evidence_level": "full_text_excerpt",
+        "source_url": "https://arxiv.org/html/2611.36847v1"
+      }
+    },
+    {
+      "id": "2611.36843",
+      "version": 1,
+      "analysis": {
+        "summary": "low-magic verifier可把某些quantum proofs编译成短messages，且保持optimal acceptance probability。关键是保留unentangled witnesses或interactive round structure；general QIP的magic-only communication bound仍只是有证据的方向，不能由三消息规约直接推出。",
+        "problem": "已知QMA压缩gadget可能跨多个Merlins纠缠或破坏interactive时序，怎样使Clifford precomputation局部于每条合法message。",
+        "setting": "Clifford+T verifier，t计T gates，k个unentangled witnesses；measure o outputs的扩展与one-output theorem分开。compiled witness padding ancillas属于verifier workspace，并不计作Merlin message length。",
+        "main_results": [
+          "QMA[k] one-output verifier每witness最多t+1 qubits，总k(t+1)，并exactly保持最优acceptance；o outputs时为每份t+o。",
+          "QMA[2]另有每份≤2t、总≤4t的bound，可不依output number；它与前述bound不同，不能用可能增加magic的QMA[k]→QMA[2] reduction免费互换。",
+          "single-coin QMAM编译总message≤3(t+1)，first message≤2(t+1)、second≤t+1。nonadaptive Clifford QIP中optimal prover也可取nonadaptive Clifford，decision problem因此在P。"
+        ],
+        "techniques": [
+          "stabilizer-projector entanglement structure分析，以及把Clifford interactive protocols写为projector products。",
+          "Clifford gadgets各自在short witness加fresh ancillas后重建可供原verifier检查的state，保持legal product/message constraints而不只保持Hilbert-space dimension。"
+        ],
+        "assumptions": [
+          "t依原verifier circuit和gate synthesis precision，单说“non-Clifford数”需固定Clifford+T model。",
+          "QMAM coin branches的T预算与原文定义对应；generic QIP→QMAM reduction可能让t随原protocol size增长，因此不是magic-preserving extension。"
+        ],
+        "limitations": [
+          "本次阅读main compilation theorems和technique overview，未逐项核查全部projector factorization与interactive consistency proofs。",
+          "communication节省不等于总verifier gates、ancillas、classical preprocessing或round count都减少；不能推为所有quantum communication tasks的通用bound。",
+          "pure Clifford circuit simulation与untrusted-witness optimization不同，后者正需要本文结构论证，不从Gottesman–Knill一句话跳过。",
+          "本报告阅读指定 v1 的 HTML 正文节选，提取文本至多 60000 字符；未逐项核查全部证明、附录和图表，公式宏与图中文字可能提取不完整。作者结论不等于独立证明核验。"
+        ],
+        "relevance": [
+          "高度契合magic作为operational resource、quantum verification与message/ancilla tradeoff，提供不同于OTOC的resource application。"
+        ],
+        "follow_up": [
+          "读者建议：对具体verifier同时列t、outputs、witness independence和round structure，再核算压缩后的verifier workspace与total processing成本。"
+        ],
+        "relevance_score": 98,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-01T01:07:48Z",
+        "evidence_level": "full_text_excerpt",
+        "source_url": "https://arxiv.org/html/2611.36843v1"
+      }
+    }
+  ]
+}
