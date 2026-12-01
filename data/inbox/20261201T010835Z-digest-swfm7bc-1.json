@@ -1,0 +1,369 @@
+{
+  "analyses": [
+    {
+      "id": "doi:10.1103/l772-8cvn",
+      "version": 1,
+      "analysis": {
+        "summary": "本文以 non-Gaussian doping 打破 matchgate/free-fermion dynamics 的可模拟限制，解析研究 parity-preserving 2-design formation。global scrambling 与 local brickwork 的成本不同，高order结论仍主要来自numerics；不由abstract推断fermionic shadows的总single-copy样本数已减少。",
+        "problem": "matchgates本身不生成generic unitary randomness，怎样量化注入fermionic interactions后需要多少non-Gaussian gates。",
+        "setting": "matchgate commutant framework，globally scrambled dynamics映射classical birth–death Markov chain，并有Ornstein–Uhlenbeck continuum limit。formal Crossref metadata为 PRX Quantum 7(4),043040，link标注version of record；不是accepted-only manuscript。",
+        "main_results": [
+          "作者给broad class parity-preserving non-Gaussian gates的approximate2-design doping-count rigorous bounds；摘要未列explicit asymptotic formula，不补造Θ(N)、T-count或accuracy dependence。",
+          "将其作local building blocks并glue，可得polylog depth、sparse non-Gaussian count的parity-preserving2-design。",
+          "higher-order designs的相同机制由numerics支持；local brickwork design formation diffusion-limited且更慢，不能拿global bound直接当local depth。"
+        ],
+        "techniques": [
+          "commutant reduction、classical spectral gap/mixing和glued-circuit architecture。"
+        ],
+        "assumptions": [
+          "parity sector与target ensemble需固定；non-Gaussian gate count不直接等于qubit T-count。global scrambling的access也需计成本。"
+        ],
+        "limitations": [
+          "仅依据精确DOI Crossref正式摘要；publisher返回403，未绕过。未核查proofs、relative/additive design-error norm、prior-art对比或具体shadow estimator。",
+          "Page-like entanglement和fermionic-shadow implications不等于已证明higher design order减少total measurement copies；additional memory、setting数和tails需分开。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "高度契合fermionic designs、gluing、interaction resources与locality tradeoff。"
+        ],
+        "follow_up": [
+          "读者建议：核对moment-error convention和parity ensemble后，选具体single-copy fermionic task，计doping、depth与total copies，区分真正样本收益和更好tails。"
+        ],
+        "relevance_score": 99,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-01T01:07:48Z",
+        "evidence_level": "abstract",
+        "source_url": "https://api.crossref.org/works/10.1103/l772-8cvn",
+        "publication_significance": [
+          "以下是依据正式DOI摘要的读者推断，并非PRX Quantum编辑或审稿人的实际理由。新意是把doped matchgates的2-design formation化为可解析的classical mixing问题，而非仅报告numerical chaotic behavior。",
+          "主要障碍是free-fermion commutant残留的moment structure；non-Gaussian gates注入interactions，spectral gap与mixing分析量化其消除过程。",
+          "证据强度分层：2-design doping bounds为作者rigorous声明，higher-order推广为numerical evidence。abstract-only无法判断proof quality、全部prior-art覆盖或隐常数。",
+          "物理意义在于把interaction-generated randomness与fermionic integrability breaking联系起来，同时揭示locality的diffusion bottleneck。",
+          "广度来自不同parity-preserving non-Gaussian gates及glued architecture，而非所有quantum circuits或任意fermionic learning任务；shadow用途还需具体成本分析。",
+          "与PRX Quantum的契合度推断：兼具quantum random circuits、可证明resource bounds与fermionic information applications，主题切合该刊；不能据此声称知道实际录用理由。"
+        ]
+      }
+    },
+    {
+      "id": "2611.37887",
+      "version": 1,
+      "analysis": {
+        "summary": "product formula通过不同time steps的同一evolution approximations一次取消多项errors，避免递归逐项消去带来的指数长度。结果针对single circuit、无ancilla的simulation overhead，不是所有Hamiltonians都无norm/locality条件。",
+        "problem": "高order Suzuki-type recursion每step exponentials随order指数增长，如何更有效消除多个error terms。",
+        "setting": "H=Σ_a H_a，可实现各term exponentials，目标time t与precision ε；另给N-site local Hamiltonian depth。",
+        "main_results": [
+          "q个distinct timesteps组合使error随q指数小，cost约Õ(q²) exponentials。",
+          "long t regime，作者给O(t log^(4/3+o(1))(t/ε)) exponentials；local Hamiltonians depth O(t log^(2+o(1))(Nt/ε))。",
+          "到polylogs层面匹配ancilla-assisted scaling，作者称为single ancilla-free circuit的best-known scaling。"
+        ],
+        "techniques": [
+          "multi-error cancellation和time-step组合。"
+        ],
+        "assumptions": [
+          "“best known”是作者相对prior art评估，不是matching lower-bound最优性定理；term norm、number/geometry等正文条件需核对。"
+        ],
+        "limitations": [
+          "摘要未给全部normalization、constants或error norm细节，不擅自将precision ε写成任意diamond guarantee。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "直接联系depth、ancilla与simulation synthesis tradeoffs。"
+        ],
+        "follow_up": [
+          "读者建议：在固定Hamiltonian normalization和native gates下计每exponential的实现成本，比较ancilla-free与block-encoding方案。"
+        ],
+        "relevance_score": 96,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-01T01:07:48Z",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2611.37887v1"
+      }
+    },
+    {
+      "id": "2611.37862",
+      "version": 1,
+      "analysis": {
+        "summary": "linear-optics collision model把readout chain写为gate unitaries和click operators，保留discrete photocounts，再取continuous limit。模型显示gain不只加噪声，还反作用于readout mode，影响正确SNR。",
+        "problem": "复杂homodyne/heterodyne链通常需重做stochastic calculus，如何模块化得到measurement Kraus operators并处理weak local oscillator/short integration。",
+        "setting": "known-state ancillas、linear optical gates和photodetection，homodyne模块拼成heterodyne；另用beam-splitter加two-mode squeezing模拟phase-preserving amplification。",
+        "main_results": [
+          "模型恢复continuous-time标准master equation与measurement operators。",
+          "dispersive qubit readout在finite integration时即使ideal detection仍有依initial qubit state的assignment error；quadrature statistics随oscillator变强由Skellam趋Gaussian。",
+          "minimum-added-noise gain仍有back-action，单纯added-noise description会漏SNR项。"
+        ],
+        "techniques": [
+          "collision/Kraus composition和ancilla trace-out。"
+        ],
+        "assumptions": [
+          "finite-time assignment metric、initial-state dependence与ideal measurement assumptions参与结论；不能自动当作SPAM calibration可忽略的固定bias。"
+        ],
+        "limitations": [
+          "摘要未给shot/latency最优界或实际hardware validation，模型准确性不等于已实现无误差readout。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "具体连接quantum readout、SPAM与measurement information access。"
+        ],
+        "follow_up": [
+          "读者建议：用实测gain和integration window拟合完整Kraus model，检查只加噪声的近似何时失效。"
+        ],
+        "relevance_score": 88,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-01T01:07:48Z",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2611.37862v1"
+      }
+    },
+    {
+      "id": "2611.37843",
+      "version": 1,
+      "analysis": {
+        "summary": "subfield metric区分phase-shift与general errors，让asymmetric quantum-code比较超出单一Hamming distance。参数优势只在合适λ和同length/dimension下声称，不是所有noise biases都优于CSS。",
+        "problem": "怎样用classical cyclic-code defining sets控制non-CSS asymmetric quantum correction能力。",
+        "setting": "C⊂F_(q^m)^n，λ-subfield metric区分base-field coordinates；结合C、subfield subcode Cq与Fq-linear {c−c^q} distances。",
+        "main_results": [
+          "作者给三种distances决定的一般lower bound。cyclic cases以defining-set gaps估计，并构造Hermitian dual-containing codes，长度q^(2s)−1或ord_n(q)为even的推广。",
+          "对适当λ，某些resulting codes的λ-distance超过同length/dimension的所有pure asymmetric CSS codes。"
+        ],
+        "techniques": [
+          "subfield subcodes、Frobenius differences与cyclic defining sets。"
+        ],
+        "assumptions": [
+          "pure CSS比较范围与λ权重不能省略；metric纠错能力与实际biased-channel logical rates不同。"
+        ],
+        "limitations": [
+          "摘要未列完整[[n,k,dX,dZ]]、decoders或circuit-noise thresholds，不能把designed distance都当exact。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "直接连接asymmetric logical QEC与noise-sensitive code metrics。"
+        ],
+        "follow_up": [
+          "读者建议：先把physical error bias映射到λ，再比较所选decoder和syndrome costs。"
+        ],
+        "relevance_score": 90,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-01T01:07:48Z",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2611.37843v1"
+      }
+    },
+    {
+      "id": "2611.37787",
+      "version": 1,
+      "analysis": {
+        "summary": "single time-independent pairwise-Ising evolution可同时最大化所有party bipartitions的entanglement，给AME states的analog preparation路线。single-gate-time说法依硬件能同时开启全部所需couplings。",
+        "problem": "AME是QEC/teleportation资源，但gate-by-gate preparation昂贵，能否用collective coupling直接制备。",
+        "setting": "parties可由多个qubits编码；四/五/六 parties local dimension4、四parties dimension8，以及qutrit constructions。",
+        "main_results": [
+          "作者给上述families的single-evolution preparation，包括不local-equivalent于任何stabilizer state的例子。",
+          "order6 quantum-Latin-square real AME另用local drives和coupling evolutions的sequence；不能说它同样只需一次evolution。",
+          "decoherence simulations中比已知gate circuit更保fidelity。"
+        ],
+        "techniques": [
+          "analog Ising entangling、party encoding和local control。"
+        ],
+        "assumptions": [
+          "all required couplings parallel可用、coupling strength与timing匹配；local dimension不等于单qubit。"
+        ],
+        "limitations": [
+          "摘要未给general AME existence/optimality定理、hardware demonstration或all noise robustness。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "具体连接AME/QEC resource preparation和analog depth tradeoff。"
+        ],
+        "follow_up": [
+          "读者建议：统一coupling-strength budget、encoded-party size和target fidelity，比较analog time与digital gates。"
+        ],
+        "relevance_score": 92,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-01T01:07:48Z",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2611.37787v1"
+      }
+    },
+    {
+      "id": "2611.37785",
+      "version": 1,
+      "analysis": {
+        "summary": "simple product inputs可揭示fractionalized chiral edge dynamics，不必先准备long-range-entangled topological ground state。收益是特定simulation observable的可访问性，而非一般QEC或topological computing保证。",
+        "problem": "哪些高能initial states可在strong flux disorder下仍保留清晰chiral signatures。",
+        "setting": "Kitaev-type spin liquids，single-qubit rotations固定odd-plaquette chirality，even-plaquette fluxes留未定；Yao–Kivelson例与digital protocol。",
+        "main_results": [
+          "compact-support Majorana zero modes阻止hybridization，维持fractionalized band topology。",
+          "spin correlations对unresolved sectors平均并dephase非universal oscillations，呈现chiral recurrences；digital设计在finite Trotter errors下保留caged zero modes。"
+        ],
+        "techniques": [
+          "flux-sector engineering、Aharonov–Bohm cages和product-state quenches。"
+        ],
+        "assumptions": [
+          "protocol/model具体条件参与，simple input不是任意target state preparation的shortcut。"
+        ],
+        "limitations": [
+          "摘要未给严格resource lower bounds、shots或encoded logical-gate performance。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "有具体state-preparation简化和quantum-simulation information-access方法联系。"
+        ],
+        "follow_up": [
+          "读者建议：固定chiral observable精度后比较product-input和ground-state路线的total preparation加measurement cost。"
+        ],
+        "relevance_score": 78,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-01T01:07:48Z",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2611.37785v1"
+      }
+    },
+    {
+      "id": "2611.37604",
+      "version": 1,
+      "analysis": {
+        "summary": "HoLCU把Pauli-sum expectation写为LCU Hadamard test，测单ancilla而不postselect整个ancilla register；这是measurement primitive与resource tradeoff，而非因nuclear-physics主题本身入选。",
+        "problem": "nuclear shell-model multipole matrix elements的LCU circuits如何减少multi-controls和postselection成本。",
+        "setting": "electric quadrupole、magnetic dipole；Grover–Rudolph/Möttönen state preparation，unary-iteration SELECT；6He/18O excited states由VQE获得。",
+        "main_results": [
+          "作者称用少量auxiliary qubits可使depth和two-qubit gates最多降两数量级。",
+          "HoLCU-div按等weights分组缩小单线路，但需多个circuits；不能同时声称一个circuit且享有分组全部成本。",
+          "noiseless/noisy simulation与6He IBM hardware加ZNE/REM用于验证。"
+        ],
+        "techniques": [
+          "LCU coefficient preparation、Hadamard measurement和unary iteration。"
+        ],
+        "assumptions": [
+          "single measured qubit不等于single shot；coefficient normalization与state-preparation errors参与variance和bias。"
+        ],
+        "limitations": [
+          "摘要未给严格shot-optimality、total calls或noisy-error guarantees，数值相对specific baseline。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "具体联系ancilla/depth/measurement resource accounting。"
+        ],
+        "follow_up": [
+          "读者建议：把LCU normalization、VQE preparation、shots和mitigation overhead一并纳入baseline比较。"
+        ],
+        "relevance_score": 84,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-01T01:07:48Z",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2611.37604v1"
+      }
+    },
+    {
+      "id": "2611.37575",
+      "version": 1,
+      "analysis": {
+        "summary": "spacetime fault complex的free-resolution结构统一local stabilizer data、optimal threshold与gauge theory。摘要声称得到多类codes的thermodynamic-limit阈值，但没有给numbers和noise model，报告不猜测它们。",
+        "problem": "复杂qLDPC/fracton codes的intrinsic noise resilience难以从local checks直接求得，怎样把阈值与symmetry结构放在同一代数框架。",
+        "setting": "CSS sectors的exactness transfer和spacetime algebra，应用六类codes，涵盖BB、3D color和Haah code。",
+        "main_results": [
+          "作者称local stabilizer data足以确定对应optimal thresholds和gauge structures，并计算此前未知的thresholds。",
+          "构造higher-form、translation-enriched、subsystem、fractal spacetime gauge theories，其order parameters来自charge neutrality。"
+        ],
+        "techniques": [
+          "free resolutions、fault complexes和algebra-to-statistical-model machinery。"
+        ],
+        "assumptions": [
+          "optimal threshold应按原文noise/decoder/statistical ensemble定义；不能自动称为某个real-time decoder可达circuit threshold。"
+        ],
+        "limitations": [
+          "摘要未给actual threshold values、finite-size errors、thermal/noisy measurement assumptions；未审计thermodynamic extrapolation。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "直接契合logical QEC、spacetime syndrome结构与模型依赖的threshold证据。"
+        ],
+        "follow_up": [
+          "读者建议：先固定noise/measurement model，再对比intrinsic optimum与可实现decoder performance。"
+        ],
+        "relevance_score": 97,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-01T01:07:48Z",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2611.37575v1"
+      }
+    },
+    {
+      "id": "2611.37539",
+      "version": 1,
+      "analysis": {
+        "summary": "RMSC估计unknown-state quantum hockey-stick divergence，作者声称浅线路与quasi-quadratic inverse-precision sampling，并用classical postprocessing消除regularization bias。摘要的dimension-independent samples声明不能在缺少完整access/regularity条件时推广成任意copies-only问题的通用突破。",
+        "problem": "nonlinear spectral divergence难由near-term copies估计，现有方案可能需深circuits、强oracles或无accuracy guarantee的训练。",
+        "setting": "regularized Monte-Carlo on shallow circuits，目标true hockey-stick divergence，quantum differential privacy audit作validation。",
+        "main_results": [
+          "摘要报告sample complexity对inverse precision quasi-quadratic、对qubit number independent，并称有complete error analysis和bias removal。",
+          "摘要未给显式bound、hockey-stick parameter、confidence dependence或precise circuit/access promises；本报告仅转述作者声明，不补出ε^(−2)的无条件式。"
+        ],
+        "techniques": [
+          "regularization、shallow-circuit Monte Carlo和classical correction。"
+        ],
+        "assumptions": [
+          "samples、depth、state preparation、observable implementation和任何oracle构造成本需分别核对；copy数不等于全部quantum calls。"
+        ],
+        "limitations": [
+          "仅摘要，未核查proof或dimension-independence依赖的假设；audit case不证明所有state pairs均能在相同资源下估计。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "高度相关state discrimination、quantum-data estimation与privacy信息量。"
+        ],
+        "follow_up": [
+          "读者建议：首先核对input access和regularization/error budgets，再与trace-distance estimation的known lower bounds对齐比较。"
+        ],
+        "relevance_score": 98,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-01T01:07:48Z",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2611.37539v1"
+      }
+    },
+    {
+      "id": "2611.37529",
+      "version": 1,
+      "analysis": {
+        "summary": "entanglement pumping的stabilizer coordinates经加入normalization coordinate变成linear transfer map，可用eigensystem比较有限控制下的asymptotic fidelity。固定点通常低于一，不能把反复pumping当作任意高fidelity distillation。",
+        "problem": "solid-state register qubits和control受限时，哪些pumping protocols可用且长期极限最好。",
+        "setting": "electron–nuclear register为代表，target Bell state的三个nontrivial stabilizers作为coordinates，以fresh supply pairs反复purify stored pair。",
+        "main_results": [
+          "transfer matrix eigenstructure确定asymptotic fidelity与convergence rate。",
+          "作者分类coordinate updates，只有biaxial class对任意above-threshold supply state提供proper pumping；其他classes可适用于特定supply。",
+          "supply coordinates如何分配到axes会改变可达limit，可系统优化。"
+        ],
+        "techniques": [
+          "homogeneous-coordinate linearization、protocol classification和spectral analysis。"
+        ],
+        "assumptions": [
+          "supply state、encoding和readout string决定class与固定点；threshold需遵原文。"
+        ],
+        "limitations": [
+          "摘要未给full gate/noise budgets、success probabilities或memory waiting-time成本，不由asymptotic fidelity推出finite-round rate最优。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "具体连接stabilizer resources、limitedcontrol与measurement-conditioned protocol。"
+        ],
+        "follow_up": [
+          "读者建议：将failed-round reset、supply rate与stored-pair decoherence加入transfer model，再比较finite-time yield。"
+        ],
+        "relevance_score": 91,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-01T01:07:48Z",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2611.37529v1"
+      }
+    }
+  ]
+}
