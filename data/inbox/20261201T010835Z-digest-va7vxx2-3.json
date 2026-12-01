@@ -1,0 +1,84 @@
+{
+  "analyses": [
+    {
+      "id": "2611.37195",
+      "version": 1,
+      "analysis": {
+        "summary": "two-stage LOCC verification先检测Fock tail，再在同一cutoff内验证projected target，从而不需假设unknown source的energy bound。其O(1/ε) copies保证依fixed mode number、trusted ideal local tests和不随cutoff消失的verification gap；并允许受控false rejection，不是CV中无条件perfect completeness。",
+        "problem": "无限维source可把error藏在任意高photon numbers，finite-dimensional verification直接截断会遗漏tail。怎样在不限制source energy时给full-state fidelity保证。",
+        "setting": "known m-mode pure target ψ，source为i.i.d. ρ，fidelity F=〈ψ|ρ|ψ〉。Good是exact target，Bad为F≤1−ε；target的photon statistics已知，选择common cutoff K使qK(ψ)≤ε/32。不需要source mean photon number有限或已知。",
+        "main_results": [
+          "Stage1用local photon-number resolving detection，若任何mode count>K即flag；observed flagged fraction>ε/16则reject。N1=ceil[ε^(−1)max{96ln(1/δG),64ln(1/δB)}]控制honest rejection和large-tail false pass。",
+          "Stage2在fresh batch上以DV LOCC gap νK验证normalized projected ψK，但把tail outcomes分配为pass。N2=ceil[2ln(1/δB)/(νK ε)]；tail-only source会在此stage全通过，所以Stage1不可删掉。",
+          "完整protocol honest acceptance≥1−δG，任何ε-bad source acceptance≤δB。fixed m的ideal local model可选νK≥2^(1−m)（m≥2），因此fixed confidence时O(1/ε)；mode dependence不应藏成任意规模uniform constant。"
+        ],
+        "techniques": [
+          "target-tail cutoff把无限维obstruction拆为large-tail与small-tail两种bad sources；分别由binomial concentration和in-sector verification gap控制。",
+          "Stage2 full-space pass effect为ΩK+PK⊥，对exact target完全accept；非zero target tail仍使Stage1有非zero rejection概率，放松perfect completeness是实质步骤。"
+        ],
+        "assumptions": [
+          "每mode允许trusted operations、local ancillas和classical feed-forward；source不能提前获知每round随机setting。",
+          "存在finite K来自target normalization，但cutoff计算、local DV measurement synthesis和PNRD resolution成本不由copy count界自动覆盖。"
+        ],
+        "limitations": [
+          "本次阅读task、stage effects和Theorem1，未审计全部application与optical implementation proofs。",
+          "all-optical beam-splitter/coherent-reference/PNRD方案在每fixed cutoff有positive gap，不保证其gap与ideal arbitrary-local-LOCC策略同样uniform。",
+          "未给correlated/adversarial source或lossy detector下同样保证，不从无source energy assumption推为无hardware assumptions。",
+          "本报告阅读指定 v1 的 HTML 正文节选，提取文本至多 60000 字符；未逐项核查全部证明、附录和图表，公式宏与图中文字可能提取不完整。作者结论不等于独立证明核验。"
+        ],
+        "relevance": [
+          "直接连接CV state certification、measurement access和copies/implementation成本分离，特别适合与tolerant finite-dimensional verification对照。"
+        ],
+        "follow_up": [
+          "读者建议：固定实际optical gate set与detector resolution后估νK随cutoff变化，再计copies、local ancillas和measurement depth。"
+        ],
+        "relevance_score": 98,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-01T01:07:48Z",
+        "evidence_level": "full_text_excerpt",
+        "source_url": "https://arxiv.org/html/2611.37195v1"
+      }
+    },
+    {
+      "id": "2611.37930",
+      "version": 1,
+      "analysis": {
+        "summary": "weight-6 GB codes的(2,4) asymmetric block split给出explicit infinite families，logical dimension与distance同时增长，但rate仍下降。与相同参数的多个toric-code copies不同，作者还证明其不按physical partition拆成tensor product。",
+        "problem": "固定小check weight下，怎样不仅固定logical qubit数，还同时提高k和minimum distance，并给distance lower bound而不只搜索upper witness。",
+        "setting": "CSS generalized bicycle codes由commuting circulants构成，polynomial ring F2[z]/(z^N−1)，physical n=2N。X check在两blocks分别作用2和4 qubits，Z check反向分配。",
+        "main_results": [
+          "每integer t≥2存在[[2(t+1)t²,2(t+1),t]] codes，故k,d均Θ(n^(1/3))，check weight固定6。不是constant-rate、linear-distance asymptotically good qLDPC。",
+          "polynomial framework给stabilizer与logical-X characterization，并将distance写成mod-stabilizer polynomial weight问题；broader family给lower bound，两个parameter regimes达到equality。",
+          "这些subfamilies Tanner graphs connected。与t+1个square toric codes参数相同，不意味着local equivalence或same decoder；作者进一步称无nontrivial physical partition下的tensor-product decomposition。"
+        ],
+        "techniques": [
+          "circulant polynomial parametrization、annihilators与logical/stabilizer quotient，构造条件固定dimension并留check-pattern自由度。",
+          "lower bound必须处理stabilizer degeneracy，不能把任意低weight commuting Pauli当作logical operator。"
+        ],
+        "assumptions": [
+          "fixed weight和sparse checks不自动意味着2D/nearest-neighbor可实现，interaction range、routing、syndrome depth需另算。",
+          "n是total physical blocklength，N是circulant size；k指logical qubit数，不是Hilbert-space维数。"
+        ],
+        "limitations": [
+          "本次阅读explicit family、polynomial setup和contribution statements，未逐式审计distance proof、connectedness或irreducibility proposition。",
+          "没有给threshold、circuit-noise logical performance或efficient decoder，因此不把exact distance增长直接当作practical logical-error改善。",
+          "与toric parameters相同只是一种algebraic benchmark，不是相同physical layout成本。",
+          "本报告阅读指定 v1 的 HTML 正文节选，提取文本至多 60000 字符；未逐项核查全部证明、附录和图表，公式宏与图中文字可能提取不完整。作者结论不等于独立证明核验。"
+        ],
+        "relevance": [
+          "直接联系small-check qLDPC构造、exact-distance证据与logical storage resource。"
+        ],
+        "follow_up": [
+          "读者建议：对有限t样例先验证commutation和distance witnesses，再统一noise/decoder/routing budget比较实际logical gain。"
+        ],
+        "relevance_score": 96,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-01T01:07:48Z",
+        "evidence_level": "full_text_excerpt",
+        "source_url": "https://arxiv.org/html/2611.37930v1"
+      }
+    }
+  ]
+}
