@@ -1,0 +1,79 @@
+{
+  "analyses": [
+    {
+      "id": "2611.41790",
+      "version": 1,
+      "analysis": {
+        "summary": "论文为两类结构化振幅构造精确、ancilla-free 的 sequential state preparation；完整寄存器上只需线性数量的相邻双 qubit 交互。寄存器内存储 qubit 不能误计为额外 ancilla。",
+        "problem": "一般振幅加载成本很高。问题是能否利用残余振幅的低维结构，在固定线性相邻连接中实现精确制备并证明交互数最优？",
+        "setting": "N=2^m；一类振幅在 k≤x<N 时正比于 r^(x−k)，r≠0；另一类为实单频 sin(2πνx/N+φ)。要求所选区间范数非零。",
+        "main_results": [
+          "用残余振幅轮廓的二维保范表示，调用寄存器自身的一个 memory qubit，实现无需额外 ancilla 的精确电路。",
+          "完整寄存器上，作者证明固定线性 nearest-neighbour 顺序下相邻双 qubit 交互次数最优且至多线性于 m。",
+          "每个完成的局部双 qubit 门可精确合成为至多两个 CNOT 加单 qubit 门，所以 CNOT 上界 O(m)。",
+          "有限区间分成 h≥2 个 dyadic blocks 时，branch-and-block selector 使用至多 3h−3 个单 qubit 或单控制单 qubit 门；这些门数不是直接的 CNOT 数。"
+        ],
+        "techniques": [
+          "二维 residual amplitude representation、顺序局部门、dyadic partition 与选择器。"
+        ],
+        "assumptions": [
+          "只针对指定几何及正弦轮廓；精确性指理想逻辑电路层。"
+        ],
+        "limitations": [
+          "摘要未给出任意旋转的容错近似精度及 T-cost。",
+          "最优性是相邻交互计数，不能直接替换为最优电路深度；验证采用 statevector simulation。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "直接涉及局域性、精确编码及 ancilla 与门数权衡。"
+        ],
+        "follow_up": [
+          "读者建议：在指定旋转合成精度下计入 T-count、T-depth 与有限窗口选择器成本。"
+        ],
+        "relevance_score": 86,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-02T01:10:45Z",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2611.41790v1"
+      }
+    },
+    {
+      "id": "2611.41752",
+      "version": 1,
+      "analysis": {
+        "summary": "GraphSpec 用图着色与 dynamical decoupling 并行估计静态 Z-type Hamiltonian 的单体和双体系数，并以硬件频率校准验证其实用性。它是具体表征协议，不是泛化的材料谱学。",
+        "problem": "随着 qubit 数增加，逐项 spectroscopy 与校准低效且易漂移；能否把所需 whole-chip 测量设置数与图的局部结构关联？",
+        "setting": "任意连接硬件图上的静态 Z-type Hamiltonian；使用 distance-2 coloring，要求距离至多二的不同顶点颜色不同。",
+        "main_results": [
+          "作者给出提取所有一体、二体系数的协议，whole-chip measurement settings 数至多线性于 distance-2 chromatic number。",
+          "在理想瞬时脉冲下，修改的 chromatic-Hadamard dynamical decoupling 序列于每个完整序列周期结束时隔离所选系数。",
+          "在 84-qubit Rigetti Ankaa-3 的可操作 qubit 诱导子图上提取 detunings 与 couplings；按结果修正驱动频率后，一次后续全芯片扫描中，更新 qubits 的 detuning 估计离散程度减小四倍。"
+        ],
+        "techniques": [
+          "图距离二着色、CHaDD 序列、并行 Hamiltonian 参数提取与频率修正。"
+        ],
+        "assumptions": [
+          "形式结论依赖静态 Z 型模型及理想瞬时脉冲；实验仅使用芯片可操作子图。"
+        ],
+        "limitations": [
+          "测量设置数不是 shots 总数，也未包括每条序列长度。",
+          "摘要未给出有限脉冲、SPAM、非 Z 耦合的偏差界，四倍改善不是所有门 infidelity 改善四倍。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "直接连接可扩展表征、decoupling 与校准，贴合目标研究。"
+        ],
+        "follow_up": [
+          "读者建议：联合统计总 shots、序列时长及校准漂移，并检查有限脉冲下的模型失配。"
+        ],
+        "relevance_score": 92,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-02T01:10:45Z",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2611.41752v1"
+      }
+    }
+  ]
+}
