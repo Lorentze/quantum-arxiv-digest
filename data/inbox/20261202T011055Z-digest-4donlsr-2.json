@@ -1,0 +1,382 @@
+{
+  "analyses": [
+    {
+      "id": "2611.41625",
+      "version": 1,
+      "analysis": {
+        "summary": "作者用 noisy quantum measurements 学习多体 observable dynamics，并给出跨初态、Hamiltonian 参数和演化时间的泛化保证。这里的 foundation model 有量子数据任务和明确模型条件，并非经典数据集上的一般量子机器学习。",
+        "problem": "在不掌握微观 Hamiltonian 形式时，能否用有限测量复用数据，预测大量未测初态和参数下的局域动力学？",
+        "setting": "有限程相互作用，静态或光滑时变 Hamiltonian，固定数量可调参数；训练数据来自 random product states，测试分布要求 locally flat。",
+        "main_results": [
+          "作者证明在所述模型下，学习 observable dynamics 的 sample complexity 不依赖系统尺寸，并且对 evolution horizon 为多项式。",
+          "训练只用随机乘积态，泛化集合却可包含纠缠态，但不是任意测试分布。",
+          "一组 classical-shadow 测量可预测广泛 observables，相关成本随系统尺寸对数增长。",
+          "静态与周期驱动 transverse-field Ising 模型数值，以及超导处理器数据，验证包括 coherence-sensitive dynamics 在内的未测设置预测。"
+        ],
+        "techniques": [
+          "物理约束模型、random-product-state 训练、classical shadows 与跨设置泛化分析。"
+        ],
+        "assumptions": [
+          "有限相互作用范围、固定参数维数和测试分布条件均为结论的重要边界。"
+        ],
+        "limitations": [
+          "摘要未列出精度、置信度、相互作用强度和局域支持大小的全部依赖。",
+          "系统尺寸无关的学习样本结论与广泛 observable 预测的对数成本不可合并成“所有任务总成本常数”。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "直接回应 quantum-data learning、测量复用与泛化所需访问条件。"
+        ],
+        "follow_up": [
+          "读者建议：阅读全文核对 locally flat 的定义，以及精度和演化时长在总 shots 与训练成本中的作用。"
+        ],
+        "relevance_score": 93,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-02T01:10:45Z",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2611.41625v1"
+      }
+    },
+    {
+      "id": "2611.41586",
+      "version": 1,
+      "analysis": {
+        "summary": "论文区分光子 memristive memory 的经典模式容量与未知相干叠加的量子存储任务。真正的 quantum-data 分离来自 measure-and-prepare 的限制及 coherent decoder，而不是已证明 memristor 带来优势。",
+        "problem": "何时一个以历史测量结果反馈的光子网络，能够完成经典关联记忆无法保持的相位任务？容量增长与保真度优势是否是同一件事？",
+        "setting": "先研究两体、三体耦合关联记忆，再输入两个未知存储字的等幅叠加，字对及相对相位未知。",
+        "main_results": [
+          "64 至 256 spins 的经典模拟显示，三体耦合下精确恢复的随机模式数随 spins 超线性增长，但每耦合存储 bits 不优于两体。",
+          "短程线性 quantum annealing recall 在模拟规模下未见优势，同偏置的零温下降在中等噪声表现相当。",
+          "存储至少三个字时，任何 measure-and-prepare memory，包括只返回单配置的读出，平均 fidelity 不超过 1/2。",
+          "若两个叠加分支承受同一个、在解码半径内的 bit-flip error，可把错误写入 syndrome ancilla 的 coherent decoder 恢复单位 fidelity。"
+        ],
+        "techniques": [
+          "Hebbian 光子耦合、有限遗忘的 palimpsest memory、三体相位门与量子解码任务分离。"
+        ],
+        "assumptions": [
+          "精确恢复要求两分支共享相同比特翻转且在码的解码半径内。"
+        ],
+        "limitations": [
+          "coherent decoder 不纠正 phase error 或 photon loss，并且没有使用 memristor。",
+          "反馈律本身能否存储这些相干字超出论文范围；不可将解码结论转成设备量子优势。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "明确比较 classical readout 与 coherent information access，并涉及 syndrome ancilla 的作用。"
+        ],
+        "follow_up": [
+          "读者建议：在允许相位误差和损耗后重定义任务，并逐项计入 coherent decoder 的门与 ancilla 成本。"
+        ],
+        "relevance_score": 88,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-02T01:10:45Z",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2611.41586v1"
+      }
+    },
+    {
+      "id": "2611.41529",
+      "version": 1,
+      "analysis": {
+        "summary": "作者用 Lean 4 形式化 depth cap 下 Grover 并行搜索的资源核算，证明压低深度通常需要增加工作量。形式验证建立在外引的并行下界假设上，不能被描述为从零验证全部量子搜索理论。",
+        "problem": "NIST MAXDEPTH 限制迫使攻击者并行化。如何统一 iteration count、深度、门数及 depth-times-width，避免把常数迭代节省高估为密码安全损失？",
+        "setting": "搜索需 S 次迭代、每次深度 τ，总深度帽 D；采用 all-ASAP circuit depth 与 T-depth 语义，明确分离互不相交并行组合。",
+        "main_results": [
+          "以 Zalka parallel lower bound 为单一引用假设，证明所需并行实例 m≥ceil((Sτ/D)^2)，并行不降低总 work。",
+          "门成本和 depth×width 至少为未受限值乘 Sτ/D；常数迭代缩减在深度限制下最多可获得其平方的收益。",
+          "对所评估新并行搜索，single-target key search 未超出原基线；最佳 multi-target find-any 常数 1.22 对应至多 0.57 bits 的深度受限收益。",
+          "穷举 256 输入验证 AES S-box，并推导前向 S-box 层的 AES T-count；它不是完整 Grover oracle。"
+        ],
+        "techniques": [
+          "Lean 4 机器检查、深度语义、并行组合定理、密码原语的可逆电路嵌入。"
+        ],
+        "assumptions": [
+          "依赖引用的并行下界与所用文献电路参数；密码实例不是新攻击实验。"
+        ],
+        "limitations": [
+          "摘要声明全部 Lean proofs 无 sorry 且仅依赖标准公理，但本次未运行形式化代码。",
+          "完整 oracle、反计算及后处理开销不能用前向 S-box 层替代。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "对深度、宽度与 T 资源的精确核算具有直接相关性。"
+        ],
+        "follow_up": [
+          "读者建议：以完整 oracle 加 uncomputation 的成本重新实例化相同形式化预算。"
+        ],
+        "relevance_score": 82,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-02T01:10:45Z",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2611.41529v1"
+      }
+    },
+    {
+      "id": "2611.41427",
+      "version": 1,
+      "analysis": {
+        "summary": "摘要介绍部署光纤上的 efficient-BB84 QKD 与一次 PQC KEM 认证引导；与当前研究问题匹配较低，作简短筛除。",
+        "problem": "研究实际 QKD 链路稳定性和初始认证。",
+        "setting": "1550 nm 离散变量 QKD、三偏振态及单 decoy level；报告 18 小时运行。",
+        "main_results": [
+          "作者报告 16.68 dB 损耗时平均 SKR 8.2 kbps，并采用 PQC KEM 建立首轮认证密钥。"
+        ],
+        "techniques": [
+          "光子偏振调制及 KEM 引导认证。"
+        ],
+        "assumptions": [
+          "安全主张依赖论文协议条件，摘要没有展开完整证明。"
+        ],
+        "limitations": [
+          "未见与指定 gate/SPAM certification、逻辑 QEC、designs、magic 或量子数据访问分离的具体方法连接。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "以部署链路和认证集成为主，未达到本 profile 的 70 分门槛。"
+        ],
+        "follow_up": [],
+        "relevance_score": 32,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-02T01:10:45Z",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2611.41427v1"
+      }
+    },
+    {
+      "id": "2611.41410",
+      "version": 1,
+      "analysis": {
+        "summary": "论文把 sparse Pauli propagation 推广到 d-level qudits 的 Weyl strings，并以 operator stabilizer Rényi entropy 控制截断误差。理论资源连接比模拟器数值排名更相关。",
+        "problem": "强纠缠动力学中张量网络可能困难，能否利用 Heisenberg observable 的稀疏结构，并把误差与非 stabilizer 资源关联？",
+        "setting": "在 Weyl-string 基中反向传播 observables；考虑由 Weyl strings 生成的门，局域维数 d 可一般化。",
+        "main_results": [
+          "单个 Weyl string 在这类门作用下映到至多 d 个 Weyl strings，作者给出任意 d 的封闭更新规则。",
+          "截断误差上界由 operator stabilizer Rényi entropy 表达，提供控制稀疏近似的理论依据。",
+          "在 kicked 二维 Z3 clock model 与 field-quenched toric code 上，对照张量网络及小规模 exact diagonalization；某些强纠缠情形数值精度可高出数个数量级。"
+        ],
+        "techniques": [
+          "Heisenberg picture 的稀疏 Weyl 展开及按资源熵控制截断。"
+        ],
+        "assumptions": [
+          "分支数结论依赖门由 Weyl strings 生成，截断效果取决于传播算符的结构。"
+        ],
+        "limitations": [
+          "摘要未给出熵界的精确范数、常数及运行时间依赖。",
+          "局部门一次至多 d 个分支不等于长电路总展开至多 d；数值优势不构成普遍复杂度优势。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "与 magic/stabilizer 度量、可模拟性和 observable 访问有关，超过纯模拟器工程比较。"
+        ],
+        "follow_up": [
+          "读者建议：核对误差范数和实际运行时间随 operator entropy 的变化，再比较相同误差预算。"
+        ],
+        "relevance_score": 78,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-02T01:10:45Z",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2611.41410v1"
+      }
+    },
+    {
+      "id": "2611.41321",
+      "version": 1,
+      "analysis": {
+        "summary": "论文以 matrix product codes 系统构造具有 transversal non-Clifford gates 的 r-orthogonal CSS 码，同时给出 qubit recycling 和 magic factory 压缩。这里 MP 指码构造框架，不能仅由名字等同于张量网络态。",
+        "problem": "传统 puncturing、doubling 或数值搜索难以系统兼顾多个 logical qubits 与距离；能否用代数结构构造高率魔态码？",
+        "setting": "r-orthogonal 码实现 transversal logical Z rotation π/2^(r−1)，r=3 为 triorthogonal；从相邻 Clifford hierarchy 层的 seed codes 组合。",
+        "main_results": [
+          "强正交结构无需 Clifford correction；[[105,15,3]] 强 triorthogonal 码经压缩用 21 logical qubits 构成输出 15 个 T states 的工厂。",
+          "作者把最小 r-orthogonal 码联系到 Reed–Muller codeword supports，推出两个逻辑 qubits、距离三时最短长度为 2^(r+2)−4。",
+          "对每个 r≥2 和偶数 k，构造 [[2^r+(2^(r−1)−1)k,k,2]] 码，每输出的输入误差 p 在首阶被降为 ((2^(r−1)−1)k+1)p²。",
+          "结合渐近好 self-dual codes，triorthogonal 码 overhead exponent γ 趋于 1。"
+        ],
+        "techniques": [
+          "Matrix product 组合、strong orthogonality、Reed–Muller 支撑以及 qubit recycling。"
+        ],
+        "assumptions": [
+          "各距离、长度和误差公式对应不同码族；蒸馏误差展开仅是 p 的 leading order。"
+        ],
+        "limitations": [
+          "21 logical qubits 不是 21 physical qubits，也不自动包含底层容错与测量成本。",
+          "摘要未说明所有输入噪声独立性条件、拒绝概率、工厂深度及相关错误行为。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "直接涉及 logical QEC、magic 成本、transversal gates 与 ancilla 复用。"
+        ],
+        "follow_up": [
+          "读者建议：在统一输入噪声与目标误差下核对工厂成功率、时空体积和底层 surface-code 资源。"
+        ],
+        "relevance_score": 95,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-02T01:10:45Z",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2611.41321v1"
+      }
+    },
+    {
+      "id": "doi:10.1103/n1ll-yxtt",
+      "version": 1,
+      "analysis": {
+        "summary": "论文提出以静止辅助原子充当 atomic bus 的中性原子容错架构，用媒介相互作用实现远程纠缠，避免搬运数据原子。正式 DOI 的 Crossref 摘要报告了最优控制与逻辑层仿真；以下数值是作者的模型预测，并非已实现的容错处理器指标。",
+        "problem": "原子搬运提供长程连接，却带来随系统规模恶化的延迟与运动加热；问题是能否把连接、门控制和 QEC 共同设计，以降低逻辑操作代价。",
+        "setting": "静态媒介原子支持高率 qLDPC 的长程 stabilizer measurement，以及相邻 surface-code patch 间的 transversal logical gates，面向逻辑存储、Clifford 计算和 magic-state distillation。",
+        "main_results": [
+          "作者结合时间最优控制、相互作用平坦性及鲁棒性约束，得到持续几百纳秒、fidelity 接近 99.9% 的平滑 bus-mediated CZ 门。",
+          "大型 QEC 和相邻 patch 逻辑纠缠操作仿真，在文中称为 realistic 的噪声下，预测逻辑错误率相对原子搬运架构改善超过一个数量级。",
+          "对于码距 d≲12，摘要报告逻辑门时间约 100 μs，QEC cycle 约 1 ms；二者不是同一计时指标。"
+        ],
+        "techniques": [
+          "静态原子媒介的长程相互作用。",
+          "将微观中性原子动力学、最优控制和体系结构约束共同优化，再进行逻辑层仿真。"
+        ],
+        "assumptions": [
+          "比较依赖作者采用的噪声模型、控制能力及架构条件；摘要没有给出完整参数和资源表。",
+          "长程连接由辅助媒介原子提供，不能按零额外原子成本解读。"
+        ],
+        "limitations": [
+          "摘要未说明 fidelity 的具体平均约定、辅助原子数和全部错误相关性。",
+          "未核查完整阈值、逻辑失效率估计方法及与搬运方案资源公平性。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "直接连接逻辑 QEC、stabilizer 测量及 magic 资源制备，相关性来自具体逻辑任务。"
+        ],
+        "follow_up": [
+          "读者建议：核对不同距离、媒介数和运动误差模型下的逻辑错误率及每轮 QEC 的总资源。"
+        ],
+        "relevance_score": 91,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-02T01:10:45Z",
+        "evidence_level": "abstract",
+        "source_url": "https://api.crossref.org/works/10.1103/n1ll-yxtt",
+        "publication_significance": [
+          "以下为读者基于正式 DOI 摘要的推断，不是 PRX Quantum 编辑或审稿人的实际理由：新意在于以静态原子总线把远程门控制与逻辑架构共同设计，针对搬运延迟及加热这一障碍。",
+          "证据是控制计算和大型逻辑仿真，支持架构可行性的预测，不能据此认定已有实验实现；接近 99.9% 的门 fidelity 与逻辑错误率改善属于不同层级。",
+          "物理意义是探索无需数据原子搬运的容错连接；覆盖 qLDPC、surface code、Clifford 与 magic 工厂，具有跨层广度。这种物理机制到量子计算任务的连接可解释其与 PRX Quantum 主题的契合。",
+          "仅有摘要，无法判断证明质量、全部先前工作比较及定量优势的稳健性，故期刊契合评价有明确证据限制。"
+        ]
+      }
+    },
+    {
+      "id": "2611.41854",
+      "version": 1,
+      "analysis": {
+        "summary": "作者把完整引力波波形的幅相信息压缩并编码到量子硬件，重点是结构化 state preparation 的门资源，而非直接展示引力波分析的端到端量子加速。",
+        "problem": "中子星并合波形包含约 10^5 至 10^7 个频率节点，直接加载形成瓶颈。如何利用经典压缩和可逆预处理降低量子态准备成本？",
+        "setting": "使用 reduced order quadrature 选取约 10^2 个经验频率节点，在至多 9 qubits 上编码；再用矩阵乘积态电路准备。",
+        "main_results": [
+          "可逆的经典幅相预处理把最大 bond dimension 降为 2，MPS 准备的纠缠门数减少超过 30 倍。",
+          "在 IBM Heron 上，含 13 个 CNOT 的电路对 GW170817 与一例亚太阳质量并合得到平均量子态 fidelity 0.915 和 0.911。",
+          "原波形的 257025 与 36782082 个频率节点分别用 135 和 478 个经验节点表示；对应平均波形 accuracy 为 0.989 和 0.996。后者不可与硬件量子态 fidelity 混为一谈。"
+        ],
+        "techniques": [
+          "Reduced order quadrature 降维、可逆经典幅相预处理、低 bond-dimension MPS 制备。"
+        ],
+        "assumptions": [
+          "所报指标针对指定波形与硬件实验；经典预处理本身也是整体流程资源。"
+        ],
+        "limitations": [
+          "摘要没有给出压缩训练、预处理及后续测量的全部复杂度，不能推出总运行时间优势。",
+          "“适用于任意引力波形”是作者的方法适用性主张，不等于已对所有波形验证同样压缩比。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "具体给出 state preparation 的 qubit 与 CNOT 成本，符合资源权衡方向。"
+        ],
+        "follow_up": [
+          "读者建议：把经典压缩误差、硬件态误差与下游估计误差放到同一端到端预算中比较。"
+        ],
+        "relevance_score": 79,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-02T01:10:45Z",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2611.41854v1"
+      }
+    },
+    {
+      "id": "2611.41831",
+      "version": 1,
+      "analysis": {
+        "summary": "论文从循环群表示和 circulant matrix 出发，分析三 qubit chiral W states 的对称性、纠缠与编码作用。它给出二维 noiseless subsystem 的最小置换轨道构造，但不是一般噪声下的逻辑错误率认证。",
+        "problem": "相同纠缠不变量是否意味着在受限控制下等价？手性、局域酉和集体对称酉约束如何影响编码？",
+        "setting": "三 qubit 的单激发 W±、对称 W3 及双激发对应态；区分任意 U1⊗U2⊗U3 与同一 U⊗3。",
+        "main_results": [
+          "作者证明 W± 与 W3 在任意单 qubit 局域酉下属于同一 LU 类，却在对称集体酉下分属不同类。",
+          "A3 不变叠加可共享二体、三体纠缠不变量，但只有 Hamming weight 1 或 2 的纯基态是精确手性算符本征态。",
+          "给出从乘积态经 A3 对称化生成 W± 的判据和局域 stabilizer 群；其正交 S3 轨道实现支持二维 noiseless subsystem 的最小置换轨道量子码。"
+        ],
+        "techniques": [
+          "一般非 Hermitian 的 3×3 circulant matrices、Z3≅A3 的不可约表示、离散 Fourier 本征基。"
+        ],
+        "assumptions": [
+          "控制等价关系依赖是否允许各 qubit 独立酉操作；编码结论针对指定对称结构。"
+        ],
+        "limitations": [
+          "这里的局域 stabilizer 群不应自动解释成 Pauli stabilizer code。",
+          "摘要未给出一般误差模型、恢复电路或逻辑 fidelity。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "与对称保护编码及控制限制有关；相关性局限于小系统的精确结构。"
+        ],
+        "follow_up": [
+          "读者建议：核对 noiseless subsystem 所针对的噪声代数，以及受限控制下可实现的逻辑原语。"
+        ],
+        "relevance_score": 72,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-02T01:10:45Z",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2611.41831v1"
+      }
+    },
+    {
+      "id": "2611.41826",
+      "version": 1,
+      "analysis": {
+        "summary": "作者提出在网络中存储、重编码和路由 logical ebits 的 code-combining switch。优势来源是让多用户共享高率量子码及链路资源，而非仅提高物理纠缠生成速率。",
+        "problem": "传统网络路由 physical ebits，但容错应用需要规定精度的 logical ebits，每个逻辑资源可能消耗从数个到数百个物理对。",
+        "setting": "物理层采用 cavity-coupled neutral-atom array 模型；逻辑层用 code switching 与 surgery，网络层评估分布式逻辑纠缠路由。",
+        "main_results": [
+          "在每城 30 用户的 Abilene 网络和 1% Bell-pair infidelity 下，目标 10^-12 时容量为物理 ebit 路由基线的 25.8 倍。",
+          "在 3% infidelity、目标 10^-6 下，对应增益为 56.2 倍；对每链路可蒸馏 repeater 基线，摘要分别报告 25.7 与 27.2 倍。",
+          "三种拓扑的 12 组设置中，增益范围为 2.0 至 58.3 倍；这是仿真设置间的变化，不是统一下界。"
+        ],
+        "techniques": [
+          "合并 logical ebits 到按链路和流量类别选择的高率 QECC，批量纠错与交换。",
+          "结合真实及合成流量轨迹的逻辑网络仿真。"
+        ],
+        "assumptions": [
+          "收益依赖链路 infidelity、流量、拓扑、码切换及硬件模型。"
+        ],
+        "limitations": [
+          "摘要未完整列出存储等待误差、切码代价和失败事件处理，未独立核查模拟器。",
+          "目标精度与实际吞吐量比较应在同一任务条件下进行。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "直接涉及逻辑纠错、资源复用及信息传输任务的操作代价。"
+        ],
+        "follow_up": [
+          "读者建议：在相同端到端逻辑失效率和存储资源限制下复查不同路由基线。"
+        ],
+        "relevance_score": 87,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-02T01:10:45Z",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2611.41826v1"
+      }
+    }
+  ]
+}
