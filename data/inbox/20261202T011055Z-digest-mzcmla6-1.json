@@ -1,0 +1,411 @@
+{
+  "analyses": [
+    {
+      "id": "2611.41265",
+      "version": 1,
+      "analysis": {
+        "summary": "这篇工作把 mid-circuit measurement 视为同时输出经典记录和条件量子态的 quantum instrument，统一其 probabilistic error cancellation（PEC）与 zero-noise extrapolation（ZNE）。只反演 readout confusion matrix 可能恢复测量分布，却仍把错误量子态传给 reset、reuse 或 feedforward。本文的贡献是给出逐 outcome 的重构以及可实现噪声放大的条件，而不是把 signed estimator 当成物理纠错。",
+        "problem": "一般 MCM 同时有经典读出错和额外 post-measurement state disturbance。作者要求缓解保留分支标签，解决标准 readout correction 漏掉条件态误差的问题；测量也不能直接套用普通 unitary gate folding 来放大噪声。",
+        "setting": "二元结果、qubit-to-qubit 的 CP instrument，其和 trace preserving；限制在 computational subspace。独立前后 Z twirls 与相关 X twirl 平均后，逻辑记录修正为 k=k_phys⊕x。p_ab 分别标记理想投影之后 a 和之前 b 的 X 错误，允许两者相关。",
+        "main_results": [
+          "RC 平均后，每个分支是四种 X^a∘M_k∘X^b 的非负混合；这不是未 twirl 的任意测量模型。只产生投影后翻转的例子中，confusion matrix 为单位阵，但条件 reset 后 Z 期望仍为 1−2r，直观显示只改读出不够。",
+          "噪声 dressed family 在 Z2² 上构成卷积矩阵 P。所有 Fourier coefficients d_uv 非零时，γ=P^-1 e0 给出每个逻辑 k 相同的 PEC 权重；小 d_uv 导致病态逆与大统计开销。正式群卷积表示内的唯一性不等于物理 superoperator 分解唯一。",
+          "对非平凡错误概率统一乘 λ 的指定目标，噪声缩放系数 α(λ)=(1−λ)γ+λe0。λ=0 是理想 signed 重构，λ=1 是原生噪声，λ>1 是放大；只有全部 α≥0 才能在该固定操作采样协议内随机实现，同时应检查 λ(1−p00)≤1。",
+          "独立同分布制备与测量误差下，轨迹权重为 Γ_P^N_P Γ_M^N_M，其平方 Γ_P^(2N_P)Γ_M^(2N_M) 控制最坏方差上界。PEC 的代价不是免费消除错误。",
+          "在 20-qubit 超导处理器上实际使用两个 qubits 实施 adaptive phase estimation、MCM、feedforward 与 reuse；摘要报告 PEC、ZNE 的 phase-expectation 点估计较传统 readout correction 更接近理想参照。"
+        ],
+        "techniques": [
+          "Outcome-resolved instrument 与经典 flag 描述，先保留未归一化条件映射，再做逐分支线性重构。",
+          "Pauli randomized compiling 将误差整形成四参数模型；Walsh–Hadamard 对角化卷积矩阵，计算准概率逆。",
+          "同一组 Pauli-dressed noisy instruments 既用于 signed PEC，也在非负可行域内用于 ZNE 随机噪声放大；制备参数 q 单独校准。"
+        ],
+        "assumptions": [
+          "单 qubit 推导假设测量噪声独立于未测 qubits；包含 spectators 的推广需要联合协变模型。",
+          "多步无偏性依赖已校准、history-independent 随机噪声及正确跟踪 logical outcome 和 Pauli frame；泄漏不在模型内。",
+          "噪声放大是模型中随机错误概率的缩放，不宣称所有物理机制或门时长同比增大。"
+        ],
+        "limitations": [
+          "PEC 恢复期望值而非单次实验的理想条件态；它仍消耗带噪轨迹。",
+          "可逆卷积足以重构不保证 λ>1 物理可采样；非负性结论限于所指定 dressed-operation 表示。",
+          "两 qubit 概念实验不能等同于 20-qubit 自适应算法验证；未据点估计推断未报告的统计显著性或通用纠错阈值。",
+          "本报告阅读指定 v1 的 HTML 正文节选，提取文本至多 60000 字符；未逐项核查全部证明、附录和图表，公式宏与图中文字可能提取不完整。作者结论不等于独立证明核验。"
+        ],
+        "relevance": [
+          "直接连接自适应资源、SPAM/instrument 表征、噪声整形和 shots 成本。",
+          "对逻辑测量数据，提示需区分经典 syndrome 正确率与测量后量子条件态的正确性。"
+        ],
+        "follow_up": [
+          "读者建议：把 p_ab 的校准误差、时间漂移与 Γ 放大一起纳入总 shots 预算。",
+          "读者建议：在含 spectator 相关误差和 leakage 的逻辑 gadget 中检验模型，并验证 ZNE 缩放仍在非负可行域。"
+        ],
+        "relevance_score": 96,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-02T01:10:45Z",
+        "evidence_level": "full_text_excerpt",
+        "source_url": "https://arxiv.org/html/2611.41265v1"
+      }
+    },
+    {
+      "id": "2611.41074",
+      "version": 1,
+      "analysis": {
+        "summary": "论文研究随机混态的 magic 在形成与蒸馏之间能回收多少资源，并发现答案强烈依赖允许的操作类。在相同典型随机态上，completely positive-Wigner-preserving（CPWP）操作可渐近可逆，而 completely stabilizer-preserving（CSP）操作下回收比例可趋零。此处的可逆性是渐近 state-conversion rate 的陈述，不能解释为任意实际 Clifford 电路都能实现高效循环利用。",
+        "problem": "已知 magic 可以不可逆，但异常态的反例并不回答不可逆是否典型。作者以蒸馏 yield 除以 formation cost 的 reversibility ratio η=D/C，比较 nonstabilizerness 与 Wigner negativity 两种资源理论，寻找随机性及局部制备条件下的操作分离。",
+        "setting": "保留系统有 N 个 qutrits，环境有 N−ℓ_N 个；从全局 Haar pure state 取约化态，或对乘积态施加指定足够长的多项式 local random circuit 后取约化态。目标先随机抽一次，随后固定；对该固定态再取无限 iid copies 的渐近转换极限，误差采用趋零的半 trace norm。Strange state 是标准资源货币。",
+        "main_results": [
+          "当 ℓ_N→∞、ℓ_N≤N 时，Strange 货币下 CPWP 的 η 依概率趋 1；特别在 1≪ℓ_N≪N 时，同一状态的 CSP η 依概率趋 0，给出最清楚的分离。",
+          "CSP η 在整个 ℓ_N=o(N) 区域趋零；若 ℓ_N=Θ(N)，则以趋一概率被与 1 相隔常数的上界限制，不能笼统说所有区域都趋零。",
+          "在 ℓ_N 发散区间，CPWP 的形成成本与蒸馏收益均为 αℓ_N+o_Pr(ℓ_N)，α=ln3/[2ln(5/3)]，单位是每份目标态所对应的 Strange states。",
+          "两个典型状态之间，CPWP 转换率渐近为 Δ2(ρ)/Δ2(σ)，亦即各自 ℓ_N 的比，Δ2=log2 d−S2(ρ)。相同 imbalance 的两个方向速率趋 1。",
+          "若 ℓ_N 有界，CPWP η 只保证以高概率远离零，并不保证趋 1；若改用一般纯 magic 货币，其极限由该货币相对 Strange state 的 reversibility ratio 决定。"
+        ],
+        "techniques": [
+          "CSP formation 的 converse 利用 mixed-state stabilizer nullity 的凸延拓及其单调性，yield 上界利用相对最大混态的 entropy deficit。",
+          "CPWP achievability 以 Rényi-2 deficit 控制 formation，并用满足 Wigner 相空间响应约束的 effect 与 likelihood-ratio testing 构造 distillation。",
+          "随机矩及浓缩估计把一般转换界落实到 Haar-induced 和指定长局部随机电路集合。"
+        ],
+        "assumptions": [
+          "体系是 qutrit，使用 tensor-product Gross Wigner representation；CPWP 要在任意参考系统存在时保持 Wigner positivity，CSP 也要求完全保持 stabilizer 集合。",
+          "局部随机电路需达到文中指定的足够长多项式规模，不能替换成任意浅电路。",
+          "概率是对随机目标态抽样而言，转换误差的 iid copy 极限是另一个层次。"
+        ],
+        "limitations": [
+          "CSP 与 CPWP 都是数学定义的操作类；CPWP 可达率不等于只用实验 stabilizer primitives 的可达率。",
+          "这里没有给出所有目标态统一可逆的定理，也没有从 rate 推出门深度、ancilla 或经典描述长度的高效上界。",
+          "未逐项复核 local-circuit moment 条件、附录货币比较及所有 converse 的技术细节。",
+          "本报告阅读指定 v1 的 HTML 正文节选，提取文本至多 60000 字符；未逐项核查全部证明、附录和图表，公式宏与图中文字可能提取不完整。作者结论不等于独立证明核验。"
+        ],
+        "relevance": [
+          "同时贴合 random circuits、magic 资源理论、量子系统部分访问及非经典资源回收。",
+          "说明把资源单位、操作集合和访问模型固定后再比较优势至关重要。"
+        ],
+        "follow_up": [
+          "读者建议：明确限制到实验可实现的 stabilizer operations，研究 CPWP rate 是否仍有可实现的近似。",
+          "读者建议：在给定 circuit depth 与有限 copy 数下定量评估 rate 收敛、ancilla 和 magic 开销。"
+        ],
+        "relevance_score": 98,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-02T01:10:45Z",
+        "evidence_level": "full_text_excerpt",
+        "source_url": "https://arxiv.org/html/2611.41074v1"
+      }
+    },
+    {
+      "id": "2611.41061",
+      "version": 1,
+      "analysis": {
+        "summary": "作者将 local Pauli 数据中的 GHZ 相位信息显式注入神经态模型，在共同测量预算下比较 tomography。结果强调正确的相干结构先验，不等于神经网络在任意量子态上普遍优越。",
+        "problem": "仅拟合 computational-basis populations 可以漏掉相对相位，如何使模型利用已测到的 coherence，并公平控制数据与优化预算？",
+        "setting": "4、8、10 qubits 的 30 组全新 GHZ target/data cases，每例 8000 个相同训练 outcomes；比较六类估计器，匹配神经优化预算并加强 multistart statevector 基线。",
+        "main_results": [
+          "10-qubit 时 mean squared fidelity：unrestricted statevector 为 0.9597，generic neural 为 0.9845，相位模型为 0.9972±0.0030，± 表示样本标准差。",
+          "相位模型在新 cohort 上最小 fidelity 为 0.9893；直接 GHZ phase-estimation control 也达到高 fidelity，揭示结构先验的贡献。",
+          "另有 25 个 Haar cases，神经拟合与 statevector reconstruction 表现相当。"
+        ],
+        "techniques": [
+          "从 local Pauli outcomes 提取 GHZ phase，以 bounded residual phase head 注入模型；统一数据和优化预算。"
+        ],
+        "assumptions": [
+          "GHZ 结构及相位可识别性是模型设计背景；8000 是每例训练 outcomes 数。"
+        ],
+        "limitations": [
+          "摘要没有给出一般态 sample-complexity 定理或普遍优势保证。",
+          "所报 squared fidelity 约定和标准差不能改写成 trace distance 或标准误；Haar 结果不支持普遍超越基线。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "直接连接 quantum state learning、measurement access 与结构先验的操作贡献。"
+        ],
+        "follow_up": [
+          "读者建议：在非 GHZ、失配先验和测量噪声下比较相同总 shots 与计算预算。"
+        ],
+        "relevance_score": 88,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-02T01:10:45Z",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2611.41061v1"
+      }
+    },
+    {
+      "id": "2611.41046",
+      "version": 1,
+      "analysis": {
+        "summary": "作者对每个奇素数局域维数 d≥5，显式构造 Wigner-negative 的单 qudit 混态，却不能经无催化 stabilizer operations 蒸馏逼近任何固定纯 magic target。结论把“有负 Wigner function”和“可提纯为纯 magic”明确分开；它比仅排除正产率的渐近蒸馏更强，但操作类、维数和目标固定条件不可省略。",
+        "problem": "Wigner positivity 是 stabilizer computation 的可模拟性边界之一，但负性是否足以保证蒸馏一直是另一问题。论文需要一个对任意输入副本数、允许 postselection 后仍封闭的障碍，避免只证明某个特定蒸馏协议失败。",
+        "setting": "输入可取任意多份同一混态，允许 Clifford、同维 stabilizer ancillas、Pauli measurement、经典随机与 feedforward、discard，以及任意正成功概率的 postselected branches；禁止催化资源。对任意固定 k-qudit pure magic target，目标及 k 均固定。",
+        "main_results": [
+          "显式状态为 ρ*_d=[(4d+1)I−(d+4)A0]/[4(d²−1)]，其中 A0 是原点 phase-point operator；其原点 Wigner 值为 −1/(4d)，因而不在 stabilizer convex hull。",
+          "尽管有 Wigner negativity，所有输入 copy 数下，任何正概率成功分支的输出到该固定纯 magic target 的 fidelity 都与 1 相隔一个正 gap。gap 可依赖目标及维数，不声称对所有目标统一。",
+          "证明推广 PPT Pauli-channel output 方法到奇素数 Weyl channels：构造所有 PPT Weyl-channel outputs 的凸包 B_n，并证明它对 tensor product 与成功 stabilizer branches 封闭，且不包含纯 nonstabilizer states。紧性把集合排除转为 fidelity gap。",
+          "经 Clifford twirl 可将负性反例化到 parity 一参数族 τ_D(t)=(I−tA0)/(D−t)。加上或去掉 maximally mixed register 后，该族与 Werner family Clifford-equivalent，建立数学联系。",
+          "对于 qutrit d=3，文中证明该 PPT Weyl-output 方法产生的态都 Wigner-positive，因此本构造不能给出 qutrit 的负性反例；这不证明所有 qutrit Wigner-negative states 都可蒸馏。"
+        ],
+        "techniques": [
+          "利用 PPT Weyl channels 的输出集合及其在 stabilizer 处理下的封闭性，建立与可达纯态之间的几何分离。",
+          "构造具有 separable Bell-diagonal Choi state 的通道实例，并结合 Clifford twirl 分析一参数族。"
+        ],
+        "assumptions": [
+          "无催化限制是定理的一部分；postselection 成功概率只要求正，无需固定下界。",
+          "对每个固定目标排除逼近，而非仅排除某个固定正 yield；所用离散 Wigner 表示针对奇素数维。",
+          "“bound” 指上述操作任务中的蒸馏受限，不是说该态对所有可能量子任务均无用。"
+        ],
+        "limitations": [
+          "d≥5 的结论不能外推到 qubit 或 qutrit，也不自动覆盖 catalytic stabilizer protocols。",
+          "与 Werner states 的等价允许全局 Clifford；不等于解答 LOCC 下 NPT bound entanglement 的存在性。",
+          "这是理论构造，未据此推断已实现的物理制备、蒸馏阈值或通用门成本。",
+          "本报告阅读指定 v1 的 HTML 正文节选，提取文本至多 60000 字符；未逐项核查全部证明、附录和图表，公式宏与图中文字可能提取不完整。作者结论不等于独立证明核验。"
+        ],
+        "relevance": [
+          "直接回答 magic 可操作性与 stabilizer access 的边界，并给出负性资源指标不充分的具体机制。",
+          "对用单一 magic measure 预测蒸馏与计算优势的研究具有直接警示作用。"
+        ],
+        "follow_up": [
+          "读者建议：检验允许催化或更广操作时闭包障碍是否保留。",
+          "读者建议：研究 qutrit 情形的其他障碍，并明确区分零渐近 yield 与任意 copy 下的固定目标 fidelity gap。"
+        ],
+        "relevance_score": 98,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-02T01:10:45Z",
+        "evidence_level": "full_text_excerpt",
+        "source_url": "https://arxiv.org/html/2611.41046v1"
+      }
+    },
+    {
+      "id": "2611.40935",
+      "version": 1,
+      "analysis": {
+        "summary": "论文在单 trapped-ion 的多内部能级中编码 spin-cat logical qubit，实现其主要纠缠门误差可由局部码检测或纠正的 gate set。低逻辑门错误以未检测到 erasure 为条件，必须与 erasure rate 分开理解。",
+        "problem": "单原子编码已保护存储，但共享运动模式的纠缠门产生相关误差，可能逃出单原子保护。能否把物理耦合选择成码本来就保护的算符？",
+        "setting": "各 ion 的内部态构成逻辑码，门经共享 motional mode 耦合；使用同一个受保护 internal-state operator，使运动误差化为每离子该算符的幂。",
+        "main_results": [
+          "条件于没有 detected erasure，测得 logical entangling-gate infidelity 为 1.9(1.3)×10^-5，且与独立 error budget 相符。",
+          "作者报告把 99.97% 的所有错误 flag 为 erasures；这不是 99.97% shots 都成功，也不是 erasure probability 本身。",
+          "实现 single-qubit Cliffords，undetected error 为 1.5×10^-5，以及 logical T gate；在注入噪声下演示局部纠错降低 gate errors。",
+          "处理这些门误差不需额外 ions，但不能据此断言没有内部能级、测量或其他资源开销。"
+        ],
+        "techniques": [
+          "Error-transparent/compatible 的物理算符选择，使共享运动模式错误成为局部可处理结构；结合检测、纠错和独立预算。"
+        ],
+        "assumptions": [
+          "保护依赖 spin-cat code 对指定算符误差的能力；注入噪声条件与原生噪声应区分。"
+        ],
+        "limitations": [
+          "摘要未给出无条件 logical error、总 erasure probability、全部测量 SPAM 与循环时间。",
+          "门集演示不等于完整算法 threshold 或长时间逻辑计算的验证。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "直接对应固定编码和 gadget 下 logical fidelity、相关物理误差与 erasure 信息的作用。"
+        ],
+        "follow_up": [
+          "读者建议：同时统计 conditional infidelity、erasure probability、重试成本与纠错后的无条件逻辑失效率。"
+        ],
+        "relevance_score": 96,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-02T01:10:45Z",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2611.40935v1"
+      }
+    },
+    {
+      "id": "2611.40889",
+      "version": 1,
+      "analysis": {
+        "summary": "论文证明 exact CNOT synthesis 的深度复杂性在二层与三层之间发生跃迁，并明确 clean ancillas 是否可改变可行性。结果针对固定 wire labels、全连接及精确二进制线性变换。",
+        "problem": "最少双 qubit 门深度对编译延迟重要；少量层数和可用 clean workspace 如何影响精确决策难度？",
+        "setting": "输入显式 n×n 二进制矩阵，all-to-all connectivity，固定 wire labels；clean ancillas 须以干净状态参与并按 clean 要求处理。",
+        "main_results": [
+          "深度至多二的可行性，可用确定性 O(n²) 算法决定并在可行时构造，clean ancillas 不改变此可行性。",
+          "深度至多三的决策是 NP-complete，甚至对 unit lower-triangular targets 也成立。",
+          "三层困难性同时覆盖固定的多项式有界且多项式时间可计算 clean-ancilla budget，包括无 ancilla，以及无限制 clean workspace。",
+          "三层 normal form 还推出：只要某个有限 ancilla 数可行，floor(n/3) 个 clean ancillas 就足够。"
+        ],
+        "techniques": [
+          "三层 clean-ancilla normal form、二层构造算法与复杂性归约。"
+        ],
+        "assumptions": [
+          "精确综合、固定线标号、任意两线可连等条件限定定理。"
+        ],
+        "limitations": [
+          "无限制 workspace 的 NP-completeness 不是说最优电路一定要指数 ancillas。",
+          "摘要未研究有几何局域性、近似误差或带噪门时的复杂性变化。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "直接对应 depth 与 ancilla 的严谨权衡及下界。"
+        ],
+        "follow_up": [
+          "读者建议：研究相邻连接和允许线置换时二层/三层边界是否变化。"
+        ],
+        "relevance_score": 88,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-02T01:10:45Z",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2611.40889v1"
+      }
+    },
+    {
+      "id": "2611.40828",
+      "version": 1,
+      "analysis": {
+        "summary": "论文在 affine syndrome space 实现经典 Chase decoding，减少重复 algebraic decoder 调用。所读摘要没有把它接到量子 syndrome、退化错误类或 logical fidelity，因此低相关筛除。",
+        "problem": "经典可靠度列表解码需对每个 test word 调用 bounded-distance decoder，计算成本较高。",
+        "setting": "从 hard-decision syndrome 出发，按不可靠坐标的 parity-check columns 做 affine update。",
+        "main_results": [
+          "查表的 syndrome-to-correction map 替代重复解码，保持 Chase candidate set 与 metric decision。"
+        ],
+        "techniques": [
+          "仿射 syndrome 更新与预计算查表。"
+        ],
+        "assumptions": [
+          "结论针对原 Chase 搜索的候选及度量。"
+        ],
+        "limitations": [
+          "摘要未给出适用于量子退化码或逻辑输出的具体任务；不能因 syndrome 一词就归为 QEC。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "当前 profile 不以一般经典编码解码加速为目标，未达 70 分门槛。"
+        ],
+        "follow_up": [],
+        "relevance_score": 24,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-02T01:10:45Z",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2611.40828v1"
+      }
+    },
+    {
+      "id": "2611.40682",
+      "version": 1,
+      "analysis": {
+        "summary": "论文把有限 pure-probe menu 的算符几何与 quantum gate certification 的最优 target-call 成本联系起来。正的 operator variance gap 不仅保证辨认目标，还给出全局稳健系数；某些只能精确辨认的两探针菜单则对微弱耗散失去一阶灵敏度。结论具有明确读出与记忆假设，不能宣称已解决一般 SPAM-robust certification。",
+        "problem": "有限探针在零误差时唯一识别目标，并不保证 probe survival loss 能线性控制 gate infidelity。作者寻找对所有 CPTP 噪声有效的几何判据，并确定低 infidelity threshold、低决策错误联合极限下的设备调用成本。",
+        "setting": "维数 d 与菜单固定，目标是已知 U，实际设备为 memoryless CPTP map。每次调用输入一个 fresh pure probe，不与 verifier quantum memory 纠缠；后续标签可依据经典历史自适应选择，输出可保留做 collective measurement。损失用理想 UP_iU† output tests 定义；风险 R 是 Haar-average gate infidelity。",
+        "main_results": [
+          "定义 Q_S(A)=Σ_i p_i‖(I−P_i)Aψ_i‖²；μ_S 是 traceless、Frobenius norm 为一的算符上的最小值。方向包括非 Hermitian 算符。μ_S>0 当且仅当共有 right-eigenoperators 只有 scalars；它才排除不可见的一阶误差方向。",
+          "正 gap 给出对任意误差强度的 sharp global bound R≤ε_S/[(d+1)μ_S]，ε_S 是平均 probe loss。作者的 R=d(1−F_e)/(d+1)，不能把 entanglement infidelity 与 Haar-average infidelity 的系数互换。",
+          "将权重优化得到 μ_*，最优 worst-case calls 渐近为 log(1/α)/[(d+1)μ_*δ]，其中 δ 是 infidelity threshold，α 控制两类决策错误；δ、α 联合趋零，d 和 menu 固定。Converse 允许 fresh-probe 的经典自适应及保留输出的集体测量。",
+          "对 d<N≤d² 个不同探针，作者优化权重及 mean input state 的 gap 上界，其等号恰对应 uniform equiangular tight frames；不意味着所有 d,N 都存在这种 frame。",
+          "对 product-unitary target 且设备严格为 n 个 qubit channels 的张量积，global all-0、all-+ 探针需 Θ(nδ^-2 log(1/α)) calls；加入 all-1 后变为 Θ(δ^-1 log(1/α))。每 call 并行使用各局部通道一次。"
+        ],
+        "techniques": [
+          "以 operator variance 的谱隙控制不可见误差，结合 CPTP 几何建立稳健 fidelity 界。",
+          "比较零损失识别与线性灵敏度；弱耗散构造使两探针损失二次小而 gate risk 一次小，说明第三探针改变资源标度的机制。",
+          "几何最优化、sharpness 构造与统计检验上下界共同确定 asymptotic cost。"
+        ],
+        "assumptions": [
+          "假设理想 target-output projectors，未证明对未知、非重复 SPAM 的稳健性；实际实现这些测试仍是独立资源要求。",
+          "product 菜单标度改善严格依赖 exact product channels，不能直接用于有关联多 qubit 噪声的设备。",
+          "一次全局 call 对每个局部通道都调用一次，不能将其当成总局部门调用一次。"
+        ],
+        "limitations": [
+          "结论不是 entangled-input adaptive testers 的最一般下界；输入限制与输出 collective measurement 应分别说明。",
+          "固定维数/menu 的联合极限不能自动换成 d 随 qubit 数增长的统一常数界。",
+          "读者未核验所有后续 retained-reference 讨论、附录和精确最优 frame 的存在性；不补写其未读结论。",
+          "本报告阅读指定 v1 的 HTML 正文节选，提取文本至多 60000 字符；未逐项核查全部证明、附录和图表，公式宏与图中文字可能提取不完整。作者结论不等于独立证明核验。"
+        ],
+        "relevance": [
+          "直接回答有限访问模型下 gate fidelity 的可识别性与 shot/target-call 成本，并揭示探针数量不是唯一资源指标。",
+          "也明确当前 profile 的 trusted local controls、无 inverse 及小 SPAM 要求中哪些仍需额外解决。"
+        ],
+        "follow_up": [
+          "读者建议：把有限 target-output 测试精度与非重复 SPAM 纳入 probe-loss 到 infidelity 的界。",
+          "读者建议：在小的跨 qubit 相关误差下，检查第三探针优势能否给出稳定而非精确 product 假设的版本。"
+        ],
+        "relevance_score": 98,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-02T01:10:45Z",
+        "evidence_level": "full_text_excerpt",
+        "source_url": "https://arxiv.org/html/2611.40682v1"
+      }
+    },
+    {
+      "id": "2611.41716",
+      "version": 1,
+      "analysis": {
+        "summary": "论文把二维 Hubbard 模型磁激发模拟完整编译到 surface-code lattice surgery，评估 MegaQuOp 阶段的容错资源。具体模拟任务用于校验逻辑架构预算，不仅是材料性质计算。",
+        "problem": "百万量级逻辑操作可支持哪些有用模拟？仅报告算法逻辑门数会遗漏纠错、magic 与采样成本。",
+        "setting": "以 Lieb 到 kagome 晶格 Hubbard 模型过渡为例，采用 Trotterised dynamics、超导 qubits 和平面 surface code，比较部分容错 STAR 架构及端到端 Clifford+T 流程。",
+        "main_results": [
+          "作者估计获得非平凡磁谱性质需要期望 450 万次 quantum operations，每次对应 d×d×d 的时空体积。",
+          "在 p=10^-3 的超导噪声模型下，估计码距 d=15、77000 physical qubits、每 shot 期望 0.55 秒，100000 shots 约 15.3 小时。",
+          "更乐观的噪声模型与 Trotter 误差假设下，可降到 d=11、43000 physical qubits；不能把这组资源归于前一组噪声条件。"
+        ],
+        "techniques": [
+          "完整 lattice-surgery 编译、logical state tomography 和改进的 non-Clifford 模拟。",
+          "采用 quasiprobability Clifford+T 与 magic-state cultivation 进行资源估计。"
+        ],
+        "assumptions": [
+          "各资源数字依赖指定噪声、Trotter 误差与实现架构。",
+          "MegaQuOp 是约能支持百万量级 quantum operations 的非正式尺度定义。"
+        ],
+        "limitations": [
+          "摘要未列出单独 T-count、工厂数及所有失败重试开销。",
+          "每 shot 时间与总采样时间必须分开；资源是估计，不是硬件运行记录。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "明确连接 logical QEC、magic 生产与时空资源预算。"
+        ],
+        "follow_up": [
+          "读者建议：逐项核对算法误差、逻辑错误、采样误差及 magic 工厂占用的统一预算。"
+        ],
+        "relevance_score": 89,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-02T01:10:45Z",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2611.41716v1"
+      }
+    },
+    {
+      "id": "2611.41678",
+      "version": 1,
+      "analysis": {
+        "summary": "论文利用非 Markovian 环境的信息回流，比较逐层逆噪与末端逆噪的采样成本。核心是先整合时间相关响应，再赋准概率权重，避免把暂时流入环境而后返回的信息重复付费。",
+        "problem": "独立逐层缓解可能高估非 Markovian 噪声的开销；什么谱条件能使末端 mitigation 的 shots overhead 不随演化时长增长？",
+        "setting": "先研究可逆 reduced dynamics 和标量 dephasing，再研究固定对易耦合的 stationary Gaussian bath；更一般浴取初始与寄存器不相关，并进行二阶响应展开。",
+        "main_results": [
+          "标量 dephasing 情形给出逐层与末端反演的精确成本比。",
+          "对于 stationary Gaussian dephasing，给定 Pauli observable 的最优末端 shot overhead 在所有时长上一致有界，当且仅当相关 coherence 方向的浴谱具有有限逆频率平方矩。",
+          "一般情形提出 Pauli measurement sampler 与每 shot 从两个末端修正通道中抽样的方法；在可控三阶 Dyson remainder 下，固定时长的 bias 为 O(∣λ∣^3)。",
+          "双通道方案 shot overhead 为 (1+2r_T)^2，r_T 由浴谱与 control filters 的重叠控制。"
+        ],
+        "techniques": [
+          "用 distinguishability recovery 比较反演成本。",
+          "通过 bath correlation function 整合二阶响应，结合 Pauli 抽样与有符号通道抽样。"
+        ],
+        "assumptions": [
+          "Pauli measurement 实现要求 Clifford circuits 与 Pauli couplings。",
+          "时长一致有界的推广条件包括 time-independent ideal Hamiltonian、有限浴谱权重及相应跃迁频率周围的谱隙。"
+        ],
+        "limitations": [
+          "O(∣λ∣^3) 是固定时长偏差，不是对所有时长统一的小误差保证。",
+          "摘要没有给出完整非对易强耦合结论；Gaussian 对易模型不能任意外推。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "直接关联 memory assumptions、information backflow 与 error-mitigation shots 成本。"
+        ],
+        "follow_up": [
+          "读者建议：比较在相同估计精度下，模型校准和浴相关函数学习所增加的总测量预算。"
+        ],
+        "relevance_score": 91,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-02T01:10:45Z",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2611.41678v1"
+      }
+    }
+  ]
+}
