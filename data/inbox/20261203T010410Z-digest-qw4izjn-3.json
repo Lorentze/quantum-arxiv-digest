@@ -1,0 +1,96 @@
+{
+  "analyses": [
+    {
+      "id": "2612.02000",
+      "version": 1,
+      "analysis": {
+        "summary": "论文为任意有限维量子码给出精确 shallow logical unitaries 的有限性界，并对 qubit stabilizer subspace codes 构造匹配的连续旋转，确定首次出现无限逻辑像的深度阈值。结论约束每个完整电路的统一深度，不排除有限浅门组成的通用 alphabet。",
+        "problem": "Eastin–Knill 限制 transversal gates，但若各电路允许不同 gate supports，且只限制每门作用至多 ρ 个 subsystems，何时仍只能实现有限多个精确逻辑作用？作者要求不依赖 stabilizer 或几何局域性，并寻找阈值是否 sharp。",
+        "setting": "一般 code 用 isometry V: H_L⊗H_G→H 描述，可含 gauge subsystem。distance d≥2 表示支持少于 d 个物理 subsystems 的算符压缩后为 I_L⊗M。完整 unitary 满足 UV=V(W⊗Z)，对所有 logical/gauge states 精确成立；逻辑作用按 global phase 取商。每层任意、互不交叠的至多 ρ-body unitary gates，不允许把几何 range 与 gate arity 混同。",
+        "main_results": [
+          "若统一 h<2ceil(log_ρ d)−1，则所有深度≤h 电路给出的 projective logical actions 集合有限，因此该集合本身不能稠密。",
+          "证明逐 gate 微分，比较向前和向后 light cones；二者较小支持≤ρ^{ceil(h/2)}<d，因此压缩到码上只作用于 gauge。逻辑 conjugation coordinates 的导数全部为零。",
+          "有限个 support arrangements 各自由多项式方程描述；Noetherian coordinate algebra 有限个 minimal prime components，导数为零进一步把每个分支的输出限制为常数，得全局有限像。",
+          "对任何至少编码一个 qubit、actual distance d≥2 的 qubit stabilizer subspace code，阈值恰为 2ceil(log_ρ d)−1：取 weight-d logical Pauli，Clifford tree 将支持压到至多 ρ qubits，做一个任意角 rotation，再反向解压。",
+          "该构造形成 nontrivial continuous one-parameter logical subgroup，却不自动容错；中心旋转门后的误差 e^{iεQ} 会反向扩展为 logical e^{iεP}。"
+        ],
+        "techniques": [
+          "双向 light-cone 可检测性把 local rigidity 推广到 bounded-depth families。",
+          "用逻辑 conjugation map 消去 global phase，再以有限生成代数的有限像准则把局部不变性转成有限逻辑集合。",
+          "Pauli-support compression tree 给出 sharpness，不需额外测量来实现连续族。"
+        ],
+        "assumptions": [
+          "下界适用于一般有限维 subsystems 与允许 gauge 的码；上界定理明确针对 qubit stabilizer subspace codes。",
+          "允许任意至多 ρ-body unitary、任意支持，连续旋转本身是原语；不是有限离散物理 gate set 下的 exact synthesis 结论。",
+          "depth 对每个 complete gadget 统一限制；拼接多个 gadgets 后深度会累加。"
+        ],
+        "limitations": [
+          "有限浅门集可生成 dense subgroup，因而不能将定理表述成“不能通用量子计算”。",
+          "sharpness 构造不保护 arbitrary single-gate faults，不能拿其深度当作已验证 logical fault-tolerant gadget 成本。",
+          "该文讨论 exact code preservation，未建立 approximate logical gates 或 approximate QEC 的稳定版本；本次未运行其形式化验证文件。",
+          "本报告阅读指定 v1 的 HTML 正文节选，提取文本至多 60000 字符；未逐项核查全部证明、附录和图表，公式宏与图中文字可能提取不完整。作者结论不等于独立证明核验。"
+        ],
+        "relevance": [
+          "直接对应 logical primitives、depth lower bound 和控制假设。",
+          "清楚区分有限精确逻辑像、可编译通用性和容错性三个层次。"
+        ],
+        "follow_up": [
+          "读者建议：在 approximate code-preservation error 下研究有限集合的邻域界。",
+          "读者建议：给 sharpness 构造加入故障检测条件，核对代价是否超出几何深度阈值。"
+        ],
+        "relevance_score": 98,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-03T01:03:35Z",
+        "evidence_level": "full_text_excerpt",
+        "source_url": "https://arxiv.org/html/2612.02000v1"
+      }
+    },
+    {
+      "id": "2612.02388",
+      "version": 1,
+      "analysis": {
+        "summary": "论文用 stabilizer checks 的实际连接图定义 intrinsic geometry，得到 code capacity 和逻辑门层级的限制，并构造对任意 β≥2 同时饱和两条一般参数界的 CSS families。它进一步证明对应 Hamiltonian 的弱局部扰动谱稳定性；谱稳定不是已建立的有限温度自纠错寿命。",
+        "problem": "好 qLDPC 放弃 Euclidean embedding 后可有高 rate 和 distance。作者希望直接从 interactions 的球增长与覆盖性质控制 [[n,k,d]]，并让参数最优构造的实际 check graph 和 Hamiltonian checks 同时满足稳定性所需条件，而非只给抽象嵌入。",
+        "setting": "图顶点为 physical qubits，同一指定 check 中出现的两 qubits 连边；这不同于 bipartite Tanner graph。上界假设图族有限 uniform intrinsic dimension（等价 uniform metric doubling），以及 uniform ball-volume upper bound O(r^β)。该 β 是增长包络指数，不必等于图族真实 intrinsic dimension。所有范围和 spread 均按 check graph 距离定义。",
+        "main_results": [
+          "一般界为 k d^{2/(β−1)}=O(n) 与 d=O(n^{(β−1)/β})，同时约束存储容量与距离；不能仅由 bounded check weight 推出这些多尺度几何条件。",
+          "若存在 uniformly bounded-spread、preserve codespace 且逻辑作用在 CH_{h−1} 之外的 unitary，3≤h≤floorβ，则加强为 d=O(n^{(β+1−h)/β})。Spread 同时控制 U、U† 对支持的扩张。",
+          "每个 β≥2 均有 CSS families，n=Θ(L^β)、k=Θ(L^{β−2})、d=Θ(L^{β−1})，同时饱和两条一般界。指定图有 uniform Ahlfors-β growth 和 diameter Θ(L)，并证明 connected generating presentations 的最小 intrinsic dimension 也是 β。",
+          "相同 checks 定义 H0=Σ_g(I−g)/2。对固定 graph range、局部强度 η(V) 足够小的扰动，最低 2^k 个本征值组成低能 manifold，其 splitting≤Cnη(V)e^{−cL}，与更高能级的 gap 至少 1/2（充分大 L）。",
+          "这允许低能 manifold 内微小能级劈裂；“2^k 维”不表示每个有限 L 下仍完全简并。"
+        ],
+        "techniques": [
+          "上界把 uniform covering 和 volume-growth 分开，再用可纠区域的几何分解控制码参数。",
+          "从好的 Tanner seeds 及 subdivision 出发，用兼容路由和 redundant checks 实现实际 carrier metric，不改变 stabilizer group。",
+          "两种 Pauli sectors 的小 stabilizers 具有 quadratic check-generation bound，为所引用 Hamiltonian stability theorem 提供输入。"
+        ],
+        "assumptions": [
+          "几何常数必须对码族、顶点与尺度统一，不能只对某个有限图成立。",
+          "新增检查的 presentation 既影响图距离，也决定 Hamiltonian 项；不能在证明后随意更换。",
+          "谱稳定要求 bounded graph-range、self-adjoint 且足够小局部强度扰动，并取充分大的尺度。"
+        ],
+        "limitations": [
+          "构造声称饱和两条一般界，不据此宣称已饱和所有额外 non-Clifford gate-dependent bounds。",
+          "弱静态扰动下的 gap 与 splitting 不是热浴动力学 memory-time 定理，也不自动意味着 self-correction。",
+          "未逐项核验 subdivision routing、minimal-dimension 证明、附录能量障碍及稳定性引用；提取中复杂图表和公式可能不完整。",
+          "本报告阅读指定 v1 的 HTML 正文节选，提取文本至多 60000 字符；未逐项核查全部证明、附录和图表，公式宏与图中文字可能提取不完整。作者结论不等于独立证明核验。"
+        ],
+        "relevance": [
+          "直接联系 QEC 的几何、distance-rate tradeoff、Clifford hierarchy 与逻辑保护条件。",
+          "非整数 β 表征 interaction graph 的增长，不是分数个 Euclidean 坐标的硬件实现。"
+        ],
+        "follow_up": [
+          "读者建议：比较实际 check presentations 的 ball growth 与 gate spread，避免只按 Tanner degree 判断局域性。",
+          "读者建议：单独研究热动力学存储寿命，并与保持 gap 的静态扰动稳定性明确分开。"
+        ],
+        "relevance_score": 97,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-03T01:03:35Z",
+        "evidence_level": "full_text_excerpt",
+        "source_url": "https://arxiv.org/html/2612.02388v1"
+      }
+    }
+  ]
+}
