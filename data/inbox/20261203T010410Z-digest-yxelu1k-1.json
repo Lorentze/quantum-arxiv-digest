@@ -1,0 +1,369 @@
+{
+  "analyses": [
+    {
+      "id": "doi:10.1038/s41586-026-11379-6",
+      "version": 1,
+      "analysis": {
+        "summary": "正式 DOI 摘要研究 PARP inhibitors 引发的着丝粒 DNA 重排，与当前量子信息研究主题无关，作低相关筛除。",
+        "problem": "解释药物应答及 DNA 复制不稳定机制。",
+        "setting": "基因组测序与细胞 DNA repair 研究。",
+        "main_results": [
+          "作者发现着丝粒结构变异并分析 MHF1–MHF2、FANCM 和 FANCJ 的作用。"
+        ],
+        "techniques": [
+          "测序与分子机制分析。"
+        ],
+        "assumptions": [
+          "结论属于生物医学实验条件。"
+        ],
+        "limitations": [
+          "未见 benchmarking、QEC、magic、designs 或量子数据任务连接。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "Nature 的发表身份不改变主题不匹配的判断。"
+        ],
+        "follow_up": [],
+        "relevance_score": 1,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-03T01:03:35Z",
+        "evidence_level": "abstract",
+        "source_url": "https://api.crossref.org/works/10.1038/s41586-026-11379-6",
+        "publication_significance": [
+          "依据正式 DOI 摘要判断为生物医学主题，与本 profile 不相关；不作 Nature 期刊契合或编辑理由推断。"
+        ]
+      }
+    },
+    {
+      "id": "doi:10.1103/xwp5-hm43",
+      "version": 1,
+      "analysis": {
+        "summary": "论文在三方超导微波网络中实现 quantum secret sharing（QSS），用 two-mode squeezed states 分配秘密量子态。证据来自正式 DOI 摘要，重点是授权集合的信息访问及 erasure-QEC 联系。",
+        "problem": "量子网络如何使至少两方协作才能恢复量子秘密，并在存在不诚实参与者时保持安全？",
+        "setting": "n=3、阈值 k=2 的微波连续变量 QSS，使用双模压缩纠缠资源。",
+        "main_results": [
+          "实验重构 fidelity 超过渐近 no-cloning threshold F_nc=2/3。",
+          "作者识别允许全能 dishonest player 存在时无条件安全通信的参数区间；摘要未给出具体区间。",
+          "同一测量数据可重新解释为 quantum dense coding；通过模拟 channel erasures 评估 QEC，并讨论 blind quantum computing 的关系。"
+        ],
+        "techniques": [
+          "微波 two-mode squeezing、阈值秘密恢复及测量数据的多任务解释。"
+        ],
+        "assumptions": [
+          "安全性依赖文中识别的参数区间和协议模型，不能只凭 fidelity 超过 2/3 就省略其余条件。"
+        ],
+        "limitations": [
+          "摘要没有给出完整 fidelity 数值、有限样本安全证明、损耗预算及恢复资源。",
+          "模拟 erasures 不等于已演示所有网络擦除条件下的硬件容错。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "有具体授权访问、量子态恢复及 QEC 任务，因此达到相关门槛。"
+        ],
+        "follow_up": [
+          "读者建议：核对单方持有信息的界、重构通道假设及有限样本下的安全参数。"
+        ],
+        "relevance_score": 82,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-03T01:03:35Z",
+        "evidence_level": "abstract",
+        "source_url": "https://api.crossref.org/works/10.1103/xwp5-hm43",
+        "publication_significance": [
+          "以下为读者依据正式 DOI 摘要的推断，不是 PRX Quantum 编辑或审稿人的实际理由：新意在于超导微波网络的三方阈值 QSS 实验，障碍是多方量子秘密的可恢复性与非授权访问。",
+          "实验 fidelity 越过 2/3 no-cloning 门槛提供任务层证据；物理意义在于微波纠缠支持分布式信息处理，但安全参数和完整恢复误差仍需正文核查。",
+          "与 dense coding、erasure QEC 和 blind computation 的连接体现广度，可解释其与 PRX Quantum 量子网络主题的契合。仅有摘要，不能评判完整证明质量或充分的先前工作比较。"
+        ]
+      }
+    },
+    {
+      "id": "2612.02410",
+      "version": 1,
+      "analysis": {
+        "summary": "作者研究 unambiguous state discrimination 的实现资源：保持零误判、允许 inconclusive outcome 时，如何减少嵌入空间的辅助维数。",
+        "problem": "非正交态不能确定无误地区分；已优化成功概率后，具体实现仍可能使用过大的 ancilla subspace。",
+        "setting": "线性无关 pure-state ensembles，考虑把系统嵌入更高维空间，区别 direct embedding 与 tensor-product ancilla。",
+        "main_results": [
+          "作者把最小辅助子空间维数转成 rank minimization，并给出 SDP relaxation。",
+          "推导可用一维 ancilla subspace 无歧义区分的充要条件。",
+          "对特定 ensembles 证明 qudit embedding 相对 tensor-product 实现的资源优势。"
+        ],
+        "techniques": [
+          "测量实现的秩约束、半定规划松弛及 ensemble 几何分析。"
+        ],
+        "assumptions": [
+          "允许 inconclusive 结果，零错误不等于确定成功；辅助子空间维数与额外 qubit 数是不同计量。"
+        ],
+        "limitations": [
+          "摘要未给出 relaxation 是否紧、成功概率约束的详细形式及通用复杂度。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "直接连接量子判别、访问模型及 ancilla 资源权衡。"
+        ],
+        "follow_up": [
+          "读者建议：固定相同成功概率，再比较嵌入、制备和读出要求。"
+        ],
+        "relevance_score": 89,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-03T01:03:35Z",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.02410v1"
+      }
+    },
+    {
+      "id": "2612.02314",
+      "version": 1,
+      "analysis": {
+        "summary": "论文把大系统 symmetry-sector codes 的 distance 归结为群不变量在经典相空间上的最低非平凡次数，揭示单靠固定对称扇区编码的距离上限。",
+        "problem": "在高自旋、置换不变系统和多模光子中，增加 Hilbert space 是否能不断增强由群固定相位扇区给出的纠错能力？",
+        "setting": "有限群作用、collective operators 的多项式误差；覆盖 generic、bosonic representations 及 subsystem codes。",
+        "main_results": [
+          "足够大系统的 distance 等于在经典相空间上非常数的最低 invariant polynomial 次数，因此极限距离有界。",
+          "单自旋上界为 6，所有自旋均适用，只有 icosahedral symmetry 可达；SU(3) 上界为 4。",
+          "固定总粒子数的 n-mode bosons，距离 d 对应纠正 d−1 个 boson losses；上界为 6，除 n=2、6、12 外为 4。",
+          "SU(n)、n≥3 时，达到极限的系统尺寸不对群统一有界，小系统可超过渐近界；扇区内部再取子码的距离可无界。"
+        ],
+        "techniques": [
+          "有限群 invariant theory、collective error algebra 与经典相空间几何。"
+        ],
+        "assumptions": [
+          "distance 按文中多项式误差定义，不能不加说明替换为物理 qubit Pauli weight。"
+        ],
+        "limitations": [
+          "摘要未给出各群达到大系统极限的阈值或编码恢复电路。",
+          "扇区整体距离有界，不等于该扇区内所有子码距离有界。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "直接关联逻辑编码、对称性保护和资源扩展的极限。"
+        ],
+        "follow_up": [
+          "读者建议：核对具体 bosonic 平台的误差代数以及能否利用扇区内部子码避开上限。"
+        ],
+        "relevance_score": 92,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-03T01:03:35Z",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.02314v1"
+      }
+    },
+    {
+      "id": "2612.02264",
+      "version": 1,
+      "analysis": {
+        "summary": "论文在相同 block-encoding normalization 下比较 qudit 与 qubit 的 non-Clifford 成本，避免把查询次数变化误当作每次查询的优势。",
+        "problem": "高维 qudit 的自然表示是否能在容错 gauge-theory simulation 中降低非 Clifford 资源？",
+        "setting": "奇素数 d 的 (2+1)D Z_d lattice gauge theory；qubitization 和 QSP；格点含 N_square 个 plaquettes。",
+        "main_results": [
+          "qudit 构造每 controlled walk query 需 Θ(N_square) qudit Toffoli，所比 qubit 构造需 Θ(N_square log d) Toffoli。",
+          "两者编码同一 A=−H/λ 且 λ 相同，固定 QSP prescription 的查询数一致，所以相应 non-Clifford 比值随 log d 增长。",
+          "N_square=1024 时，纯 gauge 的 qubit/qudit 成本比在 d=3、5 为 17.9、29.2；加入 fixed-length Higgs matter 后为 12.9、20.1。"
+        ],
+        "techniques": [
+          "匹配归一化的 block encodings、walk operator 编译与 rotation synthesis 资源核算。"
+        ],
+        "assumptions": [
+          "数字依赖作者编译与旋转合成模型，qudit Toffoli 和 qubit Toffoli 并非同一物理门。"
+        ],
+        "limitations": [
+          "摘要没有给出底层 qudit QEC、错误率及 magic factory 的统一成本。",
+          "只比较所构造两种编码，不是所有 qubit 编码的无条件下界。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "明确连接 magic 成本及查询资源，是具体资源比较而非一般材料模拟。"
+        ],
+        "follow_up": [
+          "读者建议：把 qudit 纠错和态注入工厂计入相同目标精度的物理时空预算。"
+        ],
+        "relevance_score": 90,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-03T01:03:35Z",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.02264v1"
+      }
+    },
+    {
+      "id": "2612.02257",
+      "version": 1,
+      "analysis": {
+        "summary": "作者在高率 [[30,8,3]] Bring code 上演示实时解码及 universal FTQC 原语，将 automorphism、fold-transversal gates 与 code surgery 合称 quantum kirigami。",
+        "problem": "高率 qLDPC 降低空间开销后，如何同时控制 syndrome 重复测量与非 Clifford 原语的时延？",
+        "setting": "98-qubit trapped-ion Helios 通过低时延链路连接运行 BP+OSD 的 GPU；数据编码在双曲 surface code 中。",
+        "main_results": [
+          "利用快速 automorphism、fold-transversal 门和 spacetime-correlated decoding，在逻辑电路间摊销反复 syndrome extraction 的成本。",
+          "非 Clifford resource states 在 [[7,1,3]] color code 中通过 Hadamard measurement 电路制备，再经 universal adapter 的 code-surgery gate teleportation 注入。",
+          "提出并评测 Pauli-steering 编译，将多逻辑 qubit Clifford 和 non-Clifford 操作映射到 native code operations。"
+        ],
+        "techniques": [
+          "实时 BP+OSD、码自同构、折叠横贯门、adapter surgery 与时空相关解码。"
+        ],
+        "assumptions": [
+          "实时性依赖处理器、链路和 GPU 配合；高率码族与本次距离三实例应区别。"
+        ],
+        "limitations": [
+          "摘要没有提供逻辑错误率、延迟分布、resource-state 成功率和总运行成本；不能据“universal”推断已运行任意规模算法。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "具体连接 logical QEC、adaptive feedforward、magic 注入与高率编码。"
+        ],
+        "follow_up": [
+          "读者建议：核对每个 gadget 的条件/无条件错误、在线延迟及 syndrome 摊销后的总逻辑失效率。"
+        ],
+        "relevance_score": 95,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-03T01:03:35Z",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.02257v1"
+      }
+    },
+    {
+      "id": "2612.02250",
+      "version": 1,
+      "analysis": {
+        "summary": "论文从 joint syndrome-logical distribution 的预测信息推导 decoder memory 的必要条件，再用它选择 RNN 容量。几何信息下界和经验网络宽度关系应分开。",
+        "problem": "神经 decoder 宽度通常靠试错；能否由故障跨切割的结构与物理噪声预测所需记忆？",
+        "setting": "有限 CSS 码和 independent Pauli noise，对 joint syndrome-logical distribution 的切割 mutual information 作低噪声分析。",
+        "main_results": [
+          "leading low-noise 项正比 p log2(1/p)，系数是同时影响切割两边的 single faults 的 channel-weighted count。",
+          "该信息量给出 recurrent neural decoder 的必要 memory bound。",
+          "toric、2D color 与 bivariate bicycle codes 的 exact/Monte Carlo 计算检验缩放，再校准经验 RNN-width 关系，以 likelihood-based criteria 选择候选宽度。"
+        ],
+        "techniques": [
+          "低噪声信息展开、故障几何计数和 generative neural decoding。"
+        ],
+        "assumptions": [
+          "独立 Pauli 噪声与有限码条件限定解析结果；必要记忆量不能自动给出充分网络宽度。"
+        ],
+        "limitations": [
+          "摘要未给出所有高阶项、隐藏状态精度及实际 latency；经验拟合不等于普遍最优性定理。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "直接关联 syndrome 数据、逻辑信息与 decoder 资源。"
+        ],
+        "follow_up": [
+          "读者建议：用相同 logical error criteria 检查宽度预测，并评估 circuit-level correlated noise 的失配。"
+        ],
+        "relevance_score": 90,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-03T01:03:35Z",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.02250v1"
+      }
+    },
+    {
+      "id": "2612.02172",
+      "version": 1,
+      "analysis": {
+        "summary": "论文研究 viscous fluid PDE 的相干线性化编译与复奇点障碍。虽有严格的 postselection 结论，所读摘要未具体连接本 profile 的认证、QEC 或量子数据访问任务，低相关筛除。",
+        "problem": "分开非线性流体量子算法的编译成本和数学收敛障碍。",
+        "setting": "周期 1D Burgers 与 2D viscous Navier–Stokes，Fourier–Galerkin 表示。",
+        "main_results": [
+          "作者给出 Dyson–Carleman 编译及奇点后的指数 postselection collapse，并明确不声称优于经典模拟。"
+        ],
+        "techniques": [
+          "交互绘景展开、相位协变与复分析。"
+        ],
+        "assumptions": [
+          "障碍限定于文中 holomorphic coherent circuits 与 PDE 模型。"
+        ],
+        "limitations": [
+          "不能由精简编译推断通用量子优势；本次主题相关性未达门槛。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "主要任务为非线性 PDE solver，缺少指定研究问题的具体落点。"
+        ],
+        "follow_up": [],
+        "relevance_score": 62,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-03T01:03:35Z",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.02172v1"
+      }
+    },
+    {
+      "id": "2612.02151",
+      "version": 1,
+      "analysis": {
+        "summary": "论文把 Layer Code 推广到任意 D 维，在参数上精确饱和 BPT tradeoff，同时区分 partially self-correcting 与真正 self-correcting memory。",
+        "problem": "如何把好 qLDPC 的距离和 rate 搬到 D 维局域结构，并判断能量障碍是否足以保证自纠错？",
+        "setting": "输入 [[n,k,d]] CSS qLDPC，n=L^(D−2)，energy barrier Δ；输出为 D 维 Layer Code。",
+        "main_results": [
+          "输出参数 [[Θ(L^D),k,Ω(L)d]]，energy barrier Ω(Δ)；选好 qLDPC 输入可精确饱和 D 维 BPT bounds。",
+          "合适输入下有 partially self-correcting 行为、linear-time decoder、adversarial radius Ω(L^(D−1))。",
+          "作者也证明 Layer Codes 不是 self-correcting，论证覆盖 dense 3D Layer Codes 和所讨论 subdivision codes。",
+          "有限尺寸数值显示 overhead 小于 10，但这是指定样本的数值现象。"
+        ],
+        "techniques": [
+          "模块化 Cartesian 层构造、qLDPC 输入变换、能量障碍与解码分析。"
+        ],
+        "assumptions": [
+          "参数依赖输入码性质；物理可实现空间限于三维，高维结果是数学构造。"
+        ],
+        "limitations": [
+          "摘要未给出 partial self-correction 的温度、时间及噪声模型细节。",
+          "distance、energy barrier 与热寿命是不同指标，不能用前两者自动推出第三者。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "直接对应几何 QEC、逻辑保护与自纠错边界。"
+        ],
+        "follow_up": [
+          "读者建议：与同时期自纠错构造比较噪声和热浴假设，而非只比较 [[n,k,d]]。"
+        ],
+        "relevance_score": 96,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-03T01:03:35Z",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.02151v1"
+      }
+    },
+    {
+      "id": "2612.02133",
+      "version": 1,
+      "analysis": {
+        "summary": "作者声称在 D≥3 Euclidean dimensions 构造几乎最优的 self-correcting CSS qLDPC memories，码率、距离和 log memory time 仅损失 polylog 因子。摘要很短，本报告仅转述其参数，不替作者补上热浴条件。",
+        "problem": "能否在有限维局域几何同时获得大逻辑容量、距离及长自纠错寿命？",
+        "setting": "D≥3 的 CSS qLDPC 码，线性尺度 L，physical size L^D。",
+        "main_results": [
+          "参数 [[L^D,tildeΩ(L^(D−2)),tildeΩ(L^(D−1))]]，并有 log T_mem=tildeΩ(L^(D−2))。",
+          "任意 ε>0，可取 polylog 损失指数 η_k=2+ε、η_d=1+ε+1/(D−2)、η_mem=1+ε。"
+        ],
+        "techniques": [
+          "CSS qLDPC 与有限维自纠错码构造；摘要未说明内部机制。"
+        ],
+        "assumptions": [
+          "tildeΩ 隐去 polylog 因子；关于寿命的温度、热动力学和初始化条件必须由正文确定。"
+        ],
+        "limitations": [
+          "未核查证明、noise/thermal bath 假设与有限尺寸常数；不能直接解读为任意实际器件的被动存储保证。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "直接涉及逻辑 QEC 与低维物理保护的核心目标。"
+        ],
+        "follow_up": [
+          "读者建议：优先阅读全文确认自纠错定义、热浴生成元和温度阈值，并与 Layer Code 非自纠错结论对照。"
+        ],
+        "relevance_score": 97,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-03T01:03:35Z",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.02133v1"
+      }
+    }
+  ]
+}
