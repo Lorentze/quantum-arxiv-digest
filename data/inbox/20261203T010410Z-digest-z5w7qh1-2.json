@@ -1,0 +1,378 @@
+{
+  "analyses": [
+    {
+      "id": "2612.02030",
+      "version": 1,
+      "analysis": {
+        "summary": "摘要给出 quantum CFD 平台及误差预算测试，明确不主张量子优势；与指定研究方向缺少具体认证或量子数据保证，简短筛除。",
+        "problem": "评估 Lattice Boltzmann 混合求解器的表示、采样及噪声误差。",
+        "setting": "4×4 plane Couette flow、cosine modes 与模拟量子后端。",
+        "main_results": [
+          "每电路 10^5 shots 时，100 steps 后 velocity error 约 10%；模拟器噪声在五步内越过预设接受门槛。"
+        ],
+        "techniques": [
+          "九层误差预算和经典/量子后端比较。"
+        ],
+        "assumptions": [
+          "小实例且具有廉价经典对应。"
+        ],
+        "limitations": [
+          "这些测试不能推出算法优势；未见目标 profile 中特定 QEC、SPAM 或 quantum-data learning 的保证。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "以 CFD 软件平台和数值验证为主，不达 70 分门槛。"
+        ],
+        "follow_up": [],
+        "relevance_score": 42,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-03T01:03:35Z",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.02030v1"
+      }
+    },
+    {
+      "id": "2612.01970",
+      "version": 1,
+      "analysis": {
+        "summary": "论文以 [[2,1,1]] repetition code 构造比已知三 qubit 方案更小的 magic state distillation（MSD）协议，并研究新目标态对 gate synthesis 的作用。",
+        "problem": "基于 qubit stabilizer codes 的 MSD 最小需要几个 qubits？较小协议能否产生有用的非 Clifford 资源？",
+        "setting": "两 qubit stabilizer codes，目标 cos(θ*/2)∣0⟩+sin(θ*/2)∣1⟩，θ*≈0.996；另在 Steane [[7,1,3]] 上评估逻辑实现。",
+        "main_results": [
+          "作者给出两 qubit repetition-code MSD，并声称在两 qubit stabilizer-code 协议中唯一。",
+          "某些 noisy inputs 可被蒸馏到该 nonstabilizer target；不是任意输入均可蒸馏。",
+          "把相关旋转加入 Clifford+T 后，数值单 qubit synthesis 在同等精度下平均 non-Clifford gate 数减少。",
+          "分析 Steane 逻辑层、circuit-level noise 下的 distillation 表现。"
+        ],
+        "techniques": [
+          "小码蒸馏映射、目标态定点分析和扩展门集的数值合成。"
+        ],
+        "assumptions": [
+          "最小性与唯一性限于文中 stabilizer-code MSD 范畴；两 qubit 码本身 distance 为 1。"
+        ],
+        "limitations": [
+          "摘要未给出阈值、成功率、收敛阶及对目标旋转注入的完整成本。",
+          "平均门数优势不等于 magic factory 总时空成本优势。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "直接关联最小 magic 资源和逻辑容错开销。"
+        ],
+        "follow_up": [
+          "读者建议：在固定输出误差下比较 acceptance probability、轮数及扩展旋转的注入成本。"
+        ],
+        "relevance_score": 95,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-03T01:03:35Z",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.01970v1"
+      }
+    },
+    {
+      "id": "2612.01825",
+      "version": 1,
+      "analysis": {
+        "summary": "作者将共传播 transmitted local oscillator（TLO）作为相位参考，与 adaptive non-Gaussian receiver 结合研究 coherent-state discrimination。比较固定总传输光子数，避免免费增加参考光能量。",
+        "problem": "phase diffusion 破坏 displacement receiver 的相干参考，能否不显式估计载波相位仍提升二元判别？",
+        "setting": "BPSK coherent states、共同 Gaussian phase diffusion、固定总 signal+TLO photon number。",
+        "main_results": [
+          "两阶段方案先 adaptive displacement 与 photon-number-resolving detection 初判，再用 TLO-assisted conditional nulling 作最终决定。",
+          "理想干涉下推导平均错误率及 retained signal 与 TLO 的最优 energy-matching condition。",
+          "数值显示同相位扩散条件下可胜过 conventional adaptive displacement 和 homodyne；首阶段最优能量饱和后，错误率随总平均光子数指数下降。",
+          "不完美干涉下，PNR 加 threshold optimization 减轻退化，并保证最终错误不超过初判错误。"
+        ],
+        "techniques": [
+          "条件光学 nulling、非 Gaussian 光子数测量及能量优化。"
+        ],
+        "assumptions": [
+          "指数行为有首阶段能量 plateau 与模型条件；共同相位扩散和相位参考是关键资源。"
+        ],
+        "limitations": [
+          "摘要未给出指数系数、探测损耗条件及实验实现；理论/数值结果不应写成实验证据。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "具体连接 adaptive measurement、side reference 和量子态判别资源。"
+        ],
+        "follow_up": [
+          "读者建议：在同一总能量及探测效率下比较最佳已知 receiver，并计入参考传输损耗。"
+        ],
+        "relevance_score": 84,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-03T01:03:35Z",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.01825v1"
+      }
+    },
+    {
+      "id": "2612.01694",
+      "version": 1,
+      "analysis": {
+        "summary": "Bayesian sector decoupling（BSD）把一个 stabilizer sector 的 soft information 转为另一 sector 的 Bayesian priors，利用相关噪声而不改变主 decoder 图。",
+        "problem": "分开 X/Z sectors 解码会遗漏相关错误；如何轻量加入关联且避免跨 sector 短环？",
+        "setting": "预推断仅在相反 sector 图中进行，线性时间计算 scalar priors；主 decoder 保持原结构。",
+        "main_results": [
+          "surface、color、bivariate bicycle codes 在 circuit-level depolarizing noise 下，相对独立 MWPM、Chromobius、Relay-BP 可获得数量级 logical error reductions。",
+          "分析准确率和 runtime 对 distance、physical error rate 的依赖。",
+          "框架可扩展 heralded Pauli erasures，并兼容并行硬件和 windowed streaming。"
+        ],
+        "techniques": [
+          "跨 sector 的 Bayesian prior 更新与 decoder-agnostic preprocessing。"
+        ],
+        "assumptions": [
+          "提升针对指定噪声模型、码族及基线，不能当成任意 correlated noise 保证。"
+        ],
+        "limitations": [
+          "线性时间指预处理，非整个主 decoder 的复杂度。",
+          "摘要未给出统一阈值、最坏 latency 或全部 benchmark 参数。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "直接对应 syndrome 信息如何改变逻辑恢复及实时资源。"
+        ],
+        "follow_up": [
+          "读者建议：比较同 logical error 下端到端 latency，核对错误先验失配与流式窗口边界。"
+        ],
+        "relevance_score": 94,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-03T01:03:35Z",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.01694v1"
+      }
+    },
+    {
+      "id": "2612.01538",
+      "version": 1,
+      "analysis": {
+        "summary": "论文比较复杂网络的 classical/quantum walk 长时分布，Haar-random coins 是模型选项，未形成目标 profile 所需的 designs 或信息访问任务。",
+        "problem": "解释网络中 quantum walks 的谱局域化与初态依赖。",
+        "setting": "连续时间、coined 离散时间 walks，不同网络 degree 和 clustering heterogeneity。",
+        "main_results": [
+          "谱简并和 single-edge initial state 可导致 Grover walks 明显 localization；random coin averaging 去除节点标号依赖。"
+        ],
+        "techniques": [
+          "长期平均分布、return probabilities 与 inverse participation ratio 下界。"
+        ],
+        "assumptions": [
+          "结论依赖演化算符、coins 和初态。"
+        ],
+        "limitations": [
+          "未见高阶 design、QEC、认证或 quantum-data advantage 的具体保证。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "主题为网络结构的量子行走分析，相关性低于收录门槛。"
+        ],
+        "follow_up": [],
+        "relevance_score": 50,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-03T01:03:35Z",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.01538v1"
+      }
+    },
+    {
+      "id": "2612.01535",
+      "version": 1,
+      "analysis": {
+        "summary": "Consensus matching 把不可直接 MWPM 的 qLDPC circuit-level faults 分成重叠 graphlike regions，用 dual cost updates 使区域对共享故障达成一致，必要时退回 Relay-BP。",
+        "problem": "qLDPC 的多个 detector 同时翻转故障阻止直接 matching，但 MWPM 实现速度很快；能否保留其效率处理非 graphlike 噪声？",
+        "setting": "[[144,12,12]] bivariate bicycle 和 [[225,9,6]] hypergraph product codes；Relay-BP fallback，可选 BP stages。",
+        "main_results": [
+          "在相同 logical error rate 下，各 benchmark 最大平均 decoding-time 改善为 4.0–9.1 倍，99.9th-percentile time 改善为 6.4–6.8 倍。",
+          "同 mean decoding time 下，logical error rate 改善为 1.7–3.0 倍。",
+          "收益来自多数 shots 在 fallback 前完成，以及达成 consensus 区域的更高准确度。"
+        ],
+        "techniques": [
+          "重叠区域 MWPM、dual updates 和 hybrid fallback。"
+        ],
+        "assumptions": [
+          "倍数是所测 benchmark 的最大改善，不是所有参数点统一保证。"
+        ],
+        "limitations": [
+          "相同错误率和相同平均时间是不同对照条件。",
+          "摘要未给出所有硬件实现、最坏 runtime 与 fault distribution。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "直接涉及 qLDPC circuit-level decoding、逻辑错误和时延尾部。"
+        ],
+        "follow_up": [
+          "读者建议：联合比较平均及尾部 latency，并检查低错误率时 fallback 概率。"
+        ],
+        "relevance_score": 94,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-03T01:03:35Z",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.01535v1"
+      }
+    },
+    {
+      "id": "2612.01527",
+      "version": 1,
+      "analysis": {
+        "summary": "论文研究经典 non-Gaussian component analysis 的 polynomial threshold tests 样本下界；未见与量子任务的具体连接，筛除。",
+        "problem": "比较矩匹配与 chi-square promise 对经典检测难度的作用。",
+        "setting": "经典高维 NGCA、Gevrey mollifier 与 degree-k PTF。",
+        "main_results": [
+          "作者给出显式导数及样本指数界，扩展到奇数 moment orders。"
+        ],
+        "techniques": [
+          "方向 mollification、Taylor cancellation 与经典概率分析。"
+        ],
+        "assumptions": [
+          "受限于所述 PTF 测试类。"
+        ],
+        "limitations": [
+          "Haar、quantum states、QEC 或量子访问模型不在所读摘要任务内。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "经典 sample complexity 一词本身不足以匹配 quantum learning 主题。"
+        ],
+        "follow_up": [],
+        "relevance_score": 8,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-03T01:03:35Z",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.01527v1"
+      }
+    },
+    {
+      "id": "2612.01498",
+      "version": 1,
+      "analysis": {
+        "summary": "论文用 Floquet eigenstate-resolved OTOC 研究量子混沌的经典极限，发现其增长率分布峰更接近 λ_cl 而非通常期待的 2λ_cl。",
+        "problem": "整体 OTOC 的增长能否直接代表单本征态 scrambling，经典对应为何随初态和拟合窗口改变？",
+        "setting": "quantum kicked rotor，以及 quantum baker map 和 kicked Harper model；比较 effective Planck constant 与 classical Lyapunov exponent。",
+        "main_results": [
+          "59 个 kicking strengths、1.2≤K≤7 中，最小展示 Planck constant 下峰接近 λ_cl，平均相对偏差 3.46%，非混沌区指数信号大幅消失。",
+          "中间 K 下，减小 Planck constant 并延长拟合窗口，分布峰从高于 2λ_cl 向 λ_cl 尖锐交叉。",
+          "Harper 和非 2 的幂维数的 baker map 也出现近 λ_cl 峰。",
+          "Gaussian wave packets 中 diagonal/off-diagonal Floquet contributions 的抵消重塑增长，并强依赖相空间中心。"
+        ],
+        "techniques": [
+          "本征态分辨 OTOC 统计、半经典尺度扫描和跨模型比较。"
+        ],
+        "assumptions": [
+          "数值与拟合窗口条件不可省略；不同初态和维数并非统一相同。"
+        ],
+        "limitations": [
+          "摘要没有给出一般动力学的普适定理，也不建立 design order 或 decoupling rate。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "具体关联 scrambling 指标及其信息含义，相关性成立但偏基础动力学。"
+        ],
+        "follow_up": [
+          "读者建议：检验拟合窗口和有限维效应，并区分 OTOC 指数、态分辨统计与 operational mixing。"
+        ],
+        "relevance_score": 79,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-03T01:03:35Z",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.01498v1"
+      }
+    },
+    {
+      "id": "2612.02413",
+      "version": 1,
+      "analysis": {
+        "summary": "论文给出依赖原电路深度、而非只依赖 qubit 数的 fanout 深度压缩：bounded-arity Clifford+T 电路可精确转成绝对常数深度的 clean unitary，宽度为 poly(n)·2^{O(D²)}。核心是把 T-gate teleportation 的非 Pauli 修正也相干化，再合并 Hadamard–diagonal 链。常数深度的意义来自允许 unbounded fanout，不能按普通局域两比特门深度理解。",
+        "problem": "已有通用压缩对任意目标按 n 支付指数宽度，即使原电路很浅也如此。Clifford gate teleportation 可并行化，因为 Pauli byproducts 能穿过后续 Clifford；经过 T 后却生成 S correction，通常迫使下一非 Clifford 层等待。问题是能否消除这一自适应依赖，又避免对每个 gadget 进行通用指数编译造成的二重指数。",
+        "setting": "输入 n-qubit bounded-arity Clifford+T 电路，普通深度 D；输出门集为 H、S、T、CNOT、FANOUT，并使用 clean auxiliary qubits。实现保持任意叠加及与参考系统的纠缠，最终恢复辅助系统。更细资源由 T-depth d 和中间 Clifford 的 spread ℓ 表示；spread 定义为二进制 symplectic matrix 行或列的最大 Hamming weight。",
+        "main_results": [
+          "存在绝对 h_*，输出深度≤h_*、宽度≤poly(n)2^{O(D²)}，故 D=O(sqrt(log n)) 时仅需多项式宽度。",
+          "T-depth 版本宽度≤poly(n)2^{O(d² log ℓ)}；允许 dense Clifford，ℓ 可达 2n。因此固定 d 可多项式宽度压缩，不要求每个中间 Clifford 原本很浅。",
+          "作者给出的粗糙未优化计数为 h_*≤10^4，输出 T-depth 至多 122；“常数”不等于实验上很小。",
+          "任意 bounded-arity rotations 经所引单 qubit compiler 后，深度 O(sqrt(log n)/log log n) 的电路可在 inverse-polynomial error 下压到常数 fanout 深度。",
+          "把更深电路切成 r 块，深度至多 rh_*、宽度 poly(n)2^{O(ceil(D/r)²)}；全 QNC hierarchy 可用 quasipolynomial auxiliary qubits 在常数 fanout 深度模拟。"
+        ],
+        "techniques": [
+          "借鉴 non-local quantum computation 的 coherent T-correction gadget，以纠缠和宽度代替顺序修正。",
+          "先把 coherent routing 编成 Hadamard 与有界 degree diagonal blocks 的交替链，再用 catalyst merge 成对消去中间层；新资源制备移到并行辅助系统，反复 halving 后仅剩常数个 blocks。",
+          "对一般 rotations 使用外部精确度可控的 T 合成，再区分 exact Clifford+T 与 approximate nonuniform consequences。"
+        ],
+        "assumptions": [
+          "unbounded fanout 是模型原语；普通硬件若把它展开为局域门需另计深度。",
+          "clean unitary 和多项式/准多项式辅助宽度是结论资源条件，不是免费后处理。",
+          "一般门与 QAC0_f consequence 使用 nonuniform 编译及 inverse-polynomial diamond-norm error，不能写成全部精确统一算法。"
+        ],
+        "limitations": [
+          "本次阅读正文前部和主定理节选，未逐项核验 merge gadget、catalyst cleanup 和全部附录。",
+          "未给出相同宽度下的物理门保真度、几何局域性或容错成本。",
+          "magic hierarchy 的 collapse 是该 fanout 模型中的层级陈述，不意味 magic 消耗为零或任意浅电路可经典高效模拟。",
+          "本报告阅读指定 v1 的 HTML 正文节选，提取文本至多 60000 字符；未逐项核查全部证明、附录和图表，公式宏与图中文字可能提取不完整。作者结论不等于独立证明核验。"
+        ],
+        "relevance": [
+          "直接涉及 depth、ancilla、T-depth 及自适应修正的替代资源。",
+          "提供理解“浅”所依赖门集与连通性的明确例子。"
+        ],
+        "follow_up": [
+          "读者建议：对局域 fanout 实现重新计算总深度与宽度。",
+          "读者建议：核对能否在目标应用的 Clifford spread 结构下显著改善隐藏常数及辅助资源。"
+        ],
+        "relevance_score": 98,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-03T01:03:35Z",
+        "evidence_level": "full_text_excerpt",
+        "source_url": "https://arxiv.org/html/2612.02413v1"
+      }
+    },
+    {
+      "id": "2612.02236",
+      "version": 1,
+      "analysis": {
+        "summary": "论文把 exact stabilizer rank 的多项式下界推进到显式指数下界：作者在所引用 Euclidean tensor spectral-point 定理下证明 χ(T^⊗n)≥2^{n/384}，并在附录声称将任意单 qubit pure nonstabilizer product 的下界增强至 2^{0.0656n}>2^{n/16}。本报告只将这些作为作者的精确分解结论；固定非零近似误差下的 robustness 不由此自动推出。",
+        "problem": "Exact stabilizer rank 是把目标写成若干 stabilizer vectors 的复系数线性和所需最少项数。小 rank 支持部分 classical simulation 方法，已知代数下界长期偏弱。问题是构造一个对每个 stabilizer summand 都有统一上界、却对 magic witness 具有乘法增长的量，并把 witness 下界回传到 T states。",
+        "setting": "χ 允许任意复系数和一般纠缠 stabilizer summands，不限制 product 分解。把所有 qubits 分到 A、B、C 三方，使用 Strassen asymptotic tensor spectrum；谱点对 restriction 单调、对 direct sum 可加、对 tensor product 可乘，并在非零缩放下不变。引用的 Theorem A 提供平面 Euclidean 距离对应且跨子集兼容的谱点。",
+        "main_results": [
+          "若谱点在各对 EPR 上≤2^{2/3}，tripartite stabilizer normal form 将任意 a+b+c qubit stabilizer 的谱值界在 2^{(a+b+c)/3}。次可加性于是给出 χ(ψ)≥2^{−(a+b+c)/3}φ(ψ)。",
+          "对 witness Ψ tensor powers，谱点乘法性放大比值；若 witness 可由 t 个 T states 经 postselected stabilizer operations 制备，利用 exact rank 的单调性和次乘性可把指数下界传回 T^⊗n。",
+          "显式 witness 用一个 control qubit 对两组 k-bit systems 做 controlled-SWAP，从两组 EPR pairs 制备；每 controlled bit swap 用 Toffoli 与 CNOT，按文中 measurement-assisted Toffoli 共需 4k 个 T resources。",
+          "两个 witness 放到共享顶点的反射等边三角形上，局部 contraction 产生 identity 与 SWAP 两项；跨几何集合的谱点兼容性比较不同 EPR 配对长度，获得严格大于 stabilizer 基线的谱值。",
+          "正文主结论为每 n≥1 的 2^{n/384}。更强的任意 nonstabilizer product 结论依赖附录的 semidirect sums 与 rectangular matrix multiplication 结果，本次未独立重推其数值常数。"
+        ],
+        "techniques": [
+          "Tripartite stabilizer normal form 控制每一分解项，再由 spectral point 的可加/可乘性质控制分解长度。",
+          "利用 postselection 的 exact-rank 单调性，无需把 witness 制备成功率当成正的渐近计算产率。",
+          "以几何 EPR distances 和 compatible spectral points 建立非平凡 witness，而非仅比较单系统熵或 OTOC。"
+        ],
+        "assumptions": [
+          "Theorem A 及其他引用数学结果是论证输入，本文未在阅读中独立核验这些外部定理。",
+          "结论针对 exact complex linear decomposition；谱点非零缩放不变，不能假定具有处理小误差所需的连续性。",
+          "任意弱 nonstabilizer 单 qubit 因子仍属于 exact 命题，不能据此推断与因子 magic 强度无关的近似难度。"
+        ],
+        "limitations": [
+          "指数项数下界不等于所有 classical simulation 算法的时间下界，更不排除其他表示。",
+          "没有把 exact rank 自动转换为 approximate rank、stabilizer extent、robustness 或有限误差 state-learning 下界。",
+          "正文节选核对了归约和 witness 机制，未逐项核验附录矩阵乘法界、所有 prior-art 声明及其引用来源。",
+          "本报告阅读指定 v1 的 HTML 正文节选，提取文本至多 60000 字符；未逐项核查全部证明、附录和图表，公式宏与图中文字可能提取不完整。作者结论不等于独立证明核验。"
+        ],
+        "relevance": [
+          "直接关系 magic/stabilizer 资源、非 Clifford 可模拟性和张量谱方法。",
+          "对研究固定误差稳健下界尤其有价值：明确给出可用的 exact 归约和仍缺的误差稳定性步骤。"
+        ],
+        "follow_up": [
+          "读者建议：从 operational approximate rank 出发，检查是否存在能控制小 trace/Euclidean error 的谱点或见证版本。",
+          "读者建议：分别核对附录中任意 product 输入归约及指数常数，避免只凭 exact 结果外推 robustness。"
+        ],
+        "relevance_score": 99,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-03T01:03:35Z",
+        "evidence_level": "full_text_excerpt",
+        "source_url": "https://arxiv.org/html/2612.02236v1"
+      }
+    }
+  ]
+}
