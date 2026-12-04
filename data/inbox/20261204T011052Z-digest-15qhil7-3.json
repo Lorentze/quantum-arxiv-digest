@@ -1,0 +1,96 @@
+{
+  "analyses": [
+    {
+      "id": "2612.00424",
+      "version": 1,
+      "analysis": {
+        "summary": "论文为带 transversal non-Clifford diagonal gate 的 CSS codes 建立更强 Singleton 型界，并以 algebraic geometry codes 给出接近的 TVZ 型可达曲线。核心指标是携带非平凡 magic 作用的 K_τ 与 Z-distance，而非忽略逻辑门作用的普通编码维数。",
+        "problem": "常数 overhead 蒸馏使传统 overhead exponent 不足以区分构造，问题转为每输入产出的 magic rate 与误差抑制距离能同时多大。普通 quantum Singleton bound 未计入 transversal non-Clifford 的代数约束。",
+        "setting": "有限域上的 CSS code W0⊂H，N physical qudits，K=dimH−dimW0。Z-distance d_Z 是 undetected harmful Z errors 的最小 weight。Gate condition G_t 要求带权 coordinatewise product 的 t-linear form 在至少一个输入来自 W0 时为零；K_τ 计数逻辑 form 的非平凡自由度。",
+        "main_results": [
+          "作者证明 transversal Singleton bound：(t−1)K_τ+t(d_Z−1)≤N+t−2。对 t=3 且按携带 magic 的 rate R 计，渐近 2R+3δ_Z≤1。",
+          "逻辑 gate 在某些 qudits 上平凡时，不能用总 K 替换 K_τ；仅仅 code preserved by transversal T 也可能是逻辑 Clifford 或 identity。",
+          "Reed–Solomon 类型构造可达界，另用它确定所讨论两个已发表码的 distance 下界实际取等。",
+          "在 F_(ℓ²)、prime-power ℓ>2t−1 下，所给 algebraic-geometric families 达到 (t−1)R+tδ_Z≥1−2(t−1)/(ℓ−1)，所有 characteristics 均可。",
+          "该 TVZ 曲线与上界平行，gap 随 alphabet 增大缩小；不能由此声称任意固定小 alphabet 都恰饱和 Singleton 界。"
+        ],
+        "techniques": [
+          "从 Schur product code 的 dimension growth 推出 gate orthogonality 对 stabilizer space 的限制，再结合 Singleton 风格的低 weight logical Z-error 构造。",
+          "在 Reed–Solomon 中直观对应 one stabilizer 加 t−1 codewords 的次数相加；一般码依赖 product-space dimension theorem 及可能分块的处理。",
+          "曲线上用 pole orders 替代 polynomial degrees，residue theorem 提供权重，Garcia–Stichtenoth tower 控制 genus 与 rational points。"
+        ],
+        "assumptions": [
+          "主结果距离是 d_Z，不是 min(d_X,d_Z) 的统一完整纠错距离。",
+          "degree t 和 Clifford hierarchy 在小 characteristic 下需遵循文中 gate condition，不能不加条件把 j^t 一律当非 Clifford。",
+          "TVZ 部分在 tower 首层之后是 existence statement，非完整有效构造与 decoder 时间保证。"
+        ],
+        "limitations": [
+          "本次阅读摘要、引言与定义，未逐项核验 product-dimension theorem 应用、所有 equality cases 和 tower divisor identity。",
+          "正 rate/relative Z-distance 并不自动证明 noisy-Clifford 物理工厂的常数总时空 overhead。",
+          "论文“半 rate”指 t=3 的渐近截距比较，不是每个距离处均恰少一半。",
+          "本报告阅读指定 v1 的 HTML 正文节选，提取文本至多 60000 字符；未逐项核查全部证明、附录和图表，公式宏与图中文字可能提取不完整。作者结论不等于独立证明核验。"
+        ],
+        "relevance": [
+          "直接连接 transversal gates、magic factory rate、distance 和 field-size 资源。",
+          "为评估新蒸馏码提供比普通 Singleton bound 更贴近实际任务的坐标。"
+        ],
+        "follow_up": [
+          "读者建议：统一 K_τ、d_Z 与实际 output magic 数，再比较具体工厂成功率及 decoder 成本。",
+          "读者建议：把固定小 alphabet 的内层映射成本与大 alphabet TVZ 余量放到同一资源表。"
+        ],
+        "relevance_score": 98,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-03T01:03:35Z",
+        "evidence_level": "full_text_excerpt",
+        "source_url": "https://arxiv.org/html/2612.00424v1"
+      }
+    },
+    {
+      "id": "2612.00419",
+      "version": 1,
+      "analysis": {
+        "summary": "论文构造具有 transversal single-qutrit non-Clifford gate 的正 rate、正 relative Z-distance CSS families，并给出 constant-overhead qutrit magic distillation。qutrit 上 j³=j 使普通 cubic phase 退化为 Pauli，作者改用九次单位根 gate，经过 Pauli correction 后在每个 logical qutrit 上实现相同 U。",
+        "problem": "大 alphabet 或多 code blocks 的 CCZ 构造不能直接替代单 qutrit gate 工厂。需要把外层代数几何码的 trilinear overlaps 保持到 F3，并确保非 Clifford gate 不仅 preserve code，而在所有逻辑输出上非平凡。",
+        "setting": "U=diag(1,ζ,ζ^-1)，ζ=e^{2πi/9}，U³=Z；目标 magic state A=U∣+⟩。CSS code W0⊂H，rate R=K/N、δ_Z=liminf d_Z/N。所用 F81 outer codes 只在经典构造中出现，物理系统仍是 qutrit。论文显式假设 noiseless Clifford operations 和 Pauli measurements。",
+        "main_results": [
+          "构造的 qutrit families 满足 δ_Z≥1/54−5R/12；正距离需在合适低 rate 区间选择，不能对任意 R 都解释为正下界。",
+          "F3-linear map φ:F81→F3^9 保持 trilinear trace：Σ_p φ_p(a)φ_p(b)φ_p(c)=Tr(abc)，将外层结构转为长度九的 qutrit blocks。",
+          "Triple overlaps modulo 3 的 gate condition 保证 transversal U up to Pauli correction；puncturing 让 logical form 从零变为各逻辑方向的非零 diagonal form。",
+          "协议先 twirl 每个输入，使其在 Z^jA 基中为独立 phase errors；state injection、Pauli correction、X-syndrome measurement 与 Z-decoding 后输出 K 个 logical A states。",
+          "正 rate 和线性 Z-distance 配合 decoding 支持 constant input/output overhead；低 rate 下还给有效 decoder。仅做 trivial-syndrome postselection 的 overhead exponent 趋零，不等同于有 decoding 的常数 overhead。"
+        ],
+        "techniques": [
+          "利用 F3 的 symmetric trilinear form 可写为 cubes 之和，获得 trace-preserving inner map；outer AG code 经 concatenation 与 puncturing 实现目标逻辑作用。",
+          "Inner-map adjoint 把 qutrit error syndrome 变为 outer-field syndrome，纠正受影响 blocks 后再 lift 回 qutrit corrections。",
+          "Twirl 使用 Clifford UXU†；noisy magic state 的 state injection 保持 Z-error 形式，故 d_Z 是蒸馏的相关距离。"
+        ],
+        "assumptions": [
+          "文中输入 error model 为各 magic states 独立、每份 infidelity≤ε；不能外推到任意相关 magic factory noise。",
+          "有效 decoder 需低 rate 等额外条件；constant overhead 主要计 consumed noisy magic states/output，不包含全部实际硬件门与时延。",
+          "首层之后 AG tower 家族为存在性陈述。"
+        ],
+        "limitations": [
+          "本次核对 gate、trace identity、协议与 decoder reduction 节选，未逐项核验后续所有 threshold constants。",
+          "没有独立报告完整 d_X 增长，不能把 d_Z-good 自动改写为所有 Pauli 噪声下 asymptotically good memory。",
+          "noiseless Clifford 假设不能藏在“容错”一词后；底层纠错开销另需计算。",
+          "本报告阅读指定 v1 的 HTML 正文节选，提取文本至多 60000 字符；未逐项核查全部证明、附录和图表，公式宏与图中文字可能提取不完整。作者结论不等于独立证明核验。"
+        ],
+        "relevance": [
+          "直接对应 qutrit magic、transversal gate、code concatenation 和 distillation resource tradeoff。",
+          "与 companion Singleton/TVZ 工作共享外层结构，但其新任务是小物理 alphabet 的单 qutrit non-Clifford 输出。"
+        ],
+        "follow_up": [
+          "读者建议：在 correlated input noise 或 noisy Clifford 下重新检查 error suppression 与 total factory overhead。",
+          "读者建议：核对低 rate 有效 decoder 的适用区间和实际 syndrome-to-correction latency。"
+        ],
+        "relevance_score": 98,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-03T01:03:35Z",
+        "evidence_level": "full_text_excerpt",
+        "source_url": "https://arxiv.org/html/2612.00419v1"
+      }
+    }
+  ]
+}
