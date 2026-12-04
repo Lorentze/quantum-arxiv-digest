@@ -1,0 +1,386 @@
+{
+  "analyses": [
+    {
+      "id": "2612.00193",
+      "version": 1,
+      "analysis": {
+        "summary": "QCXL 把实时 QEC syndrome 传输和 feedforward deadline 视为分布式控制问题，以 CXL 设计 control plane。证据为仿真，不是已实现的量子纠错硬件闭环。",
+        "problem": "当 syndrome 每轮产生、恢复结果必须及时返回时，传输延迟会使依赖逻辑门停顿，如何让控制器规模增长后仍满足 deadline？",
+        "setting": "基于 CXL 3.1 的版本化状态通信，仿真 13–410 controllers，目标 round 1.1 μs。",
+        "main_results": [
+          "机制包括 versioned line records、incast deadline latch、multicast branch barrier 和 rebinding epoch switch。",
+          "作者仿真报告 p99.9 reaction time 0.91 μs，比所比 PCIe/RDMA/NVQLink 快 2.1–9.0 倍；替代方案在所测条件可增加至多 53% runtime。",
+          "在所测规模保持反应时间，并在四分之一 round 内重新绑定 decoders。"
+        ],
+        "techniques": [
+          "单 writer 与 scheduled read 的版本检查、posted stores 和 deadline-aware 控制通信。"
+        ],
+        "assumptions": [
+          "结论依赖 transport latency、队列及控制负载模型，round 时间不是普遍设备常数。"
+        ],
+        "limitations": [
+          "0.91 μs 是尾部 percentile 的系统反应时间，不是量子 gate fidelity 或 decoder 算法时间。",
+          "未见实机端到端测量、逻辑错误率或 transport failure model 的验证。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "虽偏系统工程，但具体连接 logical-QEC feedforward 的硬时限和停顿资源。"
+        ],
+        "follow_up": [
+          "读者建议：核对实际 decoder 分布与通信抖动，统一统计 missed deadlines 对 logical failure 的影响。"
+        ],
+        "relevance_score": 82,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-03T01:03:35Z",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.00193v1"
+      }
+    },
+    {
+      "id": "2612.00128",
+      "version": 1,
+      "analysis": {
+        "summary": "论文比较 random qubit circuits 与 linear optical networks 在图上产生 entanglement 的速度，强调体积律与更强 scrambling 不是同一时间尺度。",
+        "problem": "浅随机电路何时已让所有切割出现 extensive entanglement，又何时足以支持近等距的信息转移？",
+        "setting": "2-local independent Haar gates、all-to-all connectivity 的 ensemble-averaged entanglement；另考虑 bounded-degree graph families。",
+        "main_results": [
+          "all-to-all 下 depth 3 即可在所有 subsystem cuts 获得 average-case volume-law entanglement。",
+          "bounded-degree graph 上，random qubit circuits 的 average Rényi-2 volume-law 时间受 isoperimetric constant 控制，linear optical networks 则受 spectral gap 控制。",
+          "作者据此区分 extensive excitations、macroscopic thermalization 和足以让 subsystem 信息向环境 nearly isometric transfer 的强 scrambling 时间层级。"
+        ],
+        "techniques": [
+          "随机局域门、图等周性质、谱隙与 entanglement 估计。"
+        ],
+        "assumptions": [
+          "depth-3 结论是 ensemble average，不是每次抽样均对所有切割高概率成立。"
+        ],
+        "limitations": [
+          "摘要未给出所有概率尾界、精度和 subsystem-size 依赖。",
+          "volume law 不能替代 unitary design、decoupling 或最坏输入的 scrambling 保证。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "直接贴合浅 random circuits、decoupling 与 operational entanglement 层级。"
+        ],
+        "follow_up": [
+          "读者建议：核对 average-to-high-probability 转换所需深度，以及 nearly isometric transfer 的误差定义。"
+        ],
+        "relevance_score": 94,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-03T01:03:35Z",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.00128v1"
+      }
+    },
+    {
+      "id": "2611.40663",
+      "version": 1,
+      "analysis": {
+        "summary": "作者固定 classical code pair 与坐标排列，通过 Galois pairing index 改变 EA-CSS 的预共享 entanglement cost，给出线性 stabilizer completions 内的最小值。",
+        "problem": "通常改变经典输入码会混淆纠错参数与 ebit 消耗；固定输入时是否仍有可优化自由度？",
+        "setting": "有限域上的有序经典线性码对，Frobenius twisting 实现不同 Galois pairing。",
+        "main_results": [
+          "每个 index 的最小 entanglement cost 等于 Galois cross Gram rank，也可由 Galois relative hull dimension 决定。",
+          "跨 index 时 ebit cost 与 logical dimension 同幅变化；input Frobenius periods 可缩短搜索。",
+          "GRS 构造得到各 index 同一 exact minimum distance 的 EA quantum MDS；BCH 部分给 index-independent distance lower bound。",
+          "例子中有低于 Euclidean/Hermitian cost，甚至固定 GRS 对的 zero-entanglement realization。"
+        ],
+        "techniques": [
+          "显式 stabilizer completion、有限域 Frobenius twist、relative hull 与 Gram rank。"
+        ],
+        "assumptions": [
+          "最小性限于保持指定 label spaces 的 F_q-linear completions，不是所有可能量子码协议的全局最小 ebit 数。"
+        ],
+        "limitations": [
+          "exact GRS distance 与 BCH lower bound 应区分；没有摘要支持的实际 decoder 性能。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "直接连接量子编码、逻辑容量与纠缠资源权衡。"
+        ],
+        "follow_up": [
+          "读者建议：在相同目标逻辑维数和 distance 下重算资源收益，避免忽略维数同步变化。"
+        ],
+        "relevance_score": 88,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-03T01:03:35Z",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2611.40663v1"
+      }
+    },
+    {
+      "id": "2611.40634",
+      "version": 1,
+      "analysis": {
+        "summary": "论文以 quantum-dot spin-photon interface 生成多光子 entanglement，通过 nuclear spin cooling 与 dynamical decoupling 改进源质量。直接验证规模与 projected entanglement 必须分开。",
+        "problem": "确定性多光子纠缠源需同时保证自旋控制、光子不可区分性与损耗水平。",
+        "setting": "planar nanophotonic device 中可寻址 electron spin，结合工程化光学跃迁。",
+        "main_results": [
+          "作者报告 spin-photon entanglement fidelity 超过 90% 并测得 Bell violation。",
+          "多光子纠缠直接验证至 4 qubits，另报告跨 12 qubits 的 projected entanglement，不能写成 12-qubit 全态独立验证。",
+          "分析残余 infidelity 与 loss，讨论迈向 fault tolerance 的改进路径。"
+        ],
+        "techniques": [
+          "Nuclear spin cooling、dynamical decoupling 及 spin-mediated photon emission。"
+        ],
+        "assumptions": [
+          "确定性生成过程不等于无损或每次探测都成功。"
+        ],
+        "limitations": [
+          "摘要未给出 fault-tolerance threshold 已达成的证据，也未列完整损耗和 SPAM 预算。",
+          "与本主题的联系主要是 decoupling 和具体误差表征，非逻辑码运行。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "具有控制噪声与误差分析连接，但属于较外围的硬件资源。"
+        ],
+        "follow_up": [
+          "读者建议：核对 loss-conditioned fidelity 与无条件成功率，并评估输出对后续纠错的实际要求。"
+        ],
+        "relevance_score": 78,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-03T01:03:35Z",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2611.40634v1"
+      }
+    },
+    {
+      "id": "2611.40533",
+      "version": 1,
+      "analysis": {
+        "summary": "论文把 syndrome 历史用于更新下一轮 code 和 recovery，扩展 noise-adapted QEC 到 bath 保留记忆的多周期情形。syndrome 不仅告诉本轮该修正什么，也改变下一轮噪声的条件模型。",
+        "problem": "固定 iid noise channel 下设计的 code 在 non-Markovian cycles 中可能失效，因为 bath state 随纠错和 syndrome 历史变化。",
+        "setting": "已知 system-bath interaction 与初始 bath state 的 support，多轮 adaptive encoding/recovery。",
+        "main_results": [
+          "作者推导每轮之后恢复 logical information 的必要充分条件。",
+          "例子展示 adaptive codes 多轮完美纠正，而 static codes 累积错误。",
+          "另一些例子使 fidelity loss 随 cycles 的增长由二次降为线性。"
+        ],
+        "techniques": [
+          "条件 bath evolution、syndrome-history adaptation 与多轮可纠条件。"
+        ],
+        "assumptions": [
+          "必要充分条件使用 interaction 与 bath-support 的先验知识，不是仅从未知设备 syndrome 自动学习出的保证。"
+        ],
+        "limitations": [
+          "二次到线性是例子结论，不是所有 non-Markovian 噪声普遍改善。",
+          "摘要未给出调整 code 的额外电路、计算与测量成本。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "直接对应 logical fidelity、memory assumptions 及 adaptive syndrome 信息价值。"
+        ],
+        "follow_up": [
+          "读者建议：计入重编码/恢复变化的深度与误差，并研究未知 bath 先验下的稳健版本。"
+        ],
+        "relevance_score": 96,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-03T01:03:35Z",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2611.40533v1"
+      }
+    },
+    {
+      "id": "2611.40425",
+      "version": 1,
+      "analysis": {
+        "summary": "作者用相互短时耦合的两条 spin-1 XXZ chains 构造 measurement-based CZ，给出 gate fidelity 与 nonlocal correlations、measurement failure probability 的联系。",
+        "problem": "AKLT resource 的 CZ 性能可否通过 Hamiltonian anisotropy 调整改善？",
+        "setting": "含 single-ion anisotropy D 与 Ising-like J 的 Haldane-phase ground states；协议沿用 AKLT measurement scheme。",
+        "main_results": [
+          "调节 D、J 朝 Haldane phase 内的 antiferromagnetic boundary，可使 CZ fidelity 超过 AKLT 的 7/12。",
+          "作者给出在整个 Haldane phase 有效的 compact fidelity expression，由 nonlocal correlation functions 和 measurement-failure probability 决定。",
+          "关联增强通过压低 failure probability 改善门 fidelity。"
+        ],
+        "techniques": [
+          "MBQC resource chains、短时 interchain coupling、nonlocal correlations 的 fidelity 表达。"
+        ],
+        "assumptions": [
+          "结论依赖指定 resource states、coupling 和 measurement protocol。"
+        ],
+        "limitations": [
+          "超过 7/12 不表示已到容错门精度；摘要未说明条件化 convention 和完整 SPAM 误差。",
+          "不据此补写常数深度或无 ancilla 的一般结论。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "具体涉及 measurement-assisted gate、相关函数到 gate quality 的联系。"
+        ],
+        "follow_up": [
+          "读者建议：核对 fidelity 是否包含失败分支，并将实际链制备与读出误差纳入总成本。"
+        ],
+        "relevance_score": 85,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-03T01:03:35Z",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2611.40425v1"
+      }
+    },
+    {
+      "id": "2611.40202",
+      "version": 1,
+      "analysis": {
+        "summary": "论文以 statevector 模拟比较投资组合 QUBO 的 FALQON mixers，没有量子数据保证或指定 QEC/资源理论任务，筛除。",
+        "problem": "比较不同 mixer 对小规模组合优化收敛的作用。",
+        "setting": "6 assets、25 random seeds 与一例 10 assets。",
+        "main_results": [
+          "所测 XY/warm-start mixers 提高 success probability。"
+        ],
+        "techniques": [
+          "Feedback-based quantum optimization 与经典实例模拟。"
+        ],
+        "assumptions": [
+          "结果限于小规模样本。"
+        ],
+        "limitations": [
+          "不构成量子优势、严谨 depth lower bound 或 quantum-data learning。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "与当前研究主题不匹配。"
+        ],
+        "follow_up": [],
+        "relevance_score": 15,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-03T01:03:35Z",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2611.40202v1"
+      }
+    },
+    {
+      "id": "2611.40023",
+      "version": 1,
+      "analysis": {
+        "summary": "作者研究 Ising chain 的长寿命 boundary memory 怎样进入 bulk scrambling，发现瓶颈主要在边界记忆衰减，而非信息在 bulk 内的传播。",
+        "problem": "almost strong zero mode 保护边界后，整个系统为何仍可能很慢地吸收该信息？",
+        "setting": "nonintegrable transverse-field Ising 加 next-nearest-neighbor interaction；infinite-temperature OTOCs、exact diagonalization 与 dynamical typicality。",
+        "main_results": [
+          "bulk-averaged edge-to-bulk OTOC 近似满足 Cbar(t)≈1−A_edge(2t)，作者给出无拟合参数的 time-doubling relation。",
+          "与 almost strong zero mode 有重叠的 operators scramble 慢，无此重叠者按 bulk 时间尺度 scramble。",
+          "边界寿命随温度及 next-nearest interaction 符号敏感变化，降温可增强也可抑制保护。"
+        ],
+        "techniques": [
+          "OTOC 与 autocorrelation 比较、边界模式及数值典型性。"
+        ],
+        "assumptions": [
+          "近似关系针对所研究模型和 observables，不能当作所有系统的精确恒等式。"
+        ],
+        "limitations": [
+          "摘要未给严格有限尺寸误差界，也不推出任意编码的 logical-memory lifetime。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "具体连接 scrambling、可访问边界信息与 memory decay。"
+        ],
+        "follow_up": [
+          "读者建议：核对 time-doubling 的参数范围及有限尺寸误差，并与信息传输 fidelity 建立操作联系。"
+        ],
+        "relevance_score": 84,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-03T01:03:35Z",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2611.40023v1"
+      }
+    },
+    {
+      "id": "2612.01428",
+      "version": 1,
+      "analysis": {
+        "summary": "论文对每个奇数局域维数 d≥3 和任意 qudit 数 n，构造具有 Wigner negativity 的固定 mixed state，却不能通过 stabilizer protocols 蒸馏逼近任何固定 pure nonstabilizer target。它以 two-copy test 的闭合集合作为障碍，否定 contextuality 足以保证 magic distillation 的猜想。结论覆盖 qutrit 及奇合数维，不能与只适用 d≥5 奇素数的其他构造混为一谈。",
+        "problem": "旧的有限码长障碍允许反例随码长改变，不能排除一份固定态用更大协议蒸馏。作者需要对任意 copy 数、任意正成功概率的 postselection 同时成立的障碍，并把 Wigner negativity 与可操作的纯 magic 输出明确分离。",
+        "setting": "在 Z_d 标签的奇维 stabilizer formalism 中，允许添加 stabilizer ancillas、Clifford unitaries、Pauli projective measurements、discard、随机性和基于前序结果的 feedforward。Distillability 以任意 ε>0 可达到半 trace norm 小于 ε 定义；copy 数和成功概率可随 ε 变化。目标 k 与 pure state 固定，不允许免费加入非 stabilizer 催化资源。",
+        "main_results": [
+          "主定理声称存在固定 ρ_d,n，使任意固定 k-qudit pure nonstabilizer ψ 的条件输出 squared fidelity ⟨ψ∣σ∣ψ⟩≤c_ψ<1，常数只依赖目标，不依赖输入 copy 数或成功概率。",
+          "关键 two-copy test 用 B 把两份计算基标签 j,k 映到 (j+k)/2 与 (j−k)/2 的 sum/difference systems；奇数 d 确保 2 可逆。对 sum system 任意基测量、任意正概率结果，要求 difference 条件态 Wigner-positive。",
+          "将 B(P⊗P)B† 在 difference 的 phase-point operators 上展开，passing 等价于所有系数算符 M_v(P)≥0。取 passing states 的 convex hull C_n，证明其包含 stabilizer mixtures、对 tensor products 和所述 stabilizer protocols 封闭。",
+          "作者进一步证明集合包含 Wigner-negative states，却与每个 pure nonstabilizer target 有正 fidelity gap；所以输入的单份负性无法绕过任意副本处理的闭包。",
+          "将小概率成功协议在更多独立 blocks 上重复并返回首个成功输出，可用 deterministic stabilizer channels 任意逼近条件输出。此归约解释为何不设成功率下限仍能排除蒸馏。"
+        ],
+        "techniques": [
+          "以 two-copy positivity 而非单份 Wigner positivity 定义更大的障碍集；convex hull 处理被忘记的经典结果。",
+          "Tensor-product closure 使多份同一输入仍留在障碍内，stabilizer-channel closure 阻断自适应处理；紧性与纯态排除给固定目标 gap。",
+          "论文将不可蒸馏进一步联系到 mixed universal resource：若可蒸馏到可通用资源，再连续逼近 pure target 将与 gap 矛盾。"
+        ],
+        "assumptions": [
+          "这里 contextuality 指 commuting Pauli measurements 的模型；单 qudit 的讨论按文中约定加 maximally mixed ancilla，不能省略 measurement scenario。",
+          "不宣称 c_ψ 对所有目标统一，也不把固定目标 fidelity gap 等同于统一正率界。",
+          "任意 copy 与 postselection 不包含免费外加 magic 资源的催化模型。"
+        ],
+        "limitations": [
+          "本次核对主定理、操作定义和 two-copy 机制，未逐行复核所有 positivity 计算及后续 Strange-state 最优 fidelity。",
+          "负性态不能蒸馏并不代表它对每个其他量子任务均无用。",
+          "两拷贝测试定义允许任意 sum-basis 测量作为数学判据，不意味着实际蒸馏协议获得任意非 stabilizer 测量权限。",
+          "本报告阅读指定 v1 的 HTML 正文节选，提取文本至多 60000 字符；未逐项核查全部证明、附录和图表，公式宏与图中文字可能提取不完整。作者结论不等于独立证明核验。"
+        ],
+        "relevance": [
+          "直接对应 magic、stabilizer operations、measurement contextuality 与信息访问资源。",
+          "清楚说明以负性衡量资源与能提纯为 universal magic 之间仍有操作障碍。"
+        ],
+        "follow_up": [
+          "读者建议：核对具体 qutrit 反例及与各目标的定量 gap。",
+          "读者建议：研究催化或更广测量权限能否离开该闭合集合，并分别记录资源成本。"
+        ],
+        "relevance_score": 99,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-03T01:03:35Z",
+        "evidence_level": "full_text_excerpt",
+        "source_url": "https://arxiv.org/html/2612.01428v1"
+      }
+    },
+    {
+      "id": "2612.00431",
+      "version": 1,
+      "analysis": {
+        "summary": "论文以 State Hidden Subgroup Problem（StateHSP）组织非 Pauli 对称学习，给出特定 nilpotent ambient groups 的高效算法，并应用到 XS stabilizer、广义 phase states 与 dynamical symmetry learning。关键不只是找到 non-Abelian group，而是保持非对称候选的 orthogonality gap，避免学习复杂度随 gap 退化。",
+        "problem": "Pauli stabilizer learning 依靠 Abelian symmetry 和 Fourier sampling；非 Pauli 稳定子可不交换，直接套用算法失败。作者问给定 quantum copies 与可实施群作用时，哪些非 Abelian 对称仍可高效识别，并如何连接 Hamiltonian/dynamics 的物理对称？",
+        "setting": "StateHSP 输入是群表示作用下的量子态副本，真实 subgroup 的作用保持态；false candidates 的 overlap 需有可用 gap。定理面向 admitting constant-length central series 且 penultimate term 具有 constant exponent 的 nilpotent groups，不是任意非 Abelian HSP。δ 在应用复杂度中表示 failure probability。",
+        "main_results": [
+          "n-qubit XS stabilizer states 可用 O(n³ log(n/δ)) copies 和 O(n⁴ log(n/δ)) classical time 学习。正文说明量子电路使用 Clifford、classical feedforward、single-qubit Pauli measurements，以及至多 n 个 classically controlled T-type gates。",
+          "对 Z_(2^r) 上 constant degree d 的 generalized phase polynomials，r,d=O(1) 时 copies 和 classical time 都为 poly(n)log(1/δ)；使用 entangled measurements，不能写为 single-copy local measurement 保证。",
+          "所给电路的 gates 可限制到至多 Clifford hierarchy 的第 r+d−1 层（d≥2）。通过 phase-state 归约还可高效学习 constant-level Clifford-hierarchy stabilizer states，层级增长时复杂度不再按同一个常数计算。",
+          "动力学对称通过 Choi state 化成 StateHSP；还须保证非对称候选有 inverse-polynomial gap。文中把该 overlap 连接到 infinite-temperature autocorrelator，并用无共振、无序或时间随机等 genericity 条件提供适用例。",
+          "作者也比较先 orthogonality amplification 再用标准 HSP 的间接路线；其直接算法数值需要更少 gates 和更低 non-Clifford depth，但不据此声称所有输入均统一最优。"
+        ],
+        "techniques": [
+          "Kernel–projection–lift 结构沿中心系列递归，把所需采样落实到 Abelian representations，而非调用一般 non-Abelian QFT。",
+          "把群结构条件与量子态 overlap promises 同时跟踪，避免只学 normal core 而遗漏完整 subgroup 的目标。",
+          "以 Choi state 与 autocorrelation 将量子动力学任务连接到可学习性条件。"
+        ],
+        "assumptions": [
+          "这不是 arbitrary mixed states 的 agnostic nearest-stabilizer learning；未知对象必须满足所述结构 promises。",
+          "动力学学习需要构建 Choi state 的访问资源，不能换成只有 noisy fixed gate 和 trusted local controls 时仍自动高效。",
+          "phase degree、模数指数和 hierarchy level 固定是 poly(n) 保证的关键。"
+        ],
+        "limitations": [
+          "未逐项核查中心系列递归、所有 gate synthesis 及附录；完整 60000 字符节选未涵盖整篇。",
+          "摘要的 classical time 与 copy 数不应合并成不带访问假设的总 quantum time。",
+          "generic dynamics 并非每个多体系统，缺少 gap 时不能沿用相同样本复杂度。",
+          "本报告阅读指定 v1 的 HTML 正文节选，提取文本至多 60000 字符；未逐项核查全部证明、附录和图表，公式宏与图中文字可能提取不完整。作者结论不等于独立证明核验。"
+        ],
+        "relevance": [
+          "直接贴合 stabilizer learning、非 Abelian symmetry、quantum data 和访问模型。",
+          "为把具体学习目标归约到已知群问题提供可检查框架，同时指出 agnostic 推广尚未得到。"
+        ],
+        "follow_up": [
+          "读者建议：在目标态模型中先证明 subgroup 和 gap promises，再实例化 copies、entangled measurement depth 与 T cost。",
+          "读者建议：对 noisy state 或 approximate symmetries 分析 gap 稳定性，明确与 agnostic 学习的区别。"
+        ],
+        "relevance_score": 98,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-03T01:03:35Z",
+        "evidence_level": "full_text_excerpt",
+        "source_url": "https://arxiv.org/html/2612.00431v1"
+      }
+    }
+  ]
+}
