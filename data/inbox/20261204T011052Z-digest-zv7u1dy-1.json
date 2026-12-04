@@ -1,0 +1,334 @@
+{
+  "analyses": [
+    {
+      "id": "2612.01471",
+      "version": 1,
+      "analysis": {
+        "summary": "作者结合 weighted Remez–Chebyshev filters 与 neural quantum states，研究有限时间 counterdiabatic state preparation 的误差认证。结论的可取之处是明确区分初始化、近似和传播误差，而非只给有限尺寸 fidelity。",
+        "problem": "如何从近似 adiabatic gauge potential 的滤波误差，得到可检查的最终态误差？",
+        "setting": "Ising 与 Bose–Hubbard 模型；解析结论依赖谱及初始化条件，另有有限尺寸数值测试。",
+        "main_results": [
+          "作者推导 continuous-time leakage 与 sufficient-order bounds，并为指定神经输入协议作认证。",
+          "指定低阶 Bose–Hubbard coefficient classes 有正的最终 infidelity 下界；另给优化候选的 positive-error 与 zero-free-neighborhood certificates。",
+          "对有正纵场的 open ferromagnetic Ising bond-cutting family，证明统一 gap；在 exact ground initialization、固定时长及增长 spectral window 下，解析 Chebyshev driving 有链长一致的最终 local trace-distance 界。",
+          "evolving MPS 加固定宽 neural correction 的构造，在所述资源 schedule 下给出局部依概率收敛，bond dimension 可调。"
+        ],
+        "techniques": [
+          "加权 minimax 滤波、Chebyshev 逼近与误差分解。"
+        ],
+        "assumptions": [
+          "链长一致结论依赖明确模型、精确初态与谱窗口条件，不适用于任意神经初态。"
+        ],
+        "limitations": [
+          "摘要没有列出所有阶数、谱窗及 bond-dimension 依赖；局部 trace distance 不等于全局 fidelity。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "与 state preparation 的资源及认证有具体数学连接。"
+        ],
+        "follow_up": [
+          "读者建议：逐项核对滤波阶数、初态误差和 MPS bond dimension 的统一总预算。"
+        ],
+        "relevance_score": 85,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-03T01:03:35Z",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.01471v1"
+      }
+    },
+    {
+      "id": "2612.01220",
+      "version": 1,
+      "analysis": {
+        "summary": "GOLDEN 优化 locally purified density operators 的压缩，在保持正性的前提下改善开放系统经典模拟。所读摘要未给出目标量子测量或认证任务的具体保证，低相关筛除。",
+        "problem": "压缩具有辅助 purification freedom 的 mixed-state 表示。",
+        "setting": "LPDO、noisy circuits、dissipative cooling 与 Gibbs-state preparation 的经典模拟。",
+        "main_results": [
+          "联合优化 purification 与 auxiliary gauge，数值优于所比较 LPDO/MPO 演化方法。"
+        ],
+        "techniques": [
+          "经典张量网络压缩与 gauge 优化。"
+        ],
+        "assumptions": [
+          "结果对应所测模拟任务和辅助维数。"
+        ],
+        "limitations": [
+          "没有从摘要得到量子访问或 sample-complexity 保证；正性保持不是 QEC 性能认证。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "主要是经典模拟方法比较，不达当前 profile 门槛。"
+        ],
+        "follow_up": [],
+        "relevance_score": 48,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-03T01:03:35Z",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.01220v1"
+      }
+    },
+    {
+      "id": "2612.01203",
+      "version": 1,
+      "analysis": {
+        "summary": "论文训练 neural generator 生成多体演化的 brickwork circuits，展示跨尺寸迁移。摘要证据主要为数值 fidelity，未提供所要求的 quantum-data learning 或近最优资源保证，低相关筛除。",
+        "problem": "减少为不同 Hamiltonian 和演化时间分别优化电路的成本。",
+        "setting": "在 12-qubit Ising chains 训练，测试未见 Hamiltonians、乘积初态并迁移到 24 qubits。",
+        "main_results": [
+          "共享各站点生成规则将局部 couplings×time 映射为电路参数，无需逐实例再优化。"
+        ],
+        "techniques": [
+          "预训练神经电路生成与 state-fidelity 数值目标。"
+        ],
+        "assumptions": [
+          "泛化依赖训练 ensemble 与模型。"
+        ],
+        "limitations": [
+          "摘要未给出严格样本、深度或学习保证；brickwork 一词不意味着 random design 结果。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "数值电路生成与当前核心研究问题匹配不足。"
+        ],
+        "follow_up": [],
+        "relevance_score": 57,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-03T01:03:35Z",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.01203v1"
+      }
+    },
+    {
+      "id": "2612.00965",
+      "version": 1,
+      "analysis": {
+        "summary": "作者用模拟 quantum-computed data 做 Bayesian 科学推断，研究精度与后验不确定性的权衡；与本 profile 的量子数据访问及测量理论缺少具体方法连接，筛除。",
+        "problem": "少量高精度量子计算数据能否显著减少物理参数后验不确定性？",
+        "setting": "矿物 cold curve 与核反应截面的模拟推断。",
+        "main_results": [
+          "1–10 个足够精确数据点在所测例中可使 posterior standard deviation 降低超过 50%。"
+        ],
+        "techniques": [
+          "Bayesian inference 与近似资源缩放。"
+        ],
+        "assumptions": [
+          "收益依赖先验、数据精度与物理模型。"
+        ],
+        "limitations": [
+          "后验改善不构成量子优势或新的单拷贝测量样本界。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "主要是应用推断方法，未达收录门槛。"
+        ],
+        "follow_up": [],
+        "relevance_score": 51,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-03T01:03:35Z",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.00965v1"
+      }
+    },
+    {
+      "id": "2612.00840",
+      "version": 1,
+      "analysis": {
+        "summary": "论文以预条件及 iterative refinement 改善 quantum interior point method 的数值实现。摘要未与逻辑 QEC、magic 成本或量子数据访问分离建立具体联系，筛除。",
+        "problem": "降低优化迭代中 QLSA 的实现负担。",
+        "setting": "带界线性优化、metabolic network 应用，HHL 与 QSVT solver 的 GPU 模拟。",
+        "main_results": [
+          "组合问题重写、preconditioning 与 iterative refinement，评估 solver 的实现。"
+        ],
+        "techniques": [
+          "数值线性系统与混合优化。"
+        ],
+        "assumptions": [
+          "实现结论依赖问题条件与模拟设置。"
+        ],
+        "limitations": [
+          "未见统一 gate、ancilla 或 sample-complexity 保证；不可从“资源降低”补写量子优势。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "一般优化算法实现与当前主题不匹配。"
+        ],
+        "follow_up": [],
+        "relevance_score": 35,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-03T01:03:35Z",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.00840v1"
+      }
+    },
+    {
+      "id": "2612.00700",
+      "version": 1,
+      "analysis": {
+        "summary": "QPUTwin 是基于公布校准值建立的 QPU 数字孪生服务，重点在模拟、调度与吞吐。它使用 gate-fidelity 参数并不等于提出新的 fidelity certification，低相关筛除。",
+        "problem": "统一模拟器、设备拓扑和共享云服务的模型。",
+        "setting": "七种商业 QPU 的噪声与队列模拟，参数分为 published/assumed。",
+        "main_results": [
+          "作者报告与厂商噪声模型吻合及吞吐、速度比较。"
+        ],
+        "techniques": [
+          "native-gate 编译、路由、噪声与调度服务。"
+        ],
+        "assumptions": [
+          "模型忠实性依赖公布快照和假设。"
+        ],
+        "limitations": [
+          "没有摘要支持的未知设备 SPAM-robust 估计或逻辑错误保证。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "主要属于模拟服务工程，落在 profile 的排除范围。"
+        ],
+        "follow_up": [],
+        "relevance_score": 38,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-03T01:03:35Z",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.00700v1"
+      }
+    },
+    {
+      "id": "2612.00654",
+      "version": 1,
+      "analysis": {
+        "summary": "论文研究经典 BCH codes 的 generalized covering radii、deep holes 与 coset leader 枚举，没有摘要支持的量子纠错任务，筛除。",
+        "problem": "确定有限域经典码的覆盖及最深 cosets。",
+        "setting": "奇素数幂 q>3、长度 q+1、设计距离 3 的 antiprimitive BCH code。",
+        "main_results": [
+          "作者确定 covering radii 并给出 deep-hole syndromes 与完整 coset-leader weight enumerator。"
+        ],
+        "techniques": [
+          "有限域多项式、插值和 quadratic character sums。"
+        ],
+        "assumptions": [
+          "结论针对指定经典码族。"
+        ],
+        "limitations": [
+          "syndrome 一词不能自动建立 logical QEC 相关性。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "没有具体量子码构造或恢复任务连接。"
+        ],
+        "follow_up": [],
+        "relevance_score": 18,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-03T01:03:35Z",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.00654v1"
+      }
+    },
+    {
+      "id": "2612.00645",
+      "version": 1,
+      "analysis": {
+        "summary": "作者在 SYK 模型中研究 non-Markovian bath 如何改变 quantum-chaos Lyapunov exponent。环境记忆可使 scrambling 对耦合非单调，区别于 Markovian bath 单调抑制的图景。",
+        "problem": "浴相关时间与长尾记忆如何改变系统—浴耦合增强时的混沌消失？",
+        "setting": "SYK 与由 memory function D(t) 描述的 baths；比较指数衰减和 power-law tails。",
+        "main_results": [
+          "短指数记忆接近 Markovian 预测；记忆时间增长后，所研究情形 λ_L 虽随 μ 降低却保持正值。",
+          "power-law 尾部在中间相关时间给出非单调 λ_L；某些较弱记忆条件出现先消失后恢复的 re-entrant 行为。",
+          "在大 μ、小 Λ 且 μΛ≫1 的联合极限，解析得到仅由 SYK coupling 决定的 λ_L 饱和值，Green function 振荡频率则由 bath 参数决定。"
+        ],
+        "techniques": [
+          "不同浴核下的 SYK 动力学及 Lyapunov 分析。"
+        ],
+        "assumptions": [
+          "行为依赖浴核、相关时间和联合极限，不能推广到所有非 Markovian 系统。"
+        ],
+        "limitations": [
+          "摘要未给出全部大系统/耦合近似及有限尺寸条件。",
+          "Lyapunov exponent 不是 design convergence rate 或实际 QEC 误差率。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "有具体 information scrambling 与环境记忆机制。"
+        ],
+        "follow_up": [
+          "读者建议：对照可测 OTOC 和 bath-memory 参数，核对 re-entrant regime 是否对有限尺寸稳健。"
+        ],
+        "relevance_score": 84,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-03T01:03:35Z",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.00645v1"
+      }
+    },
+    {
+      "id": "2612.00460",
+      "version": 1,
+      "analysis": {
+        "summary": "论文比较 Hubbard 模型 SKQD 的硬件和 statevector 能量结果。虽涉及采样子空间，摘要以材料模拟性能与编译为主，缺少指定认证或信息理论任务，低相关筛除。",
+        "problem": "识别 SKQD 随尺寸增长的硬件噪声差距。",
+        "setting": "半填充 1D Fermi–Hubbard、至多 10 sites/20 qubits，与 classical Lanczos 比较。",
+        "main_results": [
+          "8-site、半 Hilbert-space 子空间中，模拟回收 97% ground-state energy，硬件为 83%；减少双 qubit gates 改善收敛。"
+        ],
+        "techniques": [
+          "Krylov sampling、approximate compilation 与硬件比较。"
+        ],
+        "assumptions": [
+          "所报百分比对应作者定义的能量回收，不是态 fidelity。"
+        ],
+        "limitations": [
+          "benchmarking 在此是算法性能比较，未建立 gate/SPAM certification；摘要也未给出 fermionic-shadow 总样本优势。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "与本 profile 具体研究问题的连接不足。"
+        ],
+        "follow_up": [],
+        "relevance_score": 58,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-03T01:03:35Z",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.00460v1"
+      }
+    },
+    {
+      "id": "2612.00335",
+      "version": 1,
+      "analysis": {
+        "summary": "论文以四能级 photon mode 的虚拟耦合延展 excited adiabatic state preparation，面向化学双激发态；摘要未给出测量、shadows 或明确最优资源界，筛除。",
+        "problem": "构造 ground 与 doubly excited electronic states 间的 adiabatic pathway。",
+        "setting": "Hubbard dimer 的 statevector/硬件比较及 ethene 双激发态。",
+        "main_results": [
+          "作者展示适用于后续 phase estimation 的高 fidelity 制备路线。"
+        ],
+        "techniques": [
+          "EXASP、多 photon mode 与 adiabatic 演化。"
+        ],
+        "assumptions": [
+          "依赖具体化学模型和 adiabatic 过程。"
+        ],
+        "limitations": [
+          "没有摘要支持的通用 depth、ancilla 或 sample-complexity 保证。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "属于缺少指定信息理论连接的电子结构应用。"
+        ],
+        "follow_up": [],
+        "relevance_score": 46,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-03T01:03:35Z",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.00335v1"
+      }
+    }
+  ]
+}
