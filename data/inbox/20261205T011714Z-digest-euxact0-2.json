@@ -1,0 +1,376 @@
+{
+  "analyses": [
+    {
+      "id": "2612.05627",
+      "version": 1,
+      "analysis": {
+        "summary": "论文用 mid-circuit measurement 与 feedforward 降低 quantum walk 的 coherent gate 深度，具体把 conditional shift 和末端 Fourier readout 的成本分开。",
+        "problem": "DTQW 实现可能很深，哪些部分可用经典反馈代替长相干电路？",
+        "setting": "n-qubit position register、momentum representation 和 1D line connectivity。",
+        "main_results": [
+          "measurement-based fan-out 使每 evolution step 的 conditional-shift CNOT depth 为 O(1)。",
+          "回到 position readout 的 semiclassical QFT 用 O(n) mid-circuit measurements 与 feedforward 替代 coherent two-qubit gates。",
+          "IBM Heron 对 unitary、dynamic 和 hybrid 实现实验比较；dynamic 改善空间扩展，hybrid 在当前硬件的多步 fidelity 更好。"
+        ],
+        "techniques": [
+          "测量辅助 fan-out、momentum-space shift、SQFT。"
+        ],
+        "assumptions": [
+          "O(1) 只描述指定 CNOT depth，未把测量及经典反馈延迟等同于零。"
+        ],
+        "limitations": [
+          "SQFT 不应当成任意后续相干使用的完整 unitary QFT。",
+          "摘要未给全部 ancilla、shots、routing 和 wall-clock 成本。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "具体符合 adaptive circuits 与深度资源权衡。"
+        ],
+        "follow_up": [
+          "读者建议：将 mid-circuit measurement/reset 和 feedforward latency 计入每步总时间，再比较多步误差。"
+        ],
+        "relevance_score": 88,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-05T01:16:49Z",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.05627v1"
+      }
+    },
+    {
+      "id": "2612.05614",
+      "version": 1,
+      "analysis": {
+        "summary": "论文比较临界点附近不同有限资源 phase descriptions 的局部差异，主要为 condensed-matter critical scaling，缺少指定量子任务连接，筛除。",
+        "problem": "用相邻相初始化的描述间关系探测临界结构。",
+        "setting": "Ising、三态 Potts，无限链数值。",
+        "main_results": [
+          "共同 infrared scale 假设下预测 A∝W^{ν(d+z)−1}，并比较多种态准备方法。"
+        ],
+        "techniques": [
+          "临界标度与有限资源数值。"
+        ],
+        "assumptions": [
+          "需要两个量共享同一 infrared scale。"
+        ],
+        "limitations": [
+          "没有 gate certification、logical fidelity、design 或 quantum-data access 保证。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "state preparation 一词不足以将一般临界动力学纳入收录。"
+        ],
+        "follow_up": [],
+        "relevance_score": 43,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-05T01:16:49Z",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.05614v1"
+      }
+    },
+    {
+      "id": "2612.05603",
+      "version": 1,
+      "analysis": {
+        "summary": "论文用 nonstabilizer entanglement width（NsEW）刻画 stabilizer tensor networks 的最优 bond dimension，区分低 ordinary entanglement 与去除 Clifford 结构后仍需的表示资源。",
+        "problem": "STN/CAMPS 能在多大程度上超越 MPS？magic 与不可去除纠缠何时迫使 bond dimension 指数增长？",
+        "setting": "Clifford optimization 加 tensor-network compression；比较 qLDPC coherent-noise states、Wen-plaquette 和随机 Clifford+T 等模型。",
+        "main_results": [
+          "作者建立 NsEW 的资源理论描述，并以 stabilizer Rényi entropies 与 nullity 给出可处理的上下界。",
+          "CAMPS 对 coherent-noise qLDPC 和二维 critical Wen-plaquette ground state 有 polynomial bond dimension，指数优于普通 MPS。",
+          "超过 linear T-gate threshold 的 random Clifford+T、randomly driven Ising 和显式 hypergraph states 需 exponential STN bond dimension。"
+        ],
+        "techniques": [
+          "资源单调量、Clifford 优化与 tensor-network 表示复杂度。"
+        ],
+        "assumptions": [
+          "具体上下界依赖所述模型和资源条件；linear T threshold 不应替代全部 circuit-depth 条件。"
+        ],
+        "limitations": [
+          "摘要未给 NsEW 完整定义、常数及算法优化复杂度；存在小表示不保证能高效找到。",
+          "表示下界不是所有 classical simulation 方法的运行时间下界。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "直接连接 magic、stabilizer 结构、qLDPC coherent noise 与资源限制。"
+        ],
+        "follow_up": [
+          "读者建议：区分最小 bond dimension 与找到最优 Clifford frame 的成本，检查近似误差下的界。"
+        ],
+        "relevance_score": 95,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-05T01:16:49Z",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.05603v1"
+      }
+    },
+    {
+      "id": "2612.05431",
+      "version": 1,
+      "analysis": {
+        "summary": "IRIS 用二元量子测试的可达 expectation-value region 统一定义 von Neumann algebra 上的 relative information，并在明确公理下分类 distinguishability measures。",
+        "problem": "如何在不选择坐标或表示的条件下刻画任意 normal state pair 的相对信息？",
+        "setting": "任意 von Neumann algebras、normal states；每对态对应平面中的 compact convex comparison region。",
+        "main_results": [
+          "满足 comparison-region monotonicity、definiteness/finiteness、direct-sum affinity 和 lower semicontinuity 四项公理的量，均可写成 IRIS 的 scalar evaluation。",
+          "所分类家族恰为 definite quantum f-divergences，并联系 relative modular theory。",
+          "另用 data processing、两项 asymptotic tensor-power 条件和 binary normalization 公理刻画 Araki relative entropy。"
+        ],
+        "techniques": [
+          "二元测试可达区域、凸几何、算子代数与 divergence axioms。"
+        ],
+        "assumptions": [
+          "分类只覆盖满足全部公理的函数，不等于任意常用距离都属于该家族。"
+        ],
+        "limitations": [
+          "摘要没有完整公理的数学定义和拓扑条件；不据此补写计算复杂度或有限样本最优测试。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "直接涉及信息访问、quantum hypothesis testing 与 distinguishability 基础。"
+        ],
+        "follow_up": [
+          "读者建议：对所需的有限维任务逐条验证公理，并比较 IRIS 区域与具体 error tradeoff。"
+        ],
+        "relevance_score": 92,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-05T01:16:49Z",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.05431v1"
+      }
+    },
+    {
+      "id": "2612.05339",
+      "version": 1,
+      "analysis": {
+        "summary": "论文以 perturbative linked-cluster expansion 直接计算 thermodynamic-limit stabilizer Rényi entropy，分析二维 Ising 中 magic 的几何与临界奇异性。",
+        "problem": "有限系统 magic 数值难以分离 microscopic geometry 与 universal critical behavior，能否用可控级数描述？",
+        "setting": "square/triangular transverse-field Ising；任意维 linked-cluster 框架。",
+        "main_results": [
+          "作者获得 48 个 exact rational perturbative coefficients。",
+          "replica-defect 与 boundary hyperscaling 预测二阶 stabilizer Rényi entropy 曲率有 γ=2−2ν 与 γ_tilde=2−(2+ω)ν 两种发散贡献。",
+          "含 confluent corrections 的 series 支持主指数；与 logarithmic ground-state overlap 的组合预计抵消 leading singularity，disordered phase 的独立级数提供支持。"
+        ],
+        "techniques": [
+          "Linked-cluster 级数、replica defect、boundary hyperscaling。"
+        ],
+        "assumptions": [
+          "指数预测依赖 ν、leading irrelevant exponent ω 和 boundary interpretation。"
+        ],
+        "limitations": [
+          "摘要没有 magic distillation 或计算优势定理；entropy singularity 不等于可操作资源产率。",
+          "级数支持不能写成对所有参数非微扰严格证明。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "有具体 stabilizer/magic 度量内容，区别于无该连接的一般凝聚态工作。"
+        ],
+        "follow_up": [
+          "读者建议：比较有限阶级数误差与临界外推，并研究这些度量能否约束具体 magic 任务。"
+        ],
+        "relevance_score": 88,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-05T01:16:49Z",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.05339v1"
+      }
+    },
+    {
+      "id": "2612.05267",
+      "version": 1,
+      "analysis": {
+        "summary": "论文研究经典 RBM 对 spin distributions 的 variational-inference gradient dynamics，无量子任务连接，筛除。",
+        "problem": "刻画 RBM 训练何时可拟合结构化分布。",
+        "setting": "Curie–Weiss 等经典 spin models 与 high-temperature distributions。",
+        "main_results": [
+          "对一类模型给单步 gradient descent 学习结果，并分析 natural gradient 的推广。"
+        ],
+        "techniques": [
+          "经典概率模型、梯度与变分推断。"
+        ],
+        "assumptions": [
+          "结论依赖 spin-model 类和温度。"
+        ],
+        "limitations": [
+          "不能因 Ising 或 learning 词语将其写成 quantum learning 保证。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "与 profile 的 quantum-data 任务不匹配。"
+        ],
+        "follow_up": [],
+        "relevance_score": 9,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-05T01:16:49Z",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.05267v1"
+      }
+    },
+    {
+      "id": "2612.05064",
+      "version": 1,
+      "analysis": {
+        "summary": "论文研究多波次运输的瓶颈时间优化，与量子信息完全无关，筛除。",
+        "problem": "最小化多波运输完成时间之和。",
+        "setting": "有容量约束的经典网络流与目的地需求。",
+        "main_results": [
+          "不同需求规则分别导致 polynomial algorithms 或 NP-hardness。"
+        ],
+        "techniques": [
+          "Maximum flow、组合优化和近似分析。"
+        ],
+        "assumptions": [
+          "结论针对经典运输模型。"
+        ],
+        "limitations": [
+          "“price of decoupling”在此指逐波规划，不是量子 decoupling。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "不存在当前量子研究主题连接。"
+        ],
+        "follow_up": [],
+        "relevance_score": 0,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-05T01:16:49Z",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.05064v1"
+      }
+    },
+    {
+      "id": "2612.04812",
+      "version": 1,
+      "analysis": {
+        "summary": "作者对 prescribed counterdiabatic-inspired QAOA schedule 给出 residual-energy O(p^-1) 上界，比较基线 O(p^-2/3)。这是一项带统一 spectral gap 假设的 depth-accuracy 结果，不是一般优化问题的普遍加速。",
+        "problem": "逐层训练 2p angles 成本高，固定 schedule 在多深线路下能保证何种能量精度？",
+        "setting": "所分析 QAOA 时间路径的目标能级始终与其余谱相隔固定正 gap。",
+        "main_results": [
+          "基线 piecewise-constant schedules 有 O(p^-2/3) residual-energy 上界，CD-inspired schedule 改善到 O(p^-1)。",
+          "Ising/MaxCut 模拟延伸到 p>10^7，经典码 syndrome decoding 例到约 7×10^6，与该标度相符。",
+          "同计算预算下优于所测逐角度优化，但与其他 prescribed schedules 的差异依问题而变。"
+        ],
+        "techniques": [
+          "固定参数 schedule、谱隙条件下的误差分析与数值对照。"
+        ],
+        "assumptions": [
+          "固定正 gap 是关键；若随问题尺寸闭合，不能沿用同一隐藏常数。"
+        ],
+        "limitations": [
+          "p 是算法层数，不是包括 gate decomposition 和 routing 后的设备深度。",
+          "syndrome decoding 应用是经典码优化，不能自动解读为量子 logical-QEC decoder。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "以明确 depth-accuracy 定理匹配资源问题，相关性中等。"
+        ],
+        "follow_up": [
+          "读者建议：显式写出 gap、Hamiltonian norm 与尺寸依赖，再比较总门数和运行时间。"
+        ],
+        "relevance_score": 77,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-05T01:16:49Z",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.04812v1"
+      }
+    },
+    {
+      "id": "2612.06288",
+      "version": 1,
+      "analysis": {
+        "summary": "论文研究非同分布输入的 entanglement purification：当多份 noisy inputs 独立但品质不同，能否保证每个成功输出的 fidelity 至少不低于最好输入？作者对任意 multipartite pure target 给出 SEP/LOCC 障碍，并区分已知最佳输入、催化和多输出设置。这里 universality 不是某一噪声族平均改善，也不只是胜过最差输入。",
+        "problem": "多数 EPP 分析假设 iid inputs，现实存储时间或链路差异却可能破坏相同分布；如果只知道每份 fidelity 都很高，协议仍可能降低最好那一份的质量。任务因此是对所有满足高 fidelity threshold 的独立输入逐点保证，且成功 branch 必须预先固定，不能知道完整噪声态后重新设计。",
+        "setting": "m≥2 parties 分享 n≥2 份状态 ρ1⊗…⊗ρn，target projector P 固定，Fi=Tr(Pρi)，不优化 local unitaries。成功 branch 为 CP trace-nonincreasing map；正成功概率下要求 Fout≥max_i Fi，至少一个输入严格改善才叫 nontrivial。Threshold τ<1 可任意接近 1，允许某些输入完全无噪声。",
+        "main_results": [
+          "最好输入位置未知时，对任意 entangled pure target 和任意高 threshold，SEP 中无此 universal purification，因 LOCC⊂SEP 也排除 LOCC。高保真本身不能消除 heterogeneity 障碍。",
+          "若知道最好输入，直接保留它是 trivial universal。每个单方 reduced target 都 full rank 时，没有 nontrivial SEP 改善；若某单方 reduced target rank deficient，可局部检验其 support，出现 nontrivial LOCC 例外。",
+          "成功时严格原样保留的 catalyst 不改变这些结论；若 mixed catalyst 只要求 marginal preservation，允许成功后相关性，则单输出出现非平凡 LOCC 例外。不能把两种催化要求合并。",
+          "n-to-k 的性能以 k 个输出的 joint fidelity 的 k 次方根定义，而非各 marginal fidelity 的平均。k≥2 时，SEP no-go 排除单输出中的上述例外，即使输入顺序已知、catalyst 按文中方式保留。",
+          "相比之下，对任意 pure target、n≥2、k≥1，只要输入 threshold 足够高，就存在 nontrivial completely PPT-preserving universal EPP，不需 order information 或 catalyst。PPT 是更大的操作类，不是现成的本地实现。"
+        ],
+        "techniques": [
+          "用 SEP success branches 的 product Kraus 结构分析：某一输入完全理想时，输出的纯性迫使该 branch 满足强约束，再构造异质高 fidelity 输入使普适保证失败。",
+          "Bell target 可用 isotropic inputs 作为 witness，通过 bilateral twirling 保留 fidelity。",
+          "分别跟踪 LOCC、SEP、completely PPT-preserving 的操作包含关系及 catalyst 与成功条件。"
+        ],
+        "assumptions": [
+          "独立输入仍是设定的一部分，结果不直接覆盖任意跨份 correlated states。",
+          "成功率无需统一数值下限；branch 可拒绝部分 rank-deficient inputs，但不能据此避开所有 full-rank witnesses。",
+          "joint-output-root fidelity 的选择决定多输出 no-go，不能改成只要求单输出 marginal 而仍引用定理。"
+        ],
+        "limitations": [
+          "本报告阅读定义、主结果和前部证明机制，未逐项重推全部 targets/catalysis 的附录。",
+          "no-go 并非禁止已知特定 noise model 的高效 purification，也不否定 iid EPP 的收益。",
+          "PPT 可行性不等于 LOCC/实际网络可实现；未给出一般物理 gate、ancilla 或通信成本优势。",
+          "本报告阅读指定 v1 的 HTML 正文节选，提取文本至多 60000 字符；未逐项核查全部证明、附录和图表，公式宏与图中文字可能提取不完整。作者结论不等于独立证明核验。"
+        ],
+        "relevance": [
+          "直接连接 entanglement 资源、noise assumptions 与可操作的信息访问。",
+          "提醒比较 purification/逻辑 Bell preparation 时，应区分 average input、best input、独立性及 side information。"
+        ],
+        "follow_up": [
+          "读者建议：在具体链路 noise promises 下寻找比完全 universality 弱而可实现的稳健保证。",
+          "读者建议：对已知最佳输入或只需平均性能的任务，重新定义指标并计算成功率、资源与催化相关性。"
+        ],
+        "relevance_score": 97,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-05T01:16:49Z",
+        "evidence_level": "full_text_excerpt",
+        "source_url": "https://arxiv.org/html/2612.06288v1"
+      }
+    },
+    {
+      "id": "2612.05984",
+      "version": 1,
+      "analysis": {
+        "summary": "论文在高率 bicycle chain codes 上构建 magic-state cultivation：先在 Steane hosts 培养 T states，再通过测量式 code switching 装入高率码；更高精度路线追加 global double check 和第二次切码。证据来自 circuit-level depolarizing simulations，per-T error 以接受 blocks 的逻辑 rings 平均定义，不是整批输出的联合 infidelity。",
+        "problem": "高率 qLDPC memories 和 Clifford 操作已有低空间开销，但把高质量 magic states 搬入这些码往往需要昂贵 adapter 或单逻辑 topological escape。作者利用码族内部的 Steane 结构，减少接口开销，并处理只能 global 操作与实际 addressable gates 之间的差别。",
+        "setting": "BC(ℓ,m) 是 self-dual BB 族，2ℓm data qubits 编码 2ℓ logical qubits，所用实例有 transversal global Clifford。BC(1,7) 等价于两份 Steane [[7,1,3]]，提供培养入口。逻辑 basis 的 rings 支持彼此不交叠，便于同时加载。主要噪声参数 p=10^-3。",
+        "main_results": [
+          "Megaquop route 在 Steane cultivation 后直接切到 BC(3,7)=[[42,6,6]]。接受 block 的平均 per-T infidelity 为 4.31×10^-7，平均 2.92 cultivation attempts，作者计得每 magic state 215 qubit·rounds。",
+          "Gigaquop route 经 BC(5,7)=[[70,10,6]]，global double-check，再切到 BC(5,13)=[[130,10,10]]，达到 5.91×10^-10 和 2.45×10^3 qubit·rounds/state。",
+          "相对文中所比 topological cultivation，space-time volume 改善范围分别为 3.0–31 倍及 1.7–42 倍；范围来自不同对照，不是对所有工厂统一的下界。",
+          "Hard postselection 用于 switching/double-check 等指定 rounds，soft-output postselection 用于后续 rounds，以保持 magic distance 并降低重试代价。Magic distance 是码层 fault count，不应与 circuit-level error rate 互换。",
+          "Megaquop route 可 selective loading 到任意逻辑子集；gigaquop route 的 batched code switch 在同一批 data qubits 上选择资源 rings 并改变链长，从而准备 addressable T/S resource states。无额外 data qubits 不表示无测量、check 或控制资源。"
+        ],
+        "techniques": [
+          "Steane 与 bicycle-chain 基例的结构等价使 direct measurement-based switching 成立，避免额外大 adapter。",
+          "Self-duality 和 transversal Clifford 支持 global magic check；更高距离 escape 接续已有培养。",
+          "将 hard/soft-output postselection、decoder confidence 和重试一起纳入接受后的资源计算。"
+        ],
+        "assumptions": [
+          "所报精度依赖 circuit-level depolarizing noise p=0.1% 和作者的 decoding/postselection 设置；不能外推到任意 correlated、leakage 或 drift noise。",
+          "εT=1−FT 是接受块中按 logical rings 平均的单态指标；不能据此认定所有输出独立、联合错误≤同一数值。",
+          "qubit·rounds 是作者资源单位，不直接等于 wall-clock time 或最坏 hardware footprint。"
+        ],
+        "limitations": [
+          "这是协议及模拟结果，不是实机 logical cultivation demonstration。",
+          "未独立核验全部 switch fault audit、decoder 附录及误差采样置信度，未补写未读 threshold。",
+          "Transversal global Clifford 本身不等于任意 addressability；后者要依赖所述 loading 或 batched switch 操作。",
+          "本报告阅读指定 v1 的 HTML 正文节选，提取文本至多 60000 字符；未逐项核查全部证明、附录和图表，公式宏与图中文字可能提取不完整。作者结论不等于独立证明核验。"
+        ],
+        "relevance": [
+          "直接吻合 high-rate QEC、magic resources、code switching 与 adaptive postselection。",
+          "同时跟踪条件精度、接受率、每输出资源与地址选择，便于评估实际逻辑算法。"
+        ],
+        "follow_up": [
+          "读者建议：在相同输出联合误差和 noise model 下比较工厂，计入输出相关性与拒绝成本。",
+          "读者建议：将测量/reset/feedforward latency 及物理连通限制加入切码预算，测试非 depolarizing 噪声稳健性。"
+        ],
+        "relevance_score": 99,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-05T01:16:49Z",
+        "evidence_level": "full_text_excerpt",
+        "source_url": "https://arxiv.org/html/2612.05984v1"
+      }
+    }
+  ]
+}
