@@ -1,0 +1,356 @@
+{
+  "analyses": [
+    {
+      "id": "doi:10.1103/z3dj-95j6",
+      "version": 1,
+      "analysis": {
+        "summary": "论文提出 spin Kerr-cat encoding，利用 quadrupolar nucleus 的 clock-transition 附近 sweet spot 抑制 charge/magnetic dephasing。正式 DOI 摘要提供的是噪声计算与数值门方案，不是已演示的长寿命逻辑处理器。",
+        "problem": "如何在单核自旋内部实现噪声偏置保护，同时保持较简单的初始化和读出？",
+        "setting": "I≥1 的 quadrupolar nuclei，Z2 对称 nuclear-spin Hamiltonian 的最低两能级；高 asymmetry 参数下接近 spin cat states。",
+        "main_results": [
+          "足够不对称 electric-field gradients 下，可用 SU(2) rotations 与 measurement 初始化，而非 full SU(2I+1) control。",
+          "以硅中 Sb123 donors 的已测参数代入 1/f 噪声模型，估计 T2* 可达秒量级，bit flips 与 leakage 更慢。",
+          "提出通过绝热移动 electron on/off donor potential 实现 nuclear/electron 双 qubit gate；若 quadrupolar coupling 相对已测值增强约两倍，数值估计 fidelity>99%、gate time<100 ns。",
+          "利用该纠缠操作后可借 electron 的 Pauli-spin-blockade readout 测量编码 qubit。"
+        ],
+        "techniques": [
+          "Clock-transition sweet spot、对称编码与 charge-noise relaxation/dephasing 模型。"
+        ],
+        "assumptions": [
+          "秒量级相干与>99%门数字均依赖噪声和参数模型；后者特别要求约两倍 coupling 增强。"
+        ],
+        "limitations": [
+          "摘要未给完整 active QEC recovery、逻辑 cycle、无条件门错误或 SPAM 认证。",
+          "T2* 不是所有噪声下的 memory lifetime，估计不是实验测量结果。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "具体连接编码保护、噪声偏置和受限控制资源。"
+        ],
+        "follow_up": [
+          "读者建议：核对 sweet spot 漂移、Z2 破缺、leakage 以及初始化/读出误差的统一预算。"
+        ],
+        "relevance_score": 85,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-05T01:16:49Z",
+        "evidence_level": "abstract",
+        "source_url": "https://api.crossref.org/works/10.1103/z3dj-95j6",
+        "publication_significance": [
+          "以下为读者依据正式 DOI 摘要的推断，不是 PRX Quantum 编辑或审稿人的实际理由：新意是把核自旋 clock-transition sweet spot 与 Kerr-cat 编码连接，针对 dephasing 与复杂控制这一障碍。",
+          "证据是噪声计算、已测材料参数的代入及数值 gate simulation；物理意义为核自旋编码的硬件保护路线，尚不能据此宣称实验达到秒级编码相干或容错。",
+          "从编码、初始化到 electron-assisted gate/readout 的广度，可解释其与 PRX Quantum 的物理量子计算主题契合。仅有摘要，无法评判完整推导质量及全部 prior-art 比较。"
+        ]
+      }
+    },
+    {
+      "id": "doi:10.1038/s41467-026-79780-3",
+      "version": 1,
+      "analysis": {
+        "summary": "作者提出无 variational parameters 的 quantum automated learning，把训练改写为 data-encoded Hamiltonian 的 imaginary-time state preparation。摘要声称在所述假设下指数收敛，但没有列出全部 oracle、gap 和资源依赖，故报告严格限制在摘要层面。",
+        "problem": "梯度驱动混合学习可能有训练困难；能否用量子态演化替代逐参数优化，并给出条件性全局收敛保证？",
+        "setting": "将 training data 编为 unitaries，对随机初态交替施加这些操作及其 inverses，中间夹 target-oriented perturbation。",
+        "main_results": [
+          "该迭代本质实现 data-encoded Hamiltonian 下的 imaginary-time evolution。",
+          "作者声称在“reasonable assumptions”下指数收敛到 loss global minimum 对应态，并证明 universal representation 与 generalization 性质。",
+          "real-life images 和 quantum data 的数值模拟用于验证有效性及相关假设。"
+        ],
+        "techniques": [
+          "Data-unitary encoding、逆操作、目标导向扰动与 imaginary-time filtering。"
+        ],
+        "assumptions": [
+          "数据可编码为可调用 unitaries 并能使用 inverses 是重要访问资源。",
+          "摘要未展开收敛假设，不能用“reasonable”替代具体 gap、初态 overlap 或成功率条件。"
+        ],
+        "limitations": [
+          "未读正文证明，无法给出 sample complexity、训练总 query cost 或普遍量子优势。",
+          "没有 variational parameters 不等于没有复杂数据加载、后选择或测量成本。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "保留的依据是具体量子态准备训练机制及声称的量子数据保证，而非经典图像任务本身；相关性为中等。"
+        ],
+        "follow_up": [
+          "读者建议：阅读全文明确数据 oracle、逆调用、谱隙和初态 overlap 对总资源的依赖，再比较可行基线。"
+        ],
+        "relevance_score": 78,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-05T01:16:49Z",
+        "evidence_level": "abstract",
+        "source_url": "https://api.crossref.org/works/10.1038/s41467-026-79780-3",
+        "publication_significance": [
+          "以下为读者基于正式 DOI 摘要的推断，不是 Nature Communications 编辑或审稿人的实际理由：方法将量子学习的梯度优化障碍转为数据编码的态制备问题，条件性收敛、表示能力与泛化是所述新意。",
+          "证据包括作者的理论主张与经典图像/量子数据模拟；跨学习和量子动力学的范围可解释与 Nature Communications 跨领域主题的契合，但不能把这种契合当成实证量子优势。",
+          "摘要没有完整 assumptions、proofs 或 prior-art comparisons，故无法判断证明充分性、可扩展性和全部新颖程度；需先核查访问与谱条件。"
+        ]
+      }
+    },
+    {
+      "id": "2612.06180",
+      "version": 1,
+      "analysis": {
+        "summary": "作者用 spatial Markovianity 的 patch 方法模拟量子线路，并以 Pauli-outcome CMI 控制误差；但所读摘要的主要任务是经典模拟性能，未接到本 profile 的具体认证或访问分离，低相关筛除。",
+        "problem": "用局部相关结构替代全态/全算符演化的高成本。",
+        "setting": "重叠 reduced-state patches、tilted-Ising Floquet、fermionic dynamics 与 thermal preparation。",
+        "main_results": [
+          "作者报告 laptop 重现 51-qubit 实验并扩展至 74-qubit，CMI 提供近似误差控制。"
+        ],
+        "techniques": [
+          "Markov cover、局部矩条件估计。"
+        ],
+        "assumptions": [
+          "依赖空间 Markovianity 和可控 patch approximation。"
+        ],
+        "limitations": [
+          "不从模拟复现补写 quantum advantage 或实验认证定理；CMI bound 的详细条件未在摘要列出。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "有信息理论内容，但当前任务落点仍偏经典模拟，未达 70 分。"
+        ],
+        "follow_up": [],
+        "relevance_score": 65,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-05T01:16:49Z",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.06180v1"
+      }
+    },
+    {
+      "id": "2612.06168",
+      "version": 1,
+      "analysis": {
+        "summary": "论文是云量子随机性服务的 entropy accounting 工程案例；作者明确没有 restart test、adversary side information 或 certification，故不作随机性认证报告。",
+        "problem": "跟踪 qubit readout、conditioning 到 DRBG seed 的熵信用。",
+        "setting": "特定 IBM backends 的 held-out data 和 NIST source model。",
+        "main_results": [
+          "在指定独立性假设下，作者给 revised-but-not-deployed 路径的 384-bit seed min-entropy≥383.7 bits。"
+        ],
+        "techniques": [
+          "按 backend 的统计检查、conditioning 及服务测试。"
+        ],
+        "assumptions": [
+          "结论依赖 source model、channel independence，且只覆盖指定修订路径。"
+        ],
+        "limitations": [
+          "不能将统计 entropy assessment 解读成对量子侧信息安全或 SPAM-robust certification。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "主要是随机服务工程，与本 profile 指定任务匹配较低。"
+        ],
+        "follow_up": [],
+        "relevance_score": 58,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-05T01:16:49Z",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.06168v1"
+      }
+    },
+    {
+      "id": "2612.06131",
+      "version": 1,
+      "analysis": {
+        "summary": "作者以 QEC 构造 minimum output entropy 非可加的量子通道，给出确定性的 50-qubit 实例，连接纠错结构与 entangled-input classical communication。",
+        "problem": "已知 deterministic superadditivity 例子尺寸很大，如何用有限码和可区分错误压缩实例？",
+        "setting": "输入先经 quantum-code test，成功者通过 unitary-error mixture，失败者替换成 maximally mixed state。",
+        "main_results": [
+          "当 errors 在所有 codewords 上 approximately distinguishable，且 code rate 足够超出 quantum Hamming bound 时，作者给出非可加性判据。",
+          "构造 50 qubits、五个 stabilizer checks 和 2^17 个 deterministic unitary errors，满足该判据。"
+        ],
+        "techniques": [
+          "QEC test channel、随机酉错误与 output entropy 分析。"
+        ],
+        "assumptions": [
+          "使用特制通道与所述 approximate distinguishability；不是任意量子信道的通信增强。"
+        ],
+        "limitations": [
+          "摘要未给出全部 entropy gap、可实现线路或有限 blocklength communication protocol。",
+          "非可加 minimum output entropy 与具体设备吞吐优势不同。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "明确连接 QEC、entanglement 和信息传输能力。"
+        ],
+        "follow_up": [
+          "读者建议：核对 rate-correctability inequality 与通道实现资源，区分证明非可加和实际编码收益。"
+        ],
+        "relevance_score": 89,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-05T01:16:49Z",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.06131v1"
+      }
+    },
+    {
+      "id": "2612.06071",
+      "version": 1,
+      "analysis": {
+        "summary": "Disentanglers.jl 统一 tensor-network state preparation、编译与 LPDO 优化，摘要重点是软件框架和 empirical profiling，筛除。",
+        "problem": "统一不同应用的子程序和性能评估。",
+        "setting": "经典 tensor-network 算法软件包。",
+        "main_results": [
+          "给出三类应用的经验缩放与开放方向。"
+        ],
+        "techniques": [
+          "软件接口、张量网络优化与性能 profiling。"
+        ],
+        "assumptions": [
+          "表现依赖应用和实现。"
+        ],
+        "limitations": [
+          "未见指定认证、逻辑 QEC 或严谨量子资源界。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "属于 profile 排除的纯软件工程范围。"
+        ],
+        "follow_up": [],
+        "relevance_score": 25,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-05T01:16:49Z",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.06071v1"
+      }
+    },
+    {
+      "id": "2612.05978",
+      "version": 1,
+      "analysis": {
+        "summary": "论文研究 translation-invariant quantum systems 的计算复杂性和 mixing 的不可判定性。所读摘要未将其落实到指定 QEC、design 或 quantum-data task，低相关筛除。",
+        "problem": "比较均匀局部门线路、adiabatic preparation 和 fast-mixing fixed points 的计算能力。",
+        "setting": "Translation-invariant Hamiltonians/Lindbladians，包含 thermodynamic limit。",
+        "main_results": [
+          "作者给 circuit-encoding reductions，并推出判定 Lindbladian family 是否 fast mixing 的 undecidability。"
+        ],
+        "techniques": [
+          "Translation-invariant computation encoding 与复杂性归约。"
+        ],
+        "assumptions": [
+          "命题依赖编码模型及 system-family 设置。"
+        ],
+        "limitations": [
+          "不可判定性不等于所有具体动力学难以分析，也不是 design mixing time 的下界。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "与当前操作任务的具体连接不足。"
+        ],
+        "follow_up": [],
+        "relevance_score": 61,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-05T01:16:49Z",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.05978v1"
+      }
+    },
+    {
+      "id": "2612.05973",
+      "version": 1,
+      "analysis": {
+        "summary": "论文用 curriculum/RL 搜索近似 state-preparation circuits，目标为 10^-2 近似并减少门数；摘要缺少严格资源界或量子数据保证，筛除。",
+        "problem": "为目标态搜索较短线路。",
+        "setting": "PPO actor-critic agent，对 W、Dicke2 和随机态数值测试。",
+        "main_results": [
+          "逐步加门并重新计算 fidelity，以 curriculum 引导训练。"
+        ],
+        "techniques": [
+          "强化学习和量子架构搜索。"
+        ],
+        "assumptions": [
+          "效果依赖训练目标与测试态。"
+        ],
+        "limitations": [
+          "没有摘要支持的近最优性、可扩展样本复杂度或 ancilla-depth tradeoff 定理。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "一般启发式线路搜索与本 profile 匹配不足。"
+        ],
+        "follow_up": [],
+        "relevance_score": 45,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-05T01:16:49Z",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.05973v1"
+      }
+    },
+    {
+      "id": "2612.05961",
+      "version": 1,
+      "analysis": {
+        "summary": "论文分析经典 neural compression 对 stationary sources 的 rate-distortion 表现，与量子研究主题无关，筛除。",
+        "problem": "解释结构化源的高率压缩饱和。",
+        "setting": "经典 iid、Gauss–Markov、稀疏及分段常数 processes。",
+        "main_results": [
+          "作者区分 entropy-model mismatch 与 learned transform 限制。"
+        ],
+        "techniques": [
+          "信息维数、active latent entropy 与经典编码。"
+        ],
+        "assumptions": [
+          "结论针对经典源和 NC algorithms。"
+        ],
+        "limitations": [
+          "不存在摘要支持的 quantum data、QEC 或 magic task。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "关键词 decoupling 在此是经典编码分离，不能作为量子主题命中。"
+        ],
+        "follow_up": [],
+        "relevance_score": 5,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-05T01:16:49Z",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.05961v1"
+      }
+    },
+    {
+      "id": "2612.05901",
+      "version": 1,
+      "analysis": {
+        "summary": "作者为 bivariate bicycle codes 的 logical computational-basis states 构造显式 Steiner PEPS，并用 exact contraction 得到 gross code 的 maximum-likelihood decoding ground truth。",
+        "problem": "BB checks 跨越多个 cells，Tanner-network 不是最近邻 PEPS；如何保留小 bond dimension 并做精确逻辑解码？",
+        "setting": "所有 BB codes 的 PEPS 构造；[[144,12,12]] gross code 的 bit-flip noise benchmark。",
+        "main_results": [
+          "tensor 直接由定义码的两多项式读出，在不同 torus 上相同。",
+          "gross code bond dimension 为 8，作者声称在大 torus 上达到该码态 entanglement 允许的最小值。",
+          "transfer matrix 可 exact contract，从而给 bit-flip noise 的最优 logical error rate；check relations 对应 anyon charges 并成为 virtual symmetries，降低 contraction 成本。",
+          "相同 contraction 可处理 coherent errors，构造还扩展到任意维 topological CSS codes。"
+        ],
+        "techniques": [
+          "Steiner routing、显式 PEPS、transfer-matrix contraction 与 symmetry sectors。"
+        ],
+        "assumptions": [
+          "最小 bond-dimension 结论有指定几何和大 torus 条件；exact 不等于所有尺寸 polynomial runtime。"
+        ],
+        "limitations": [
+          "摘要未给完整 contraction scaling、coherent-noise error metric 或 practical decoder latency。",
+          "bit-flip ground truth 不可直接作为 circuit-level depolarizing decoding 数据。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "直接连接 qLDPC、逻辑信息与 exact decoding baseline。"
+        ],
+        "follow_up": [
+          "读者建议：核对 transfer-matrix 规模与 noise model，再用同一逻辑失效率目标评估近似 decoder。"
+        ],
+        "relevance_score": 96,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-05T01:16:49Z",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.05901v1"
+      }
+    }
+  ]
+}
