@@ -1,0 +1,97 @@
+{
+  "analyses": [
+    {
+      "id": "2612.05337",
+      "version": 1,
+      "analysis": {
+        "summary": "论文把 lossy passive photonic discrimination 的性能写成 accuracy–rate curve，并将每个候选 optical response 的最佳 classical readout 纳入器件优化。核心是把 no-click 与主动拒绝都计入 inconclusive rate，避免只看保留 clicks 的高准确率。理论 decision rule 与 quantum benchmarks 已有基础，本文把它们组织成端到端设计方法，并作 metasurface 数值示例。",
+        "problem": "在单 photon discrimination 中，丢失一份输入就丢失了该试次的身份信息，不能像 iid tomography 那样简单多采一份补回来。给定非正交 ensemble，器件损耗与选择性接受共同决定 conditional accuracy，因此不同器件应在同一 conclusive rate 上比较。",
+        "setting": "已知 ensemble {q_n,ρ_n}，可访问 ports 的 flux-normalized responses J_k 定义 F_k=J_k†J_k。Click probability 为 Tr(F_kρ_n)，no-click operator 为 I−ΣF_k。Readout 将各 port 赋某 state label，并以概率 x_k∈[0,1] 接受；未收集、吸收、主动拒绝均算 inconclusive。",
+        "main_results": [
+          "对固定器件，先把 port k 赋给最大 posterior 的输入，其 confidence c_k=max_n[q_n p(k",
+          "n)]/p_k。按 confidence 从高到低接受，必要时随机接受 cutoff port 的一部分，可在所有 0<η≤ηmax 上给最优 conditional success。",
+          "每入射 photon 的正确决策概率 P=ηP_cond；P_cond 高并不意味着总成功率高。ηmax 由收集的全部 clicks 限制，不能通过 classical readout 补足 optical loss。",
+          "每个 η 同时比较全量子测量的最优界，以及固定 lossless Helstrom measurement 后最佳 classical postselection 的曲线。后者是受固定测量约束的基线，不一定达到前者。",
+          "Inverse-designed dielectric metasurfaces 只读取 transmitted diffraction orders；reflection、substrate total internal reflection 与 absorption 全部贡献 no-click。优化目标可为单一 rate 或 rate interval，得到不同几何。",
+          "两态与三态 examples 展示 ensemble 决定可改进空间；对 symmetric trine，postselected Helstrom reference 已与 quantum limit 重合，不能笼统宣称重新设计总有额外优势。"
+        ],
+        "techniques": [
+          "给每个 optical geometry 精确求 classical assignment/acceptance，再以所得曲线反馈 geometry optimization。",
+          "允许多个 ports 对应同一输入，按可靠性而非统一比例丢弃，得到连续 operating curve。",
+          "以 polarization discrimination 为实例，考虑最小 feature size 和指定 etch biases；每个扰动 geometry 重新求 readout。"
+        ],
+        "assumptions": [
+          "模型是已知单 photon ensemble 和已表征 response；detector efficiency 可并入 J_k，数值示例不代替所有硬件噪声。",
+          "Loss/no-click 在本任务固定算 inconclusive，若允许无点击猜测则是不同任务。",
+          "Classical readout 可以在器件制成后重新校准，但不能改变可访问 ports 的量子测量本身。"
+        ],
+        "limitations": [
+          "本报告阅读前部模型与设计机制，未逐项复算全部优化几何、后续数值和鲁棒性图表。",
+          "结果不是 bypass nonorthogonal-state limits；零误判只能用允许拒绝的指标讨论。",
+          "不能把 conditional accuracy 的改善写成在同 input rate 下无条件正确概率必然改善，更不能视为一般 quantum computational advantage。",
+          "本报告阅读指定 v1 的 HTML 正文节选，提取文本至多 60000 字符；未逐项核查全部证明、附录和图表，公式宏与图中文字可能提取不完整。作者结论不等于独立证明核验。"
+        ],
+        "relevance": [
+          "直接连接 measurement access、state discrimination、loss 与 postselection 资源。",
+          "把“收到多少”与“收到的是否正确”分开，是读出与实验任务比较的重要口径。"
+        ],
+        "follow_up": [
+          "读者建议：把真实 detector confusion、dark counts 与校准不确定性并入 port model，再计算 operating curve。",
+          "读者建议：按应用对 erasure/错误的实际代价选 rate，而非仅最大化条件 fidelity。"
+        ],
+        "relevance_score": 93,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-05T01:16:49Z",
+        "evidence_level": "full_text_excerpt",
+        "source_url": "https://arxiv.org/html/2612.05337v1"
+      }
+    },
+    {
+      "id": "2612.04963",
+      "version": 1,
+      "analysis": {
+        "summary": "作者构造 squeezing-invariant bosonic logarithmic grid code，并主动揭示其 domain pathology：部分形式逻辑操作不保持物理有限能量态。随后用平滑的 inverse-hyperbolic coordinate deformation 构造 well-behaved code，牺牲 exact squeezing invariance，换取适用的近似保护。报告将理想形式构造与可使用的变形码严格区分。",
+        "problem": "GKP 针对 displacement-like additive noise，若物理误差表现为 multiplicative quadrature fluctuations，能否用 squeezing symmetry 编码？直接把对数坐标上的 grid 当成可实现码会遇到 q=0 奇点，不能只凭形式 Knill–Laflamme 关系认定物理可行。",
+        "setting": "先取 real squeezing S(r)，在 q 坐标的指数间隔峰上形成 ideal logarithmic comb，逻辑 X 为半周期 squeezing、Z 由 log|q| 生成。理想态无限能量，有限能量 regularization 另行讨论。实际候选 inverse hyperbolic grid code（IHGC）用 ε>0 和 uε=arcsinh(q/ε) 的平滑双射。",
+        "main_results": [
+          "Logarithmic grid 在变换共轭 quadratures 下呈 GKP 结构，但作者论证其 domain pathology 不能通过换一种 finite-energy regularization 修补；它不是已可用于硬件的 exact squeezing-invariant qubit。",
+          "变形取 gε=sqrt(q²+ε²)、vε={gε,p}/2，与 uε 构成 [uε,vε]=i 的全局共轭坐标，避开对数在原点的奇点。",
+          "IHGC 是普通 rectangular GKP 在非 Gaussian unitary coordinate change 下的像。其噪声性能等于 GKP 在反向变换后的 channel 下的性能，关键是把相关 squeezing 近似映成可纠正 shifts。",
+          "真实 squeezing 对 uε 的作用为 arcsinh(e^-η sinh uε)，在两侧大 ∣q∣/ε 区域分别接近相反方向的平移。因此 qubit comb 的保护只在所述区域渐近成立，不是 ε→0 自动在全 Hilbert space 恢复统一 exact symmetry。",
+          "作者分析 finite-energy codewords，并以 near-optimal recovery 对多种 bosonic noise 对比 GKP/binomial。对固定方向的 strong squeezing noise，在足够大 mean photon number 下所测 deformed code 更好；不声称所有通道和所有能量均优。"
+        ],
+        "techniques": [
+          "将已有 GKP stabilizer/逻辑结构搬到平滑变换坐标，再回映到物理 quadratures，选择使目标误差变简单的 deformation。",
+          "Fock damping e^-γ a†a 产生有限能量 comb，需同时研究 codeword overlap 和能量。",
+          "比较物理 squeezing 与变形生成元的区别，避免用后者替代原噪声。"
+        ],
+        "assumptions": [
+          "固定方向 squeezing 是所声称优势的重要条件，任意未知 squeezing axis 属于不同模型。",
+          "ε 控制坐标 deformation，γ 控制有限能量正则化，二者不可混作一个噪声参数。",
+          "d>2 qudit 情形真实 S(r/d) 在两半轴映到不同 codewords，不能直接把 qubit 的 asymptotic logical X 说明照搬。"
+        ],
+        "limitations": [
+          "本次核对定义、pathology 的作者结论和变形机制，未独立复核全部 functional-analysis 细节及数值 recovery 优化。",
+          "形式逻辑门在物理坐标通常高度 non-Gaussian；作者未给完整门线路、深度或 finite-energy gate fidelities，不能宣称低成本 universal control。",
+          "有限能量下的近似 invariance、codeword overlap 和纠错 fidelity 均需单独预算。",
+          "本报告阅读指定 v1 的 HTML 正文节选，提取文本至多 60000 字符；未逐项核查全部证明、附录和图表，公式宏与图中文字可能提取不完整。作者结论不等于独立证明核验。"
+        ],
+        "relevance": [
+          "直接连接 bosonic QEC、noise adaptation、物理态定义域与 finite-energy 资源。",
+          "说明找到抽象对称码还不够，必须检查逻辑操作是否保持物理可用态空间。"
+        ],
+        "follow_up": [
+          "读者建议：用相同 mean photon number、recovery access 和已知 squeezing axis 对比所有基线。",
+          "读者建议：为变形码构造实际可实现 syndrome measurement 与 recovery，并计入 non-Gaussian 门代价。"
+        ],
+        "relevance_score": 96,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-05T01:16:49Z",
+        "evidence_level": "full_text_excerpt",
+        "source_url": "https://arxiv.org/html/2612.04963v1"
+      }
+    }
+  ]
+}
