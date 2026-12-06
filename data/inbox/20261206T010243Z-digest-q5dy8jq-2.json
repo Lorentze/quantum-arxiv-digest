@@ -1,0 +1,379 @@
+{
+  "analyses": [
+    {
+      "id": "2612.02641",
+      "version": 1,
+      "analysis": {
+        "summary": "论文研究经典 multiscale generative learning 的 KL risk；无量子数据或访问模型，筛除。",
+        "problem": "路径表示变换是否改善固定局部 learner 的样本效率？",
+        "setting": "Cycle 上 classical Ising distributions，multiresolution 与 discrete diffusion。",
+        "main_results": [
+          "强依赖下 multiresolution 的 leading risk coefficient 更小，某些 diffusion reverse samplers 有不消失偏差。"
+        ],
+        "techniques": [
+          "Classical statistical estimation 与多尺度映射。"
+        ],
+        "assumptions": [
+          "有限参数及指定 local learner。"
+        ],
+        "limitations": [
+          "Gibbs 与 sample complexity 关键词本身不是 quantum learning 结果。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "与指定量子研究主题不匹配。"
+        ],
+        "follow_up": [],
+        "relevance_score": 8,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-06T01:02:15Z",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.02641v1"
+      }
+    },
+    {
+      "id": "2612.02585",
+      "version": 1,
+      "analysis": {
+        "summary": "论文研究经典 Gibbs state 边界的 CMI 临界转变，主要为统计物理边界现象，未给指定量子任务连接，筛除。",
+        "problem": "局部 Gibbs bulk 的 spatial boundary 能否出现非 Markovian 临界性？",
+        "setting": "Tricritical Ising boundary fugacity、Ising/compact-boson 数值。",
+        "main_results": [
+          "两侧边界经 coarse graining 渐近 Markovian，special boundary 的 CMI scale invariant。"
+        ],
+        "techniques": [
+          "CMI、renormalization group 与边界临界标度。"
+        ],
+        "assumptions": [
+          "空间 Markovianity 不等同于时间噪声 memory。"
+        ],
+        "limitations": [
+          "摘要未提出 QEC、design、测量访问或认证任务保证。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "信息量应用于一般经典边界临界性，不达相关门槛。"
+        ],
+        "follow_up": [],
+        "relevance_score": 45,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-06T01:02:15Z",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.02585v1"
+      }
+    },
+    {
+      "id": "2612.02581",
+      "version": 1,
+      "analysis": {
+        "summary": "作者计算 CFT excited-state mixtures 的 relative entropy，最后联系 CFT 作为 approximate QEC 的 coherent-information loss。收录依据是该信息保护连接，非仅 CFT 谱学。",
+        "problem": "不同能量本征态混合在有限 interval 上的可区分性如何依赖 ensemble probabilities 与 transition data？",
+        "setting": "Circle 上 2D CFT，small/large intervals；compact-boson 特例可映到 free fermions。",
+        "main_results": [
+          "Small intervals 由 probability-averaged primary expectation 差控制；接近全 circle 时趋 classical relative entropy，deficit 由 transition OPE coefficients 和 probability function 控制。",
+          "unit squared charge-difference 的 compact-boson binary mixture 可对任意 interval/mixing probability 计算。",
+          "小第二态权重时，短于半 circle 为 quadratic vanishing，长 interval 的主指数等于 circumference/interval length。",
+          "更一般 CFT 的同类指数是 conjecture；作者讨论 expectation 与 transition 两类数据对 AQEC coherent-information loss 的不同贡献。"
+        ],
+        "techniques": [
+          "Replica/CFT relative entropy、OPE 与 free-fermion mapping。"
+        ],
+        "assumptions": [
+          "Exact 特例与一般 conjecture 必须区分，interval 和 mixture 定义固定。"
+        ],
+        "limitations": [
+          "摘要没有完整 recovery protocol 或 logical-fidelity bound；不能把 coherent-information 分析改写为已构造 AQEC gadget。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "具体涉及 distinguishability 与 approximate information protection。"
+        ],
+        "follow_up": [
+          "读者建议：核对编码 ensemble、erasure region 和 recovery theorem，明确 relative entropy 到可恢复性的量化步骤。"
+        ],
+        "relevance_score": 85,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-06T01:02:15Z",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.02581v1"
+      }
+    },
+    {
+      "id": "2611.39932",
+      "version": 1,
+      "analysis": {
+        "summary": "论文以双边界辅助 bath 改善 Lindbladian ground-state preparation，并分析离散滤波引发的 aliased heating。重点是 ancilla 布局与 error resilience 的资源权衡。",
+        "problem": "额外耗散 ancillas 是否总加速冷却，还是会因离散化和编译结构适得其反？",
+        "setting": "Transverse-field Ising；理想/带噪模拟及 IQM Garnet 实验，generalized-normal spectral filter。",
+        "main_results": [
+          "双边界 bath 的 convergence rate 约为单 bath 两倍，可减少达到目标能量所需双 qubit gates。",
+          "额外 bulk ancillas 在 coarse grids 更易 aliased heating，并削弱 light-cone cancellation。",
+          "所测 gate-noise model 下能量趋 noise-dependent plateaus，双 bath 对指定 energy-accuracy threshold 可容忍约两倍 gate-error rates。"
+        ],
+        "techniques": [
+          "Multi-ancilla cooling、谱滤波离散化、light-cone 编译和耗散稳态。"
+        ],
+        "assumptions": [
+          "两倍结论限于所测模型、布局和能量阈值，不是通用 threshold theorem。"
+        ],
+        "limitations": [
+          "目标能量不等于态 fidelity；未给 full fault tolerance 保证。",
+          "实验仍受 hardware imperfections 限制。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "直接联系 state-preparation resources、ancilla 与误差韧性。"
+        ],
+        "follow_up": [
+          "读者建议：同时计入冷却轮数、spectral-grid cost 与目标态 fidelity，检查不同噪声模型的 plateau。"
+        ],
+        "relevance_score": 87,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-06T01:02:15Z",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2611.39932v1"
+      }
+    },
+    {
+      "id": "2611.39462",
+      "version": 1,
+      "analysis": {
+        "summary": "作者优化 syndrome 短消息的数据通路，实测 FPGA 到 GPU host 并回返的微秒级 latency。这是真实控制通信测量，不是大码解码吞吐本身的验证。",
+        "problem": "QEC feedforward 必须等待经典 round trip，哪些环节主导而可优化？",
+        "setting": "100 Gb/s RoCEv2、64-byte CUDA-Q RPC，FPGA 到 DGX Spark，单 polling thread 调用 decoding session。",
+        "main_results": [
+          "自定义 FPGA fast path 把其逻辑贡献由 238 ns 降到 12 ns。",
+          "九 bursts、每次 200 calls 的 fast-path median latency 为 1.87–1.95 μs。",
+          "Like-for-like 同 RDMA HSB baseline 中 round-trip median 从 2.23 降到 1.99 μs。",
+          "独立分解得 CMAC/transceivers 285 ns、Spark port-to-port turnaround 1.44 μs，约 85% 在 CMAC 以外。"
+        ],
+        "techniques": [
+          "FPGA CMAC-clock transmit/receive、RDMA 和逐次硬件计时。"
+        ],
+        "assumptions": [
+          "median、bursts 和 like-for-like 数字属于不同测试，不能混写为一个 universal latency。"
+        ],
+        "limitations": [
+          "Decoding session 的调用不代表完整 circuit-level syndrome matrix 的 decode time。",
+          "没有摘要支持的 missed-deadline tail bound 或 logical error improvement。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "具体关联 real-time QEC feedforward 和 classical latency 预算。"
+        ],
+        "follow_up": [
+          "读者建议：加入实际 decoder payload、尾延迟和多控制器 incast，再估逻辑门 stall。"
+        ],
+        "relevance_score": 85,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-06T01:02:15Z",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2611.39462v1"
+      }
+    },
+    {
+      "id": "2611.39168",
+      "version": 1,
+      "analysis": {
+        "summary": "论文讨论 diffusion language models 的 token watermark，非量子信息任务，筛除。",
+        "problem": "利用并行 token interactions 改善 watermark detection。",
+        "setting": "Classical language-model generation 与 optimal transport。",
+        "main_results": [
+          "TIDEmark 联合 token blocks，在所测任务提高检测性能。"
+        ],
+        "techniques": [
+          "Multi-marginal optimal transport 与稀疏计算图。"
+        ],
+        "assumptions": [
+          "结果对应语言模型和数据集。"
+        ],
+        "limitations": [
+          "side information 在此不是 quantum-data access，不能因关键词匹配收录。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "完全不符合当前量子研究主题。"
+        ],
+        "follow_up": [],
+        "relevance_score": 0,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-06T01:02:15Z",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2611.39168v1"
+      }
+    },
+    {
+      "id": "2611.39023",
+      "version": 1,
+      "analysis": {
+        "summary": "作者联合读取 TWPA 的 signal 与常被丢弃的 idler，以相同 acquisition protocol 缩短达到固定 qubit-discrimination fidelity 的积分时间。信息增益来自额外测量可访问 mode。",
+        "problem": "Phase-preserving amplifier 产生相关 idler；是否可把它携带的 qubit 信息转化为更快读出？",
+        "setting": "同时采集两 modes 的 quadratures，用四维 linear discriminant analysis（LDA）按 measured centroids/covariance 学习权重。",
+        "main_results": [
+          "联合 signal-idler 在 Tint≈1.39 μs 达 plateau F=0.973，signal-only 需约 1.71 μs，减少约 19%。",
+          "比较使用同一采集协议，额外信息源为同时获得的 idler quadratures。"
+        ],
+        "techniques": [
+          "TWPA 双 mode 读出和 data-driven LDA。"
+        ],
+        "assumptions": [
+          "F 是该实验 state-discrimination 指标，不能自动当作 gate process fidelity。"
+        ],
+        "limitations": [
+          "摘要未给完整 preparation errors、drift 或 SPAM-robust certification。",
+          "积分时间改善不等于整轮 QEC cycle 同幅缩短，可能有其他 latency。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "直接连接 qubit readout、state discrimination、信息访问与测量资源。"
+        ],
+        "follow_up": [
+          "读者建议：在共同训练/测试和漂移条件下计入额外采集链路成本，分离 assignment 与 preparation error。"
+        ],
+        "relevance_score": 94,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-06T01:02:15Z",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2611.39023v1"
+      }
+    },
+    {
+      "id": "2611.38841",
+      "version": 1,
+      "analysis": {
+        "summary": "RingBP 将 qLDPC decoding graph 的 automorphisms 折叠到时间，交换 ASIC area 与 latency，保持实际逻辑解码指标。",
+        "problem": "Fully parallel Relay-BP 的硬件随 decoding-matrix edges 增长，如何利用码对称性降低成本？",
+        "setting": "gross-code 约 30k-edge graph 是 426-edge base 的 free Z6×Z12 lift；从 Stim 电路自动提取。",
+        "main_results": [
+          "Base graph 映到空间、群元素在 rotating check-node tori 上随时间扫过，使 lift permutations 化为固定 wiring。",
+          "22 nm logic synthesis 中 P=1–12 占 0.36–1.02 mm²，约 fully-parallel 的 9–24%，均满足 1.05 ns clock。",
+          "P=12 时每 iteration 7.4 ns、0.50 W，在 32 μs syndrome-stream deadline 下无 logical error loss。",
+          "三个 BB codes、physical error≤0.4% 时，logical error rate 与 floating-point Relay-BP 相当或更低。"
+        ],
+        "techniques": [
+          "Group lift、partially parallel folding 和 fixed-point Relay-BP ASIC。"
+        ],
+        "assumptions": [
+          "硬件面积、时钟和功耗来自 synthesis，不是已制成芯片的测量。",
+          "P 的折叠定义需按本文约定理解，不凭数字直觉推断并行度。"
+        ],
+        "limitations": [
+          "摘要未给所有码距、iteration/早停分布和 fabricated-chip latency。",
+          "相当 LER 只覆盖所测噪声与码族。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "直接联系 qLDPC、code automorphisms、runtime 与资源预算。"
+        ],
+        "follow_up": [
+          "读者建议：统一比较端到端 tail latency、面积功耗与 logical error，并在实际控制栈验证。"
+        ],
+        "relevance_score": 91,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-06T01:02:15Z",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2611.38841v1"
+      }
+    },
+    {
+      "id": "2612.04259",
+      "version": 1,
+      "analysis": {
+        "summary": "论文比较 [[8,3,2]] code error detection 与 gate-folded ZNE 对 logical CCZ magic 的估计，并区分 single-block Pauli witness 与 two-copy Bell diagnostic 所需假设。最关键的证据边界是：Bell histogram 即使看似理想，也不能在未知跨副本相关性时单独认证 magic；单块报告则依赖 common preparation 和 trusted Pauli measurements。",
+        "problem": "如何在含 syndrome sectors、postselection 和硬件 routing 的编码实验中判断 nonstabilizerness，而非把噪声缓解后的某个指标当作无条件认证？作者同时检查 measurement contexts、copy correlations 和 ZNE 实际噪声缩放。",
+        "setting": "[[8,3,2]] 3D color code 编码三个 logical qubits，T/T† pattern 实现 logical CCZ，目标为 CCZ∣+⟩^⊗3。IBM Heron r2 与 IonQ Forte Enterprise；多项 campaign 的 qubit 数、shot budget 和 acceptance 不同。Fidelity/统计均按文中 decoder 与读出定义。",
+        "main_results": [
+          "作者枚举 32 syndrome sectors，每 sector 的 1080 个三逻辑 qubit stabilizer vertices，报告 nonlinear win-rate ceiling 始终为 5/6。冻结相同 transpiled preparation、四 interleaved Pauli contexts、每 context 4096 shots 的单块实验，在零 postselection 下测 87.92±0.58% 与 87.66±0.58%，高于 83.33% ceiling；± 为 95% CIs，不是标准误。",
+          "显式 separable mixture：随机选八个三顶点 graph stabilizer states，并将同一选择放到两块，可精确复现 ideal CCZ 两份态的 64 Bell outcomes。其 W2=log2(32/11)≈1.5406 bits、swap expectation=1；因此连这两个值同时匹配也不能排除 classical cross-copy correlation。",
+          "若严格 factorized ρ⊗σ，且两者都是 stabilizer mixtures，作者用 Cauchy–Schwarz/Hölder 得 W2<0.4422 bits 的解析上界；该条件与只要求每 shot 两块相同不同。",
+          "16-qubit error-detection/ZNE 比较中，IBM acceptance 约 41%，固定 λ=3 时 error detection 的部分优势，会在 calibration-based λ_eff≈1.88 sensitivity analysis 下显著缩小；不应得出普遍胜过 ZNE。",
+          "IonQ 16-qubit、32-CNOT run 报 acceptance 63.3%、swap 0.979±0.029、W2=1.678±0.291 bits。W2 高于 1.5406 不自动表示“优于理想 CCZ”，因为该理想目标值不是所有态的上界。"
+        ],
+        "techniques": [
+          "按 decoder sector 枚举/LP 约束 single-block stabilizer-compatible distributions。",
+          "两副本 Bell collision probability 与 swap diagnostic，显式反例隔离 copy-factorization 假设。",
+          "Interleaved/frozen preparation、flag fault audit、noise-folding sensitivity 与跨平台资源比较。"
+        ],
+        "assumptions": [
+          "单块认证依赖测量 operators 可信、不同 contexts 使用共同 preparation；不是 device-independent 或任意 SPAM-robust 认证。",
+          "Two-copy bound 要求测得 state factorization，不能仅从高 swap expectation 推出。",
+          "Postselected encoded data 的接受率、raw shot 数与累计 CZ calls 必须分别比较。"
+        ],
+        "limitations": [
+          "本次核对前部理论、反例、实验摘要和模型，未独立运行 32-sector enumeration、LP 或 fault-injection code，也未核验原始 hardware records。",
+          "不同 campaign 的条件与统计不能拼成一项实验；点估计差异需遵守所报置信区间。",
+          "没有证明所有 logical errors 被消除，distance-2 error detection 不等于通用 fault-tolerant correction。",
+          "本报告阅读指定 v1 的 HTML 正文节选，提取文本至多 60000 字符；未逐项核查全部证明、附录和图表，公式宏与图中文字可能提取不完整。作者结论不等于独立证明核验。"
+        ],
+        "relevance": [
+          "直接关联 logical magic、measurement-access certification、SPAM 假设、shots 与 postselection。",
+          "对 code switching/magic 实验的阅读尤其有用：认证指标与编码资源都需在同一操作假设下理解。"
+        ],
+        "follow_up": [
+          "读者建议：检验跨 blocks 的漂移/共随机性对 factorization 的影响，并使用独立 single-block witness 交叉核查。",
+          "读者建议：用同 raw shots、accepted shots、累计 target/control calls 和 calibrated noise scale 重做 mitigation 对比。"
+        ],
+        "relevance_score": 97,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-06T01:02:15Z",
+        "evidence_level": "full_text_excerpt",
+        "source_url": "https://arxiv.org/html/2612.04259v1"
+      }
+    },
+    {
+      "id": "2612.03989",
+      "version": 1,
+      "analysis": {
+        "summary": "论文为 multiphoton linear-optical classical shadows 构造无 Clebsch–Gordan 系数的 inverse channel，并分析 per-shot coherent crosstalk。Haar 随机的是 M-mode single-particle interferometer，并不是 n-photon Fock space 上的完整 unitary 2-design，因此不能套用 qubit depolarizing shadow 公式。",
+        "problem": "被动光学只实现 Sym^n(U(M))，其 shadow channel 有多个 representation sectors；如何在不显式构造高成本 irrep coefficients 时反演，并判断阈值 detectors 与 coherent errors 何时破坏信息？",
+        "setting": "固定 n 个不可分辨 photons、M≥2 modes，Fock-space dimension C(M+n−1,n)；N 表示 experimental shots。每 shot Haar U 后做 Fock detection，接受 outcome subset K，拒绝项按协议置零。PNR 接受全部 patterns；direct threshold 只保留 collision-free n-click patterns，不等同于光学 fan-out 的 pseudo-PNR。",
+        "main_results": [
+          "Adjoint representation 分成 n+1 sectors，以 r-photon partial traces 的 adjoint-tower Qr 展开 channel/inverse。Overlap contractions 给显式 Fock matrix elements；one-pass Horner inversion 对 dense operators 比 Casimir–Lagrange 方法快 Θ(min(n,M))，这是计算反演成本而非直接 shots 缩减。",
+          "Direct collision-free threshold channel 在 M≥n+1 时可逆；M=n≥2 时有维数 n²−1 的 kernel，(n,M)=(3,4) 是特殊 depolarizing collapse。能反演不等于有效率：与 PNR 的 sample efficiency 比较还要求 M=Ω(n²)，并需按文中 ratio estimator 处理损耗。",
+          "模型 U_noisy=U exp(iσH)，H 每 shot 独立抽自 GUE(M) 且与 U 独立、shot 内固定。Unitary invariance 保持 equivariance 到所有 σ orders，sector eigenvalues 有 finite Hermite–Gaussian sum 表达。",
+          "到 O(σ^6)，单次 GUE kick 可用 renormalized time 的 Markovian semigroup 匹配；不是任意 σ 下精确 Markovian。二阶 mode-hopping generator 在 tower 上为 bidiagonal，允许单次 Horner calibration；frozen H 则留 O(σ²) floor。",
+          "作者推导 finite-N MSE law，将 shot noise 与 crosstalk floor 联系到同类 mode-overlap invariants；bunched coherences 在指定 overlap 条件下较 coincidence populations 有利，但保护矩阵元比例随 M 增大按给定幂律减少。"
+        ],
+        "techniques": [
+          "用 multiplicity-free adjoint sectors 与 partial-trace tower 替代 CG 展开，再以 Dougall terminating hypergeometric identity 求 PNR inverse weights。",
+          "通过 GUE 对称性把随机 coherent crosstalk 化成 sector-wise channel，分别研究 raw/calibrated estimators。",
+          "利用 U(1)^M superselection 和 Glauber coherence hierarchy 解释哪些 occupation coherences 受保护。"
+        ],
+        "assumptions": [
+          "完整 Haar interferometer、固定 photon number、可表征 noise distribution 是关键；任意未知 hardware drift 不服从同一模型。",
+          "独立 per-shot GUE 与静态 frozen generator 是不同误差模型，校准结果不可互换。",
+          "Inverse existence、numerical inversion speed 和 observable-specific sample efficiency 为不同结论。"
+        ],
+        "limitations": [
+          "本次阅读前部主张、protocol 定义及提取节选，未逐项核查全部 arbitrary-n formulas、appendices 和 MSE 验证。",
+          "没有高阶 fermionic design 随阶数提升的总单拷贝样本结论：系统是 bosonic passive optics。",
+          "Calibrated mean estimator 对模型失配仍敏感，不能写成一般 SPAM-robust shadow guarantee。",
+          "本报告阅读指定 v1 的 HTML 正文节选，提取文本至多 60000 字符；未逐项核查全部证明、附录和图表，公式宏与图中文字可能提取不完整。作者结论不等于独立证明核验。"
+        ],
+        "relevance": [
+          "直接贴合 shadows、representation theory、measurement access 和噪声校准。",
+          "提供 detector 信息丢失与 algebraic invertibility 的明确边界，也说明高效计算 inverse 不自动改善实验样本量。"
+        ],
+        "follow_up": [
+          "读者建议：固定目标 observables 与精度，分别计入 accepted fraction、总 shots、校准 shots 和经典 inverse 成本。",
+          "读者建议：用真实 setting-dependent/frozen crosstalk 检查 GUE 失配，评估 kernel 或小 eigenvalues 对估计稳定性的影响。"
+        ],
+        "relevance_score": 96,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-06T01:02:15Z",
+        "evidence_level": "full_text_excerpt",
+        "source_url": "https://arxiv.org/html/2612.03989v1"
+      }
+    }
+  ]
+}
