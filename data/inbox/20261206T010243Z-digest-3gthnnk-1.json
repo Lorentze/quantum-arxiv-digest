@@ -1,0 +1,362 @@
+{
+  "analyses": [
+    {
+      "id": "2612.04713",
+      "version": 1,
+      "analysis": {
+        "summary": "论文为经典 binary Hamming codes 构造便于 systematic encoding 的坐标置换；没有摘要支持的量子编码或逻辑任务连接，筛除。",
+        "problem": "兼顾 syndrome-to-error-location 的简便性与信息位前置的 systematic form。",
+        "setting": "长度 2^m−1 Hamming 及 2^m extended Hamming，m≥3。",
+        "main_results": [
+          "所构造置换及逆的 Boolean circuits 大小 Θ(m)、深度 Θ(log log m)，软件为 O(log m) word operations。"
+        ],
+        "techniques": [
+          "Boolean functions 与 classical-code column permutations。"
+        ],
+        "assumptions": [
+          "结果对应所述经典码族及计算模型。"
+        ],
+        "limitations": [
+          "Boolean circuit depth 不是量子逻辑线路深度；未见 quantum-code construction。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "与本 profile 的逻辑 QEC、magic 或 quantum data 任务不匹配。"
+        ],
+        "follow_up": [],
+        "relevance_score": 19,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-06T01:02:15Z",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.04713v1"
+      }
+    },
+    {
+      "id": "2612.04039",
+      "version": 1,
+      "analysis": {
+        "summary": "作者用 prethermal Gibbs physics 近似实验测得的局部 observables，挑战某些多体动力学量子优势的解释。所读摘要主要是经典模拟复现，未落到当前 profile 的具体认证或信息访问协议，低相关筛除。",
+        "problem": "全态/全算符演化很难时，局部量是否可由 effective thermal state 的小 patch 求得？",
+        "setting": "51/74-qubit Floquet Ising，以及 trapped-ion 和 analogue XY 的实验数据对照。",
+        "main_results": [
+          "单 GPU 小于一小时的算法重现所测 magnetization 到 0.016、两 correlators 到 0.008。"
+        ],
+        "techniques": [
+          "Prethermal effective Hamiltonian、短程相关与局部 patches。"
+        ],
+        "assumptions": [
+          "适用于作者识别的 equilibrium/prethermal window，部分比较需要已测 energy。"
+        ],
+        "limitations": [
+          "该结果仅挑战所测 observables 的优势，不否定全部动力学任务；摘要没有一般误差认证界。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "有参考意义，但主要落点是经典复现而非本 profile 的核心任务。"
+        ],
+        "follow_up": [],
+        "relevance_score": 65,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-06T01:02:15Z",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.04039v1"
+      }
+    },
+    {
+      "id": "2612.03743",
+      "version": 1,
+      "analysis": {
+        "summary": "作者把 Gaussian 1/f 与非 Gaussian random telegraph noise（RTN）组合，用 HEOM-SLE 计算单 qubit dynamics，并提出直接平均 Clifford sequences 的 RB-HEOM。相同二点噪声谱并不保证同一 protocol 的误差相同。",
+        "problem": "如何区分 bath 非 Gaussian 性与跨 gate memory 对 dynamical decoupling 和 randomized benchmarking 的影响？",
+        "setting": "Finite-duration superconducting pulses；比较谱匹配的 1/f+RTN 与 1/f+OU 环境。",
+        "main_results": [
+          "CPMG 下，RTN 增强 coherent axis tilt，但 matched OU 的 residual infidelity 更大；该负 non-Gaussian infidelity shift 被 XY4 强烈抑制。",
+          "相同 noise parameters 下，PhasedXZ Clifford RB 则出现正 shift；对 1/f+OU，RB-HEOM 贴近所引 Gaussian determinant benchmark。",
+          "在 layer boundaries 重置 auxiliary density operators 会抑制 RTN/OU 对比并消除非指数 decay curvature，表明跨 gate bath memory 是关键。"
+        ],
+        "techniques": [
+          "HEOM 处理 Gaussian background，configuration-resolved stochastic Liouville equation 处理 RTN，以 MPS 组织确定性计算。"
+        ],
+        "assumptions": [
+          "结论依赖脉冲、coupling 与浴核模型；谱匹配只固定二点统计。"
+        ],
+        "limitations": [
+          "模拟非 Markovian RB 不等于已给出未知实验 gate fidelity 的无偏/SPAM-robust estimator。",
+          "不同 protocol 下 shift 符号不能合并成 RTN 总比 Gaussian 好或差。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "直接关联 RB、noise tailoring、decoupling 和 memory assumptions。"
+        ],
+        "follow_up": [
+          "读者建议：在同一门与 SPAM 模型下比较 fitted RB decay 和 native infidelity，量化非指数曲率导致的偏差。"
+        ],
+        "relevance_score": 94,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-06T01:02:15Z",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.03743v1"
+      }
+    },
+    {
+      "id": "2612.03620",
+      "version": 1,
+      "analysis": {
+        "summary": "论文在精确保 bare energy 的稀疏 fermionic dynamics 中，给出固定大小 subsystem 热化与 one-particle return weight 消失的等价关系。保证是无限时间 Cesàro 典型时刻的 Gibbs return，不是有限 mixing time。",
+        "problem": "稀疏自主交换何时真正抹除 subsystem 初态，而不仅让 covariance 接近热值？",
+        "setting": "Fermionic modes 分为 resonant energy shells，shell 内 number-conserving hopping；bath 初始为 Gibbs state。",
+        "main_results": [
+          "Reduced dynamics 每个时刻都是 thermal operation。",
+          "对固定大小 subsystem，所有 physical initial states 的热化等价于 time-averaged one-particle return weight 消失。",
+          "Trace-distance estimate 对 parity-even、包括 non-Gaussian inputs 一致，prefactor 不依赖 subsystem size 和温度；tracial bath/Gaussian input 可改善常数。",
+          "Eigenvector delocalization 给充分条件，适用于 clean chains/cycles，以及高概率的 fixed-degree random regular graphs。"
+        ],
+        "techniques": [
+          "Fermionic channel representations、Gaussian covariance inequality、delocalization 与 return probabilities。"
+        ],
+        "assumptions": [
+          "目标是 bare subsystem Hamiltonian 的 Gibbs state；parity-even 输入约束和初始 bath 状态不能省略。"
+        ],
+        "limitations": [
+          "摘要未给全部 finite-size constants 或收敛速率；不能推出快速 thermal-state sampler。",
+          "Time-average return weight 与每个时间点的单调收敛不同。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "直接涉及量子信息丢失、fermionic channels 和 Gibbs-state access。"
+        ],
+        "follow_up": [
+          "读者建议：寻找可计算有限时误差界，并区分典型时刻保证和最坏时刻 mixing。"
+        ],
+        "relevance_score": 91,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-06T01:02:15Z",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.03620v1"
+      }
+    },
+    {
+      "id": "2612.03554",
+      "version": 1,
+      "analysis": {
+        "summary": "论文用 polar factorization 精确实现单个复参数 fermionic excitation，将相位移到简单 conjugations，避免该 excitation 内的 Trotter approximation。收录依据是明确的编译与深度机制。",
+        "problem": "复参数变换往往被拆成不对易部分近似，如何用实参数已有电路保持 exactness？",
+        "setting": "U_A(τ)=exp(τA−τ* A†)，要求存在 Hermitian N 满足 [N,A]=A；τ=θe^{iλ}。",
+        "main_results": [
+          "相位 λ 由 N 生成的 unitary conjugations 实现，幅值 θ 沿用 real-parameter circuit。",
+          "对单/双 fermionic excitations，Jordan–Wigner 下 conjugations 化成 local Rz，logical depth 几乎与实参数版本相同。",
+          "BH 磁场和 H6 ring 数值例中，polar construction 保持 orbital-phase invariance，Trotterized 实现会引入人为相位约定依赖。"
+        ],
+        "techniques": [
+          "代数 conjugation identity、Jordan–Wigner mapping 与 exact excitation synthesis。"
+        ],
+        "assumptions": [
+          "须满足 [N,A]=A；精确性针对 individual excitation，不自动消除整个 UCC ansatz 多项分解误差。"
+        ],
+        "limitations": [
+          "摘要未给全部 CNOT、T-depth 和有限精度 rotation synthesis 成本。",
+          "化学例的 energy accuracy 不等于算法量子优势或全局态精确。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "具体连接 gate compilation、fermionic transformations 与不额外引入近似的资源。"
+        ],
+        "follow_up": [
+          "读者建议：把 local Rz 的容错精度和完整 excitation sequence 的分解误差一起计入预算。"
+        ],
+        "relevance_score": 82,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-06T01:02:15Z",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.03554v1"
+      }
+    },
+    {
+      "id": "2612.03449",
+      "version": 1,
+      "analysis": {
+        "summary": "作者针对非 eigenstate 输入研究 parallel QPE，把 entangled copies、已知谱间隙和 circuit depth 的代价分开。核心可达算法主要面向双能级支持，不是任意初态的普遍 Heisenberg 保证。",
+        "problem": "QPE 并行化对 eigenstate 有效，但一般输入的多个能量分量相位不一致，能否降低深度而不增加总 queries？",
+        "setting": "Ground-energy estimation；分析 broad class single-layer parallel circuits 的 quantum Fisher information，并构造 two-energy-level input 算法。",
+        "main_results": [
+          "能量及 overlaps 都未知时，随 copy 数的 Heisenberg scaling 仅在 ground-overlap 决定的阈值以下可行；已知 relative gaps 可移除此阈值。",
+          "双能级算法先估 gap，再选择两个分量相位对齐的 evolution time，使输入在该探测时刻表现如 eigenstate。",
+          "固定 confidence 下，total Hamiltonian-evolution time 有 near-Heisenberg scaling；depth 量级由 inverse gap 控制，对 inverse target precision 仅 logarithmic 增长。",
+          "小的额外 eigenstate overlap 下保证可保留。"
+        ],
+        "techniques": [
+          "QFI 分析、gap estimation、phase alignment 和 parallel entangled probes。"
+        ],
+        "assumptions": [
+          "双能级支持、gap knowledge/acquisition 及 residual overlap 条件限定可达率。"
+        ],
+        "limitations": [
+          "摘要未列所有 overlap/gap/precision factors；copy 数、查询数、total evolution time 和最大深度不可互换。",
+          "不提供任意多谱态无先验的同等加速。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "直接贴合 coherent access、量子计量与 depth-resource tradeoff。"
+        ],
+        "follow_up": [
+          "读者建议：把 gap 学习、纠缠 copies 制备和最大 evolution time 纳入同一访问模型比较。"
+        ],
+        "relevance_score": 94,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-06T01:02:15Z",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.03449v1"
+      }
+    },
+    {
+      "id": "2612.03319",
+      "version": 1,
+      "analysis": {
+        "summary": "论文用 target-free RL 搜索多体 entanglement 的显式制备电路，给出接近 AME 的有限系统 stabilizer-class 例子。数值构造并未解决完整 AME(8,4) 存在性。",
+        "problem": "如何在不指定目标波函数时搜索尽可能多半系统 reductions maximally mixed 的态？",
+        "setting": "逐门 reinforcement learning，reward 由 half-party maximally mixed reductions 的数量给出。",
+        "main_results": [
+          "恢复至多九 parties 的已知 AME 和已知 qubit extremal counts。",
+          "八 qutrits 例中 70 个四体 reductions 有 66 个 maximally mixed。",
+          "八个四维 systems 例中为 68/70，作者称达到所选 register 的 stabilizer-state class 最大值；不是 70/70 AME。",
+          "输出显式 preparation circuits。"
+        ],
+        "techniques": [
+          "离散门搜索、约化态 entropy/reward 和 stabilizer 构造。"
+        ],
+        "assumptions": [
+          "Class-restricted extremality 与一般量子态最优性不同，数值容差仍需正文核对。"
+        ],
+        "limitations": [
+          "摘要未给资源最优下界、训练 scaling 或 full nonstabilizer-class no-go。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "与 stabilizer resource-state preparation 有具体连接，但偏有限规模数值探索。"
+        ],
+        "follow_up": [
+          "读者建议：验证 reductions 的精确代数性质，比较 circuits 的 depth、ancilla 和 magic 成本。"
+        ],
+        "relevance_score": 74,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-06T01:02:15Z",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.03319v1"
+      }
+    },
+    {
+      "id": "2612.03300",
+      "version": 1,
+      "analysis": {
+        "summary": "论文把 Z2-Higgs gauge simulation 的 Gauss constraints 精确消去，获得无额外 matter register/ancillas/SWAP routing 的具体实现，并量化 error-mitigation 限制。",
+        "problem": "能否利用 gauge constraints 与硬件几何降低含 matter 和 plaquette dynamics 的实现资源？",
+        "setting": "IBM Nighthawk r2 的 63-qubit patch，表示 63 links、40 matter vertices、24 magnetic plaquettes。",
+        "main_results": [
+          "消去 matter 后每 link 一 qubit；medial-lattice 映射支持 second-order product formula，无 ancillas 或 SWAP routing。",
+          "制备两静态边界 charges 间七 link electric string，测 single-link 和 multi-body star observables。",
+          "以 symmetry-aware operator decoherence renormalization 缓解误差，并用两种 truncation budgets 的 Pauli propagation 作基线。",
+          "g=2h resonance 附近观察初始 string 上 matter growth 与局部 string breaking，端点变化与 partial screening 相容。"
+        ],
+        "techniques": [
+          "Constraint elimination、几何编译、symmetry-aware mitigation。"
+        ],
+        "assumptions": [
+          "物理解释对应特定 coupling/resonance 和有限演化；constraint elimination 不代表 gate noise 自动保持 gauge symmetry。"
+        ],
+        "limitations": [
+          "无 ancilla 不代表零测量或经典开销；没有摘要支持的量子优势。",
+          "Pauli propagation 的两种 truncation budget 是基线检验，不是完全无误差 classical reference。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "具体资源与 mitigation 方法使其超出一般材料模拟。"
+        ],
+        "follow_up": [
+          "读者建议：区分约束消元误差、product-formula error 和 mitigation bias，并核对全部资源计数。"
+        ],
+        "relevance_score": 80,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-06T01:02:15Z",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.03300v1"
+      }
+    },
+    {
+      "id": "2612.02989",
+      "version": 1,
+      "analysis": {
+        "summary": "论文用测量向量 L2 normalization 改善 VQC 的 gradient variance，但主要应用是经典图像分类，缺少所需 quantum-data guarantees，筛除。",
+        "problem": "缓解 barren plateaus 的训练梯度压低。",
+        "setting": "Simplified Haar setting、VQC 数值及 MNIST/Fashion-MNIST/CIFAR-10。",
+        "main_results": [
+          "作者给未归一化梯度方差 Θ(2^-nq)、归一化后 Θ(1) 的简化模型结果。"
+        ],
+        "techniques": [
+          "Classical postprocessing normalization 与训练比较。"
+        ],
+        "assumptions": [
+          "理想期望值/梯度统计和 finite-shot 实现的代价不能混同。"
+        ],
+        "limitations": [
+          "摘要未说明 normalization 的 shots 噪声放大、全局训练或 quantum-data advantage 保证。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "属于本 profile 排除的一般经典数据 VQML。"
+        ],
+        "follow_up": [],
+        "relevance_score": 38,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-06T01:02:15Z",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.02989v1"
+      }
+    },
+    {
+      "id": "2612.02970",
+      "version": 1,
+      "analysis": {
+        "summary": "论文以 localizable entanglement（LE）分析 monitored random Clifford circuits 的有限驱动率临界动力学，区分真正 length scale 和 dimensionless connectivity。",
+        "problem": "MIPT 的长程可集中纠缠在有限速率穿越临界点时如何缩放？",
+        "setting": "(1+1)D monitored random Clifford circuits，local measurements 集中两目标 degrees of freedom 的平均 entanglement。",
+        "main_results": [
+          "从 area-law 出发，LE correlation length obeys finite-time scaling，临界点符合 Kibble–Zurek freeze-out length 的 rate dependence。",
+          "volume-law 的长程 LE plateau 使 exponential correlation length 非内禀，改用 maximal normalized spatial extent 的 LE connectivity。",
+          "Connectivity 两侧出发均有 FTS，但 scaling functions 和 rate response 强烈依赖初态；不能直接认作 KZ length。",
+          "reference-qubit LE 与 normalized two-reference concurrence 共享 FTS variables，用于 survival/purification probes。"
+        ],
+        "techniques": [
+          "Monitored Clifford dynamics、LE 优化与 finite-time scaling。"
+        ],
+        "assumptions": [
+          "观察量和初态条件决定解释；connectivity 有界无量纲，与长度量纲不同。"
+        ],
+        "limitations": [
+          "摘要未给全部 exponents、误差与优化测量成本；不推断普适编码 rate。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "直接连接 random circuits、measurement access、quantum-information survival。"
+        ],
+        "follow_up": [
+          "读者建议：核对 LE 测量策略的可实施性及有限系统下的 survival-error 含义。"
+        ],
+        "relevance_score": 88,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-06T01:02:15Z",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.02970v1"
+      }
+    }
+  ]
+}
