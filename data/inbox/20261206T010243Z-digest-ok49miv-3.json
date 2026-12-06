@@ -1,0 +1,97 @@
+{
+  "analyses": [
+    {
+      "id": "2611.39836",
+      "version": 1,
+      "analysis": {
+        "summary": "论文研究 known null state 与 arbitrary unknown alternative 的 universal quantum testing，证明除 maximally mixed null 外，不能用同一个测试序列对每个 alternative 同时达到其 simple-hypothesis Stein 最优指数。随后给 Schur–Weyl tilted-POVM 构造及 reverse-sandwiched divergence 的可达下界。该下界不是所有 universal tests 的最优指数等式。",
+        "problem": "已知 ρ、σ 时可针对该对状态选择 Neyman–Pearson tests，Stein exponent 为 D(ρ∥σ)。若 σ 未知而测试必须先固定，是否仍能逐个 σ 同时最优？经典 empirical-distribution 方法可以做到，非交换量子情形却有额外访问限制。",
+        "setting": "有限维、n iid copies；二元 POVM {Tn,I−Tn} 可依赖已知 ρ，不可依赖真实 σ。Type-I error αn=Tr[(I−Tn)ρ^⊗n]，type-II βn=Tr[Tnσ^⊗n]。Exponent 用 liminf −logβn/n，log 为 natural logarithm；Stein regime 固定/趋零的一类错误约定按正文处理。",
+        "main_results": [
+          "对任意 ρ≠I/d，作者构造两个具有相同 D(ρ∥σ) 的 alternatives，其 composite worst-case exponent 严格更低，从而排除单个 universal sequence 对全部 σ 点态最优；不对 tests 额外施加 covariance 结构。",
+          "可达定理更精确为：每个固定 s∈(0,1)，存在 universal sequence Tn^(s)，对每个 σ 的 exponent≥D_R,s(ρ∥σ)。s→1 的比较量为 reverse sandwiched relative entropy DR，不能不说明极限/构造就写成所有测试实际 exponent 恰等 DR。",
+          "在所述 support 条件下，s≥1/2 有 D_R,s≤sandwiched Rényi_s，极限 DR≤D；commuting 时比较量一致，因此恢复经典对应。",
+          "Schur–Weyl construction 需跨 n copies 的 collective measurements。正文 qubit 例与单拷贝 Pauli measurements 的指数比较，说明更强 measurement access 可以有更好的保证，但未证明 DR 是普遍最优上界。",
+          "作者特别指出 fixed preprocessing independent of alternative 可严格改善所给可达 bound，因为相关 reverse-sandwiched quantities 一般不满足所需 data processing；因此不能把下界的不足当成精确极限。"
+        ],
+        "techniques": [
+          "以两 alternative 的 composite-testing obstruction 否定 simultaneity，再用 Schur–Weyl duality、tilted POVMs 和 tomography large deviations 建立可达测试。",
+          "区分 pointwise universal performance 与先对 alternatives 取 supremum 的 minimax criterion。",
+          "ALT inequality 比较不同 divergences，说明非交换性与经典情形的分离。"
+        ],
+        "assumptions": [
+          "所有输入 copies iid；没有引入未知 correlated inputs 的保证。",
+          "Universal 指测试不依赖 alternative，不是 device-independent 或无 known-null 描述。",
+          "Collective measurements 与单拷贝/无 quantum memory 的实验模型不同，需额外资源。"
+        ],
+        "limitations": [
+          "本次核对 setting、main results 和解释，未逐项重推 converse construction、Schur–Weyl POVM 及附录。",
+          "“不存在同时最优”不意味着每个 individual alternative 都不能达到 Stein，也不意味着 DR 是 exact optimal universal envelope。",
+          "摘要没有 finite-n sample bound 或 efficient physical circuit，不能补写 polynomial implementation。",
+          "本报告阅读指定 v1 的 HTML 正文节选，提取文本至多 60000 字符；未逐项核查全部证明、附录和图表，公式宏与图中文字可能提取不完整。作者结论不等于独立证明核验。"
+        ],
+        "relevance": [
+          "直接关联 quantum discrimination、unknown side information、measurement order/access 与 sample-error exponents。",
+          "适合提醒认证设计中针对指定错误优化的 tests 不能自动视为对所有未知错误都最优。"
+        ],
+        "follow_up": [
+          "读者建议：限定 local/single-copy readout 后求可达指数，再比较 collective-access 资源。",
+          "读者建议：研究 fixed preprocessing 是否改善目标 alternative classes 的统一保证，并明确 finite-n constants。"
+        ],
+        "relevance_score": 97,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-06T01:02:15Z",
+        "evidence_level": "full_text_excerpt",
+        "source_url": "https://arxiv.org/html/2611.39836v1"
+      }
+    },
+    {
+      "id": "2611.38880",
+      "version": 1,
+      "analysis": {
+        "summary": "QLASH 用每轮 syndrome decoding confidence 决定 logical Bell pair 应重测、增长、丢弃还是交付，离线优化 policy、在线查表。主要收益是尽早在小 code distance 放弃坏尝试，并在已有足够信息时停止额外测量；目标精度保证依赖所拟合的 circuit-level noise model 和独立验证，不是所有未知设备的统一定理。",
+        "problem": "传统 Entanglement Boosting（EB）先按目标 distance 运行固定 rounds 再 postselect，坏尝试也付出大块时空成本；额外 rounds 可能引入新错。需要在交付 infidelity 和 code distance 不降低时，同时减少 physical Bell pairs（PBPs）消耗与 active spacetime。",
+        "setting": "两 chips 的 rotated surface-code blocks 共享 PBPs，以 joint syndromes 解码 logical XX/ZZ correlations。Complementary gap 来自 competing logical classes 的 MWPM weights；使用累积 syndrome history。Policy state 包含当前 code configuration、round counts、current-gap bin 与 previous-gap bin，不只看本轮一个裸 gap。",
+        "main_results": [
+          "离线用 circuit-level simulation 估 transition probabilities 和条件 failure risk；按目标距离/PBP noise 收集 2.3×10^8 simulated shots，未测状态进入不可交付的 unavailable-gap 分支。",
+          "将准备写成 MDP，以 occupation-measure linear program 最小化每 delivered LBP 的 PBP cost 加带权 spacetime，约束 modeled delivered infidelity；cost 包含 discarded attempts 与 retries。",
+          "在线每轮可 remeasure、grow、discard、deliver，deliver 只允许在所需 distance。Growth 不添加 PBPs，但需额外本地 qubits/操作，不能误计为零成本。",
+          "在 matched delivered-LBP infidelity、target 2×10^-5、PBP infidelities 2.5%、5%、6% 的比较中，distance-7 路线相对 EB 少用 18.8–25.2% PBPs、减少 19.6–68.9% active spacetime。",
+          "FPGA controller 在 complementary gap 已可用后，用 25 ns 选择动作；这不包括 syndrome acquisition、MWPM gap 计算及整个反馈 round trip。"
+        ],
+        "techniques": [
+          "将每轮 decoder confidence 作为 policy 信息，结合小距起步与 code growth。",
+          "以 empirical transitions 和 Jeffreys posterior mean failure estimates 建立有限 state model，再用线性规划优化期望动作流。",
+          "独立 circuit simulations 检验所选 policies 的成本与 infidelity，编译成 lookup table 降在线计算成本。"
+        ],
+        "assumptions": [
+          "Offline training 和 policy validity 依赖指定 circuit-level noise、PBP infidelity、gap bins 与 growth plans；真实 drift/模型失配需另检。",
+          "Markov decision state 是经过历史摘要的近似建模，不代表所有 syndrome history 天然无额外信息。",
+          "精度为交付后条件指标，接受率、重试和 PBP supply latency 另须记录。"
+        ],
+        "limitations": [
+          "没有把预测 infidelity constraint 写成对任意 physical noise 的严格认证。",
+          "大 simulated-shot training budget 不属于 online experimental shots，但仍是离线成本。",
+          "active spacetime 改善不保证 wall-clock latency 同比例降低；文中 FPGA action time 也不能取代完整 decoder latency。",
+          "本次核对前部协议、MDP 与优化定义，未独立复算全部 simulations、置信区间和硬件实现。",
+          "本报告阅读指定 v1 的 HTML 正文节选，提取文本至多 60000 字符；未逐项核查全部证明、附录和图表，公式宏与图中文字可能提取不完整。作者结论不等于独立证明核验。"
+        ],
+        "relevance": [
+          "直接连接 syndrome-adaptive QEC、logical Bell resources、可变深度和 postselection 代价。",
+          "对比较 memory/stability、停止条件与 decoder confidence 的研究有具体操作实例。"
+        ],
+        "follow_up": [
+          "读者建议：在未见噪声和漂移下验证 policy 的 conditional failure calibration，加入保守置信界。",
+          "读者建议：将 PBP 生成等待、在线 decoder/通信延迟与离线训练成本并入端到端资源比较。"
+        ],
+        "relevance_score": 97,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-06T01:02:15Z",
+        "evidence_level": "full_text_excerpt",
+        "source_url": "https://arxiv.org/html/2611.38880v1"
+      }
+    }
+  ]
+}
