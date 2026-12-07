@@ -1,0 +1,357 @@
+{
+  "analyses": [
+    {
+      "id": "2611.36465",
+      "version": 1,
+      "analysis": {
+        "summary": "作者给免费 Gaussian operations 下的最优 non-Gaussian synthesis 成本：纯态 Θ(√D)、幺正 Θ(D)。最少昂贵门以指数 modes/width 为代价，不能只报 gate count 而忽略 ancilla。",
+        "problem": "费米或玻色计算中，任意目标的非 Gaussian 门数与辅助空间之间有什么最坏情形代价？",
+        "setting": "费米 n modes 的 D=2^n，玻色 q 个 dual-rail qubits 的 D=2^q；固定给定、保持 parity 或 total photon number 的 non-Gaussian gate。",
+        "main_results": [
+          "Single-particle encoding 将每个逻辑 basis state 映到不同 mode，passive Gaussian 操作直接执行目标幺正，昂贵门只用于不依赖目标的 encoding/decoding。",
+          "作者报告纯态精确制备 Θ(√D)、unitary synthesis Θ(D)。",
+          "Dimension counting 下界对几乎所有 allowed targets 成立，允许任意多 ancillary modes、adaptive Gaussian processing 与 postselection。",
+          "Coherent circuits 有 mode–gate tradeoff；达到最小门数需指数宽度。"
+        ],
+        "techniques": [
+          "单粒子编码与 Gaussian mode mixing；维数计数下界。"
+        ],
+        "assumptions": [
+          "精确 synthesis，且 Gaussian 操作免费；D 表示目标信息空间而非总辅助 mode 数。"
+        ],
+        "limitations": [
+          "摘要未列固定 non-Gaussian gate 的全部非退化条件及 tradeoff 常数；不等于通常 qubit T-count 同样被解决。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "直接关联 magic-like 非 Gaussian 资源、ancilla 和 adaptivity 的联合代价。"
+        ],
+        "follow_up": [
+          "读者建议：把 modes、Gaussian depth、所给昂贵门的物理实现与成功率一起计费，比较实验可行的折中点。"
+        ],
+        "relevance_score": 95,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-07T01:02:07Z",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2611.36465v1"
+      }
+    },
+    {
+      "id": "2611.36406",
+      "version": 1,
+      "analysis": {
+        "summary": "作者以局域展开改进 counterdiabatic state preparation，在有限 gap 条件下把充分展开阶数从近线性降到 polylog 系统尺寸。此项收录依据是明确的制备和局域资源联系。",
+        "problem": "传统 Krylov 近似受 operator growth 限制，如何构造更快收敛的局域 adiabatic gauge potential？",
+        "setting": "几何局域 Hamiltonians，目标态与其他谱之间存在 finite gap；gapped Hamiltonian paths。",
+        "main_results": [
+          "作者证明改进 local expansion 的充分阶数为系统尺寸的 polylogarithmic。",
+          "所得 gauge potential 给运输 local observables 的系统构造，其资源可独立于总系统尺寸。"
+        ],
+        "techniques": [
+          "局域 CD expansion 与 adiabatic gauge potential。"
+        ],
+        "assumptions": [
+          "有限 gap 和局域性不可省略；需核对误差、路径长度和 gap 的依赖。"
+        ],
+        "limitations": [
+          "展开阶数不是直接可执行门深；摘要未给总运行时间、控制幅度或实验噪声保证。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "与 state preparation 资源相关，和 random designs、magic 及 QEC 的关系较间接。"
+        ],
+        "follow_up": [
+          "读者建议：把展开阶数换算成固定精度下的门数、最大相互作用范围和控制强度。"
+        ],
+        "relevance_score": 76,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-07T01:02:07Z",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2611.36406v1"
+      }
+    },
+    {
+      "id": "2611.36297",
+      "version": 1,
+      "analysis": {
+        "summary": "这是一篇轴子暗物质量子传感综述；摘要虽讨论 quantum readout 和 realistic noise，但没有建立本 profile 所需的 quantum-data learning、SPAM certification 或 logical QEC 任务，低相关筛除。",
+        "problem": "比较轴子弱相互作用的探测机制与量子增强条件。",
+        "setting": "微波接收器、光子计数、spin ensembles、distributed sensors。",
+        "main_results": [
+          "综述强调 loss、decoherence、thermal background 和 overhead 限制；区分已演示与建议方案。"
+        ],
+        "techniques": [
+          "量子参数估计与传感方案综述。"
+        ],
+        "assumptions": [
+          "各传感平台有不同带宽、相干与成熟度。"
+        ],
+        "limitations": [
+          "不能因为出现 calibrated readout 就视为 SPAM-robust gate certification。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "没有摘要支持的目标研究问题连接。"
+        ],
+        "follow_up": [],
+        "relevance_score": 35,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-07T01:02:07Z",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2611.36297v1"
+      }
+    },
+    {
+      "id": "2611.36028",
+      "version": 1,
+      "analysis": {
+        "summary": "qSink 将依赖解码结果的 conditional corrections 延后，使兼容操作可与解码并行。它隐藏 feedback latency 而不提高 decoder throughput，也不改变 T-gate teleportation 必需的纠正逻辑。",
+        "problem": "并行 window decoding 的结果依赖会让 Clifford+T 执行停顿，怎样移动反馈需求的时刻？",
+        "setting": "QASMBench workloads；Lattice Surgery Compiler 与 FPGA schedule preprocessor。",
+        "main_results": [
+          "作者评估的 decoding stalls 最多占执行时间 55%。",
+          "qSink 将条件纠正移过兼容 Clifford+T 操作，用依赖 metadata 在运行时解析；idle time 最多降 79%，端到端最多 1.18×。",
+          "与更早产出反馈的 speculative window decoding 联合时最多 1.32×。"
+        ],
+        "techniques": [
+          "Correction sinking、dependency annotations 与 compiler/runtime 协同。"
+        ],
+        "assumptions": [
+          "必须保持变换等价、满足后续门的兼容性及真实 decoder feedback。"
+        ],
+        "limitations": [
+          "最高 speedup 是所测 workloads 的上限，不是平均或普适保证；idle 降幅不能直接当总时间降幅。",
+          "摘要未给逻辑 infidelity 随额外等待变化的统一保证。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "具体涉及 logical QEC、measurement-dependent execution 和 magic-gadget feedforward。"
+        ],
+        "follow_up": [
+          "读者建议：在相同逻辑错误预算下同时计入额外 memory errors、FPGA 预处理延迟与端到端时间。"
+        ],
+        "relevance_score": 91,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-07T01:02:07Z",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2611.36028v1"
+      }
+    },
+    {
+      "id": "2611.36011",
+      "version": 1,
+      "analysis": {
+        "summary": "作者通过 heralding modes 上不改变条件输出态的 noiseless damping，优化非 Gaussian 态制备成功率。该项提供条件制备的明确资源成本任务，尚未指定 magic distillation 应用。",
+        "problem": "多 heralding modes 的成功概率优化通常高维且可能有局部最优，能否给全局可解结构？",
+        "setting": "Gaussian sources、photon-number-resolving detectors、ideal detection；固定 heralded photon pattern。",
+        "main_results": [
+          "Damped photon statistics 属 exponential family，成功概率是 damping 参数的 likelihood。",
+          "在 logarithmic damping 参数中 log-concave，任意 local maximum 为 global。",
+          "每个 heralding mode 都直接耦合 signal 且至少登记一个光子时，有唯一最大点，mean photon numbers 匹配 pattern；作者报告 Newton 求解数十毫秒。"
+        ],
+        "techniques": [
+          "指数族统计与 log-concavity；Newton optimization。"
+        ],
+        "assumptions": [
+          "理想探测与额外直接耦合/非零计数条件，后者用于唯一性。"
+        ],
+        "limitations": [
+          "数十毫秒是优化计算时间，不是制备等待时间；filter 物理实现成功率是否另计需正文核对。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "与 postselection、non-Gaussian resource preparation 相关，但未证明完整实验资源最优。"
+        ],
+        "follow_up": [
+          "读者建议：在损耗与非理想 PNR 下重新核算每个成功输出的光子和尝试数。"
+        ],
+        "relevance_score": 76,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-07T01:02:07Z",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2611.36011v1"
+      }
+    },
+    {
+      "id": "2611.35879",
+      "version": 1,
+      "analysis": {
+        "summary": "在 monitored random Clifford circuits 中，作者以两比特反馈和有限范围 reset 分离 entanglement transition 与 absorbing-state transition。结果展示反馈规则如何改变随机线路相结构。",
+        "problem": "测量反馈同时控制熵和吸收态，哪种局域规则能产生不同临界行为？",
+        "setting": "两种对称 absorbing states，按测量结果施加 two-qubit controls；随机概率的有限范围 feedback-flag reset。",
+        "main_results": [
+          "打开 reset 后，先在较低 measurement rate 出现纠缠转变，再在较高 rate 出现 absorbing-state transition。",
+          "不同初态 finite-size scaling 的临界指数与一维 parity-conserved branching-annihilating random walks 的 directed Ising universality class 相容。"
+        ],
+        "techniques": [
+          "稳定子随机线路模拟、feedback 与 finite-size scaling。"
+        ],
+        "assumptions": [
+          "临界行为依赖具体控制和 reset 规则；“相容”是数值证据。"
+        ],
+        "limitations": [
+          "摘要未给临界率数值、误差条或 universal proof；没有逻辑 QEC threshold 或 design order 保证。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "直接关联 adaptive Clifford、scrambling 与 measurement resources。"
+        ],
+        "follow_up": [
+          "读者建议：将 reset 的信息流和深度单独计费，核查不同初态下有限尺寸漂移。"
+        ],
+        "relevance_score": 89,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-07T01:02:07Z",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2611.35879v1"
+      }
+    },
+    {
+      "id": "2611.35822",
+      "version": 1,
+      "analysis": {
+        "summary": "作者用 graph-conditioned Transformer 与等价性 verifier 优化量子线路，关注两比特门和 T gates。与 profile 的联系在实际 quantum circuit resource reduction，证据仍是有限 benchmark 的启发式性能。",
+        "problem": "如何使生成模型减少昂贵门，同时由外部检查保证候选线路与参考等价？",
+        "setting": "门 token 和简化 ZX diagram 双输入；数百万 verified triples 预训练，再用 verifier-guided RL。",
+        "main_results": [
+          "在 20–100 gates 的 held-out benchmarks，pass@8 从 67.7% 升至 94.1%；这是八次候选的通过指标。",
+          "作者报告两比特门减少优于 PyZX，T counts 接近 PyZX；curriculum 扩至 5–20 qubits、300 gates，并测试更深未见线路。"
+        ],
+        "techniques": [
+          "GNN–Transformer、GRPO/MaxRL/Hybrid advantage、ZX equivalence verification。"
+        ],
+        "assumptions": [
+          "正确性依赖 verifier 对每个输出的实际验证；训练和测评范围有限。"
+        ],
+        "limitations": [
+          "没有最坏情形 T-count/depth 最优性；pass@8 不是单次成功概率，也没有实验 process fidelity 保证。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "和 magic gate 及编译成本有具体联系，但不是 quantum-data learning 理论。"
+        ],
+        "follow_up": [
+          "读者建议：在统一 verifier budget 下统计总采样计算成本，并联合报告深度与 T-count 而不只选最佳通过样本。"
+        ],
+        "relevance_score": 74,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-07T01:02:07Z",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2611.35822v1"
+      }
+    },
+    {
+      "id": "2611.35814",
+      "version": 1,
+      "analysis": {
+        "summary": "论文将 Bell pairs 接收半边经 stabilizer Clifford encoder 编码，把物理输入直接 teleport 到 logical code space。其 entanglement optimality 是精确传态资源结论，不自动给整个编码传态 gadget 的容错性。",
+        "problem": "能否不先恢复物理态、再编码，而直接把输入传送到可纠错的逻辑态？",
+        "setting": "一般 stabilizer encoder，[[8,3,3]] 作为三逻辑比特例；Bell resources 与 measurement outcomes。",
+        "main_results": [
+          "作者声称精确 teleport 每个输入 qubit 需要一个 ebit，且各测量分支均 unit fidelity。",
+          "摘要提供 Pauli-noise enumeration、density-matrix 与 Qiskit simulations，并讨论 photonic links 与 memories 的实现。",
+          "[[8,3,3]] 可纠正所述收到的码态上的任意单比特 Pauli error。"
+        ],
+        "techniques": [
+          "编码 Bell resources、Clifford encoding 与 Pauli corrections。"
+        ],
+        "assumptions": [
+          "理想精确传态结论与收到码态后单错纠正条件需分开；不承诺任意物理噪声。"
+        ],
+        "limitations": [
+          "摘要关于八物理比特输入到三逻辑比特的表述需正文明确受限输入子空间，不能解释为无损压缩任意八比特态。",
+          "尚未核查 encoder、Bell generation、measurement faults 的传播及 fault tolerance。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "连接 logical state preparation、entanglement resources 与 QEC primitives。"
+        ],
+        "follow_up": [
+          "读者建议：明确输入维度和理想逻辑通道，加入编码与 Bell 测量故障后再评估 logical fidelity。"
+        ],
+        "relevance_score": 85,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-07T01:02:07Z",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2611.35814v1"
+      }
+    },
+    {
+      "id": "2611.35813",
+      "version": 1,
+      "analysis": {
+        "summary": "作者区分随机稳定子编码中 magic 与不同 contextuality 定义的相变：某些消失集合重合，另一些只有平均峰的位置接近。不可将 contextuality 和 magic 普遍等同。",
+        "problem": "相干错误产生 magic、syndrome 测量破坏 magic 的竞争，是否在上下文性指标中出现同样转变？",
+        "setting": "qubit/qutrit random stabiliser code models；Kochen–Specker 与 Spekkens contextuality，稳定子制备测量限制。",
+        "main_results": [
+          "Qutrit KS contextuality 与 Wigner negativity 在同样的 logical states 上消失；数值 mana 最大 N=12、contextual fraction 最大 N=8。",
+          "单 logical qubit 的 Spekkens contextuality 在所有 T-type magic states 上消失，但 circuit average 与 magic 同处峰值。",
+          "两个或更多 logical qutrits 的消失集合重新对应 Wigner negativity；noise robustness 与最负 Wigner 值有关。",
+          "五比特 IQM 实验的 qubit model 恢复约 noiseless peak 的 60%。"
+        ],
+        "techniques": [
+          "稳定子随机线路、资源指标比较及小规模处理器演示。"
+        ],
+        "assumptions": [
+          "结论依赖维度、logical subsystem 数、允许 preparations/measurements 及 contextuality 定义。"
+        ],
+        "limitations": [
+          "数值峰和小设备演示不是热力学相变严格证明；60% 峰高不是 60% logical fidelity。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "直接涉及 magic、稳定子测量访问及 syndrome-induced resource transitions。"
+        ],
+        "follow_up": [
+          "读者建议：用同一允许操作集检验各指标能否预测实际 discrimination 或 computation advantage。"
+        ],
+        "relevance_score": 91,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-07T01:02:07Z",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2611.35813v1"
+      }
+    },
+    {
+      "id": "2611.35790",
+      "version": 1,
+      "analysis": {
+        "summary": "论文研究 central-spin 温度和耦合强度传感，脉冲轴选择决定保留或抹掉待估信息。虽有 dynamical decoupling 术语，摘要没有建立 profile 所需 benchmarking、QEC 或 quantum-data access separation，低相关筛除。",
+        "problem": "选择脉冲轴以改善 spin-bath 参数估计的 QFI。",
+        "setting": "带 bias/tunnelling 的二能级 probe 与 N 个 bath spins，可选最近邻相互作用。",
+        "main_results": [
+          "x/y 脉冲 refocus 静态 bath 并抹信息；z 脉冲抑制 tunnelling、保留 coupling，得到 pure dephasing 极限。"
+        ],
+        "techniques": [
+          "SU(2) 周期演化及 SLD/QFI 分析。"
+        ],
+        "assumptions": [
+          "理想瞬时 π pulses，指定 bath 模型及初始相关性。"
+        ],
+        "limitations": [
+          "QFI 可达的 SLD 测量不等于未知参数实验上的无代价固定读出。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "主要是特定 thermometry/sensing，不据 decoupling 关键词自动收录。"
+        ],
+        "follow_up": [],
+        "relevance_score": 49,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-07T01:02:07Z",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2611.35790v1"
+      }
+    }
+  ]
+}
