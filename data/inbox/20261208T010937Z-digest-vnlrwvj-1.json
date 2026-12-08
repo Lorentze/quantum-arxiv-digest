@@ -1,0 +1,411 @@
+{
+  "analyses": [
+    {
+      "id": "doi:10.1038/s41467-026-80118-2",
+      "version": 1,
+      "analysis": {
+        "summary": "论文用multi-omics研究儿童急性疾病、营养不良及跨生物系统响应。已读取精确DOI的Crossref摘要，内容与量子信息目标无关，拒绝收录且不生成公开长报告。",
+        "problem": "识别不同临床syndromes的共享和特异生物响应。",
+        "setting": "撒哈拉以南非洲与南亚的住院患儿及健康儿童；proteins、metabolites、lipids。",
+        "main_results": [
+          "摘要报告疾病期跨omics模块互联重组，以及营养不良对host response的修改。"
+        ],
+        "techniques": [
+          "Network clustering、feature analyses及mixed-effects models。"
+        ],
+        "assumptions": [
+          "观察性生物样本和临床协变量相关条件。"
+        ],
+        "limitations": [
+          "syndrome指临床症候群，与QEC syndrome无关。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "无benchmarking、logical QEC、magic或quantum-data任务连接。"
+        ],
+        "follow_up": [],
+        "relevance_score": 0,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-08T01:09:25Z",
+        "evidence_level": "abstract",
+        "source_url": "https://api.crossref.org/works/10.1038/s41467-026-80118-2",
+        "publication_significance": [
+          "低相关拒绝：这是临床multi-omics研究；不据此作Nature Communications期刊适配或编辑决定推断。"
+        ]
+      }
+    },
+    {
+      "id": "doi:10.1103/byp8-29dg",
+      "version": 1,
+      "analysis": {
+        "summary": "作者以two-qubit reduced density matrices为观测，训练actor-critic agent选择纠缠消除的qubit pairs，展示从局部信息构造短disentangling circuits。报告基于PRX正式DOI的Crossref摘要，未读取正文。",
+        "problem": "不知道完整态时，能否用局域观测控制多比特entanglement，并复用已训练policy而非每态重新优化？",
+        "setting": "最大16 qubits；permutation-equivariant Transformer；trapped-ion实验及four/five-qubit Haar-random states分析。",
+        "main_results": [
+          "Agent只用two-qubit RDM信息选择下一对二比特gates；训练后对不同initial states生成circuits，无需进一步optimization。",
+          "摘要报告agent能利用entanglement structure，观察相邻gate和所涉qubits的强相关，并比较gate resources与noise robustness。",
+          "“minimal gate resources”为benchmark表述，摘要没有最坏情形最优门数或sample lower bound。"
+        ],
+        "techniques": [
+          "Deep actor-critic RL、partial-observation feedback与permutation-equivariant model。"
+        ],
+        "assumptions": [
+          "依赖training ensemble、local RDM access及可用two-qubit controls；RDM不是免费classical input。"
+        ],
+        "limitations": [
+          "未给RDM estimation所需copies、在线测量回合和完整反馈成本；local信息可用于control不意味着完整态可由local marginals唯一重建。",
+          "最大16qubits是所报范围，trapped-ion experiment的具体规模和误差条需正文核对。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "直接关联quantum-data partial access、adaptive control与disentangling circuit resources。"
+        ],
+        "follow_up": [
+          "读者建议：以统一copy budget、gate depth和测量后更新代价比较policy，测试局部marginals相同却global entanglement不同的态。"
+        ],
+        "relevance_score": 89,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-08T01:09:25Z",
+        "evidence_level": "abstract",
+        "source_url": "https://api.crossref.org/works/10.1103/byp8-29dg",
+        "publication_significance": [
+          "以下均为基于摘要的读者推断，不是PRX编辑或审稿人的真实理由。新意在以two-body RDM驱动跨输入可复用的disentangling控制，而非每态全局描述后优化。",
+          "主要障碍是partial observations下识别可用entanglement structure，并兼顾排列等变与短控制线路；摘要给actor-critic/Transformer机制。",
+          "证据包括最多16qubits的计算研究、four/five-qubit Haar-state结构分析及trapped-ion演示；仅摘要不能判断完整proof质量、最优性和prior-art比较。",
+          "物理意义在于用受限局域信息控制全局纠缠，可能服务preparation和compression；尚无总shots或不可逆measurement disturbance保证。",
+          "广度及PRX适配的推断：该问题跨量子control、learning和entanglement，兼有算法与实验，具有较广物理兴趣；实际journal-fit强度需正文和独立比较确认。"
+        ]
+      }
+    },
+    {
+      "id": "doi:10.1038/s41534-026-01387-9",
+      "version": 1,
+      "analysis": {
+        "summary": "Q2FMM以可逆的hierarchical multipole reuse减少二维extended Hubbard长程相互作用的实现深度，摘要声称每Trotter step的depth随system size为polylog。此结论只限一步，不能直接当整个simulation在固定精度下的总depth。",
+        "problem": "长程interaction terms数量多，能否用层次coarse-graining并共享不同尺度的计算，以降低coherent quantum implementation成本？",
+        "setting": "二维extended Hubbard model；Trotter product formula；hierarchical boxes与coherent reversible circuit。",
+        "main_results": [
+          "Site-site interactions替换为多尺度boxes之间的interactions。",
+          "子boxes的multipole expansion供parent boxes复用，reversible uncomputing清除garbage。",
+          "作者报告single Trotter step polylogarithmic depth，没有在摘要列precision、expansion order或width的依赖。"
+        ],
+        "techniques": [
+          "Fast-multipole-inspired hierarchy与reversible computation/uncomputation。"
+        ],
+        "assumptions": [
+          "需要固定interaction近似、Trotter scheme和允许门连接；所有这些决定depth含义。"
+        ],
+        "limitations": [
+          "摘要未提供ancilla数量、gate count、locality/routing、总steps或error budget；不可据此宣布总simulation polylog depth。",
+          "Uncomputing清garbage不意味着无ancilla。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "具体连接simulation circuit depth、coherent workspace及resource tradeoffs；不是无测量任务联系的化学算例。"
+        ],
+        "follow_up": [
+          "读者建议：固定总simulation error和physical connectivity后，联合报告ancilla、T-count与全部Trotter steps。"
+        ],
+        "relevance_score": 85,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-08T01:09:25Z",
+        "evidence_level": "abstract",
+        "source_url": "https://api.crossref.org/works/10.1038/s41534-026-01387-9",
+        "publication_significance": [
+          "以下为基于摘要的读者推断，不是npj Quantum Information的编辑/审稿决定理由：新意在把hierarchical multipole reuse编成可逆量子线路。",
+          "目标障碍是长程site-site terms带来的大量操作；coarse-grained boxes与parent reuse提供结构化降低单步depth的机制。",
+          "摘要证据是算法与可逆电路构造及polylog single-step depth主张；没有正文，不能审核证明完整性、precision constants或和既有fast-multipole quantum methods的全面比较。",
+          "物理意义是降低extended Hubbard量子模拟的资源壁垒；实际收益还取决于ancilla、局域门、interaction近似和总演化误差。",
+          "广度及期刊适配推断：主题与量子模拟算法和可逆电路资源直接相符，适合专业量子信息读者；尚不能仅摘要断言整体资源近最优。"
+        ]
+      }
+    },
+    {
+      "id": "2612.07803",
+      "version": 1,
+      "analysis": {
+        "summary": "论文用 Haar-averaged squared commutator 衡量一个 observable algebra 相对另一个的 leakage，将 scrambling、受限测量下的 hiding 和固定类型代数轨道的几何统一起来。它不是 energy-level leakage，也不直接等于编码态 infidelity；文中明确区分已知 functional/dimension bounds 与新得到的可达端点、一般类型三角不等式和方向响应。",
+        "problem": "编码子系统、对称扇区和 noiseless logical observables 不总是普通 tensor factor。如何量化观测量离开可访问代数，并将其与完整 orthogonal alphabet 的最难猜测概率联系？",
+        "setting": "有限维 Hilbert space 维数 d。A=⊕J I_nJ⊗Mat(dJ)，ΣJ nJdJ=d；P_A 为 trace-preserving conditional expectation。K(A,B) 是 B 中 Haar-random unitary 到 A 的 normalized Hilbert–Schmidt squared distance，也等于 A的commutant 与 B 的平均 squared commutator/(2d)。",
+        "main_results": [
+          "K=0 当且仅当 B⊆A，一般不对称；K(A,B)=K(B′,A′) 是 commutant duality，不是交换两参数。不同扇区的 Haar weights 固定，不能随意用无权 projector overlap 替代。",
+          "作者对任意代数类型与完整 rank-one projective measurement algebra B 给闭区间[m_A,M_A]：m_A=1−ΣJdJ/d，M_A=1−ΣJdJ max(nJ,dJ)/d²，并构造同时达到端点的正交基。最低端由每向量在单一sector中为product实现；最高端需各sector权重nJdJ/d、sector内最大纠缠。",
+          "将d个等概率正交纯态编码，observer的POVM effects限制在A中，则最小 optimal guessing probability为1−M_A。这里优化的是固定完整字母表的basis，不是任意message数量或任意先验。",
+          "完全隐藏到1/d仅当每个sector nJ≥dJ；不满足时仍能构造最优basis，但残留guessing概率严格高于随机。最大leakage不自动意味着任何类型下完全private。",
+          "平方根满足有向triangle inequality，适当symmetrization给跨类型metric；固定类型轨道上二次local response对应normal homogeneous metric及最小Hilbert–Schmidt Hamiltonian cost。作者还给time-independent Hamiltonian的一参数群上all-time quadratic bound。",
+          "Forward/backward leakage在小时间展开至四阶一致，五阶例子表明可首次不同；不能把低阶一致写成时间反演的精确对称。"
+        ],
+        "techniques": [
+          "Conditional expectation、commutant averaging、sector-weighted operator geometry。",
+          "Projective-basis reduced-purity bounds与同时可达构造；pretty-good measurement连接guessing与leakage。",
+          "固定代数类型的unitary orbit quotient geometry。"
+        ],
+        "assumptions": [
+          "Haar平均为state-independent convention，代价用Hilbert–Schmidt norm，不等于diamond norm或worst-case channel error。",
+          "Measurement leakage只比较projectors位置，measurement disturbance还需instrument定义。",
+          "Hiding讨论single-copy、完整d-letter equiprobable orthogonal alphabet和指定observable access。"
+        ],
+        "limitations": [
+          "本次核对定义、measurement interval、guessing corollary及主要几何结论；未逐项重推长附录、第五阶例子和所有noiseless-subsystem算例。",
+          "Near-saturation给带类型常数的Hilbert–Schmidt privacy控制，文中未断言diamond-norm界。",
+          "Haar-average可计算量的实验shots与操作复杂度未在已读结论中给统一保证。",
+          "本报告阅读指定 v1 的 HTML 正文节选，提取文本至多 60000 字符；未逐项核查全部证明、附录和图表，公式宏与图中文字可能提取不完整。作者结论不等于独立证明核验。"
+        ],
+        "relevance": [
+          "直接连接 scrambling、quantum data hiding、受限observable access与noiseless logical protection。",
+          "尤其适于区分“某观测代数看不到信息”和“整个逻辑通道具有高fidelity”这两个认证目标。"
+        ],
+        "follow_up": [
+          "读者建议：在实际可实现local/stabilizer POVMs下求对应guessing界，并明确哪些basis需要长程encoding。",
+          "读者建议：研究能否从估计K的有限shots得到指定态族的保守风险界，避免直接冒用diamond保证。"
+        ],
+        "relevance_score": 98,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-08T01:09:25Z",
+        "evidence_level": "full_text_excerpt",
+        "source_url": "https://arxiv.org/html/2612.07803v1"
+      }
+    },
+    {
+      "id": "2612.07634",
+      "version": 1,
+      "analysis": {
+        "summary": "SRL 把恢复描述为encoded Pauli modes的重建，用quantum autoencoder实现非幺正的measurement-free recovery。主要创新是由PTM结构指导ansatz，并以stabilizer与logical observables构造loss；三个固定measurement settings用于训练/评估，不意味着在线纠错无reset、无ancilla或样本成本常数。",
+        "problem": "直接逆转Pauli attenuation的线性逆通常不是CPTP。如何利用编码冗余重建logical信息，同时减少重复syndrome measurement和classical feedforward，而不把恢复误写成全空间noise inversion？",
+        "setting": "文中研究[[n,1,d]] codes。Encoder V作用于noisy code register C和初始化ancilla A，把logical信息转移到A并丢弃C；重新初始化C后施加V†解码，再丢弃A。Training offline，部署为固定channel。",
+        "main_results": [
+          "Trace-out和reinitialization使V/V†组合整体不可逆，可实现non-unital entropy removal；这不是只靠封闭unitary逆门就纠错。PTM分析要求ancilla light cone覆盖code register，并有non-Clifford mode mixing及local basis transformations。",
+          "Loss的stabilizer部分鼓励n−1个generators期望为+1，logical部分惩罚输出与输入X_L,Y_L,Z_L期望差的平方；code membership和logical Bloch preservation需同时满足。",
+          "CSS时所有X-type checks与X_L可共用全局X basis，Z类共用Z basis，再加匹配Y_L support的一套固定per-qubit bases，总共三个settings。第三套不总是uniform Y，且每套仍要重复shots估计。",
+          "对repetition code独立bit flips，文中例子把logical Z attenuation从(1−2p)³变为1−6p²+4p³，对应p_L=3p²−2p³；它通过组合多个noisy Pauli coefficients恢复，不是放大单个系数来实现非物理inverse。",
+          "作者在repetition、perfect、Steane和LNCY codes比较多种noise models，报告跨error rates无需重训的泛化；在所测repetition sizes，local spectral loss的gradient variance比global fidelity目标衰减温和。",
+          "摘要另报告closed-form break-even criterion及IBM Heron r3上的较长storage-time点优于syndrome-based baseline；已读前部没有足够条件独立审核该门噪声阈值及硬件优势，故不补写公式或数值。"
+        ],
+        "techniques": [
+          "PTM-guided PQC、all-to-all parameterized entangling layers、coherent compression/reset/decompression。",
+          "Spectral loss以code constraints和logical Bloch components取代单一global fidelity目标。"
+        ],
+        "assumptions": [
+          "代码、单logical-qubit setting、训练state ensemble与noise分布限定结论。",
+          "Dense connectivity和ancilla light-cone coverage需付出真实门数/路由/深度；不是geometrically local免费操作。",
+          "可训练性数值证据不是消除所有barren plateaus或保证global optimum的定理。"
+        ],
+        "limitations": [
+          "本次阅读引言、PTM机制、QAE channel定义与spectral loss/measurement部分；60000字符截取不覆盖全部break-even分析、硬件细节和附录。",
+          "Measurement-free指在线不显式测syndrome并实时feedforward；discard/reset和offline tomography成本仍存在。",
+          "未由finite training loss独立推出对任意logical input或reference-entangled state的worst-case fidelity证书。",
+          "比较DFE时文中也承认其给定精度的sampling不必随qubits指数增长，不能宣称三settings带指数shots优势。",
+          "本报告阅读指定 v1 的 HTML 正文节选，提取文本至多 60000 字符；未逐项核查全部证明、附录和图表，公式宏与图中文字可能提取不完整。作者结论不等于独立证明核验。"
+        ],
+        "relevance": [
+          "直接关联measurement-free QEC、logical fidelity、stabilizer access、ancilla与feedback资源。",
+          "对认证可识别性的启发是训练loss需同时检查code-space与logical components，而非只看所有checks通过。"
+        ],
+        "follow_up": [
+          "读者建议：用未见logical states、reference entanglement和drift检验channel-level恢复，并给finite-shot error bars。",
+          "读者建议：统一计入offline训练、reset、routing、recovery gates和storage noise后再比较break-even。"
+        ],
+        "relevance_score": 96,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-08T01:09:25Z",
+        "evidence_level": "full_text_excerpt",
+        "source_url": "https://arxiv.org/html/2612.07634v1"
+      }
+    },
+    {
+      "id": "2612.06668",
+      "version": 1,
+      "analysis": {
+        "summary": "论文揭示postselected local decoding的结构盲区：局部候选都同意logical class，只能说明搜索支撑内无歧义，不能排除外部faults。作者以labelled detector histories重组给条件风险区间，并用硬件shots展示零score和cluster unanimity仍可覆盖大量accepted failures。",
+        "problem": "以confidence score筛选shots时，如何分开内部后验、真实logical risk和retention，防止将“没搜到竞争解”当成“不会出错”？",
+        "setting": "有限DEM，fault labels E独立、各列给detector map H与logical map L，可有跨轮hyperedges和无detector但带logical mark的silent labels。Local solver搜索U(s)，局部记录决定prediction/acceptance；多个logical bits按XOR组合。",
+        "main_results": [
+          "对正prior、可行interior解，local MLC精确score为零当且仅当ker H_U⊆ker L_U。所有内部解logical一致，但同syndrome的外部history仍可改变预测，故即使calibration与evaluation noise匹配也可失败。",
+          "定义C、F为同syndrome下最轻correct/failing histories。固定decoder与支撑且p_e=κ_ep+O(p²)、κ_e>0时，F<C则conditional failure→1；F=C趋正的leading-weight ratio；C<F则约(a_F/a_C)p^(F−C)。这与仅按code distance或nullity给score不同。",
+          "Exact recomposition需restriction/union、覆盖所有lit detectors、合法local correction及决策只依赖声明record；保留fault触及却被cancel的detectors，并将silent logical marks只卷积一次。全局reliabilities不能不证明factorization就直接套用。",
+          "若catalogue覆盖概率Q，遗漏ε=1−Q，已覆盖acceptance mass b与accepted-failure mass a，则b>0时风险区间[a/(b+ε),(a+ε)/(b+ε)]，宽ε/(b+ε)。未分类质量以最坏情况纳入，不能假设其无错。",
+          "三轮surface memory在p=0.0005、equal acceptance下，三条规则均有R5/R7≥2.90。硬件标准predictor用648109shots，island decoding用600109；两个样本数不同，不可混成同一评估集合。",
+          "Willow/Kunlun零score分别覆盖98.3%/94.4%accepted shots及95.6%/87.7%accepted failures；这是“错误集中在零分支”的比例，不是这些shots自身的错误率。",
+          "Distance-seven Willow、half retention时matching gap相对Lee使Google-RL风险降13.25倍，95%CI[6.38,57.94]，53vs4 errors。BB144模拟p=.0055、90%retention时selective/full gap/Lee保留16/18/81errors；仅最不自信1/5评分使每incoming shot处理时间降7.13倍。"
+        ],
+        "techniques": [
+          "Binary logical-rank criterion、full-circuit minimum fault weights及低噪asymptotics。",
+          "Connected decorated histories canonical recomposition与共享计数recurrence，给bilateral probability enclosures。",
+          "Paired hardware比较与matched-noise tests分离结构盲区和单纯模型失配。"
+        ],
+        "assumptions": [
+          "风险证书对应指定finite fault model与independent label probabilities；硬件经验风险不自动受同一模型严格包络。",
+          "Equal acceptance比较和per retained round分母必须保持；时间节省是所测processing而非整台量子机wall-clock。"
+        ],
+        "limitations": [
+          "本次核对前部模型、主要重组/风险定理、结构blind-spot准则和数值解释；未复算catalogue、directed-rounding计算、全部hardware data或后部confidence分析。",
+          "Local cutoff与实际conditional failure的差距不能仅由score=0量化；需要外部histories的权重或保守界。",
+          "小故障计数、code distance和finite catalogue coverage各解决不同问题，不保证任意规模高效。",
+          "本报告阅读指定 v1 的 HTML 正文节选，提取文本至多 60000 字符；未逐项核查全部证明、附录和图表，公式宏与图中文字可能提取不完整。作者结论不等于独立证明核验。"
+        ],
+        "relevance": [
+          "直接命中syndrome-conditioned logical certification、postselection、logical-output信息不足和噪声假设。",
+          "对switching/CCZ benchmark特别相关：接受记录一致并不唯一识别logical channel，应明确漏检的logical classes。"
+        ],
+        "follow_up": [
+          "读者建议：为目标gadget构造H/L和可观察支撑，先测试ker inclusion，再设计覆盖外部faults的补充observable。",
+          "读者建议：以matched retention比较风险与shots/retry成本，独立校准尾部遗漏mass和drift。"
+        ],
+        "relevance_score": 99,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-08T01:09:25Z",
+        "evidence_level": "full_text_excerpt",
+        "source_url": "https://arxiv.org/html/2612.06668v1"
+      }
+    },
+    {
+      "id": "2612.06657",
+      "version": 1,
+      "analysis": {
+        "summary": "SNAP 用global objective选择哪些旋转可换成便宜的Clifford+T角度，再重新优化其余角补偿误差。它针对可classically评估的state/evolution子电路减少expected T-count；不是保证任意target unitary全局最优的synthesis算法，概率gadget的fallback也必须计费。",
+        "problem": "逐个rotation以独立精度合成常过于保守：一个角的误差可由其他自由角补偿。怎样用低成本预测挑出可补偿的替换，并在全局预算内验证？",
+        "setting": "从已优化的Clifford+Rz线路出发，能计算global error、reoptimize angles和Hessian；状态可用tensor network表示，短时演化有可及classical objective。Library含cheap exact-success rotation gadgets。",
+        "main_results": [
+          "局部最小点附近以ε(θ+δ)≈ε(θ)+δᵀHδ/2建模。固定snapped角δs，其他角最佳二次响应δf=−Hff⁺Hfsδs，预测error increase为δs²(Hss−HsfHff⁺Hfs)/2；pseudo-inverse允许flat directions。",
+          "Hessian模型只作筛选：每个候选必须真正reoptimize并重算global error，满足ε<ε_b才accept；接受后减少一个自由角并更新Hessian。失败则升library cost，无更多可行SNAP时其余角按local方法合成。",
+          "文中比较ancilla-free deterministic Ross–Selinger，与一个ancilla加measurement的KN fallback。低T library gadget成功应用Rz(α0)，失败应用另一角，再以high-precision fallback补偿。Outcome probabilities独立于input state，不等于无fallback可直接postselect丢弃任意中间态。",
+          "Expected T-count= n_V+(1−p)n_KN(ε_fb)，既含失败概率也含fallback synthesis；图中成功branch库角数不代表完整执行成本。实现有ancilla和feedforward，不能称ancilla-free最优。",
+          "Hessian可一次评估许多角/library组合，代价仍包含classical objective contraction、Hessian和反复optimization，未证明对任意高度纠缠大线路都高效。",
+          "作者在80-qubit XXZ dynamic structure factor的最大circuit上，给相同目标error时54k T，相比两种local synthesis为458k或118k；这是特定任务和误差度量下的资源例子，不是普适T-count lower-bound separation。"
+        ],
+        "techniques": [
+          "Global circuit optimization、低magic-angle library、Hessian Schur-complement补偿预测与实际error复核。",
+          "Probabilistic rotation gadget结合conditional fallback，按expected cost排序。"
+        ],
+        "assumptions": [
+          "需要可可靠估计的global objective及可优化continuous ansatz；所选state-overlap/time-evolution objective不能自动替代diamond-error保证。",
+          "近二次landscape与顺序greedy SNAPS是工作方法，不保证离散全局optimality。",
+          "Ancilla、measurement latency和fallback precision是必要额外资源。"
+        ],
+        "limitations": [
+          "本次阅读rotation gadgets、Hessian公式、SNAP接受流程和主例摘要；未逐项审核后部DSF总error budget、factory/scheduling分析及所有appendix benchmarks。",
+          "Expected T-count不能直接当worst-case depth或wall-clock时间；若factory供给和feedback是瓶颈须重新调度。",
+          "与local方法比较要固定objective、target accuracy、ancilla允许集和失败分支成本。",
+          "本报告阅读指定 v1 的 HTML 正文节选，提取文本至多 60000 字符；未逐项核查全部证明、附录和图表，公式宏与图中文字可能提取不完整。作者结论不等于独立证明核验。"
+        ],
+        "relevance": [
+          "直接关联magic consumption、adaptive resources和gate compilation中的global-vs-local accuracy分配。",
+          "为讨论T-cost与depth/ancilla联合优化提供具体可检验机制。"
+        ],
+        "follow_up": [
+          "读者建议：在相同worst-case accuracy与ancilla budget下比较，并报告T-depth、measurement rounds和classical optimization cost。",
+          "读者建议：探索可认证global error surrogate，给Hessian预测失效时的保守接受规则。"
+        ],
+        "relevance_score": 97,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-08T01:09:25Z",
+        "evidence_level": "full_text_excerpt",
+        "source_url": "https://arxiv.org/html/2612.06657v1"
+      }
+    },
+    {
+      "id": "2612.07888",
+      "version": 1,
+      "analysis": {
+        "summary": "论文解决有限维 holography algebra 的非平凡 center 如何在 continuum limit 消失的问题。虽提到 QEC 与 holographic entropy，摘要没有构造编码、恢复或信息访问的具体操作任务，按当前 profile 低相关筛除。",
+        "problem": "解释 area eigenvalues 随 cutoff 精细化增多而 center 最终变平凡的表面矛盾。",
+        "setting": "有限维代数序列与 Type II∞ crossed-product factor 的 inductive limit。",
+        "main_results": [
+          "embedding 用新分辨 matter 的 modular energy 平移 area；原有 central operators 保留但不再 central。",
+          "area 与 matter entropy 各随 cutoff 变化，总和不变。"
+        ],
+        "techniques": [
+          "代数嵌入、modular energy 与极限 trace。"
+        ],
+        "assumptions": [
+          "针对所构造的 regulated gravity model。"
+        ],
+        "limitations": [
+          "不能只因 holographic QEC 的背景联系推断有 logical recovery 或 decoupling 性能定理。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "与本次目标操作研究连接不足。"
+        ],
+        "follow_up": [],
+        "relevance_score": 42,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-08T01:09:25Z",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.07888v1"
+      }
+    },
+    {
+      "id": "2612.07620",
+      "version": 1,
+      "analysis": {
+        "summary": "摘要提出通过动态不稳定的 nonlinear magnon–photon interaction 产生 squeezed magnons，主要是 cavity magnonics 的态控制方案，未连接目标认证、逻辑纠错或量子数据任务，筛除。",
+        "problem": "利用平行 cavity/bias fields 开启非线性交互与压缩。",
+        "setting": "球形和椭球磁体；强驱动与不稳定区。",
+        "main_results": [
+          "作者预测球形 dispersive interaction 与椭球 three-wave mixing 均可支持压缩，且可在数 Kelvin 保持。"
+        ],
+        "techniques": [
+          "有效 Hamiltonian 与 instability-based squeezing。"
+        ],
+        "assumptions": [
+          "具体几何、驱动和有效近似条件需正文核查。"
+        ],
+        "limitations": [
+          "摘要没有 operational quantum advantage、magic cost 或学习/认证任务，state preparation 关键词不足以入选。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "属于未建立目标信息任务连接的一般硬件物理。"
+        ],
+        "follow_up": [],
+        "relevance_score": 28,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-08T01:09:25Z",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.07620v1"
+      }
+    },
+    {
+      "id": "2612.07554",
+      "version": 1,
+      "analysis": {
+        "summary": "这是经典 synthetic classification 上用 MLP 选择量子特征编码线路的工作，全部为 ideal statevector simulation，无 quantum-data 学习保证，筛除。",
+        "problem": "通过 learned policy 改善有限提案预算下的 BCE。",
+        "setting": "四 qubits、16 logical operations；不同任务的 feature descriptors 输入经典网络。",
+        "main_results": [
+          "16 tasks 中相对随机 construction 的 BCE 改善0.0246；单 proposal 改善0.0193，95% CI [0.0050,0.0368]。"
+        ],
+        "techniques": [
+          "MLP policy 和理想变分分类评估。"
+        ],
+        "assumptions": [
+          "给定 synthetic generating library 与有限 proposal budget。"
+        ],
+        "limitations": [
+          "calibrated quantum readout 的表述不是 SPAM-robust gate certification，也非真实硬件实验。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "符合 classical-dataset variational QML 排除项。"
+        ],
+        "follow_up": [],
+        "relevance_score": 18,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-08T01:09:25Z",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.07554v1"
+      }
+    }
+  ]
+}
