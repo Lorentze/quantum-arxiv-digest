@@ -1,0 +1,356 @@
+{
+  "analyses": [
+    {
+      "id": "2612.07454",
+      "version": 1,
+      "analysis": {
+        "summary": "作者把 qLDPC 逻辑电路落实到中性原子搬运、syndrome extraction 和 Pauli-product measurements，给出 ECC-256 攻击的条件化资源估计。180天不是已完成破解，更不是独立于器件假设的复杂度结论。",
+        "problem": "空间紧凑 qLDPC 的优势能否在 atom movement 和测量调度后保留，实际主要瓶颈是什么？",
+        "setting": "[[510,16,24]] GB code 架构，可重配置 neutral-atom array；1200 logical qubits、9×10^7 Toffoli 的算法。",
+        "main_results": [
+          "作者给101900 physical qubits、180 days 的实现估计，并显式展示若干 space–time tradeoffs。",
+          "Syndrome-extraction round 为11.7 ms，atom movement 主导运行时间。",
+          "Pipeline 将 logical circuits 编为 Pauli-product measurements，导出提取 syndrome 所需 atom configurations。"
+        ],
+        "techniques": [
+          "Hardware-aware scheduling 与从逻辑算法到物理操作的分层资源分析。"
+        ],
+        "assumptions": [
+          "依赖选定码、器件时长、容错和调度模型；不能把 future capability 预测当实测。"
+        ],
+        "limitations": [
+          "摘要未列完整 logical failure budget、decoder latency、magic factories 和并行度细项，无法独立审计总成功率。",
+          "物理 qubits、logical qubits、Toffoli count 和 syndrome rounds 是不同资源。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "直接关联 qLDPC 逻辑 primitives、magic 与 QEC spacetime overhead。"
+        ],
+        "follow_up": [
+          "读者建议：将每项时间假设及 logical error budget 列出，检验搬运并行度与 decoder delay 对总时间的敏感性。"
+        ],
+        "relevance_score": 90,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-08T01:09:25Z",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.07454v1"
+      }
+    },
+    {
+      "id": "2612.07449",
+      "version": 1,
+      "analysis": {
+        "summary": "作者在硅 MOS 四比特阵列中用 intrinsic spin-orbit coupling 实现全电驱动，报告门保真度和 Rabi frequency。摘要的主要贡献是控制硬件简化，未交代可支撑目标 SPAM-robust certification 的协议或定理，因此低相关筛除。",
+        "problem": "避免 microwave antennas/micromagnets 等额外控制结构。",
+        "setting": "300-mm wafer-line MOS array，四个 spin qubits。",
+        "main_results": [
+          "最高 single-qubit fidelity 99.53%；一个点从一到五电子，Rabi frequency 0.14→1.03 MHz、fidelity 96.09%→99.50%。"
+        ],
+        "techniques": [
+          "界面 intrinsic spin-orbit electrical control 与电子占据调节。"
+        ],
+        "assumptions": [
+          "器件与测量条件相关；保真度约定未由摘要给出。"
+        ],
+        "limitations": [
+          "报告 fidelity 本身不保证 SPAM robustness、逻辑性能或多比特 gate benchmarking；不能补写 RB 方法。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "具体 characterization 方法证据不足，主要落在一般硬件控制。"
+        ],
+        "follow_up": [],
+        "relevance_score": 61,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-08T01:09:25Z",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.07449v1"
+      }
+    },
+    {
+      "id": "2612.07429",
+      "version": 1,
+      "analysis": {
+        "summary": "本文是经典 zeroth-order stochastic optimization 的 Hessian-dependent sample complexity，摘要没有量子输入、量子测量或目标 QEC/认证任务，筛除。",
+        "problem": "函数值带噪反馈下如何利用 local Hessian geometry 优化梯度估计？",
+        "setting": "二阶光滑、strongly convex functions 和具有相同最优点 Hessian 的子类。",
+        "main_results": [
+          "SGE 在非凸 sphere sections 的并集采样，作者给改进 regret 和 matching converse。"
+        ],
+        "techniques": [
+          "经典 stochastic gradient estimation 与 Hessian grouping。"
+        ],
+        "assumptions": [
+          "受指定函数类与反馈模型限制。"
+        ],
+        "limitations": [
+          "sample complexity、spectral 等词在此是经典优化术语，不是 quantum learning。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "与当前目标不匹配。"
+        ],
+        "follow_up": [],
+        "relevance_score": 2,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-08T01:09:25Z",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.07429v1"
+      }
+    },
+    {
+      "id": "2612.07403",
+      "version": 1,
+      "analysis": {
+        "summary": "作者将 inverse-free shift-invert imaginary-time 的逐步非线性拟合改为首个 Gauss–Newton 线性更新，并用测量诊断自适应增门。收录依据是 eigenstate preparation 的具体测量与 adaptive circuit 资源。",
+        "problem": "在靠近谱中间的激发态制备中，如何减少非线性拟合困难，同时真实核算测量代价？",
+        "setting": "限定变分 circuit manifold 的连续演化，使用 shifted Hamiltonian 及其平方的 matrix elements。",
+        "main_results": [
+          "作者证明 signed harmonic Rayleigh quotient 沿精确受限连续流不增；不能自动扩成离散带噪每步单调。",
+          "Folding 的最快/最慢衰减比在谱中部典型为 L D²，shift-invert 依赖邻近谱隙，可保持 order one；D 是 symmetry-sector dimension。",
+          "八 spins 的线性更新12/12达到 variance threshold，非线性9/12；强无序12 spins中 shift-invert 15/18、folding7/18。",
+          "两流都收敛的七次运行里，shift-invert/folding 的 measurement circuit count 中位比约9，说明较好收敛不等于更省测量。"
+        ],
+        "techniques": [
+          "Gauss–Newton linearization；可测的 ideal descent-rate capture 用于增门。"
+        ],
+        "assumptions": [
+          "连续流、指定目标/初态与谱结构；实验精度、离散步长会改变保证。"
+        ],
+        "limitations": [
+          "没有把 order-one rate ratio 说成所有谱普适；小规模数值不构成总样本/时间优势证明。",
+          "Measurement circuits 数量与每个 setting 的 shots 需分开。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "对 adaptive state preparation 和 resource accounting 有具体方法联系。"
+        ],
+        "follow_up": [
+          "读者建议：在统一成功概率、目标 variance 和 shot precision 下比较两流的总实验时间与 circuit depth。"
+        ],
+        "relevance_score": 77,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-08T01:09:25Z",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.07403v1"
+      }
+    },
+    {
+      "id": "2612.07390",
+      "version": 1,
+      "analysis": {
+        "summary": "作者研究有相互作用 Kitaev chain 中拓扑保护与 quantum magic 的共存：拓扑压低 magic density 的低阶项，但不能消除 extensive magic。这里的 Haar 比较是指定 magic 指标的归一化，不代表态已成高阶 design。",
+        "problem": "拓扑 ground state 抗扰动是否也意味着 nonstabilizerness 很小，或二者可共同存在？",
+        "setting": "Open-boundary chain，half-filling、hopping等于pairing的 sweet spot；g=V/4≤1。",
+        "main_results": [
+          "Anti-flatness 的 leading term 随 L 线性，斜率 m(g)=g⁴/4+g⁶/32+…；非拓扑情形 leading contribution 为g²。",
+          "g=1处 m 从左连续但不可微，m(1)约0.38，低于所定义 Haar value 1；DMRG 最大L=1000。",
+          "MRE 在g≪1、任意replica angle ζ，以及任意g≤1、ζ≪1的区间与 AF 成比例；其他区间数值仍近线性但斜率低于 Haar。"
+        ],
+        "techniques": [
+          "解析 anti-flatness、MRE perturbation 与 DMRG。"
+        ],
+        "assumptions": [
+          "特定模型、参数线和资源指标；MRE 还依赖 replica angle。"
+        ],
+        "limitations": [
+          "摘要未给 magic distillation yield、T-cost 或操作优势的转化；不能将 density直接当可用计算资源。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "直接关联 magic、稳定子参照与拓扑结构。"
+        ],
+        "follow_up": [
+          "读者建议：检验这些 magic 指标与可实现 logical non-Clifford primitives 的资源转换关系。"
+        ],
+        "relevance_score": 87,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-08T01:09:25Z",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.07390v1"
+      }
+    },
+    {
+      "id": "2612.07350",
+      "version": 1,
+      "analysis": {
+        "summary": "FM-CCD 在 SiMOS spin qubit 上改善抗 charge-noise 控制和门保真度；摘要主要报告硬件控制表现，未给独立的 SPAM-robust benchmarking 方法或逻辑纠错连接，按目标聚焦作低相关筛除。",
+        "problem": "连续 frequency modulation 的 concatenated drive 能否抑制电荷噪声？",
+        "setting": "单 SiMOS quantum dot qubit，并测试与 bare two-qubit operations 兼容。",
+        "main_results": [
+          "T2* 从650.6ns至90.7μs，T2Rabi 18.9至101.1μs；idle fidelity96.93%至99.67%，Xπ/2、Yπ/2为99.96%、99.95%。"
+        ],
+        "techniques": [
+          "FM-CCD control、error analysis 和理论 fidelity simulations。"
+        ],
+        "assumptions": [
+          "指定 device/control 环境；噪声模型及保真度约定需正文检查。"
+        ],
+        "limitations": [
+          "不能用 coherence time 替代 gate fidelity，或由高 fidelity 推出 SPAM robustness、QEC threshold。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "抗噪控制相关但不满足本次具体研究任务筛选标准。"
+        ],
+        "follow_up": [],
+        "relevance_score": 64,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-08T01:09:25Z",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.07350v1"
+      }
+    },
+    {
+      "id": "2612.07146",
+      "version": 1,
+      "analysis": {
+        "summary": "作者用单 ancillary qumode 的 quadrature readout 做 hybrid QPE，并把 squeezing 视作延长有效演化时间的资源。主要价值是明确固定 Trotter depth 下的 resolution、ancilla 和统计精度折中，而不只是化学计算。",
+        "problem": "如何在 hybrid qubit–qumode 平台读取 polaritonic Rabi splitting，区分谱分辨率和有限样本精度？",
+        "setting": "Pauli–Fierz evolution 控制于一个 ancillary qumode；电子结构与 cavity field 的 hybrid encoding。",
+        "main_results": [
+          "Momentum quadrature 承载能量信息，作者比较三种 splitting measurement strategies。",
+          "First-order Trotter 的各项精确分解到可原生或编译的 hybrid gates，entangling-gate count 为 polynomial。",
+          "Ancilla squeezing 等价有效 simulation time 的 dilation，可在固定 Trotter steps 下提高 resolution。",
+          "H2–cavity 数值演示从简单 light–matter product input 出发，以所称可及 squeezing 在固定 depth 解析 doublet，splitting 与 QED-FCI 相差不超过0.05mHa。"
+        ],
+        "techniques": [
+          "Continuous-variable phase estimation、quadrature readout、hybrid gate decomposition。"
+        ],
+        "assumptions": [
+          "依赖输入与目标能态的 overlap、squeezing、Trotter 近似和控制演化。"
+        ],
+        "limitations": [
+          "固定 depth 的改善消耗 squeezing/energy，不是无资源提升；polynomial gate count 没有给全部精度指数。",
+          "0.05mHa 是具体示例，未给普适 shots advantage。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "具体连接 ancilla–depth–measurement resources 与 information extraction。"
+        ],
+        "follow_up": [
+          "读者建议：用统一 squeezing energy、loss、shots 和 controlled-evolution cost 比较三种读出策略。"
+        ],
+        "relevance_score": 81,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-08T01:09:25Z",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.07146v1"
+      }
+    },
+    {
+      "id": "2612.07103",
+      "version": 1,
+      "analysis": {
+        "summary": "论文优化经典 Reed–Solomon 编解码的有限域 FFT 硬件，syndrome 在此是经典码术语，摘要无量子逻辑任务联系，筛除。",
+        "problem": "降低 LCH-FFT 跨 cosets coefficient translation 的 multiplier 开销。",
+        "setting": "GF(2^8)上的(256,240)RS encoder，32/64-symbol parallel FPGA/ASIC。",
+        "main_results": [
+          "MRMT共享中间结果，报告FPGA LUT减少15.21–40.41%，64-symbol ASIC area少43.46–60.14%。"
+        ],
+        "techniques": [
+          "矩阵分解、modified recursive multiplication transform。"
+        ],
+        "assumptions": [
+          "与给定经典硬件 baseline 的同并行度比较。"
+        ],
+        "limitations": [
+          "不是 quantum CSS/qLDPC decoder，也无 quantum syndrome measurement。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "不匹配本 profile。"
+        ],
+        "follow_up": [],
+        "relevance_score": 1,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-08T01:09:25Z",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.07103v1"
+      }
+    },
+    {
+      "id": "2612.07095",
+      "version": 1,
+      "analysis": {
+        "summary": "作者分析 non-Abelian topological gate set 的 exact synthesis 障碍与构造，明确分开“可近似通用”与“某门可精确实现”。摘要给 coupled-qutrit CCZ 与 strange-state return 的小门序列，非通用拓扑容错成本定理。",
+        "problem": "哪些 stabiliser codes 之间的 non-Clifford logical gates 能由指定拓扑资源精确实现？",
+        "setting": "D(S3) gate set，uncoupled/coupled qutrits、clean ancillas、postselection 和 strange state ∣S⟩。",
+        "main_results": [
+          "Galois symmetry 禁止 exact T，即使允许 postselection。",
+          "Modulo-3 congruence 禁止 uncoupled qutrits 加 clean ancillas 的 exact CCZ，并突出 ∣S⟩。",
+          "两个 coupled qutrits 用九个 gates 实现 exact CCZ，且归还 ∣S⟩。",
+          "RSA-2048 资源估计在suppression factors20–30时，相比指定 factory baseline，相关D4及CCZ gates 最多节省11% qubits。"
+        ],
+        "techniques": [
+          "代数/Galois obstruction、模3不变量及有限 gate construction。"
+        ],
+        "assumptions": [
+          "精确性、允许耦合、初始 ancilla/catalyst资源与 gate-set定义必须一致。"
+        ],
+        "limitations": [
+          "九 gates 不是九 T gates，也未表明无需准备 ∣S⟩；abstract没有完整硬件门分解与错误预算。",
+          "11%是特定 suppression 假设和比较对象，不是一般RSA资源优势。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "直接关联 logical CCZ、magic/catalytic resources 和 exact gate synthesis。"
+        ],
+        "follow_up": [
+          "读者建议：核对 ∣S⟩的制备及重复使用误差，比较 noisy switching/gadget 的 logical fidelity和总时空成本。"
+        ],
+        "relevance_score": 96,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-08T01:09:25Z",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.07095v1"
+      }
+    },
+    {
+      "id": "2612.07034",
+      "version": 1,
+      "analysis": {
+        "summary": "SynQBench 用 device profiles 和 calibration 构造 circuit-aware syndrome 数据，目标是减小神经 decoder 的 sim-to-real gap。此项具体连接 logical QEC 评估，不能把 detector statistics 拟合当严格逻辑风险认证。",
+        "problem": "简化噪声训练下的 decoder 排名和逻辑误差是否能预测真实硬件，怎样构造更贴近实验的数据？",
+        "setting": "以 Willow detector measurements 验证，四类 decoder architectures、24个训练 decoder 的测试。",
+        "main_results": [
+          "相对 SI1000，detector-event-rate MAE 降8.2倍，空间/时间相关性更接近；作者称给 baseline 加 calibration 后仍保留优势。",
+          "训练后 hardware logical error 相对 conventional baselines 降30.6–52.5%，相对calibrated versions降12.6–18.7%。",
+          "在logical error rate 预测上 sim-to-real gap 缩小超过16倍，并接近hardware decoder ranking。"
+        ],
+        "techniques": [
+          "Circuit-aware noise model、经验 calibration 与 labeled syndrome generation。"
+        ],
+        "assumptions": [
+          "profile、calibration、验证硬件和数据划分决定泛化范围。"
+        ],
+        "limitations": [
+          "摘要没有证明所有高阶相关 fault 或 rare logical tails均被拟合；MAE8.2×和logical gap16×是不同指标。",
+          "需核查是否存在calibration/test泄漏以及drift下稳健性。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "直接涉及 syndrome数据、物理噪声假设与 decoder benchmark可信性。"
+        ],
+        "follow_up": [
+          "读者建议：独立时间段和未知器件上验证，给 logical rare-event 风险置信界，并保持训练/校准/测试分离。"
+        ],
+        "relevance_score": 94,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-08T01:09:25Z",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.07034v1"
+      }
+    }
+  ]
+}
