@@ -1,0 +1,111 @@
+{
+  "analyses": [
+    {
+      "id": "2612.06857",
+      "version": 1,
+      "analysis": {
+        "summary": "作者用 language-model agent 为不同量子码设计搜索与剪枝算法，报告大码 distance certification。重点是 lower bound 的有效性证明配合 upper-bound witnesses，而不是将 agent 的自述当证书。",
+        "problem": "一般 code distance 计算困难，能否针对具体 qLDPC 结构自动产生更有效且可认证的搜索？",
+        "setting": "30个码、最大32768 qubits，其中25个此前 distance 未解决；五个单独搜索 benchmark。",
+        "main_results": [
+          "作者报告26个码的exact distances，并改善8个码的published upper bounds；这两组计数可能重叠，不能相加。",
+          "五个benchmark上agent需4–22min；exhaustive solver两个分别18/30min，其余达4h上限。",
+          "Lower-bound searches 所用pruning rules用Lean4形式化验证。"
+        ],
+        "techniques": [
+          "问题结构分析、定制算法生成、search/pruning 与 Lean4。"
+        ],
+        "assumptions": [
+          "形式化pruning有效不自动覆盖输入码定义、实现、搜索完整性和上界witness的整个证明链。"
+        ],
+        "limitations": [
+          "摘要未列各码distance、平台及完整 proof artifact，不能复述未读证明已通过独立检查。",
+          "有限benchmark并不改变一般NP-hardness。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "直接关联 logical QEC code parameters 的certification，而非泛泛AI优化。"
+        ],
+        "follow_up": [
+          "读者建议：逐码保存可机器核查的logical operator upper witness与完整lower certificate，区分搜索加速和证明可信度。"
+        ],
+        "relevance_score": 91,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-08T01:09:25Z",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.06857v1"
+      }
+    },
+    {
+      "id": "2612.06689",
+      "version": 1,
+      "analysis": {
+        "summary": "本文求 cyclic-threshold proper learning 的信息成本，并实现离散对数编码上的量子 learner。它有明确量子计算联系，但输入仍为经典标记样本，摘要未建立本 profile 所需 quantum-data、measurement-access 或 magic资源机制，低相关筛除。",
+        "problem": "在给定expected population risk下最小化prediction law到uniform reference的relative entropy。",
+        "setting": "2L points、uniform inputs、noiseless/independent label flips；m examples。",
+        "main_results": [
+          "L/m²→∞时，固定error的training–test gap与excess information cost均按m⁻²衰减。",
+          "离散对数编码的quantum learner使test error在给定预算内，information cost距minimax可任意ζ近。"
+        ],
+        "techniques": [
+          "有限样本信息优化与discrete-log quantum decoding。"
+        ],
+        "assumptions": [
+          "特定学习类、输入分布、期望风险和scaling regime。"
+        ],
+        "limitations": [
+          "m⁻²是gap/cost标度，不是任意量子学习样本优势；p=131 classical simulation不是大规模实现。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "不属于目标quantum-data学习/访问资源问题。"
+        ],
+        "follow_up": [],
+        "relevance_score": 59,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-08T01:09:25Z",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.06689v1"
+      }
+    },
+    {
+      "id": "2612.06634",
+      "version": 1,
+      "analysis": {
+        "summary": "作者学习可预测 Hamiltonian 参数空间中 observable dynamics 的 classical surrogate，训练来自量子实验或经典DQS数据。收录依据是有理论sample guarantee的量子动力学数据学习，不是classical dataset VQC。",
+        "problem": "逐参数重复 quantum dynamics 实验过于昂贵，能否从少量训练数据预测一片动力学landscape？",
+        "setting": "Spin与fermionic systems；固定数量的tunable Hamiltonian parameters；50-qubit SPT chain和64-qubit二维anisotropic Ising示例。",
+        "main_results": [
+          "作者声称near-optimal sample complexity随evolution time多项式，且在固定参数数量时独立于system size。",
+          "实验演示在更广参数空间预测dynamics，含SPT prethermal edge protection。",
+          "Surrogate为经典模型，因此收益是减少数据获取或经典逐点模拟，不自动证明相对所有经典算法的quantum advantage。"
+        ],
+        "techniques": [
+          "量子动力学observables的classical surrogate与样本复杂度分析。"
+        ],
+        "assumptions": [
+          "独立于尺寸的结论带固定parameter number；局域性、observable class、精度与训练分布等正文条件未在摘要列全。"
+        ],
+        "limitations": [
+          "没有给ε、confidence、parameter number的具体指数，也不代表任意长时间/任意高维参数空间都高效。",
+          "Samples、测量settings、每setting shots及classical training time须分开。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "直接关联observable dynamics学习、quantum experimental data access与资源保证。"
+        ],
+        "follow_up": [
+          "读者建议：核对观测量局域性和训练覆盖假设，测试drift及out-of-distribution参数下置信区间。"
+        ],
+        "relevance_score": 90,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-08T01:09:25Z",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.06634v1"
+      }
+    }
+  ]
+}
