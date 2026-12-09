@@ -1,0 +1,366 @@
+{
+  "analyses": [
+    {
+      "id": "2612.11332",
+      "version": 1,
+      "analysis": {
+        "summary": "作者顺序放大少量指定basis amplitudes并保留uniform tail，给ancilla-free suffix reflection电路与phase-matched终步。它是结构化state-preparation方案，作者明确不声称优于optimal generic synthesis。",
+        "problem": "怎样逐个固定目标amplitudes而不扰动前面已设定的分量，并核算每次Grover iteration的真实diffuser？",
+        "setting": "n qubits、N=2^n，前K个指定幅度，剩余tail总weight w；从uniform superposition开始。",
+        "main_results": [
+          "每步反射围绕suffix {k,…,N−1}的uniform state，不能用普通Hadamard sandwich替代；每iteration O(n²) elementary gates、无ancilla。",
+          "终个iteration作phase matching以精确落在target，而非放大到unit amplitude。",
+          "作者给总iterations≤K+(π/4)N√ln(1/w)，总gate O(n²(K+N√ln(1/w))))。",
+          "Boost最多r倍uniform background时，iterations O(K(1+r))不依赖N，但每步gate仍含n²，不能宣称总成本independent n。",
+          "Exponentially decaying targets可达Θ(N^(3/2))，polynomial dynamic range为Õ(N)；n≤10的simulation error小于3×10⁻¹²。"
+        ],
+        "techniques": [
+          "Dimension-reducing subspace amplification、uniform-range reflection与phase matching。"
+        ],
+        "assumptions": [
+          "目标state family、tail weight和dynamic range决定效率；不覆盖任意unstructured state。"
+        ],
+        "limitations": [
+          "Parametrized rotations视作elementary时的精确性，不自动含fault-tolerant discrete-gate synthesis精度代价。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "具体涉及ancilla-free preparation和iteration-vs-gate-count区别。"
+        ],
+        "follow_up": [
+          "读者建议：加入rotation synthesis的T-count并固定总accuracy，与optimal generic或sparse-state方法逐区间比较。"
+        ],
+        "relevance_score": 84,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-09T01:06:56Z",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.11332v1"
+      }
+    },
+    {
+      "id": "2612.11329",
+      "version": 1,
+      "analysis": {
+        "summary": "作者指出某些量子echo实验的gate-learning任务已可由classically simulable averaged four-point OTOCs完成；再以classical operator diffusion近似higher-order echoes以恢复更多two-qubit gate invariants。不能据此否定所有instance-wise echo advantage。",
+        "problem": "量子echo可在ordinary correlators消失时保留学习信息，但这些有用信息是否必需classically hard observables？",
+        "setting": "Locally-scrambled circuits、averaged four/eight/higher-point OTOCs；含dual-unitary特例。",
+        "main_results": [
+          "Averaged four-point OTOCs足以完成摘要所指实验中的specific gate-learning task。",
+          "算法对任意geometry/dimension的averaged four-point echoes exact。",
+          "Eight-point对two-qubit locally-scrambled circuits的lightcone edge exact；dual-unitary circuits则all orders exact。",
+          "一般higher-order echoes采用operator classically diffusive subspace近似，可学习four-point平均不可及的two-qubit invariants。"
+        ],
+        "techniques": [
+          "OTOC averaging、operator-space diffusion与经典动态模拟。"
+        ],
+        "assumptions": [
+          "需要locally-scrambled/average结构，各exactness范围不同；不能把边缘定理扩到整个lightcone。"
+        ],
+        "limitations": [
+          "摘要没给完整statistical cost和approximation error，尚非SPAM-robust fixed noisy gate fidelity认证。",
+          "Time reversal access与不可信inverse的benchmarking模型不同。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "直接关联random circuits、scrambling、gate learning及quantum advantage任务可识别性。"
+        ],
+        "follow_up": [
+          "读者建议：明确学习的gate invariants能否决定目标process fidelity，并分开instance-wise与ensemble-average的shots/target calls成本。"
+        ],
+        "relevance_score": 96,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-09T01:06:56Z",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.11329v1"
+      }
+    },
+    {
+      "id": "2612.11132",
+      "version": 1,
+      "analysis": {
+        "summary": "本文是经典shared-sample distribution simulation与stochastic compression；虽有side information，摘要无quantum-data访问或量子存储分离，低相关筛除。",
+        "problem": "发送共享样本index以模拟仅sender知道的分布q。",
+        "setting": "有限support，q绝对连续于已知p；i.i.d. length-n common sequences。",
+        "main_results": [
+          "所需样本数的log一阶为nD(q∥p)，并给second-order term及strong converse。"
+        ],
+        "techniques": [
+          "经典channel/distribution simulation与KL信息论。"
+        ],
+        "assumptions": [
+          "固定共享样本与support条件。"
+        ],
+        "limitations": [
+          "经典side information不能据词匹配转为量子数据hiding或measurement-order任务。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "不匹配当前quantum profile。"
+        ],
+        "follow_up": [],
+        "relevance_score": 8,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-09T01:06:56Z",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.11132v1"
+      }
+    },
+    {
+      "id": "2612.11065",
+      "version": 1,
+      "analysis": {
+        "summary": "作者放宽Steane enlargement所需的self-orthogonality约束，以symplectic product条件构造更多pure stabilizer codes。新条件附带矩阵对称关系，不能只留下较弱的codes包含关系。",
+        "problem": "能否在C2不含自身Euclidean dual时仍保留enlargement generator与distance bound？",
+        "setting": "q-ary codes满足C⊥⊆C2⊆C，并以codes确定symmetric J_F。",
+        "main_results": [
+          "还需A1相对J_F满足symmetry且无F_q eigenvalues。",
+          "存在性归约为对symmetric J找X使XJ=JXᵗ且无field eigenvalues；作者称用finite-field trace forms完全解决并给explicit solutions。",
+          "Binary cyclic例得到[[127,41,16]]、[[127,90,8]]、[[255,213,8]]等pure stabilizer codes，distance超过所引表中lower bounds一。"
+        ],
+        "techniques": [
+          "Symplectic product、有限域trace forms与code enlargement。"
+        ],
+        "assumptions": [
+          "Field、nested codes、matrix relation和no-eigenvalue条件缺一不可。"
+        ],
+        "limitations": [
+          "未给新码syndrome circuit、decoder或logical LER；超过table lower bound不等于超过已证upper bound。",
+          "摘要无法独立核查各例exact distance和完整构造。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "直接关联稳定子码参数与logical QEC construction。"
+        ],
+        "follow_up": [
+          "读者建议：核对可机器复现generators与distance证明，再分析check weights、connectivity和fault propagation。"
+        ],
+        "relevance_score": 91,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-09T01:06:56Z",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.11065v1"
+      }
+    },
+    {
+      "id": "2612.11014",
+      "version": 1,
+      "analysis": {
+        "summary": "这是关于entropy inequalities等号与近等号结构的有限维综述式整理，重点在恢复和Markov结构，而非声称所有标准定理为新结果。其profile连接是Petz recovery、Holevo与QEC。",
+        "problem": "如何从entropy saturation推回states/channels的结构，并避免将approximate saturation误作exact recovery？",
+        "setting": "有限维subadditivity、Araki–Lieb、SSA、relative entropy monotonicity；natural logarithms与support条件。",
+        "main_results": [
+          "摘要整理product-state subadditivity equality、one-sided purification的Araki–Lieb equality。",
+          "SSA equality以partial-trace reversibility、Petz exact recovery和conditioning system direct-sum tensor decomposition描述。",
+          "讨论fidelity-of-recovery与限制，并以η(x)=−xlog x及Lambert W两real branches区分exact inversion与dimension-dependent continuity。"
+        ],
+        "techniques": [
+          "Entropy equality/recovery结构与标量continuity分析。"
+        ],
+        "assumptions": [
+          "Finite dimension、support以及exact/approximate语境需逐项保持。"
+        ],
+        "limitations": [
+          "官方摘要有链接替换排版异常，部分句子拼接不全；未据此补写未读的定理常数或novelty。",
+          "未核查正文对QEC、Holevo及thermodynamic应用的具体假设。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "可用作recovery/decoupling相关的概念检查资料；不是新的实用benchmark协议。"
+        ],
+        "follow_up": [
+          "读者建议：将每条approximate bound对应的norm、dimension和recovery channel选择单独列清，避免用entropy小量无条件推出worst-case fidelity。"
+        ],
+        "relevance_score": 75,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-09T01:06:56Z",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.11014v1"
+      }
+    },
+    {
+      "id": "2612.10881",
+      "version": 1,
+      "analysis": {
+        "summary": "作者围绕always-on long-range Ising dynamics设计heralded memory，把passive confinement与末端error-detecting code结合。即使相同checks和distance，编码位置也可显著改变coherent leakage。",
+        "problem": "存储时耦合持续开启，怎样让Hamiltonian本身保护而不扰动logical信息，并标记残留局域错误？",
+        "setting": "Open spin chain、long-range Ising；mirror active-pair code的checks与dynamics守恒。",
+        "main_results": [
+          "作者证明diagonal short-range Hamiltonian不能给随尺寸增长的sector local gaps，而long-range作用可随spins增加降低总coherent leakage。",
+          "无需外加disorder或fields，边界仍可confinement。",
+          "20-spin例加local flip/dephasing，相对unencoded edge qubit，undetected logical error降低超过50倍，discard约5%。"
+        ],
+        "techniques": [
+          "Hamiltonian-aware encoding、confinement及storage后conserved checks测量。"
+        ],
+        "assumptions": [
+          "长程interaction、噪声和layout/placement为重要物理假设；heralding不是确定性纠错。"
+        ],
+        "limitations": [
+          "摘要未给保留后风险的完整分母、fixed storage time及error bars；50倍不能不含discard cost比较。",
+          "Passive coherent leakage减小不等于任意环境噪声下self-correcting memory。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "直接关联logical memory、coherent noise、error detection与postselection。"
+        ],
+        "follow_up": [
+          "读者建议：同一storage-time和retention下比较logical channel，加入check measurement errors和reprepare waiting。"
+        ],
+        "relevance_score": 94,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-09T01:06:56Z",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.10881v1"
+      }
+    },
+    {
+      "id": "2612.10810",
+      "version": 1,
+      "analysis": {
+        "summary": "作者通过local-unitary标准形及graph search利用entanglement structure合成小规模态，目标是减少CNOT。某些Dicke态达到所需CNOT理论下界，不能推广为任意state最优。",
+        "problem": "在直接amplitude-based synthesis之外，能否先消去local-unitary冗余再搜索纠缠门结构？",
+        "setting": "Small-scale Dicke states与random sparse states；canonicalized local-unitary forms。",
+        "main_results": [
+          "摘要报告相对exact-CNOT synthesis及continuous-time quantum-walk方法的CNOT count降低。",
+          "对certain Dicke states，所合成circuit达到理论optimal CNOT数。"
+        ],
+        "techniques": [
+          "Local-unitary normalization与graph search。"
+        ],
+        "assumptions": [
+          "适用小规模state classes及特定门资源模型；local rotations也需实现成本。"
+        ],
+        "limitations": [
+          "摘要没有列qubit范围、具体counts、search runtime或general lower-bound证明。",
+          "减少CNOT不保证depth、T-count或total classical cost同样减少。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "直接关联state-preparation entanglement和gate-resource优化。"
+        ],
+        "follow_up": [
+          "读者建议：固定connectivity与rotation精度联合比较CNOT-depth、T-count和search memory/time。"
+        ],
+        "relevance_score": 78,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-09T01:06:56Z",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.10810v1"
+      }
+    },
+    {
+      "id": "2612.10562",
+      "version": 1,
+      "analysis": {
+        "summary": "论文研究双频驱动Floquet bands的geometric energy exchange，摘要没有连接目标gate certification、logical QEC、magic或quantum-data访问任务，低相关筛除。",
+        "problem": "在加热导致两bands均占据时，如何改变原本相消的energy pump？",
+        "setting": "两level、optical Raman Λ scheme，slow light shift与sawtooth reset。",
+        "main_results": [
+          "机制以可控band shape替代topological protection；infinite-temperature态在ramp与reset间净交换抵消，其他初态有state-dependent净能量。"
+        ],
+        "techniques": [
+          "Driven-system effective geometry与closed-form energy分析。"
+        ],
+        "assumptions": [
+          "指定pure/mixed initial states和驱动近似。"
+        ],
+        "limitations": [
+          "State preparation只是背景；无学习、资源分离或QEC操作保证。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "属于一般Floquet物理，不因量子控制词汇收录。"
+        ],
+        "follow_up": [],
+        "relevance_score": 20,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-09T01:06:56Z",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.10562v1"
+      }
+    },
+    {
+      "id": "2612.10466",
+      "version": 1,
+      "analysis": {
+        "summary": "作者把lifted qLDPC的distance障碍追到特定短logical operator，再用homological torsion选择能避开该障碍的lift。结论针对PFL77 mother structure和明确label class，非所有cyclic lifts的普适distance上界。",
+        "problem": "Mother-code distance为何不能单独预测lift的保护，哪些lift permutations会保留短logical？",
+        "setting": "Paired-frame lifts；77-qubit mother PFL77，cyclic degrees3、5与torsion degree23。",
+        "main_results": [
+          "在degree3和5的frame assignments/cyclic lifts上作者算90个exact distances。",
+          "若shifts来自integer-valued labels的reductions，weight11 logical survives every lift degree，故该族d≤11。",
+          "Pairing complex integral homology为Z²⊕Z_23²；order23 torsion给额外cyclic lifts。",
+          "一个degree23例为[[1771,759,d]]、check weight14且12≤d≤16，突破此前特定族上限，但exact d未确定。"
+        ],
+        "techniques": [
+          "Pairing labels、syndrome cancellation、integral homology torsion与distance verification。"
+        ],
+        "assumptions": [
+          "Shared qubits的pairing和integer-label lift假设需明确。"
+        ],
+        "limitations": [
+          "12≤d≤16是interval，不可写d=16；未给decoder、circuit distance或noise threshold。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "直接关联qLDPC构造、短logical诊断与code-parameter certification。"
+        ],
+        "follow_up": [
+          "读者建议：公开可核查short-logical witnesses与新lift distance证书，比较check scheduling后的circuit-level保护。"
+        ],
+        "relevance_score": 94,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-09T01:06:56Z",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.10466v1"
+      }
+    },
+    {
+      "id": "2612.10464",
+      "version": 1,
+      "analysis": {
+        "summary": "P241把970个logical qubits放在一个quasi-cyclic pair-partition block，强调整个存储任务的失败率。作者给32≤d≤96而非exact distance；零样本失败只能给置信上界。",
+        "problem": "大logical register由多个小block还是一个高rate大block更省物理资源，并怎样做同容量task comparison？",
+        "setting": "P241 [[2892,970,d]]、weight12 checks；data-depolarization/perfect-syndrome及独立circuit-level实验模型。",
+        "main_results": [
+          "Symmetry-reduced exhaustive search给d≥32，explicit logical weight96给d≤96。",
+          "Data depolarization6.5%、perfect syndrome时task failure1.30%；BB144/288需4.03/8.07倍data qubits，task failure14.28%/2.80%。",
+          "Circuit-level算入measurement ancillas后4820physical qubits，是所比五码中最少。",
+          "Relay-BP在每种三个noise conditions的六syndrome cycles中各4096samples观察零失败，作者给95%task failure upper0.129%。"
+        ],
+        "techniques": [
+          "高率pair-partition码、symmetry-reduced distance search与task-matched decoder评估。"
+        ],
+        "assumptions": [
+          "Task失败定义为整个970-logical register；不同noise实验不能混合成同一error-rate数据。"
+        ],
+        "limitations": [
+          "零/4096不等于严格无错或10⁻¹¹量级；0.129%上界的置信构造需正文核验。",
+          "物理4820包括ancillas，2892只为data，不能互换ratio。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "直接关联multi-logical memory、block-vs-per-qubit风险和硬件开销。"
+        ],
+        "follow_up": [
+          "读者建议：以相同storage duration、task success与decoder latency比较，并对极低failure regimes使用足够置信统计。"
+        ],
+        "relevance_score": 95,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-09T01:06:56Z",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.10464v1"
+      }
+    }
+  ]
+}
