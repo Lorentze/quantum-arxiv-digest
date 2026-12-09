@@ -1,0 +1,400 @@
+{
+  "analyses": [
+    {
+      "id": "doi:10.1103/w3wp-9wc5",
+      "version": 1,
+      "analysis": {
+        "summary": "已读取PRX Quantum精确DOI的Crossref摘要。论文求anyon-chain固定topological-charge sector的Haar平均entanglement/Page curve及typicality；没有建立当前profile要求的random-circuit design、decoupling编码或information-access操作任务，低相关拒绝。",
+        "problem": "将symmetry-resolved entanglement统计推广到fusion-rule约束的anyon Hilbert space。",
+        "setting": "一维anyon chains与unitary pre-modular categories，固定total topological charge。",
+        "main_results": [
+          "摘要给Haar平均entropy与variance解析式，variance随size指数衰减；chaotic golden-chain mid-spectrum eigenstates数值匹配Haar预测。"
+        ],
+        "techniques": [
+          "Quantum-group/fusion结构、Page-curve平均与numerics。"
+        ],
+        "assumptions": [
+          "指定charge sector及anyon Hilbert-space分解，不是普通任意qubit Haar ensemble。"
+        ],
+        "limitations": [
+          "Chaos benchmark在此是many-body entanglement诊断，不是gate benchmarking；没有摘要支持的design order、logical fidelity或学习样本优势。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "与Haar统计有主题交集，但缺少目标任务/资源联系；不因期刊或Haar关键词收录。"
+        ],
+        "follow_up": [],
+        "relevance_score": 58,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-09T01:06:56Z",
+        "evidence_level": "abstract",
+        "source_url": "https://api.crossref.org/works/10.1103/w3wp-9wc5",
+        "publication_significance": [
+          "低相关拒绝：本文针对anyon entanglement与quantum chaos；不对PRX Quantum的适配或实际编辑/审稿理由作推断。"
+        ]
+      }
+    },
+    {
+      "id": "2612.11714",
+      "version": 1,
+      "analysis": {
+        "summary": "作者把BB code的check weight当独立设计资源：更重checks提高rate/distance，也增加提取syndrome的门数、hook faults和解码困难。在所找120-data-qubit样本中，最佳memory开销点是weight8，而不是最高weight或最高distance。",
+        "problem": "在固定logical容量和错误目标下，提高stabilizer weight究竟节省data qubits还是增加circuit-level faults？只看kd²/n无法回答完整memory成本。",
+        "setting": "BB CSS codes，binary Laurent polynomials f,g与可twist周期边界；check weights6–14。几何二维局域性未统一固定；仿真七个n=120 codes，weights6–12。",
+        "main_results": [
+          "参数例weight14 [[360,64,30]]有S=kd²/n=160；另一[[360,58,32]]约165，是图中最高。不能将160写成最大值，或把S直接当logical failure改善倍数。",
+          "作者对所选183个有限size点观察S在固定w时近线性随n增长，拟合斜率随w近线性；样本包含搜索/选点规则。这不是所有n的asymptotic scaling theorem，也不违反严格二维几何局域BPT bound。",
+          "每个120-data code另需60 X ancillas和60 Z ancillas，总240physical qubits。所选extraction schedules的CNOT depth为w+1，circuit distances10–12，与code distances不同。",
+          "Noise model每two-qubit gate有total depolarization p，ancilla prep/readout flip p，idles noiseless。Memory shot为R=d个noisy rounds再加两个noiseless rounds；decoder nonconvergence也计block failure。",
+          "若shot block失败q，等效每round block rate为1−(1−q)^(1/R)，再除k得到ε_norm。除k是resource normalization，非直接测得individual-qubit marginal；不能混同整个block失败概率。",
+          "p=.003时weight8 [[120,18,12]]在七码中给最大data-qubit优势。对应18个surface patches的拟合d_eq=16.44，邻近odd distances15/17对应4050–5202 data qubits；这不是置信区间，也未含surface ancilla总数。",
+          "更重checks的额外CNOT exposure与LER共趋势，但weight10–12高p时decoder不收敛占显著比例，不能认定所有退化只由门噪声解释。作者给neutral-atom collective moves每round的线性-in-weight上界，并非movement时间常数。"
+        ],
+        "techniques": [
+          "Translation symmetry、group-algebra code search与exact distance verification。",
+          "Circuit schedule筛选、memory仿真、MWPM surface baseline与telescoping BB decoder。",
+          "Block-error normalization和transport layout分析。"
+        ],
+        "assumptions": [
+          "具体noise、decoder budget、round boundaries及noiseless idles/terminal rounds限定性能。",
+          "Weight bounded不等于geometric interaction range bounded；不能按局域surface架构免费实现所有checks。",
+          "表中circuit distance认证对应指定fault locations，不能无条件继承到其他schedules。"
+        ],
+        "limitations": [
+          "本次阅读code定义、有限size fits、circuit/noise模型及surface比较；未逐项重跑distance搜索、decoder simulations和transport timing附录。",
+          "Surface与BB使用不同decoder；matched normalized metric不独立证明joint k-logical task完全相同。",
+          "S的线性fit、LER power-law collapse是经验描述，不能当low-noise精确exponent或普适threshold。",
+          "本报告阅读指定 v1 的 HTML 正文节选，提取文本至多 60000 字符；未逐项核查全部证明、附录和图表，公式宏与图中文字可能提取不完整。作者结论不等于独立证明核验。"
+        ],
+        "relevance": [
+          "直接涉及qLDPC logical memory、syndrome成本、hook传播及物理开销，适于评估check weight的真实资源折中。"
+        ],
+        "follow_up": [
+          "读者建议：用统一task failure和storage time比较，加入idle noise、decoder latency与transport时间。",
+          "读者建议：独立复验distance certificates和schedules，并报告data/ancilla/measurement rounds各自开销。"
+        ],
+        "relevance_score": 97,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-09T01:06:56Z",
+        "evidence_level": "full_text_excerpt",
+        "source_url": "https://arxiv.org/html/2612.11714v1"
+      }
+    },
+    {
+      "id": "2612.11662",
+      "version": 1,
+      "analysis": {
+        "summary": "作者建立fixed-depth noisy local source的维度分界：1D固定非零output depolarization下可逐份学习；2D/3D存在fully separable outputs，联合跨拷贝Bell readout可比任意adaptive single-copy POVM节省超多项式copies。关键是measurement access与hidden local axes，不是每份态内部entanglement。",
+        "problem": "常数噪声会指数抑制高weight Pauli signal；在source保持constant local depth、quantum copy cost不指数增长时，memory advantage能否仍存且有高效后处理？",
+        "setting": "源为固定depth d、range r的local channels，从product state制备并discard workspace；保留data和classical-record qubits，无postselection/nonlocal feedback。所有n输出再经过已知独立D_p(X)=(1−p)X+pTr(X)I/2。对照可对整份n-qubit做任意POVM、跨轮只留classical memory；优势方可储copies联合测量。",
+        "main_results": [
+          "Theorem1：1D chain/ring、固定0<p<1，以nonadaptive单比特Pauli measurements在poly(n,1/ε,log1/β)copies学到trace norm ε。故poly-copy quantum learner无超多项式sample advantage；不保证同样poly classical time，也不覆盖p随n趋零或depth随n增长。",
+          "机制是replacement expansion：噪声替换位点切断有限light-cone overlap，最大有效cluster O(log n)。对小clusters估Pauli marginals后平均hidden replacement masks。Polynomial次数依赖固定p,d,r，不可宣称uniform-in-noise高效。",
+          "Theorem2在2D/3D构造known linear-code correlations加unknown local signed Pauli axes。输出完全separable且与reference trace norm差趋2；single-copy lower N_C≥(1/5)e^(m/64)，n2=Θ(m²log²m)、n3=O(m^(3/2)log³m)，得到摘要两种指数。",
+          "跨copy XX、YY、ZZ彼此commute，Bell measurement同时读三种parities并消去unknown signs；该定理N_Q≤64即32pairs，但检验仍可能枚举3^m axes，不能将64-copy同时称polynomial postprocessing。",
+          "Theorem3(i)另用explicit algebraic-geometry code和depth9 planar crossbar，在固定0<p≤10⁻⁵、足够大码长时给N_Q≤864（432pairs）及deterministic polynomial-time后处理。这才是高效构造，需区别于64-copy information-theoretic结果。",
+          "Theorem3(ii)是另一dense-code family的exact collective threshold8copies，7copies连p=0也不足；Bell方案在该family需7pairs=14copies。8、14、64、864对应不同access/constructions，不可互换。",
+          "2D crossbar宽W=Θ(log m)兼顾noise decoding与n2；正文给低噪常数p≤9×10⁻⁴可支撑64-copy构造的充分范围。Post-rotation与pre-rotation relaxation不同：后者可能产生泄露axes的bias，不能泛化为任意非幺正噪声均鲁棒。"
+        ],
+        "techniques": [
+          "Site percolation与light-cone fragmentation；linear-code隐藏、random Pauli-axis likelihood bound。",
+          "Pairwise Bell tests、offline frame correction；Golay/AG code linear consistency消去exponential axis search。"
+        ],
+        "assumptions": [
+          "Comparison single-copy可以在同份内global测量，不限local Pauli；量子memory假设noiseless或fault-tolerant，Bell receiver噪声扩展另有限定。",
+          "State preparation depth不含强制跨份copy readout；known output p与independent replacement结构为核心条件。"
+        ],
+        "limitations": [
+          "本次核对模型、Theorems1–3和proof sketches，未逐项验证Supplement的percolation、code existence、fault-tolerant source和receiver noise证明。",
+          "Sample separation非总时间自动separation，64-copy test的classical处理可指数；高效版本使用不同copy常数。",
+          "All outputs separable不排除joint inter-copy measurement作为操作资源；与entanglement-free classical simulation也不同。",
+          "本报告阅读指定 v1 的 HTML 正文节选，提取文本至多 60000 字符；未逐项核查全部证明、附录和图表，公式宏与图中文字可能提取不完整。作者结论不等于独立证明核验。"
+        ],
+        "relevance": [
+          "直接关联noise-robust quantum-data learning、memory、measurement access和random Pauli hiding；与decoupling及code resources均有具体机制。"
+        ],
+        "follow_up": [
+          "读者建议：在同一构造中核算source workspace、noisy quantum memory、Bell depth和offline decoding，检验实验可及规模。",
+          "读者建议：比较透露unsigned axes或限制memory后的优势消失条件，建立可测试的access资源层级。"
+        ],
+        "relevance_score": 99,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-09T01:06:56Z",
+        "evidence_level": "full_text_excerpt",
+        "source_url": "https://arxiv.org/html/2612.11662v1"
+      }
+    },
+    {
+      "id": "2612.11630",
+      "version": 1,
+      "analysis": {
+        "summary": "作者用完整低权fault enumeration检查已发布neural QEC decoder，并以证书而非攻击找不到错作为训练停止条件。结论限定声明的DEM机制集合；d=7的pair-certified training只修到pairs，完整三故障保证来自另一个lookup guard。",
+        "problem": "Average logical error小并不能排除少数低权fault触发错误，后者可能在更低p主导LER。如何区分攻击发现、穷举证书、重训修复和部署guard？",
+        "setting": "每fault计一个circuit detector error model mechanism，而不是一个data-qubit Pauli或必然一个physical gate fault；decoder固定、syndrome/logical maps为H,L。保证还需相应circuit distance。",
+        "main_results": [
+          "Released GNN在d=5的约1.4million pairs中失败27个，d=7的18.1million中失败8个；少数pair faults令低噪leading error可按p²而非预期更高阶衰减。",
+          "MWPM也非无条件distance-preserving：正文区分equal-weight graphlike模型与decomposed/unequal-weight matching，并报告某模型weighted PyMatching本身失败588pairs，故不能将所有对照当理想corrector。",
+          "Exact enumeration作inner maximization并循环re-certify；d5的5/5 seeds消除pairs（t=2全范围），d7的3/3 seeds仅certify d_eff≥3，不含triples（d7要求t=3）。一般training无必定终止/收敛保证，返回时才有证书。",
+          "最优的七类攻击中一种在400000calls下找到d5 failures的81%；未找到其余不证明安全。小seed数的attack-stopped vs certificate-stopped差异Fisher p=.44，不能称统计已显著优越。",
+          "Guard将所有≤t faults的syndrome映到logical class。若circuit distance≥d、t=floor((d−1)/2)，同syndrome短histories差的weight≤2t<d，logical class唯一；故对任何fallback decoder都正确。对>t faults可覆盖掉原本正确network答案，保证不声称全噪声LER单调改善。",
+          "d7不存全部triples，而用≤2fault table及first-lit-detector的single-fault补全作meet-in-middle；在distance≥7时，任何找到的≤3fault explanation class一致，含14.65million entries的实现。",
+          "Direct stratified simulation：d7未修GNN与matching crossover约2.44×10⁻⁴，bootstrap95%CI[2.21,2.68]×10⁻⁴；p=2×10⁻⁴时guarded released GNN约0.50×matching LER，95%[.45,.55]。外推至10⁻⁵的290倍未修模型劣化仅prediction非直接measurement。"
+        ],
+        "techniques": [
+          "完整fault-weight enumeration、adversarial replay training及certificate-based stopping。",
+          "Syndrome-class collision criterion、exact lookup guard及meet-in-middle memory reduction。",
+          "Stratified fault sampling与bootstrap区别直接仿真和low-p外推。"
+        ],
+        "assumptions": [
+          "证书仅覆盖固定H/L、noise mechanism support、decoder weights/precision及实现约定；unmodelled crosstalk会失去保证。",
+          "Circuit distance而非仅code distance约束fault纠正能力；需独立排除更短logical机制。",
+          "Matching comparison依赖rate weights和fault decomposition。"
+        ],
+        "limitations": [
+          "本次核对引言、报告数据、guard theorem与proof sketch；未执行作者枚举代码、检验checkpoint或全implementation rounding。",
+          "枚举成本随机制数和weight组合增长，不是通用poly-size认证；d7 standalone network triples尚未certify。",
+          "NVIDIA-certified runs可能增加2–5.5% held-out failures，修低权guarantee与平均accuracy有tradeoff。",
+          "本报告阅读指定 v1 的 HTML 正文节选，提取文本至多 60000 字符；未逐项核查全部证明、附录和图表，公式宏与图中文字可能提取不完整。作者结论不等于独立证明核验。"
+        ],
+        "relevance": [
+          "直接关联logical decoder worst-case certification、sample漏检、noise-model假设与低噪logical scaling。"
+        ],
+        "follow_up": [
+          "读者建议：把同样证书用于目标code-switching或CCZ gadget的detector/logical maps，先确认fault支持再比较平均risk。",
+          "读者建议：对部署precision、fallback和hardware drift重验，并明确training证书与lookup guard的不同资源。"
+        ],
+        "relevance_score": 98,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-09T01:06:56Z",
+        "evidence_level": "full_text_excerpt",
+        "source_url": "https://arxiv.org/html/2612.11630v1"
+      }
+    },
+    {
+      "id": "2612.11713",
+      "version": 1,
+      "analysis": {
+        "summary": "作者用选择时刻已可得到的partial detector record训练neural postselector，在消耗fault-tolerant resource state前决定接受或重制。核心约束是在线可见信息，不能把未来完整syndrome记录偷用于提前选择。",
+        "problem": "如何在有限时空范围的detector data下识别高质量resource states，又不因一次拒绝重启整个计算？",
+        "setting": "Surface-code resource preparation，神经网络输入仅为当时已有的partial record，后续通过noisy teleportation使用资源。",
+        "main_results": [
+          "摘要报告moderate physical error和modest rejection下，postselected resources可达到接近perfect resources的端到端表现。",
+          "Residual logical error主要由noisy teleportation主导；这不等于制备输出无错。",
+          "Postselection收益强烈依赖可用记录的时空范围，并给statistical-mechanics解释。"
+        ],
+        "techniques": [
+          "Partial-record neural assessment与online accept/reprepare控制。"
+        ],
+        "assumptions": [
+          "Training distribution、可访问记录范围、选择时间与teleportation噪声限定结果。"
+        ],
+        "limitations": [
+          "摘要没有给具体retention、logical error、shots或网络latency；不能补写固定精度保证。",
+          "Per accepted state的误差须和重试次数、等待memory及消耗通道错误分开。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "直接关联syndrome-conditioned logical risk、adaptive resources与resource-state使用前认证。"
+        ],
+        "follow_up": [
+          "读者建议：在固定retention与可见时间窗下校准风险，计入重制等待和teleportation错误，并测试drift。"
+        ],
+        "relevance_score": 96,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-09T01:06:56Z",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.11713v1"
+      }
+    },
+    {
+      "id": "2612.11609",
+      "version": 1,
+      "analysis": {
+        "summary": "作者把Weighted Union-Find与MWPM之间的性能差归因于boundary-sink ambiguity和hook cluster过早停止，提出multi-root peeling及dual-path selection。结果是部分gap closure，同时需要显著更多串行工作，不能只报错误率改善。",
+        "problem": "如何改善WUF错误率而保留适合实时硬件的操作结构？",
+        "setting": "Stim rotated surface codes，odd d=3至13；near-threshold每点10⁶、deep sub-threshold每点10⁸shots。",
+        "main_results": [
+          "D1只对bridging clusters做multi-root minimum-weight tree peeling。",
+          "无条件secondary growth会在d≥7过度合并，d=13的logarithmic gap-closure可降至−407.13%；这是相对WUF/MWPM定义的指标，不是负错误率。",
+          "D2逐shot从两个forests选更轻spanning-tree chain，无(d,p)重调时保持接近WUF的threshold：circuit-level0.7207%对0.7186%。",
+          "d=13的circuit gap近threshold闭合14.86%、deep区域12.38%，不等于LER相同比例下降。",
+          "P99.9 peeling workload以10⁷shots/点评估；D2 extended branch标度约N^1.06、N^1.12，未优化serial开销最高102.9倍。"
+        ],
+        "techniques": [
+          "Boundary-aware tree peeling、growth-time-deficit expansion与dual-path选择。"
+        ],
+        "assumptions": [
+          "固定noise circuits、baseline与workload定义；不同tail和mean指标不可混用。"
+        ],
+        "limitations": [
+          "数值threshold相近非严格阈值定理；workload幂律不是已实现FPGA/ASIC latency。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "连接decoder准确率、hook faults、实时延迟及资源尾部。"
+        ],
+        "follow_up": [
+          "读者建议：以完整syndrome-to-feedback latency与相同logical error预算比较，包含tail latency和硬件并行度。"
+        ],
+        "relevance_score": 90,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-09T01:06:56Z",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.11609v1"
+      }
+    },
+    {
+      "id": "2612.11582",
+      "version": 1,
+      "analysis": {
+        "summary": "Guppy FT把QEC gadgets和实时classical logic整合进fault-tolerant compilation，并报告Steane-code程序在Helios-1上执行。具体入选点是QEC cycle insertion和并行resource preparation对逻辑错误抑制的实验联系。",
+        "problem": "让应用程序自动使用独立开发的QEC architecture，同时表达runtime资源管理与反馈。",
+        "setting": "Guppy programs、Quantinuum real-time stack；Steane code architecture和application-inspired benchmark。",
+        "main_results": [
+          "摘要称automatic QEC cycle insertion与parallel resource-state preparation均贡献error suppression。",
+          "框架允许architecture developers自行定义data structures、classical control和quantum gadgets。"
+        ],
+        "techniques": [
+          "可编程fault-tolerant compilation、runtime资源条件和并行制备。"
+        ],
+        "assumptions": [
+          "实验限定所选Steane architecture、benchmark与硬件；不代表任意程序自动容错。"
+        ],
+        "limitations": [
+          "摘要无量化error bars、overhead和schedule详情；不能把软件支持等同fault-tolerance proof或统一logical error bound。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "具有具体logical QEC和feedforward资源连接，超出纯工程接口介绍。"
+        ],
+        "follow_up": [
+          "读者建议：核查自动插入周期的memory/error假设，并分离parallel preparation的等待收益和额外qubits成本。"
+        ],
+        "relevance_score": 78,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-09T01:06:56Z",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.11582v1"
+      }
+    },
+    {
+      "id": "2612.11514",
+      "version": 1,
+      "analysis": {
+        "summary": "作者在较重checks的BB codes上去掉部分checks，构造静态处理器可用的高率memory。摘要把exact distance、circuit simulation和erasure-noise外推同时呈现，报告时须严格分开证据层级。",
+        "problem": "高rate qLDPC是否必须依赖qubit shuttling，能否在static connectivity下保留容量和逻辑保护？",
+        "setting": "去selected checks后的BB-derived family；bounded-disk atomic buses或compact core加少量long-range links。",
+        "main_results": [
+          "去checks使distance被check weight封顶；作者构造rate最高3/7并达cap、exact distance最高18的几百data-qubit码。",
+          "在physical p=10⁻³的circuit-level模型中，distance16例报告每logical qubit每round约2×10⁻¹¹，physical/logical ratio小于4。",
+          "Erasure-dominated gate noise的约10⁻¹⁷是extrapolated，不能当直接observed failure frequency。",
+          "Static atom方案估计per logical qubit gate/readout时间比所比shuttling experiments短2–3数量级。"
+        ],
+        "techniques": [
+          "Check removal、distance certification、静态布局与noise simulation/资源估计。"
+        ],
+        "assumptions": [
+          "Connectivity包含bounded disk或long-range links，不能解释为严格二维最近邻；error models和decoder决定LER。"
+        ],
+        "limitations": [
+          "未读正文，无法核验ratio是否完整计入ancilla与control、极低LER估计方法及外推置信度。",
+          "静态估计和实验shuttling基线可能有不同器件假设，需统一。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "直接关联高率logical memory、check-weight资源与static-vs-transport时空成本。"
+        ],
+        "follow_up": [
+          "读者建议：分别验证distance证书、rare-event LER和硬件时间模型，以相同task failure比较而非只比per-qubit指标。"
+        ],
+        "relevance_score": 95,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-09T01:06:56Z",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.11514v1"
+      }
+    },
+    {
+      "id": "2612.11491",
+      "version": 1,
+      "analysis": {
+        "summary": "作者给fixed unequal cavity couplings下的detuning compensation校准方法，恢复half-exchange resonance并分离vacuum return与qubit amplitude/phase mismatch。这里的logical gate fidelity指计算子空间平均门表现，不是纠错编码后的logical fidelity。",
+        "problem": "不同dispersive shifts使同bare-frequency两qubits失谐，如何在不能调couplings时制备Bell态和固定纠缠门？",
+        "setting": "有效dispersive模型及full qubit–cavity dynamics；smooth pulse plateau施加于两可调transmons。",
+        "main_results": [
+          "解析bare-frequency offset及允许equal excitation sharing的window；各频率选择stopping time可实现相同effective half-exchange up to local phases。",
+          "Window edge更长门可改善vacuum return，但decoherence可能抵消收益。",
+          "Single-excitation populations用于duration calibration，多能级conditional phase仍为dominant lossless error。",
+          "弱cavity/qubit loss例中three-level average gate fidelity从0.9523提高到0.9967。"
+        ],
+        "techniques": [
+          "Analytic resonance compensation、population-based duration calibration与multilevel dynamics分析。"
+        ],
+        "assumptions": [
+          "Dispersive近似、pulse形状、loss强度和gate fidelity convention限定数值。"
+        ],
+        "limitations": [
+          "摘要未给SPAM-robust certification或独立experimental fidelity证据；calibration improvement不等于无trusted-controls认证。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "具体连接entangling-gate calibration与process fidelity中的误差分解。"
+        ],
+        "follow_up": [
+          "读者建议：设计对local phases、cavity残留和SPAM分别敏感的identity-word测试，联合比较shots和最大sequence长度。"
+        ],
+        "relevance_score": 81,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-09T01:06:56Z",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.11491v1"
+      }
+    },
+    {
+      "id": "2612.11384",
+      "version": 1,
+      "analysis": {
+        "summary": "作者刻画prime-power Clifford-cyclotomic circuits的精确可实现矩阵，并把worst-case clean ancilla数降至一。结果是arithmetic implementability与ancilla最优性，不是T-count/depth最优性。",
+        "problem": "对任意输入wires和prime qudit dimension，哪些unitaries能用指定non-Clifford phase family精确合成？",
+        "setting": "Prime p，phase gate order p^k，entry ring Z[1/p,ζ_(p^k)]；允许一个clean ancilla。",
+        "main_results": [
+          "摘要声称可精确实现当且仅当unitary entries属于该ring；one clean ancilla在worst case optimal。",
+          "替代先前qubit k−3及qutrit k ancilla上界，其中qubit比较仅k≥5形成改善。",
+          "Arithmetic generation还给two-or-more-wire circuits的ancilla-free characterizations；不能将其简单等同允许ancilla的全ring结论。"
+        ],
+        "techniques": [
+          "Finite-ring arithmetic generation与exact circuit synthesis。"
+        ],
+        "assumptions": [
+          "Clean ancilla需初始化并按精确实现约定处理；prime dimension与prime-power phase order不可省略。"
+        ],
+        "limitations": [
+          "摘要未给constructive gate count、runtime、depth或approximate synthesis误差。",
+          "结果不意味着所有ring外unitary不能被任意精度近似。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "直接关联non-Clifford、ancilla与exact synthesis资源。"
+        ],
+        "follow_up": [
+          "读者建议：核对ancilla-free与one-ancilla的ring差别，进一步计费synthesis length、T-count及routing。"
+        ],
+        "relevance_score": 95,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-09T01:06:56Z",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.11384v1"
+      }
+    }
+  ]
+}
