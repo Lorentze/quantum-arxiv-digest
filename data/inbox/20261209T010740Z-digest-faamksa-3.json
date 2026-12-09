@@ -1,0 +1,42 @@
+{
+  "analyses": [
+    {
+      "id": "2612.10436",
+      "version": 1,
+      "analysis": {
+        "summary": "WideBP通过并行分支保留不同degenerate faults而不丢logical class，利用ensemble width提高decoder性能。低延迟来自宽度/硬件并行代价，不能将ASIC design结果当制成芯片实测。",
+        "problem": "顺序Relay-BP的累积latency如何避免，同时给parallel BP足够有效diversity？",
+        "setting": "BB [[144,12,12]]在p=.1%，以及[[472,122,16]]；28-nm ASIC decoder design。",
+        "main_results": [
+          "分支pruning改变保留的degenerate representatives，作者称每branch仍覆盖所有logical classes。",
+          "BB144比Relay-BP平均快29倍、worst case快464倍且更准确。",
+          "设计报告每round LER2.5×10⁻⁸、mean latency .24μs，对比superconducting1μsQEC cycle；不代表整个测量到反馈roundtrip。",
+          "更高rate码也报告accuracy和latency同时改善。"
+        ],
+        "techniques": [
+          "Degeneracy-aware pruning、parallel BP ensemble与ASIC mapping。"
+        ],
+        "assumptions": [
+          "Branch count、memory bandwidth、硬件面积与noise/decoder配置决定比较。"
+        ],
+        "limitations": [
+          "摘要未列area/power、worst-tail distribution、全部I/O latency及芯片manufacturing验证。",
+          "保留logical classes是search support性质，不等于decoder总能正确选择。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "直接关联qLDPC实时解码、logical risk及parallel resource–latency tradeoff。"
+        ],
+        "follow_up": [
+          "读者建议：以相同area/power预算比较width，计入syndrome ingest、communication和feedback尾部延迟。"
+        ],
+        "relevance_score": 94,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-09T01:06:56Z",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.10436v1"
+      }
+    }
+  ]
+}
