@@ -3,6 +3,1064 @@
   "profile_title": "Quantum Paper Digest",
   "papers": [
     {
+      "doi": "",
+      "id": "2612.11714",
+      "version": 1,
+      "title": "Low-overhead quantum memories with higher-weight stabilizers",
+      "authors": [
+        "Zijian Liang",
+        "Guangqi Zhao",
+        "Yiqiu Han",
+        "Xiaotong Ni",
+        "Yu-An Chen"
+      ],
+      "abstract": "Bivariate bicycle codes can encode more logical qubits than the surface code. Allowing each stabilizer check to act on more qubits can improve both the encoding rate and the code distance, but measuring a larger check requires more gates and might create more faults. In this work, we investigate this tradeoff for bivariate bicycle codes with check weights from 6 to 14, combining an algebraic search for codes with exact distance verification that exploits their translation symmetry. At fixed weight $w$, several of our constructions encode more logical qubits $k$ and achieve larger code distances $d$ than previously known codes, while using no more data qubits $n$. For example, the weight-14 $[[360,64,30]]$ code has $kd^2/n=160$, compared with $kd^2/n = 1$ for a surface-code patch. Among the codes we found, $kd^2/n$ grows approximately linearly with $n$ at fixed $w$, and the slope of each line increases approximately linearly with $w$. We simulate seven codes with $120$ data qubits and check weights 6 through 12 under a circuit-level noise model. At a physical error rate of $0.3\\%$, the weight-8 $[[120,18,12]]$ code gives the largest estimated reduction in data-qubit overhead among the seven codes. We estimate that 18 rotated surface-code patches would require about $4{,}000$ to $5{,}000$ data qubits to achieve a comparable normalized logical error rate. Our circuit-level simulations suggest that the increase in block logical error rate mainly arises from the number of two-qubit gates needed to measure higher-weight checks. We also outline a neutral-atom implementation plan and show that the number of collective moves per measurement round is bounded above by a linear function of the check weight. These results support treating check weight as a design resource for quantum memories that balance logical capacity, error suppression, and measurement cost.",
+      "url": "https://arxiv.org/abs/2612.11714",
+      "pdf_url": "https://arxiv.org/pdf/2612.11714v1",
+      "published": "2026-12-07T18:59:47Z",
+      "updated": "2026-12-07T18:59:47Z",
+      "categories": [
+        "quant-ph"
+      ],
+      "keyword_score": 6,
+      "topics": [
+        "logical_qec",
+        "magic_stabilizer"
+      ],
+      "keyword_matches": {
+        "logical_qec": [
+          "logical error"
+        ],
+        "magic_stabilizer": [
+          "stabilizer"
+        ]
+      },
+      "sources": [
+        "arxiv"
+      ],
+      "first_seen_at": "2026-12-08T10:58:59Z",
+      "analysis": {
+        "summary": "作者把BB code的check weight当独立设计资源：更重checks提高rate/distance，也增加提取syndrome的门数、hook faults和解码困难。在所找120-data-qubit样本中，最佳memory开销点是weight8，而不是最高weight或最高distance。",
+        "problem": "在固定logical容量和错误目标下，提高stabilizer weight究竟节省data qubits还是增加circuit-level faults？只看kd²/n无法回答完整memory成本。",
+        "setting": "BB CSS codes，binary Laurent polynomials f,g与可twist周期边界；check weights6–14。几何二维局域性未统一固定；仿真七个n=120 codes，weights6–12。",
+        "main_results": [
+          "参数例weight14 [[360,64,30]]有S=kd²/n=160；另一[[360,58,32]]约165，是图中最高。不能将160写成最大值，或把S直接当logical failure改善倍数。",
+          "作者对所选183个有限size点观察S在固定w时近线性随n增长，拟合斜率随w近线性；样本包含搜索/选点规则。这不是所有n的asymptotic scaling theorem，也不违反严格二维几何局域BPT bound。",
+          "每个120-data code另需60 X ancillas和60 Z ancillas，总240physical qubits。所选extraction schedules的CNOT depth为w+1，circuit distances10–12，与code distances不同。",
+          "Noise model每two-qubit gate有total depolarization p，ancilla prep/readout flip p，idles noiseless。Memory shot为R=d个noisy rounds再加两个noiseless rounds；decoder nonconvergence也计block failure。",
+          "若shot block失败q，等效每round block rate为1−(1−q)^(1/R)，再除k得到ε_norm。除k是resource normalization，非直接测得individual-qubit marginal；不能混同整个block失败概率。",
+          "p=.003时weight8 [[120,18,12]]在七码中给最大data-qubit优势。对应18个surface patches的拟合d_eq=16.44，邻近odd distances15/17对应4050–5202 data qubits；这不是置信区间，也未含surface ancilla总数。",
+          "更重checks的额外CNOT exposure与LER共趋势，但weight10–12高p时decoder不收敛占显著比例，不能认定所有退化只由门噪声解释。作者给neutral-atom collective moves每round的线性-in-weight上界，并非movement时间常数。"
+        ],
+        "techniques": [
+          "Translation symmetry、group-algebra code search与exact distance verification。",
+          "Circuit schedule筛选、memory仿真、MWPM surface baseline与telescoping BB decoder。",
+          "Block-error normalization和transport layout分析。"
+        ],
+        "assumptions": [
+          "具体noise、decoder budget、round boundaries及noiseless idles/terminal rounds限定性能。",
+          "Weight bounded不等于geometric interaction range bounded；不能按局域surface架构免费实现所有checks。",
+          "表中circuit distance认证对应指定fault locations，不能无条件继承到其他schedules。"
+        ],
+        "limitations": [
+          "本次阅读code定义、有限size fits、circuit/noise模型及surface比较；未逐项重跑distance搜索、decoder simulations和transport timing附录。",
+          "Surface与BB使用不同decoder；matched normalized metric不独立证明joint k-logical task完全相同。",
+          "S的线性fit、LER power-law collapse是经验描述，不能当low-noise精确exponent或普适threshold。",
+          "本报告阅读指定 v1 的 HTML 正文节选，提取文本至多 60000 字符；未逐项核查全部证明、附录和图表，公式宏与图中文字可能提取不完整。作者结论不等于独立证明核验。"
+        ],
+        "relevance": [
+          "直接涉及qLDPC logical memory、syndrome成本、hook传播及物理开销，适于评估check weight的真实资源折中。"
+        ],
+        "follow_up": [
+          "读者建议：用统一task failure和storage time比较，加入idle noise、decoder latency与transport时间。",
+          "读者建议：独立复验distance certificates和schedules，并报告data/ancilla/measurement rounds各自开销。"
+        ],
+        "relevance_score": 97,
+        "status": "analyzed",
+        "evidence_level": "full_text_excerpt",
+        "source_url": "https://arxiv.org/html/2612.11714v1",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-09T01:06:56+00:00"
+      },
+      "selected_at": "2026-12-09T01:08:27Z"
+    },
+    {
+      "doi": "",
+      "id": "2612.11713",
+      "version": 1,
+      "title": "Online Neural Postselection of Fault-Tolerant Quantum Resources",
+      "authors": [
+        "Hongkun Chen",
+        "Grace M. Sommers",
+        "J. Wilson Staples",
+        "Yifan F. Zhang"
+      ],
+      "abstract": "Postselection can suppress logical errors in quantum error-correcting codes. Applying it to resource states before use allows rejected resources to be prepared again without restarting the entire computation. However, selection must then rely on incomplete detector records, making it challenging to assess the quality of resource states. We develop a general framework for scalable online postselection in fault-tolerant quantum computation, in which a neural network is trained to assess resource-state quality using only the partial detector record available at the time of selection. When applied to surface codes, our postselector substantially suppresses logical error rates. At moderate physical error rates and modest postselection rates, postselected resource states achieve performance comparable to perfect resource states, with the residual logical error dominated by noisy teleportation. We further show that postselection gains depend crucially on the spatiotemporal range of the available detector record, and offer a physical interpretation through statistical mechanics.",
+      "url": "https://arxiv.org/abs/2612.11713",
+      "pdf_url": "https://arxiv.org/pdf/2612.11713v1",
+      "published": "2026-12-07T18:59:35Z",
+      "updated": "2026-12-07T18:59:35Z",
+      "categories": [
+        "quant-ph"
+      ],
+      "keyword_score": 4,
+      "topics": [
+        "logical_qec"
+      ],
+      "keyword_matches": {
+        "logical_qec": [
+          "quantum error-correcting",
+          "logical error"
+        ]
+      },
+      "sources": [
+        "arxiv"
+      ],
+      "first_seen_at": "2026-12-08T10:58:59Z",
+      "analysis": {
+        "summary": "作者用选择时刻已可得到的partial detector record训练neural postselector，在消耗fault-tolerant resource state前决定接受或重制。核心约束是在线可见信息，不能把未来完整syndrome记录偷用于提前选择。",
+        "problem": "如何在有限时空范围的detector data下识别高质量resource states，又不因一次拒绝重启整个计算？",
+        "setting": "Surface-code resource preparation，神经网络输入仅为当时已有的partial record，后续通过noisy teleportation使用资源。",
+        "main_results": [
+          "摘要报告moderate physical error和modest rejection下，postselected resources可达到接近perfect resources的端到端表现。",
+          "Residual logical error主要由noisy teleportation主导；这不等于制备输出无错。",
+          "Postselection收益强烈依赖可用记录的时空范围，并给statistical-mechanics解释。"
+        ],
+        "techniques": [
+          "Partial-record neural assessment与online accept/reprepare控制。"
+        ],
+        "assumptions": [
+          "Training distribution、可访问记录范围、选择时间与teleportation噪声限定结果。"
+        ],
+        "limitations": [
+          "摘要没有给具体retention、logical error、shots或网络latency；不能补写固定精度保证。",
+          "Per accepted state的误差须和重试次数、等待memory及消耗通道错误分开。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "直接关联syndrome-conditioned logical risk、adaptive resources与resource-state使用前认证。"
+        ],
+        "follow_up": [
+          "读者建议：在固定retention与可见时间窗下校准风险，计入重制等待和teleportation错误，并测试drift。"
+        ],
+        "relevance_score": 96,
+        "status": "analyzed",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.11713v1",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-09T01:06:56+00:00"
+      },
+      "selected_at": "2026-12-09T01:08:27Z"
+    },
+    {
+      "doi": "",
+      "id": "2612.11662",
+      "version": 1,
+      "title": "Absence and Presence of Noise-Robust Quantum Learning Advantage",
+      "authors": [
+        "Weikang Li",
+        "Qi Ye",
+        "Dong-Ling Deng"
+      ],
+      "abstract": "Quantum memory allows a learner to store copies of an unknown state and measure them jointly, offering exponential sample advantages over single-copy strategies, yet shallow depth and decoherence threaten this separation. Whether constant-depth local sources under fixed-rate independent depolarization sustain a superpolynomial sample advantage at polynomial quantum copy cost, and whether it admits polynomial-time postprocessing, have remained open. Here, we resolve both questions and rigorously prove a sharp dimensional dichotomy linked to site percolation. In one dimension at any fixed nonzero noise rate, every $n$-qubit output state is trace-norm learnable from polynomially many single-qubit Pauli measurements, ruling out superpolynomial advantages for polynomial-copy quantum learners. By contrast, in two and three dimensions below a constant noise threshold, we construct fully separable states hiding linear-code correlations in unknown local Pauli bases. Distinguishing them from a reference state takes $\\exp[Ω(\\sqrt{n}/\\log n)]$ and $\\exp[Ω(n^{2/3}/\\log^2 n)]$ adaptive single-copy measurements, respectively, whereas pairwise inter-sample Bell tests on $64$ copies succeed by reading all three Pauli parities at once. An explicit two-dimensional code-based construction achieves this separation with constant-copy Bell tests and deterministic polynomial-time postprocessing.",
+      "url": "https://arxiv.org/abs/2612.11662",
+      "pdf_url": "https://arxiv.org/pdf/2612.11662v1",
+      "published": "2026-12-07T18:46:08Z",
+      "updated": "2026-12-07T18:46:08Z",
+      "categories": [
+        "quant-ph",
+        "cs.AI",
+        "cs.IT"
+      ],
+      "keyword_score": 3,
+      "topics": [
+        "quantum_learning"
+      ],
+      "keyword_matches": {
+        "quantum_learning": [
+          "quantum learning"
+        ]
+      },
+      "sources": [
+        "arxiv"
+      ],
+      "first_seen_at": "2026-12-08T10:58:59Z",
+      "analysis": {
+        "summary": "作者建立fixed-depth noisy local source的维度分界：1D固定非零output depolarization下可逐份学习；2D/3D存在fully separable outputs，联合跨拷贝Bell readout可比任意adaptive single-copy POVM节省超多项式copies。关键是measurement access与hidden local axes，不是每份态内部entanglement。",
+        "problem": "常数噪声会指数抑制高weight Pauli signal；在source保持constant local depth、quantum copy cost不指数增长时，memory advantage能否仍存且有高效后处理？",
+        "setting": "源为固定depth d、range r的local channels，从product state制备并discard workspace；保留data和classical-record qubits，无postselection/nonlocal feedback。所有n输出再经过已知独立D_p(X)=(1−p)X+pTr(X)I/2。对照可对整份n-qubit做任意POVM、跨轮只留classical memory；优势方可储copies联合测量。",
+        "main_results": [
+          "Theorem1：1D chain/ring、固定0<p<1，以nonadaptive单比特Pauli measurements在poly(n,1/ε,log1/β)copies学到trace norm ε。故poly-copy quantum learner无超多项式sample advantage；不保证同样poly classical time，也不覆盖p随n趋零或depth随n增长。",
+          "机制是replacement expansion：噪声替换位点切断有限light-cone overlap，最大有效cluster O(log n)。对小clusters估Pauli marginals后平均hidden replacement masks。Polynomial次数依赖固定p,d,r，不可宣称uniform-in-noise高效。",
+          "Theorem2在2D/3D构造known linear-code correlations加unknown local signed Pauli axes。输出完全separable且与reference trace norm差趋2；single-copy lower N_C≥(1/5)e^(m/64)，n2=Θ(m²log²m)、n3=O(m^(3/2)log³m)，得到摘要两种指数。",
+          "跨copy XX、YY、ZZ彼此commute，Bell measurement同时读三种parities并消去unknown signs；该定理N_Q≤64即32pairs，但检验仍可能枚举3^m axes，不能将64-copy同时称polynomial postprocessing。",
+          "Theorem3(i)另用explicit algebraic-geometry code和depth9 planar crossbar，在固定0<p≤10⁻⁵、足够大码长时给N_Q≤864（432pairs）及deterministic polynomial-time后处理。这才是高效构造，需区别于64-copy information-theoretic结果。",
+          "Theorem3(ii)是另一dense-code family的exact collective threshold8copies，7copies连p=0也不足；Bell方案在该family需7pairs=14copies。8、14、64、864对应不同access/constructions，不可互换。",
+          "2D crossbar宽W=Θ(log m)兼顾noise decoding与n2；正文给低噪常数p≤9×10⁻⁴可支撑64-copy构造的充分范围。Post-rotation与pre-rotation relaxation不同：后者可能产生泄露axes的bias，不能泛化为任意非幺正噪声均鲁棒。"
+        ],
+        "techniques": [
+          "Site percolation与light-cone fragmentation；linear-code隐藏、random Pauli-axis likelihood bound。",
+          "Pairwise Bell tests、offline frame correction；Golay/AG code linear consistency消去exponential axis search。"
+        ],
+        "assumptions": [
+          "Comparison single-copy可以在同份内global测量，不限local Pauli；量子memory假设noiseless或fault-tolerant，Bell receiver噪声扩展另有限定。",
+          "State preparation depth不含强制跨份copy readout；known output p与independent replacement结构为核心条件。"
+        ],
+        "limitations": [
+          "本次核对模型、Theorems1–3和proof sketches，未逐项验证Supplement的percolation、code existence、fault-tolerant source和receiver noise证明。",
+          "Sample separation非总时间自动separation，64-copy test的classical处理可指数；高效版本使用不同copy常数。",
+          "All outputs separable不排除joint inter-copy measurement作为操作资源；与entanglement-free classical simulation也不同。",
+          "本报告阅读指定 v1 的 HTML 正文节选，提取文本至多 60000 字符；未逐项核查全部证明、附录和图表，公式宏与图中文字可能提取不完整。作者结论不等于独立证明核验。"
+        ],
+        "relevance": [
+          "直接关联noise-robust quantum-data learning、memory、measurement access和random Pauli hiding；与decoupling及code resources均有具体机制。"
+        ],
+        "follow_up": [
+          "读者建议：在同一构造中核算source workspace、noisy quantum memory、Bell depth和offline decoding，检验实验可及规模。",
+          "读者建议：比较透露unsigned axes或限制memory后的优势消失条件，建立可测试的access资源层级。"
+        ],
+        "relevance_score": 99,
+        "status": "analyzed",
+        "evidence_level": "full_text_excerpt",
+        "source_url": "https://arxiv.org/html/2612.11662v1",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-09T01:06:56+00:00"
+      },
+      "selected_at": "2026-12-09T01:08:27Z"
+    },
+    {
+      "doi": "",
+      "id": "2612.11630",
+      "version": 1,
+      "title": "Certified Training Removes Low-Weight Failures of Neural Quantum Error Correction Decoders",
+      "authors": [
+        "Kazi Mahathir Rahman",
+        "Kazi Yeasir Arafat"
+      ],
+      "abstract": "A surface code of distance d promises to correct every set of up to t = floor((d-1)/2) faults, which is why its logical error rate falls like p^(t+1). Neural decoders are judged by average error rates, which cannot show whether they keep this promise. We check it exactly: counting a fault as one mechanism of the circuit's detector error model, we enumerate every set of one and two faults. Under circuit-level noise, the graph neural network (GNN) decoders of Lange et al. fail on 27 of 1.4 million fault pairs at d=5 and on 8 of 18.1 million at d=7, and NVIDIA's pre-decoders fail on hundreds of pairs at d=5. In direct stratified simulation, this makes the d=7 GNN worse than matching below p ~ 2.4x10^-4, about four times below the noise of today's hardware, so the requirement is forward-looking. Attacks miss such failures: on the d=5 GNN, the best of seven searches finds 81% of the failing pairs. Certified training is adversarial training whose inner maximisation is exact enumeration and whose stopping rule is the certificate. It removed every pair failure of the GNN in 5 of 5 seeds at d=5 (the full guarantee) and 3 of 3 at d=7 (pairs only; triples are not certified), and of NVIDIA's pre-decoders in 3 of 4 runs (at up to 5.5% more held-out failures). Plain fine-tuning left 30 or more failing pairs in every completed seed. At d=7 the deployable fix is a lookup guard that provably handles every set of up to three faults: with it, the released GNN has 0.50 times matching's logical error rate at p = 2x10^-4 (95% interval 0.45 to 0.55), and pair-certified training lowers this slightly (0.46 to 0.47), significantly for some seeds only. Certified training is the fix when the network must stand alone.",
+      "url": "https://arxiv.org/abs/2612.11630",
+      "pdf_url": "https://arxiv.org/pdf/2612.11630v1",
+      "published": "2026-12-07T18:27:20Z",
+      "updated": "2026-12-07T18:27:20Z",
+      "categories": [
+        "cs.LG",
+        "quant-ph"
+      ],
+      "keyword_score": 4,
+      "topics": [
+        "logical_qec"
+      ],
+      "keyword_matches": {
+        "logical_qec": [
+          "quantum error correction",
+          "logical error"
+        ]
+      },
+      "sources": [
+        "arxiv"
+      ],
+      "first_seen_at": "2026-12-08T10:58:59Z",
+      "analysis": {
+        "summary": "作者用完整低权fault enumeration检查已发布neural QEC decoder，并以证书而非攻击找不到错作为训练停止条件。结论限定声明的DEM机制集合；d=7的pair-certified training只修到pairs，完整三故障保证来自另一个lookup guard。",
+        "problem": "Average logical error小并不能排除少数低权fault触发错误，后者可能在更低p主导LER。如何区分攻击发现、穷举证书、重训修复和部署guard？",
+        "setting": "每fault计一个circuit detector error model mechanism，而不是一个data-qubit Pauli或必然一个physical gate fault；decoder固定、syndrome/logical maps为H,L。保证还需相应circuit distance。",
+        "main_results": [
+          "Released GNN在d=5的约1.4million pairs中失败27个，d=7的18.1million中失败8个；少数pair faults令低噪leading error可按p²而非预期更高阶衰减。",
+          "MWPM也非无条件distance-preserving：正文区分equal-weight graphlike模型与decomposed/unequal-weight matching，并报告某模型weighted PyMatching本身失败588pairs，故不能将所有对照当理想corrector。",
+          "Exact enumeration作inner maximization并循环re-certify；d5的5/5 seeds消除pairs（t=2全范围），d7的3/3 seeds仅certify d_eff≥3，不含triples（d7要求t=3）。一般training无必定终止/收敛保证，返回时才有证书。",
+          "最优的七类攻击中一种在400000calls下找到d5 failures的81%；未找到其余不证明安全。小seed数的attack-stopped vs certificate-stopped差异Fisher p=.44，不能称统计已显著优越。",
+          "Guard将所有≤t faults的syndrome映到logical class。若circuit distance≥d、t=floor((d−1)/2)，同syndrome短histories差的weight≤2t<d，logical class唯一；故对任何fallback decoder都正确。对>t faults可覆盖掉原本正确network答案，保证不声称全噪声LER单调改善。",
+          "d7不存全部triples，而用≤2fault table及first-lit-detector的single-fault补全作meet-in-middle；在distance≥7时，任何找到的≤3fault explanation class一致，含14.65million entries的实现。",
+          "Direct stratified simulation：d7未修GNN与matching crossover约2.44×10⁻⁴，bootstrap95%CI[2.21,2.68]×10⁻⁴；p=2×10⁻⁴时guarded released GNN约0.50×matching LER，95%[.45,.55]。外推至10⁻⁵的290倍未修模型劣化仅prediction非直接measurement。"
+        ],
+        "techniques": [
+          "完整fault-weight enumeration、adversarial replay training及certificate-based stopping。",
+          "Syndrome-class collision criterion、exact lookup guard及meet-in-middle memory reduction。",
+          "Stratified fault sampling与bootstrap区别直接仿真和low-p外推。"
+        ],
+        "assumptions": [
+          "证书仅覆盖固定H/L、noise mechanism support、decoder weights/precision及实现约定；unmodelled crosstalk会失去保证。",
+          "Circuit distance而非仅code distance约束fault纠正能力；需独立排除更短logical机制。",
+          "Matching comparison依赖rate weights和fault decomposition。"
+        ],
+        "limitations": [
+          "本次核对引言、报告数据、guard theorem与proof sketch；未执行作者枚举代码、检验checkpoint或全implementation rounding。",
+          "枚举成本随机制数和weight组合增长，不是通用poly-size认证；d7 standalone network triples尚未certify。",
+          "NVIDIA-certified runs可能增加2–5.5% held-out failures，修低权guarantee与平均accuracy有tradeoff。",
+          "本报告阅读指定 v1 的 HTML 正文节选，提取文本至多 60000 字符；未逐项核查全部证明、附录和图表，公式宏与图中文字可能提取不完整。作者结论不等于独立证明核验。"
+        ],
+        "relevance": [
+          "直接关联logical decoder worst-case certification、sample漏检、noise-model假设与低噪logical scaling。"
+        ],
+        "follow_up": [
+          "读者建议：把同样证书用于目标code-switching或CCZ gadget的detector/logical maps，先确认fault支持再比较平均risk。",
+          "读者建议：对部署precision、fallback和hardware drift重验，并明确training证书与lookup guard的不同资源。"
+        ],
+        "relevance_score": 98,
+        "status": "analyzed",
+        "evidence_level": "full_text_excerpt",
+        "source_url": "https://arxiv.org/html/2612.11630v1",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-09T01:06:56+00:00"
+      },
+      "selected_at": "2026-12-09T01:08:27Z"
+    },
+    {
+      "doi": "",
+      "id": "2612.11609",
+      "version": 1,
+      "title": "Improving Weighted Union-Find Decoding Toward MWPM for Near-Term Surface-Code Quantum Computing",
+      "authors": [
+        "Heramb Kumar Karil",
+        "Selvagangai C.",
+        "Foram P. Shingala",
+        "Natarajan Venkatachalam"
+      ],
+      "abstract": "Real-time fault-tolerant quantum error correction (QEC) on planar surface codes motivates decoders combining high accuracy with hardware-amenable operations. Weighted Union-Find (WUF) is an attractive alternative to Minimum-Weight Perfect Matching (MWPM), but suffers a persistent logical error rate (LER) gap under realistic noise. We trace this gap to (i) boundary-sink ambiguity in opposing-boundary bridging clusters and (ii) premature halting (\"over-locality\") of hook-fault clusters. We evaluate two refinements in C++ on Stim rotated surface-code circuits (odd $3 \\le d \\le 13$; $10^6$ near-threshold, $10^8$ deep sub-threshold shots/point). Decoder 1 ($D_1$) applies multi-root minimum-weight tree peeling only to bridging clusters, improving upon WUF in all regimes. To overcome over-locality, we add growth-time-deficit secondary expansion, exposing a \"bliss point\" dilemma: unconditional growth helps $d \\in \\{3,5\\}$ but over-merges for $d \\ge 7$, degrading deep sub-threshold circuit-level logarithmic MWPM-gap closure ($0\\%$=WUF, $100\\%$=MWPM) to $-407.13\\%$ at $d=13$. Decoder 2 ($D_2$) resolves this via dual-path selection, choosing the lighter spanning-tree chain across both forests per shot. Without $(d,p)$-retuning, $D_2$ eliminates over-merging and preserves WUF-comparable thresholds ($0.7207\\%$ vs. $0.7186\\%$ circuit-level; $3.5657\\%$ vs. $3.5724\\%$ phenomenological), closing $+14.86\\%$ near threshold (up to $+19.78\\%$) and $+12.38\\%$ deep sub-threshold of the $d=13$ circuit-level gap ($+27.16\\%$ phenomenological). Finally, $P_{99.9}$ peeling workloads ($10^7$ shots/point, $d \\ge 5$) scale in detector count $N$ as $N^{0.76}, N^{0.63}$ for $D_1$ and $N^{1.06}, N^{1.12}$ for $D_2$'s extended branch (super-linear Mean), with an unoptimized serial multiplier up to $102.9\\times$ at $d=13$ motivating tighter growth bounds and FPGA/ASIC synthesis.",
+      "url": "https://arxiv.org/abs/2612.11609",
+      "pdf_url": "https://arxiv.org/pdf/2612.11609v1",
+      "published": "2026-12-07T18:13:13Z",
+      "updated": "2026-12-07T18:13:13Z",
+      "categories": [
+        "quant-ph"
+      ],
+      "keyword_score": 4,
+      "topics": [
+        "logical_qec"
+      ],
+      "keyword_matches": {
+        "logical_qec": [
+          "quantum error correction",
+          "logical error"
+        ]
+      },
+      "sources": [
+        "arxiv"
+      ],
+      "first_seen_at": "2026-12-08T10:58:59Z",
+      "analysis": {
+        "summary": "作者把Weighted Union-Find与MWPM之间的性能差归因于boundary-sink ambiguity和hook cluster过早停止，提出multi-root peeling及dual-path selection。结果是部分gap closure，同时需要显著更多串行工作，不能只报错误率改善。",
+        "problem": "如何改善WUF错误率而保留适合实时硬件的操作结构？",
+        "setting": "Stim rotated surface codes，odd d=3至13；near-threshold每点10⁶、deep sub-threshold每点10⁸shots。",
+        "main_results": [
+          "D1只对bridging clusters做multi-root minimum-weight tree peeling。",
+          "无条件secondary growth会在d≥7过度合并，d=13的logarithmic gap-closure可降至−407.13%；这是相对WUF/MWPM定义的指标，不是负错误率。",
+          "D2逐shot从两个forests选更轻spanning-tree chain，无(d,p)重调时保持接近WUF的threshold：circuit-level0.7207%对0.7186%。",
+          "d=13的circuit gap近threshold闭合14.86%、deep区域12.38%，不等于LER相同比例下降。",
+          "P99.9 peeling workload以10⁷shots/点评估；D2 extended branch标度约N^1.06、N^1.12，未优化serial开销最高102.9倍。"
+        ],
+        "techniques": [
+          "Boundary-aware tree peeling、growth-time-deficit expansion与dual-path选择。"
+        ],
+        "assumptions": [
+          "固定noise circuits、baseline与workload定义；不同tail和mean指标不可混用。"
+        ],
+        "limitations": [
+          "数值threshold相近非严格阈值定理；workload幂律不是已实现FPGA/ASIC latency。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "连接decoder准确率、hook faults、实时延迟及资源尾部。"
+        ],
+        "follow_up": [
+          "读者建议：以完整syndrome-to-feedback latency与相同logical error预算比较，包含tail latency和硬件并行度。"
+        ],
+        "relevance_score": 90,
+        "status": "analyzed",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.11609v1",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-09T01:06:56+00:00"
+      },
+      "selected_at": "2026-12-09T01:08:27Z"
+    },
+    {
+      "doi": "",
+      "id": "2612.11582",
+      "version": 1,
+      "title": "Fault-Tolerant Compilation of Guppy Programs",
+      "authors": [
+        "Pablo Andres-Martinez",
+        "Henry Semenenko",
+        "Maximilian Rüsch",
+        "Callum Macpherson",
+        "Alec Edgington",
+        "Douglas Wilson",
+        "Seyon Sivarajah"
+      ],
+      "abstract": "We present Guppy FT, an open-source framework for fault-tolerant compilation of quantum programs written in Guppy. With Guppy FT, users with no QEC background can automatically encode their programs using quantum error correction (QEC) architectures that are independently developed by experts. QEC architecture developers enjoy all the expressivity Guppy provides to implement their gadgets, being able to create their own data structures and program arbitrary classical logic alongside their quantum gates. Guppy FT leverages the real-time capabilities of the Quantinuum software stack, enabling developers to program real-time criteria for the management of the QEC architecture's resources. We demonstrate the use of Guppy FT to automatically encode an application-inspired benchmark, and report results from running it on the Quantinuum Helios-1 quantum computer. The experiment uses a Steane code architecture that supports automated QEC cycle insertion and parallel preparation of resource states; both features are shown to contribute to error suppression.",
+      "url": "https://arxiv.org/abs/2612.11582",
+      "pdf_url": "https://arxiv.org/pdf/2612.11582v1",
+      "published": "2026-12-07T17:58:08Z",
+      "updated": "2026-12-07T17:58:08Z",
+      "categories": [
+        "quant-ph"
+      ],
+      "keyword_score": 3,
+      "topics": [
+        "logical_qec"
+      ],
+      "keyword_matches": {
+        "logical_qec": [
+          "quantum error correction"
+        ]
+      },
+      "sources": [
+        "arxiv"
+      ],
+      "first_seen_at": "2026-12-08T10:58:59Z",
+      "analysis": {
+        "summary": "Guppy FT把QEC gadgets和实时classical logic整合进fault-tolerant compilation，并报告Steane-code程序在Helios-1上执行。具体入选点是QEC cycle insertion和并行resource preparation对逻辑错误抑制的实验联系。",
+        "problem": "让应用程序自动使用独立开发的QEC architecture，同时表达runtime资源管理与反馈。",
+        "setting": "Guppy programs、Quantinuum real-time stack；Steane code architecture和application-inspired benchmark。",
+        "main_results": [
+          "摘要称automatic QEC cycle insertion与parallel resource-state preparation均贡献error suppression。",
+          "框架允许architecture developers自行定义data structures、classical control和quantum gadgets。"
+        ],
+        "techniques": [
+          "可编程fault-tolerant compilation、runtime资源条件和并行制备。"
+        ],
+        "assumptions": [
+          "实验限定所选Steane architecture、benchmark与硬件；不代表任意程序自动容错。"
+        ],
+        "limitations": [
+          "摘要无量化error bars、overhead和schedule详情；不能把软件支持等同fault-tolerance proof或统一logical error bound。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "具有具体logical QEC和feedforward资源连接，超出纯工程接口介绍。"
+        ],
+        "follow_up": [
+          "读者建议：核查自动插入周期的memory/error假设，并分离parallel preparation的等待收益和额外qubits成本。"
+        ],
+        "relevance_score": 78,
+        "status": "analyzed",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.11582v1",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-09T01:06:56+00:00"
+      },
+      "selected_at": "2026-12-09T01:08:27Z"
+    },
+    {
+      "doi": "",
+      "id": "2612.11514",
+      "version": 1,
+      "title": "Ultra-high-rate qLDPC codes with static qubits",
+      "authors": [
+        "Laura Pecorari",
+        "Guido Pupillo"
+      ],
+      "abstract": "Quantum error correction can enable reliable quantum computation, but its physical-qubit overhead remains a major obstacle. High-rate codes, which encode many logical qubits within one block, reduce this overhead, but at the highest rates their connectivity requirements have mostly tied them to reconfigurable qubit platforms. Here we show that compact ultra-high-rate quantum low-density parity-check codes can instead run on static processors. Removing selected checks from bivariate bicycle codes with heavier checks caps the distance at the check weight. We develop a family of codes that saturate this cap at rates up to $3/7$ with exactly certified distances up to $18$ with just a few hundred data qubits, while higher rates are reached below the cap. Their checks are either confined to a bounded disk, as required for neutral atoms coupled through atomic buses, or combine a compact core with a few long-range links, as suited to multilayer superconducting circuits. Under circuit-level noise at a physical error rate of $10^{-3}$, a distance-$16$ code reaches a logical error rate of $\\sim2\\times10^{-11}$ per logical qubit and round with fewer than four physical qubits per logical qubit, and an extrapolated $\\sim10^{-17}$ under erasure-dominated gate noise, as relevant for erasure conversion and detected atom loss. In static atom arrays, the estimated gate and readout times per logical qubit are two to three orders of magnitude shorter than in shuttling-based experiments. These results open a route to compact, fast quantum memories without qubit transport.",
+      "url": "https://arxiv.org/abs/2612.11514",
+      "pdf_url": "https://arxiv.org/pdf/2612.11514v1",
+      "published": "2026-12-07T17:11:07Z",
+      "updated": "2026-12-07T17:11:07Z",
+      "categories": [
+        "quant-ph"
+      ],
+      "keyword_score": 5,
+      "topics": [
+        "logical_qec"
+      ],
+      "keyword_matches": {
+        "logical_qec": [
+          "quantum error correction",
+          "logical error",
+          "qLDPC"
+        ]
+      },
+      "sources": [
+        "arxiv"
+      ],
+      "first_seen_at": "2026-12-08T10:58:59Z",
+      "analysis": {
+        "summary": "作者在较重checks的BB codes上去掉部分checks，构造静态处理器可用的高率memory。摘要把exact distance、circuit simulation和erasure-noise外推同时呈现，报告时须严格分开证据层级。",
+        "problem": "高rate qLDPC是否必须依赖qubit shuttling，能否在static connectivity下保留容量和逻辑保护？",
+        "setting": "去selected checks后的BB-derived family；bounded-disk atomic buses或compact core加少量long-range links。",
+        "main_results": [
+          "去checks使distance被check weight封顶；作者构造rate最高3/7并达cap、exact distance最高18的几百data-qubit码。",
+          "在physical p=10⁻³的circuit-level模型中，distance16例报告每logical qubit每round约2×10⁻¹¹，physical/logical ratio小于4。",
+          "Erasure-dominated gate noise的约10⁻¹⁷是extrapolated，不能当直接observed failure frequency。",
+          "Static atom方案估计per logical qubit gate/readout时间比所比shuttling experiments短2–3数量级。"
+        ],
+        "techniques": [
+          "Check removal、distance certification、静态布局与noise simulation/资源估计。"
+        ],
+        "assumptions": [
+          "Connectivity包含bounded disk或long-range links，不能解释为严格二维最近邻；error models和decoder决定LER。"
+        ],
+        "limitations": [
+          "未读正文，无法核验ratio是否完整计入ancilla与control、极低LER估计方法及外推置信度。",
+          "静态估计和实验shuttling基线可能有不同器件假设，需统一。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "直接关联高率logical memory、check-weight资源与static-vs-transport时空成本。"
+        ],
+        "follow_up": [
+          "读者建议：分别验证distance证书、rare-event LER和硬件时间模型，以相同task failure比较而非只比per-qubit指标。"
+        ],
+        "relevance_score": 95,
+        "status": "analyzed",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.11514v1",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-09T01:06:56+00:00"
+      },
+      "selected_at": "2026-12-09T01:08:27Z"
+    },
+    {
+      "doi": "",
+      "id": "2612.11491",
+      "version": 1,
+      "title": "Entangling two qubits with unequal couplings to a common cavity",
+      "authors": [
+        "Zheng-Hao Guo",
+        "Yi-Fan Ye",
+        "Zi-Min Li"
+      ],
+      "abstract": "When two qubits with equal bare frequencies couple unequally to a common cavity, different dispersive shifts break exchange resonance and limit entanglement generation. We develop a detuning-compensation scheme for Bell-state preparation and half-exchange entangling gates with fixed, unequal couplings. In the effective dispersive model, we derive the bare frequency offset that restores resonance and the surrounding window permitting equal excitation sharing. Choosing the stopping time at each frequency in this window implements the same effective half-exchange gate up to local phase rotations. In the full qubit-cavity dynamics, we separate incomplete vacuum return from mismatch in the qubit amplitudes and phases and show that compensation suppresses this mismatch. A longer gate near a window edge improves vacuum return, yet added decoherence can outweigh this gain. As a concrete benchmark, we apply the analytic offset as a smooth-pulse plateau to two tunable transmons with strongly unequal couplings. Once the duration is calibrated from single-excitation populations, a multilevel-enhanced conditional phase remains the dominant lossless error. Under weak cavity and qubit loss, compensation raises the three-level average logical gate fidelity from 0.9523 at equal bare frequencies to 0.9967. These results provide an analytically guided calibration route toward high-fidelity entangling gates in superconducting and hybrid platforms with fixed, asymmetric bus couplings.",
+      "url": "https://arxiv.org/abs/2612.11491",
+      "pdf_url": "https://arxiv.org/pdf/2612.11491v1",
+      "published": "2026-12-07T17:01:59Z",
+      "updated": "2026-12-07T17:01:59Z",
+      "categories": [
+        "quant-ph"
+      ],
+      "keyword_score": 7,
+      "topics": [
+        "benchmarking",
+        "adaptive_resources"
+      ],
+      "keyword_matches": {
+        "benchmarking": [
+          "gate fidelity"
+        ],
+        "adaptive_resources": [
+          "state preparation"
+        ]
+      },
+      "sources": [
+        "arxiv"
+      ],
+      "first_seen_at": "2026-12-08T10:58:59Z",
+      "analysis": {
+        "summary": "作者给fixed unequal cavity couplings下的detuning compensation校准方法，恢复half-exchange resonance并分离vacuum return与qubit amplitude/phase mismatch。这里的logical gate fidelity指计算子空间平均门表现，不是纠错编码后的logical fidelity。",
+        "problem": "不同dispersive shifts使同bare-frequency两qubits失谐，如何在不能调couplings时制备Bell态和固定纠缠门？",
+        "setting": "有效dispersive模型及full qubit–cavity dynamics；smooth pulse plateau施加于两可调transmons。",
+        "main_results": [
+          "解析bare-frequency offset及允许equal excitation sharing的window；各频率选择stopping time可实现相同effective half-exchange up to local phases。",
+          "Window edge更长门可改善vacuum return，但decoherence可能抵消收益。",
+          "Single-excitation populations用于duration calibration，多能级conditional phase仍为dominant lossless error。",
+          "弱cavity/qubit loss例中three-level average gate fidelity从0.9523提高到0.9967。"
+        ],
+        "techniques": [
+          "Analytic resonance compensation、population-based duration calibration与multilevel dynamics分析。"
+        ],
+        "assumptions": [
+          "Dispersive近似、pulse形状、loss强度和gate fidelity convention限定数值。"
+        ],
+        "limitations": [
+          "摘要未给SPAM-robust certification或独立experimental fidelity证据；calibration improvement不等于无trusted-controls认证。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "具体连接entangling-gate calibration与process fidelity中的误差分解。"
+        ],
+        "follow_up": [
+          "读者建议：设计对local phases、cavity残留和SPAM分别敏感的identity-word测试，联合比较shots和最大sequence长度。"
+        ],
+        "relevance_score": 81,
+        "status": "analyzed",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.11491v1",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-09T01:06:56+00:00"
+      },
+      "selected_at": "2026-12-09T01:08:27Z"
+    },
+    {
+      "doi": "",
+      "id": "2612.11384",
+      "version": 1,
+      "title": "An Arithmetic Characterization of Clifford-Cyclotomic Circuits",
+      "authors": [
+        "Mark Deaconu"
+      ],
+      "abstract": "Allowing one clean ancilla, we characterize the unitaries exactly implementable by the whole family of prime-power Clifford-cyclotomic circuits in every prime qudit dimension $p$. For any number of input wires, these are precisely the unitaries with entries in $\\mathbb{Z}[1/p,ζ_{p^k}]$, where $p^k$ is the order of the non-Clifford phase gate. One ancilla is optimal in the worst case, replacing the previous $k-3$ and $k$ upper bounds for qubit (Dinh and Ross) and qutrit (Glaudell et al.) cyclotomic synthesis, the former being improved only for $k\\ge5$. The proof uses arithmetic generation tools that also give ancilla-free arithmetic characterizations of the circuits on two or more wires. To our knowledge, these characterizations are all new except for qubit Clifford+$T$ (Kliuchnikov, Maslov and Mosca; Giles and Selinger) and qubit Clifford+$\\sqrt{T}$ with one clean ancilla (Dinh and Ross). For qutrit Clifford+$T$, an earlier construction of Kalra et al. used two ancillas.",
+      "url": "https://arxiv.org/abs/2612.11384",
+      "pdf_url": "https://arxiv.org/pdf/2612.11384v1",
+      "published": "2026-12-07T16:13:38Z",
+      "updated": "2026-12-07T16:13:38Z",
+      "categories": [
+        "quant-ph",
+        "math.GR",
+        "math.NT"
+      ],
+      "keyword_score": 6,
+      "topics": [
+        "magic_stabilizer",
+        "adaptive_resources"
+      ],
+      "keyword_matches": {
+        "magic_stabilizer": [
+          "non-Clifford"
+        ],
+        "adaptive_resources": [
+          "ancilla-free"
+        ]
+      },
+      "sources": [
+        "arxiv"
+      ],
+      "first_seen_at": "2026-12-08T10:58:59Z",
+      "analysis": {
+        "summary": "作者刻画prime-power Clifford-cyclotomic circuits的精确可实现矩阵，并把worst-case clean ancilla数降至一。结果是arithmetic implementability与ancilla最优性，不是T-count/depth最优性。",
+        "problem": "对任意输入wires和prime qudit dimension，哪些unitaries能用指定non-Clifford phase family精确合成？",
+        "setting": "Prime p，phase gate order p^k，entry ring Z[1/p,ζ_(p^k)]；允许一个clean ancilla。",
+        "main_results": [
+          "摘要声称可精确实现当且仅当unitary entries属于该ring；one clean ancilla在worst case optimal。",
+          "替代先前qubit k−3及qutrit k ancilla上界，其中qubit比较仅k≥5形成改善。",
+          "Arithmetic generation还给two-or-more-wire circuits的ancilla-free characterizations；不能将其简单等同允许ancilla的全ring结论。"
+        ],
+        "techniques": [
+          "Finite-ring arithmetic generation与exact circuit synthesis。"
+        ],
+        "assumptions": [
+          "Clean ancilla需初始化并按精确实现约定处理；prime dimension与prime-power phase order不可省略。"
+        ],
+        "limitations": [
+          "摘要未给constructive gate count、runtime、depth或approximate synthesis误差。",
+          "结果不意味着所有ring外unitary不能被任意精度近似。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "直接关联non-Clifford、ancilla与exact synthesis资源。"
+        ],
+        "follow_up": [
+          "读者建议：核对ancilla-free与one-ancilla的ring差别，进一步计费synthesis length、T-count及routing。"
+        ],
+        "relevance_score": 95,
+        "status": "analyzed",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.11384v1",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-09T01:06:56+00:00"
+      },
+      "selected_at": "2026-12-09T01:08:27Z"
+    },
+    {
+      "doi": "",
+      "id": "2612.11332",
+      "version": 1,
+      "title": "State preparation by Grover-type amplification in dimension-reducing Hilbert spaces",
+      "authors": [
+        "Fengyu Xu"
+      ],
+      "abstract": "We study a sequential method for preparing n-qubit states of the form \"a few prescribed amplitudes on |0>,...,|K-1> followed by a uniform tail\". Starting from the uniform superposition, the method amplifies the basis states |0>,|1>,... one after another with Grover-type iterations that live in the subspace of the states not yet processed, so the amplitudes already fixed are left untouched. The iterations require the reflection about the uniform superposition over the suffix {k,...,N-1}, N = 2^n, not a Hadamard sandwich. We give an explicit, ancilla-free circuit for this reflection with O(n^2) elementary gates per iteration, built from a uniform-range state preparation and a global bit flip, and we make each step land exactly on its target amplitude by replacing only the last Grover iteration with a phase-matched one. Each step amplifies its basis state only to the prescribed amplitude, not to unit amplitude, so it costs far fewer than sqrt(N) iterations when the target is comparable to the uniform amplitude. We prove that the total number of iterations is at most K + (pi/4) N sqrt(ln(1/w)), where w is the weight of the uniform tail, so the total gate count is O(n^2 (K + N sqrt(ln(1/w)))). This is tight up to constants (Theta(N^(3/2)) for exponentially decaying targets) and is O~(N) for polynomial dynamic range; for K amplitudes boosted by at most a factor r over the uniform background the iteration count is O(K(1+r)), independent of N. The circuit is deterministic, uses two parametrised modules (an oracle and a diffuser) in classically controlled loops, and every prefix of the chain is itself a valid state of the same family. Gate-level simulations up to n = 10 reproduce the prescribed states with errors below 3e-12. We do not claim an asymptotic advantage over optimal generic state-preparation circuits; we discuss where the construction is competitive and what remains open.",
+      "url": "https://arxiv.org/abs/2612.11332",
+      "pdf_url": "https://arxiv.org/pdf/2612.11332v1",
+      "published": "2026-12-07T15:45:25Z",
+      "updated": "2026-12-07T15:45:25Z",
+      "categories": [
+        "quant-ph"
+      ],
+      "keyword_score": 4,
+      "topics": [
+        "adaptive_resources"
+      ],
+      "keyword_matches": {
+        "adaptive_resources": [
+          "ancilla-free",
+          "state preparation"
+        ]
+      },
+      "sources": [
+        "arxiv"
+      ],
+      "first_seen_at": "2026-12-08T10:58:59Z",
+      "analysis": {
+        "summary": "作者顺序放大少量指定basis amplitudes并保留uniform tail，给ancilla-free suffix reflection电路与phase-matched终步。它是结构化state-preparation方案，作者明确不声称优于optimal generic synthesis。",
+        "problem": "怎样逐个固定目标amplitudes而不扰动前面已设定的分量，并核算每次Grover iteration的真实diffuser？",
+        "setting": "n qubits、N=2^n，前K个指定幅度，剩余tail总weight w；从uniform superposition开始。",
+        "main_results": [
+          "每步反射围绕suffix {k,…,N−1}的uniform state，不能用普通Hadamard sandwich替代；每iteration O(n²) elementary gates、无ancilla。",
+          "终个iteration作phase matching以精确落在target，而非放大到unit amplitude。",
+          "作者给总iterations≤K+(π/4)N√ln(1/w)，总gate O(n²(K+N√ln(1/w))))。",
+          "Boost最多r倍uniform background时，iterations O(K(1+r))不依赖N，但每步gate仍含n²，不能宣称总成本independent n。",
+          "Exponentially decaying targets可达Θ(N^(3/2))，polynomial dynamic range为Õ(N)；n≤10的simulation error小于3×10⁻¹²。"
+        ],
+        "techniques": [
+          "Dimension-reducing subspace amplification、uniform-range reflection与phase matching。"
+        ],
+        "assumptions": [
+          "目标state family、tail weight和dynamic range决定效率；不覆盖任意unstructured state。"
+        ],
+        "limitations": [
+          "Parametrized rotations视作elementary时的精确性，不自动含fault-tolerant discrete-gate synthesis精度代价。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "具体涉及ancilla-free preparation和iteration-vs-gate-count区别。"
+        ],
+        "follow_up": [
+          "读者建议：加入rotation synthesis的T-count并固定总accuracy，与optimal generic或sparse-state方法逐区间比较。"
+        ],
+        "relevance_score": 84,
+        "status": "analyzed",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.11332v1",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-09T01:06:56+00:00"
+      },
+      "selected_at": "2026-12-09T01:08:27Z"
+    },
+    {
+      "doi": "",
+      "id": "2612.11329",
+      "version": 1,
+      "title": "Learning from the classical part of quantum echoes",
+      "authors": [
+        "Namit Anand",
+        "Ahmed A. Akhtar",
+        "Gaurav Gyawali",
+        "Masoud Mohseni"
+      ],
+      "abstract": "Quantum experiments with access to time-reversal can efficiently measure properties such as out-of-time-ordered correlators (OTOCs) and operator space entanglement, even when ordinary correlators have decayed to zero. This has motivated recent quantum advantage proposals to employ instance-wise higher-order OTOCs as a viable path for practical tasks such as Hamiltonian learning. However, it remains unclear whether one cannot already learn useful Hamiltonian properties from quantum echoes that are efficiently simulable classically. Here, we show that averaged four-point OTOCs in locally-scrambled quantum circuits, which are known to be efficiently simulable, suffice for the specific gate-learning task demonstrated in recent state-of-the-art quantum echo experiments. We generalize this approach to approximate higher-order quantum echoes leading to full learning of two-qubit gate invariants, that are otherwise inaccessible to averaged four-point echoes. Specifically, we simulate the dynamics of locally-scrambled higher-order OTOCs in a subspace where the operators diffuse classically. Our algorithm is exact for averaged four-point echoes in any dimension and geometry. It is also exact on the lightcone edge for eight-point echoes of any circuit composed of two-qubit locally-scrambled gates and to all orders for dual-unitary circuits. As our framework goes beyond Haar-random circuits, it could enable novel verification and validation protocols within quantum-HPC testbeds by simulating useful aspects of information scrambling at scale.",
+      "url": "https://arxiv.org/abs/2612.11329",
+      "pdf_url": "https://arxiv.org/pdf/2612.11329v1",
+      "published": "2026-12-07T15:44:52Z",
+      "updated": "2026-12-07T15:44:52Z",
+      "categories": [
+        "quant-ph",
+        "cond-mat.stat-mech",
+        "hep-th",
+        "math-ph"
+      ],
+      "keyword_score": 5,
+      "topics": [
+        "random_designs"
+      ],
+      "keyword_matches": {
+        "random_designs": [
+          "scrambling",
+          "Haar-random"
+        ]
+      },
+      "sources": [
+        "arxiv"
+      ],
+      "first_seen_at": "2026-12-08T10:58:59Z",
+      "analysis": {
+        "summary": "作者指出某些量子echo实验的gate-learning任务已可由classically simulable averaged four-point OTOCs完成；再以classical operator diffusion近似higher-order echoes以恢复更多two-qubit gate invariants。不能据此否定所有instance-wise echo advantage。",
+        "problem": "量子echo可在ordinary correlators消失时保留学习信息，但这些有用信息是否必需classically hard observables？",
+        "setting": "Locally-scrambled circuits、averaged four/eight/higher-point OTOCs；含dual-unitary特例。",
+        "main_results": [
+          "Averaged four-point OTOCs足以完成摘要所指实验中的specific gate-learning task。",
+          "算法对任意geometry/dimension的averaged four-point echoes exact。",
+          "Eight-point对two-qubit locally-scrambled circuits的lightcone edge exact；dual-unitary circuits则all orders exact。",
+          "一般higher-order echoes采用operator classically diffusive subspace近似，可学习four-point平均不可及的two-qubit invariants。"
+        ],
+        "techniques": [
+          "OTOC averaging、operator-space diffusion与经典动态模拟。"
+        ],
+        "assumptions": [
+          "需要locally-scrambled/average结构，各exactness范围不同；不能把边缘定理扩到整个lightcone。"
+        ],
+        "limitations": [
+          "摘要没给完整statistical cost和approximation error，尚非SPAM-robust fixed noisy gate fidelity认证。",
+          "Time reversal access与不可信inverse的benchmarking模型不同。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "直接关联random circuits、scrambling、gate learning及quantum advantage任务可识别性。"
+        ],
+        "follow_up": [
+          "读者建议：明确学习的gate invariants能否决定目标process fidelity，并分开instance-wise与ensemble-average的shots/target calls成本。"
+        ],
+        "relevance_score": 96,
+        "status": "analyzed",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.11329v1",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-09T01:06:56+00:00"
+      },
+      "selected_at": "2026-12-09T01:08:27Z"
+    },
+    {
+      "doi": "",
+      "id": "2612.11065",
+      "version": 1,
+      "title": "Steane-Like Enlargements Without Self-Orthogonality Via The Symplectic Product",
+      "authors": [
+        "Carlos Galindo",
+        "Fernando Hernando",
+        "Raúl Sastriques-Guardiola"
+      ],
+      "abstract": "Steane's enlargement of CSS codes produces stabilizer codes from two $q$-ary linear codes $C_2\\subseteq C$ such that $C_2$ contains its Euclidean dual. We show that this requirement can be weakened to $C^{\\perp}\\subseteq C_2\\subseteq C$, keeping the generator matrix of Steane's enlargement and its bound on the minimum distance, provided that the square matrix $A_1$ of the construction satisfies a symmetry condition with respect to a symmetric matrix $J_F$ determined by the codes. The existence of such a matrix $A_1$ without eigenvalues in the finite field $\\mathbb{F}_q$ with $q$ elements reduces to the following problem: given a symmetric matrix $J$, find a matrix $X$ without eigenvalues in $\\mathbb{F}_q$ such that $XJ=JX^{t}$. We solve it completely, with explicit solutions based on trace forms of finite fields. Applying our construction to binary cyclic codes, we obtain pure stabilizer codes with parameters $[[127,41,16]]_2$, $[[127,90,8]]_2$ and $[[255,213,8]]_2$, among others, whose minimum distances exceed by one the lower bounds of Grassl's tables.",
+      "url": "https://arxiv.org/abs/2612.11065",
+      "pdf_url": "https://arxiv.org/pdf/2612.11065v1",
+      "published": "2026-12-07T13:35:22Z",
+      "updated": "2026-12-07T13:35:22Z",
+      "categories": [
+        "cs.IT"
+      ],
+      "keyword_score": 3,
+      "topics": [
+        "magic_stabilizer"
+      ],
+      "keyword_matches": {
+        "magic_stabilizer": [
+          "stabilizer"
+        ]
+      },
+      "sources": [
+        "arxiv"
+      ],
+      "first_seen_at": "2026-12-08T10:58:59Z",
+      "analysis": {
+        "summary": "作者放宽Steane enlargement所需的self-orthogonality约束，以symplectic product条件构造更多pure stabilizer codes。新条件附带矩阵对称关系，不能只留下较弱的codes包含关系。",
+        "problem": "能否在C2不含自身Euclidean dual时仍保留enlargement generator与distance bound？",
+        "setting": "q-ary codes满足C⊥⊆C2⊆C，并以codes确定symmetric J_F。",
+        "main_results": [
+          "还需A1相对J_F满足symmetry且无F_q eigenvalues。",
+          "存在性归约为对symmetric J找X使XJ=JXᵗ且无field eigenvalues；作者称用finite-field trace forms完全解决并给explicit solutions。",
+          "Binary cyclic例得到[[127,41,16]]、[[127,90,8]]、[[255,213,8]]等pure stabilizer codes，distance超过所引表中lower bounds一。"
+        ],
+        "techniques": [
+          "Symplectic product、有限域trace forms与code enlargement。"
+        ],
+        "assumptions": [
+          "Field、nested codes、matrix relation和no-eigenvalue条件缺一不可。"
+        ],
+        "limitations": [
+          "未给新码syndrome circuit、decoder或logical LER；超过table lower bound不等于超过已证upper bound。",
+          "摘要无法独立核查各例exact distance和完整构造。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "直接关联稳定子码参数与logical QEC construction。"
+        ],
+        "follow_up": [
+          "读者建议：核对可机器复现generators与distance证明，再分析check weights、connectivity和fault propagation。"
+        ],
+        "relevance_score": 91,
+        "status": "analyzed",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.11065v1",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-09T01:06:56+00:00"
+      },
+      "selected_at": "2026-12-09T01:08:27Z"
+    },
+    {
+      "doi": "",
+      "id": "2612.11014",
+      "version": 1,
+      "title": "Entropy Inequalities and Saturations",
+      "authors": [
+        "Lin Zhang",
+        "Mengxin Lai"
+      ],
+      "abstract": "Entropy inequalities are basic consistency conditions for quantum states, but their equality cases contain substantially more information than the inequalities alone. This paper gives a self-contained finite-dimensional account of subadditivity, the Araki-Lieb triangle inequality, strong subadditivity, and monotonicity of quantum relative entropy, with particular emphasis on the states and channels that saturate them. Subadditivity is saturated precisely by product states. Equality in the Araki-Lieb inequality is equivalent to a one-sided purification structure.Equality in strong subadditivity is characterized in three complementary ways: reversibility under a partial trace, exact recovery by the Petz map, and a direct-sum tensor-product decomposition of the conditioning system. We also explain what remains true under approximate saturation, including fidelity-of-recovery bounds and their limitations. The analytic part of the paper revisits continuity of entropy through the scalar function $η(x)=-x\\log x$. Its exact modulus on $[0,1]$, a sharp square-root envelope, and the two real branches of the Lambert $W$ function are used to separate exact inversion statements from dimension-dependent continuity bounds. The final section applies the equality criteria to the Holevo bound, quantum error correction, squashed entanglement, thermodynamic reversibility, multipartite Markov conditions, and quantum many-body systems.Throughout, logarithms are natural, support conditions are stated explicitly, and citations are placed with the results they substantiate.",
+      "url": "https://arxiv.org/abs/2612.11014",
+      "pdf_url": "https://arxiv.org/pdf/2612.11014v1",
+      "published": "2026-12-07T13:07:02Z",
+      "updated": "2026-12-07T13:07:02Z",
+      "categories": [
+        "quant-ph",
+        "cs.IT",
+        "math.FA"
+      ],
+      "keyword_score": 3,
+      "topics": [
+        "logical_qec"
+      ],
+      "keyword_matches": {
+        "logical_qec": [
+          "quantum error correction"
+        ]
+      },
+      "sources": [
+        "arxiv"
+      ],
+      "first_seen_at": "2026-12-08T10:58:59Z",
+      "analysis": {
+        "summary": "这是关于entropy inequalities等号与近等号结构的有限维综述式整理，重点在恢复和Markov结构，而非声称所有标准定理为新结果。其profile连接是Petz recovery、Holevo与QEC。",
+        "problem": "如何从entropy saturation推回states/channels的结构，并避免将approximate saturation误作exact recovery？",
+        "setting": "有限维subadditivity、Araki–Lieb、SSA、relative entropy monotonicity；natural logarithms与support条件。",
+        "main_results": [
+          "摘要整理product-state subadditivity equality、one-sided purification的Araki–Lieb equality。",
+          "SSA equality以partial-trace reversibility、Petz exact recovery和conditioning system direct-sum tensor decomposition描述。",
+          "讨论fidelity-of-recovery与限制，并以η(x)=−xlog x及Lambert W两real branches区分exact inversion与dimension-dependent continuity。"
+        ],
+        "techniques": [
+          "Entropy equality/recovery结构与标量continuity分析。"
+        ],
+        "assumptions": [
+          "Finite dimension、support以及exact/approximate语境需逐项保持。"
+        ],
+        "limitations": [
+          "官方摘要有链接替换排版异常，部分句子拼接不全；未据此补写未读的定理常数或novelty。",
+          "未核查正文对QEC、Holevo及thermodynamic应用的具体假设。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "可用作recovery/decoupling相关的概念检查资料；不是新的实用benchmark协议。"
+        ],
+        "follow_up": [
+          "读者建议：将每条approximate bound对应的norm、dimension和recovery channel选择单独列清，避免用entropy小量无条件推出worst-case fidelity。"
+        ],
+        "relevance_score": 75,
+        "status": "analyzed",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.11014v1",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-09T01:06:56+00:00"
+      },
+      "selected_at": "2026-12-09T01:08:27Z"
+    },
+    {
+      "doi": "",
+      "id": "2612.10881",
+      "version": 1,
+      "title": "Confinement-stabilized heralded quantum memory",
+      "authors": [
+        "Shreyas Sadugol",
+        "Daniel Serrano",
+        "Alexander Yosifov",
+        "Aditya Iyer",
+        "Vlatko Vedral",
+        "Jinzhao Sun"
+      ],
+      "abstract": "Quantum memories in interacting arrays face couplings that stay on during storage and can scramble information even without environmental noise. Code design, however, often assumes an idle Hamiltonian. Here we reverse the design order and build a confinement-stabilized Hamiltonian-aware memory around an always-on long-range Ising interaction, combining its passive dynamical protection with an error-detecting quantum code. We prove that diagonal short-range Hamiltonians cannot supply growing local gaps out of an encoding sector, whereas the long-range interaction can reduce total coherent leakage as more spins are added. In an open chain, the same interaction also confines excitations near the boundaries, without engineered disorder or external fields. We further construct a mirror active-pair code whose checks are conserved by the dynamics, and measure them after storage to flag residual local errors. Code placement becomes a design principle and can change coherent leakage by orders of magnitude even for identical checks and code distances. For a 20-spin chain under local spin-flip and dephasing noise, we reduce undetected logical error by more than 50-fold relative to an unencoded edge qubit, with about 5% of rounds discarded.",
+      "url": "https://arxiv.org/abs/2612.10881",
+      "pdf_url": "https://arxiv.org/pdf/2612.10881v1",
+      "published": "2026-12-07T11:42:36Z",
+      "updated": "2026-12-07T11:42:36Z",
+      "categories": [
+        "quant-ph"
+      ],
+      "keyword_score": 3,
+      "topics": [
+        "logical_qec"
+      ],
+      "keyword_matches": {
+        "logical_qec": [
+          "logical error"
+        ]
+      },
+      "sources": [
+        "arxiv"
+      ],
+      "first_seen_at": "2026-12-08T10:58:59Z",
+      "analysis": {
+        "summary": "作者围绕always-on long-range Ising dynamics设计heralded memory，把passive confinement与末端error-detecting code结合。即使相同checks和distance，编码位置也可显著改变coherent leakage。",
+        "problem": "存储时耦合持续开启，怎样让Hamiltonian本身保护而不扰动logical信息，并标记残留局域错误？",
+        "setting": "Open spin chain、long-range Ising；mirror active-pair code的checks与dynamics守恒。",
+        "main_results": [
+          "作者证明diagonal short-range Hamiltonian不能给随尺寸增长的sector local gaps，而long-range作用可随spins增加降低总coherent leakage。",
+          "无需外加disorder或fields，边界仍可confinement。",
+          "20-spin例加local flip/dephasing，相对unencoded edge qubit，undetected logical error降低超过50倍，discard约5%。"
+        ],
+        "techniques": [
+          "Hamiltonian-aware encoding、confinement及storage后conserved checks测量。"
+        ],
+        "assumptions": [
+          "长程interaction、噪声和layout/placement为重要物理假设；heralding不是确定性纠错。"
+        ],
+        "limitations": [
+          "摘要未给保留后风险的完整分母、fixed storage time及error bars；50倍不能不含discard cost比较。",
+          "Passive coherent leakage减小不等于任意环境噪声下self-correcting memory。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "直接关联logical memory、coherent noise、error detection与postselection。"
+        ],
+        "follow_up": [
+          "读者建议：同一storage-time和retention下比较logical channel，加入check measurement errors和reprepare waiting。"
+        ],
+        "relevance_score": 94,
+        "status": "analyzed",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.10881v1",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-09T01:06:56+00:00"
+      },
+      "selected_at": "2026-12-09T01:08:27Z"
+    },
+    {
+      "doi": "",
+      "id": "2612.10810",
+      "version": 1,
+      "title": "Entanglement-aware Quantum States Preparation via Local-Unitary Normalization and Graph Search",
+      "authors": [
+        "Yuanfeng Wang",
+        "Qiang Zheng",
+        "Yongzhen Xu",
+        "Zhaofeng Su",
+        "Keren Li",
+        "Qi Qin",
+        "Jiaxi Zhang",
+        "Shenggen Zheng"
+      ],
+      "abstract": "Quantum state preparation~(QSP) is a fundamental task in quantum computing and serves as a critical component in quantum algorithms, simulation, and benchmarking. Most existing QSP techniques synthesize target states directly from their amplitude representations, while largely overlooking the underlying entanglement structures. In this work, we exploit entanglement structure of the system and propose an efficient quantum state preparation framework for small-scale quantum states based on canonicalized local unitary standard forms. Numerical evaluations on on Dicke state and random sparse state demonstrate that our method achieves significantly reduced CNOT gate count compared to state-of-the-art approaches like exact-CNOT synthesis and Continuous-time quantum walk based method. Furthermore, we show that the circuit synthesized by our method reach theoretically optimal required number of CNOT gate for preparing certain Dicke states.",
+      "url": "https://arxiv.org/abs/2612.10810",
+      "pdf_url": "https://arxiv.org/pdf/2612.10810v1",
+      "published": "2026-12-07T10:44:00Z",
+      "updated": "2026-12-07T10:44:00Z",
+      "categories": [
+        "quant-ph"
+      ],
+      "keyword_score": 3,
+      "topics": [
+        "adaptive_resources"
+      ],
+      "keyword_matches": {
+        "adaptive_resources": [
+          "state preparation"
+        ]
+      },
+      "sources": [
+        "arxiv"
+      ],
+      "first_seen_at": "2026-12-08T10:58:59Z",
+      "analysis": {
+        "summary": "作者通过local-unitary标准形及graph search利用entanglement structure合成小规模态，目标是减少CNOT。某些Dicke态达到所需CNOT理论下界，不能推广为任意state最优。",
+        "problem": "在直接amplitude-based synthesis之外，能否先消去local-unitary冗余再搜索纠缠门结构？",
+        "setting": "Small-scale Dicke states与random sparse states；canonicalized local-unitary forms。",
+        "main_results": [
+          "摘要报告相对exact-CNOT synthesis及continuous-time quantum-walk方法的CNOT count降低。",
+          "对certain Dicke states，所合成circuit达到理论optimal CNOT数。"
+        ],
+        "techniques": [
+          "Local-unitary normalization与graph search。"
+        ],
+        "assumptions": [
+          "适用小规模state classes及特定门资源模型；local rotations也需实现成本。"
+        ],
+        "limitations": [
+          "摘要没有列qubit范围、具体counts、search runtime或general lower-bound证明。",
+          "减少CNOT不保证depth、T-count或total classical cost同样减少。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "直接关联state-preparation entanglement和gate-resource优化。"
+        ],
+        "follow_up": [
+          "读者建议：固定connectivity与rotation精度联合比较CNOT-depth、T-count和search memory/time。"
+        ],
+        "relevance_score": 78,
+        "status": "analyzed",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.10810v1",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-09T01:06:56+00:00"
+      },
+      "selected_at": "2026-12-09T01:08:27Z"
+    },
+    {
       "id": "doi:10.1103/byp8-29dg",
       "version": 1,
       "title": "Reinforcement Learning to Disentangle Multiqubit Quantum States from Partial Observations",
@@ -84,6 +1142,220 @@
       },
       "selected_at": "2026-12-08T01:10:30Z",
       "doi": "10.1103/byp8-29dg"
+    },
+    {
+      "doi": "",
+      "id": "2612.10466",
+      "version": 1,
+      "title": "Removing a Distance Bound of Lifted qLDPC Codes through Homological Torsion",
+      "authors": [
+        "Yuliang Xiong",
+        "Yicheng Guang",
+        "Yueqi Chen",
+        "Xun Gao"
+      ],
+      "abstract": "A lift enlarges a sparse stabilizer code while preserving its local check pattern, but a short logical operator that can be reproduced at every lift degree bounds the distance of the entire lift family. Existing constructions seldom trace such a bound to a specific short logical operator, or state which permutations of the lift remove it. We develop paired-frame lifts (PFL), a construction in which the qubits shared by any two check points are grouped in pairs, so that the labels that enforce stabilizer commutation also determine when syndrome contributions cancel. For PFL77, a mother structure with 77 qubits, we computed 90 exact distances over all frame assignments and all cyclic lifts at degrees three and five, and found that the distance of the mother code alone does not determine the distance of a lift. We prove that a logical operator of weight 11 survives every cyclic lift whose shifts are reductions of integer-valued labels, which gives $d\\leq11$ for this family at every lift degree. The integral homology of the pairing complex of PFL77 is $\\Z^2\\oplus\\Z_{23}^2$, and its order-23 torsion supplies additional cyclic lifts at degree 23. One such lift yields a $\\code{1771}{759}{d}$ code with check weight 14 and $12\\leq d\\leq16$. For this mother structure, the result turns a distance bound into a criterion for excluding lifts.",
+      "url": "https://arxiv.org/abs/2612.10466",
+      "pdf_url": "https://arxiv.org/pdf/2612.10466v1",
+      "published": "2026-12-07T07:00:04Z",
+      "updated": "2026-12-07T07:00:04Z",
+      "categories": [
+        "quant-ph"
+      ],
+      "keyword_score": 7,
+      "topics": [
+        "logical_qec",
+        "magic_stabilizer"
+      ],
+      "keyword_matches": {
+        "logical_qec": [
+          "syndrome",
+          "qLDPC"
+        ],
+        "magic_stabilizer": [
+          "stabilizer"
+        ]
+      },
+      "sources": [
+        "arxiv"
+      ],
+      "first_seen_at": "2026-12-08T10:58:59Z",
+      "analysis": {
+        "summary": "作者把lifted qLDPC的distance障碍追到特定短logical operator，再用homological torsion选择能避开该障碍的lift。结论针对PFL77 mother structure和明确label class，非所有cyclic lifts的普适distance上界。",
+        "problem": "Mother-code distance为何不能单独预测lift的保护，哪些lift permutations会保留短logical？",
+        "setting": "Paired-frame lifts；77-qubit mother PFL77，cyclic degrees3、5与torsion degree23。",
+        "main_results": [
+          "在degree3和5的frame assignments/cyclic lifts上作者算90个exact distances。",
+          "若shifts来自integer-valued labels的reductions，weight11 logical survives every lift degree，故该族d≤11。",
+          "Pairing complex integral homology为Z²⊕Z_23²；order23 torsion给额外cyclic lifts。",
+          "一个degree23例为[[1771,759,d]]、check weight14且12≤d≤16，突破此前特定族上限，但exact d未确定。"
+        ],
+        "techniques": [
+          "Pairing labels、syndrome cancellation、integral homology torsion与distance verification。"
+        ],
+        "assumptions": [
+          "Shared qubits的pairing和integer-label lift假设需明确。"
+        ],
+        "limitations": [
+          "12≤d≤16是interval，不可写d=16；未给decoder、circuit distance或noise threshold。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "直接关联qLDPC构造、短logical诊断与code-parameter certification。"
+        ],
+        "follow_up": [
+          "读者建议：公开可核查short-logical witnesses与新lift distance证书，比较check scheduling后的circuit-level保护。"
+        ],
+        "relevance_score": 94,
+        "status": "analyzed",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.10466v1",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-09T01:06:56+00:00"
+      },
+      "selected_at": "2026-12-09T01:08:27Z"
+    },
+    {
+      "doi": "",
+      "id": "2612.10464",
+      "version": 1,
+      "title": "A High-Rate qLDPC Code Encoding 970 Logical Qubits",
+      "authors": [
+        "Yuliang Xiong",
+        "Yicheng Guang",
+        "Yueqi Chen",
+        "Xun Gao"
+      ],
+      "abstract": "Fault-tolerant quantum algorithms operate on hundreds to thousands of logical qubits, so a code should be judged by the failure probability and the physical cost of holding all of them. Surface codes and bivariate bicycle (BB) codes encode few logical qubits per block, and such a task spans tens to hundreds of blocks. High-rate pair-partition codes can hold close to one thousand logical qubits in one block, but verified distance lower bounds and task-level evaluations are seldom established for such blocks. In this work, we present P241, a quasi-cyclic pair-partition code with parameters $\\code{2892}{970}{d}$ and weight-12 checks. We established $d\\geq32$ using a symmetry-reduced exhaustive search, and an explicit logical operator of weight 96 gives $d\\leq96$. Under data depolarization at $6.5\\%$ with perfect syndromes, P241 held 970 logical qubits in 2892 data qubits with a task failure probability of $1.30\\%$, whereas the 144- and 288-qubit BB codes needed 4.03 and 8.07 times as many data qubits and had task failure probabilities of $14.28\\%$ and $2.80\\%$. Under circuit-level noise, P241 used 4820 physical qubits including measurement ancillas, the fewest among the five codes compared. With a relay-BP decoder, we observed zero failures in 4096 samples in each of three noise conditions over six syndrome cycles, which bounds its task failure probability below $0.129\\%$ at 95\\% confidence.",
+      "url": "https://arxiv.org/abs/2612.10464",
+      "pdf_url": "https://arxiv.org/pdf/2612.10464v1",
+      "published": "2026-12-07T06:59:02Z",
+      "updated": "2026-12-07T06:59:02Z",
+      "categories": [
+        "quant-ph"
+      ],
+      "keyword_score": 4,
+      "topics": [
+        "logical_qec"
+      ],
+      "keyword_matches": {
+        "logical_qec": [
+          "syndrome",
+          "qLDPC"
+        ]
+      },
+      "sources": [
+        "arxiv"
+      ],
+      "first_seen_at": "2026-12-08T10:58:59Z",
+      "analysis": {
+        "summary": "P241把970个logical qubits放在一个quasi-cyclic pair-partition block，强调整个存储任务的失败率。作者给32≤d≤96而非exact distance；零样本失败只能给置信上界。",
+        "problem": "大logical register由多个小block还是一个高rate大block更省物理资源，并怎样做同容量task comparison？",
+        "setting": "P241 [[2892,970,d]]、weight12 checks；data-depolarization/perfect-syndrome及独立circuit-level实验模型。",
+        "main_results": [
+          "Symmetry-reduced exhaustive search给d≥32，explicit logical weight96给d≤96。",
+          "Data depolarization6.5%、perfect syndrome时task failure1.30%；BB144/288需4.03/8.07倍data qubits，task failure14.28%/2.80%。",
+          "Circuit-level算入measurement ancillas后4820physical qubits，是所比五码中最少。",
+          "Relay-BP在每种三个noise conditions的六syndrome cycles中各4096samples观察零失败，作者给95%task failure upper0.129%。"
+        ],
+        "techniques": [
+          "高率pair-partition码、symmetry-reduced distance search与task-matched decoder评估。"
+        ],
+        "assumptions": [
+          "Task失败定义为整个970-logical register；不同noise实验不能混合成同一error-rate数据。"
+        ],
+        "limitations": [
+          "零/4096不等于严格无错或10⁻¹¹量级；0.129%上界的置信构造需正文核验。",
+          "物理4820包括ancillas，2892只为data，不能互换ratio。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "直接关联multi-logical memory、block-vs-per-qubit风险和硬件开销。"
+        ],
+        "follow_up": [
+          "读者建议：以相同storage duration、task success与decoder latency比较，并对极低failure regimes使用足够置信统计。"
+        ],
+        "relevance_score": 95,
+        "status": "analyzed",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.10464v1",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-09T01:06:56+00:00"
+      },
+      "selected_at": "2026-12-09T01:08:27Z"
+    },
+    {
+      "doi": "",
+      "id": "2612.10436",
+      "version": 1,
+      "title": "Wider, not deeper: Low-latency decoding of quantum LDPC codes by pruning degenerate faults",
+      "authors": [
+        "Hee-Youl Kwak",
+        "Sangbu Yun",
+        "Jaehee Kim",
+        "Youngjoo Lee",
+        "Young-Ik Sohn",
+        "Jong Yeon Lee",
+        "Dae-Young Yun"
+      ],
+      "abstract": "Accurate, low-latency decoding is essential for fault-tolerant computing with quantum low-density parity-check codes. Parallel ensembles of belief propagation (BP) decoders can avoid the accumulated latency of sequential decoders, but require diverse branches. We introduce WideBP, an ensemble in which each branch prunes a different set of degenerate faults without losing any logical class. The pruning changes which degenerate errors a branch keeps, turning degeneracy from an obstacle to BP into the source of this diversity. As the ensemble widens with more branches, WideBP becomes both more accurate and faster. On the $[[144,12,12]]$ bivariate-bicycle code at $p=0.1\\%$, it is more accurate than Relay-BP and decodes $29\\times$ faster on average and $464\\times$ faster in the worst case. Designed as a 28-nm ASIC decoder, WideBP reaches a logical error rate per round of $2.5\\times10^{-8}$ at a mean latency of $0.24\\,μ$s per round, below the $1\\,μ$s error-correction cycle of superconducting processors. On an ultra-high-rate $[[472,122,16]]$ code, WideBP also outperforms Relay-BP in both latency and logical error rate. These results establish ensemble width as a route to more accurate, lower-latency quantum decoding.",
+      "url": "https://arxiv.org/abs/2612.10436",
+      "pdf_url": "https://arxiv.org/pdf/2612.10436v1",
+      "published": "2026-12-07T06:39:27Z",
+      "updated": "2026-12-07T06:39:27Z",
+      "categories": [
+        "quant-ph",
+        "cs.IT"
+      ],
+      "keyword_score": 4,
+      "topics": [
+        "logical_qec"
+      ],
+      "keyword_matches": {
+        "logical_qec": [
+          "logical error",
+          "quantum LDPC"
+        ]
+      },
+      "sources": [
+        "arxiv"
+      ],
+      "first_seen_at": "2026-12-08T10:58:59Z",
+      "analysis": {
+        "summary": "WideBP通过并行分支保留不同degenerate faults而不丢logical class，利用ensemble width提高decoder性能。低延迟来自宽度/硬件并行代价，不能将ASIC design结果当制成芯片实测。",
+        "problem": "顺序Relay-BP的累积latency如何避免，同时给parallel BP足够有效diversity？",
+        "setting": "BB [[144,12,12]]在p=.1%，以及[[472,122,16]]；28-nm ASIC decoder design。",
+        "main_results": [
+          "分支pruning改变保留的degenerate representatives，作者称每branch仍覆盖所有logical classes。",
+          "BB144比Relay-BP平均快29倍、worst case快464倍且更准确。",
+          "设计报告每round LER2.5×10⁻⁸、mean latency .24μs，对比superconducting1μsQEC cycle；不代表整个测量到反馈roundtrip。",
+          "更高rate码也报告accuracy和latency同时改善。"
+        ],
+        "techniques": [
+          "Degeneracy-aware pruning、parallel BP ensemble与ASIC mapping。"
+        ],
+        "assumptions": [
+          "Branch count、memory bandwidth、硬件面积与noise/decoder配置决定比较。"
+        ],
+        "limitations": [
+          "摘要未列area/power、worst-tail distribution、全部I/O latency及芯片manufacturing验证。",
+          "保留logical classes是search support性质，不等于decoder总能正确选择。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "直接关联qLDPC实时解码、logical risk及parallel resource–latency tradeoff。"
+        ],
+        "follow_up": [
+          "读者建议：以相同area/power预算比较width，计入syndrome ingest、communication和feedback尾部延迟。"
+        ],
+        "relevance_score": 94,
+        "status": "analyzed",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.10436v1",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-09T01:06:56+00:00"
+      },
+      "selected_at": "2026-12-09T01:08:27Z"
     },
     {
       "id": "doi:10.1038/s41534-026-01387-9",
@@ -50611,705 +51883,6 @@
     },
     {
       "doi": "",
-      "id": "2612.11714",
-      "version": 1,
-      "title": "Low-overhead quantum memories with higher-weight stabilizers",
-      "authors": [
-        "Zijian Liang",
-        "Guangqi Zhao",
-        "Yiqiu Han",
-        "Xiaotong Ni",
-        "Yu-An Chen"
-      ],
-      "abstract": "Bivariate bicycle codes can encode more logical qubits than the surface code. Allowing each stabilizer check to act on more qubits can improve both the encoding rate and the code distance, but measuring a larger check requires more gates and might create more faults. In this work, we investigate this tradeoff for bivariate bicycle codes with check weights from 6 to 14, combining an algebraic search for codes with exact distance verification that exploits their translation symmetry. At fixed weight $w$, several of our constructions encode more logical qubits $k$ and achieve larger code distances $d$ than previously known codes, while using no more data qubits $n$. For example, the weight-14 $[[360,64,30]]$ code has $kd^2/n=160$, compared with $kd^2/n = 1$ for a surface-code patch. Among the codes we found, $kd^2/n$ grows approximately linearly with $n$ at fixed $w$, and the slope of each line increases approximately linearly with $w$. We simulate seven codes with $120$ data qubits and check weights 6 through 12 under a circuit-level noise model. At a physical error rate of $0.3\\%$, the weight-8 $[[120,18,12]]$ code gives the largest estimated reduction in data-qubit overhead among the seven codes. We estimate that 18 rotated surface-code patches would require about $4{,}000$ to $5{,}000$ data qubits to achieve a comparable normalized logical error rate. Our circuit-level simulations suggest that the increase in block logical error rate mainly arises from the number of two-qubit gates needed to measure higher-weight checks. We also outline a neutral-atom implementation plan and show that the number of collective moves per measurement round is bounded above by a linear function of the check weight. These results support treating check weight as a design resource for quantum memories that balance logical capacity, error suppression, and measurement cost.",
-      "url": "https://arxiv.org/abs/2612.11714",
-      "pdf_url": "https://arxiv.org/pdf/2612.11714v1",
-      "published": "2026-12-07T18:59:47Z",
-      "updated": "2026-12-07T18:59:47Z",
-      "categories": [
-        "quant-ph"
-      ],
-      "keyword_score": 6,
-      "topics": [
-        "logical_qec",
-        "magic_stabilizer"
-      ],
-      "keyword_matches": {
-        "logical_qec": [
-          "logical error"
-        ],
-        "magic_stabilizer": [
-          "stabilizer"
-        ]
-      },
-      "sources": [
-        "arxiv"
-      ],
-      "first_seen_at": "2026-12-08T10:58:59Z"
-    },
-    {
-      "doi": "",
-      "id": "2612.11713",
-      "version": 1,
-      "title": "Online Neural Postselection of Fault-Tolerant Quantum Resources",
-      "authors": [
-        "Hongkun Chen",
-        "Grace M. Sommers",
-        "J. Wilson Staples",
-        "Yifan F. Zhang"
-      ],
-      "abstract": "Postselection can suppress logical errors in quantum error-correcting codes. Applying it to resource states before use allows rejected resources to be prepared again without restarting the entire computation. However, selection must then rely on incomplete detector records, making it challenging to assess the quality of resource states. We develop a general framework for scalable online postselection in fault-tolerant quantum computation, in which a neural network is trained to assess resource-state quality using only the partial detector record available at the time of selection. When applied to surface codes, our postselector substantially suppresses logical error rates. At moderate physical error rates and modest postselection rates, postselected resource states achieve performance comparable to perfect resource states, with the residual logical error dominated by noisy teleportation. We further show that postselection gains depend crucially on the spatiotemporal range of the available detector record, and offer a physical interpretation through statistical mechanics.",
-      "url": "https://arxiv.org/abs/2612.11713",
-      "pdf_url": "https://arxiv.org/pdf/2612.11713v1",
-      "published": "2026-12-07T18:59:35Z",
-      "updated": "2026-12-07T18:59:35Z",
-      "categories": [
-        "quant-ph"
-      ],
-      "keyword_score": 4,
-      "topics": [
-        "logical_qec"
-      ],
-      "keyword_matches": {
-        "logical_qec": [
-          "quantum error-correcting",
-          "logical error"
-        ]
-      },
-      "sources": [
-        "arxiv"
-      ],
-      "first_seen_at": "2026-12-08T10:58:59Z"
-    },
-    {
-      "doi": "",
-      "id": "2612.11662",
-      "version": 1,
-      "title": "Absence and Presence of Noise-Robust Quantum Learning Advantage",
-      "authors": [
-        "Weikang Li",
-        "Qi Ye",
-        "Dong-Ling Deng"
-      ],
-      "abstract": "Quantum memory allows a learner to store copies of an unknown state and measure them jointly, offering exponential sample advantages over single-copy strategies, yet shallow depth and decoherence threaten this separation. Whether constant-depth local sources under fixed-rate independent depolarization sustain a superpolynomial sample advantage at polynomial quantum copy cost, and whether it admits polynomial-time postprocessing, have remained open. Here, we resolve both questions and rigorously prove a sharp dimensional dichotomy linked to site percolation. In one dimension at any fixed nonzero noise rate, every $n$-qubit output state is trace-norm learnable from polynomially many single-qubit Pauli measurements, ruling out superpolynomial advantages for polynomial-copy quantum learners. By contrast, in two and three dimensions below a constant noise threshold, we construct fully separable states hiding linear-code correlations in unknown local Pauli bases. Distinguishing them from a reference state takes $\\exp[Ω(\\sqrt{n}/\\log n)]$ and $\\exp[Ω(n^{2/3}/\\log^2 n)]$ adaptive single-copy measurements, respectively, whereas pairwise inter-sample Bell tests on $64$ copies succeed by reading all three Pauli parities at once. An explicit two-dimensional code-based construction achieves this separation with constant-copy Bell tests and deterministic polynomial-time postprocessing.",
-      "url": "https://arxiv.org/abs/2612.11662",
-      "pdf_url": "https://arxiv.org/pdf/2612.11662v1",
-      "published": "2026-12-07T18:46:08Z",
-      "updated": "2026-12-07T18:46:08Z",
-      "categories": [
-        "quant-ph",
-        "cs.AI",
-        "cs.IT"
-      ],
-      "keyword_score": 3,
-      "topics": [
-        "quantum_learning"
-      ],
-      "keyword_matches": {
-        "quantum_learning": [
-          "quantum learning"
-        ]
-      },
-      "sources": [
-        "arxiv"
-      ],
-      "first_seen_at": "2026-12-08T10:58:59Z"
-    },
-    {
-      "doi": "",
-      "id": "2612.11630",
-      "version": 1,
-      "title": "Certified Training Removes Low-Weight Failures of Neural Quantum Error Correction Decoders",
-      "authors": [
-        "Kazi Mahathir Rahman",
-        "Kazi Yeasir Arafat"
-      ],
-      "abstract": "A surface code of distance d promises to correct every set of up to t = floor((d-1)/2) faults, which is why its logical error rate falls like p^(t+1). Neural decoders are judged by average error rates, which cannot show whether they keep this promise. We check it exactly: counting a fault as one mechanism of the circuit's detector error model, we enumerate every set of one and two faults. Under circuit-level noise, the graph neural network (GNN) decoders of Lange et al. fail on 27 of 1.4 million fault pairs at d=5 and on 8 of 18.1 million at d=7, and NVIDIA's pre-decoders fail on hundreds of pairs at d=5. In direct stratified simulation, this makes the d=7 GNN worse than matching below p ~ 2.4x10^-4, about four times below the noise of today's hardware, so the requirement is forward-looking. Attacks miss such failures: on the d=5 GNN, the best of seven searches finds 81% of the failing pairs. Certified training is adversarial training whose inner maximisation is exact enumeration and whose stopping rule is the certificate. It removed every pair failure of the GNN in 5 of 5 seeds at d=5 (the full guarantee) and 3 of 3 at d=7 (pairs only; triples are not certified), and of NVIDIA's pre-decoders in 3 of 4 runs (at up to 5.5% more held-out failures). Plain fine-tuning left 30 or more failing pairs in every completed seed. At d=7 the deployable fix is a lookup guard that provably handles every set of up to three faults: with it, the released GNN has 0.50 times matching's logical error rate at p = 2x10^-4 (95% interval 0.45 to 0.55), and pair-certified training lowers this slightly (0.46 to 0.47), significantly for some seeds only. Certified training is the fix when the network must stand alone.",
-      "url": "https://arxiv.org/abs/2612.11630",
-      "pdf_url": "https://arxiv.org/pdf/2612.11630v1",
-      "published": "2026-12-07T18:27:20Z",
-      "updated": "2026-12-07T18:27:20Z",
-      "categories": [
-        "cs.LG",
-        "quant-ph"
-      ],
-      "keyword_score": 4,
-      "topics": [
-        "logical_qec"
-      ],
-      "keyword_matches": {
-        "logical_qec": [
-          "quantum error correction",
-          "logical error"
-        ]
-      },
-      "sources": [
-        "arxiv"
-      ],
-      "first_seen_at": "2026-12-08T10:58:59Z"
-    },
-    {
-      "doi": "",
-      "id": "2612.11609",
-      "version": 1,
-      "title": "Improving Weighted Union-Find Decoding Toward MWPM for Near-Term Surface-Code Quantum Computing",
-      "authors": [
-        "Heramb Kumar Karil",
-        "Selvagangai C.",
-        "Foram P. Shingala",
-        "Natarajan Venkatachalam"
-      ],
-      "abstract": "Real-time fault-tolerant quantum error correction (QEC) on planar surface codes motivates decoders combining high accuracy with hardware-amenable operations. Weighted Union-Find (WUF) is an attractive alternative to Minimum-Weight Perfect Matching (MWPM), but suffers a persistent logical error rate (LER) gap under realistic noise. We trace this gap to (i) boundary-sink ambiguity in opposing-boundary bridging clusters and (ii) premature halting (\"over-locality\") of hook-fault clusters. We evaluate two refinements in C++ on Stim rotated surface-code circuits (odd $3 \\le d \\le 13$; $10^6$ near-threshold, $10^8$ deep sub-threshold shots/point). Decoder 1 ($D_1$) applies multi-root minimum-weight tree peeling only to bridging clusters, improving upon WUF in all regimes. To overcome over-locality, we add growth-time-deficit secondary expansion, exposing a \"bliss point\" dilemma: unconditional growth helps $d \\in \\{3,5\\}$ but over-merges for $d \\ge 7$, degrading deep sub-threshold circuit-level logarithmic MWPM-gap closure ($0\\%$=WUF, $100\\%$=MWPM) to $-407.13\\%$ at $d=13$. Decoder 2 ($D_2$) resolves this via dual-path selection, choosing the lighter spanning-tree chain across both forests per shot. Without $(d,p)$-retuning, $D_2$ eliminates over-merging and preserves WUF-comparable thresholds ($0.7207\\%$ vs. $0.7186\\%$ circuit-level; $3.5657\\%$ vs. $3.5724\\%$ phenomenological), closing $+14.86\\%$ near threshold (up to $+19.78\\%$) and $+12.38\\%$ deep sub-threshold of the $d=13$ circuit-level gap ($+27.16\\%$ phenomenological). Finally, $P_{99.9}$ peeling workloads ($10^7$ shots/point, $d \\ge 5$) scale in detector count $N$ as $N^{0.76}, N^{0.63}$ for $D_1$ and $N^{1.06}, N^{1.12}$ for $D_2$'s extended branch (super-linear Mean), with an unoptimized serial multiplier up to $102.9\\times$ at $d=13$ motivating tighter growth bounds and FPGA/ASIC synthesis.",
-      "url": "https://arxiv.org/abs/2612.11609",
-      "pdf_url": "https://arxiv.org/pdf/2612.11609v1",
-      "published": "2026-12-07T18:13:13Z",
-      "updated": "2026-12-07T18:13:13Z",
-      "categories": [
-        "quant-ph"
-      ],
-      "keyword_score": 4,
-      "topics": [
-        "logical_qec"
-      ],
-      "keyword_matches": {
-        "logical_qec": [
-          "quantum error correction",
-          "logical error"
-        ]
-      },
-      "sources": [
-        "arxiv"
-      ],
-      "first_seen_at": "2026-12-08T10:58:59Z"
-    },
-    {
-      "doi": "",
-      "id": "2612.11582",
-      "version": 1,
-      "title": "Fault-Tolerant Compilation of Guppy Programs",
-      "authors": [
-        "Pablo Andres-Martinez",
-        "Henry Semenenko",
-        "Maximilian Rüsch",
-        "Callum Macpherson",
-        "Alec Edgington",
-        "Douglas Wilson",
-        "Seyon Sivarajah"
-      ],
-      "abstract": "We present Guppy FT, an open-source framework for fault-tolerant compilation of quantum programs written in Guppy. With Guppy FT, users with no QEC background can automatically encode their programs using quantum error correction (QEC) architectures that are independently developed by experts. QEC architecture developers enjoy all the expressivity Guppy provides to implement their gadgets, being able to create their own data structures and program arbitrary classical logic alongside their quantum gates. Guppy FT leverages the real-time capabilities of the Quantinuum software stack, enabling developers to program real-time criteria for the management of the QEC architecture's resources. We demonstrate the use of Guppy FT to automatically encode an application-inspired benchmark, and report results from running it on the Quantinuum Helios-1 quantum computer. The experiment uses a Steane code architecture that supports automated QEC cycle insertion and parallel preparation of resource states; both features are shown to contribute to error suppression.",
-      "url": "https://arxiv.org/abs/2612.11582",
-      "pdf_url": "https://arxiv.org/pdf/2612.11582v1",
-      "published": "2026-12-07T17:58:08Z",
-      "updated": "2026-12-07T17:58:08Z",
-      "categories": [
-        "quant-ph"
-      ],
-      "keyword_score": 3,
-      "topics": [
-        "logical_qec"
-      ],
-      "keyword_matches": {
-        "logical_qec": [
-          "quantum error correction"
-        ]
-      },
-      "sources": [
-        "arxiv"
-      ],
-      "first_seen_at": "2026-12-08T10:58:59Z"
-    },
-    {
-      "doi": "",
-      "id": "2612.11514",
-      "version": 1,
-      "title": "Ultra-high-rate qLDPC codes with static qubits",
-      "authors": [
-        "Laura Pecorari",
-        "Guido Pupillo"
-      ],
-      "abstract": "Quantum error correction can enable reliable quantum computation, but its physical-qubit overhead remains a major obstacle. High-rate codes, which encode many logical qubits within one block, reduce this overhead, but at the highest rates their connectivity requirements have mostly tied them to reconfigurable qubit platforms. Here we show that compact ultra-high-rate quantum low-density parity-check codes can instead run on static processors. Removing selected checks from bivariate bicycle codes with heavier checks caps the distance at the check weight. We develop a family of codes that saturate this cap at rates up to $3/7$ with exactly certified distances up to $18$ with just a few hundred data qubits, while higher rates are reached below the cap. Their checks are either confined to a bounded disk, as required for neutral atoms coupled through atomic buses, or combine a compact core with a few long-range links, as suited to multilayer superconducting circuits. Under circuit-level noise at a physical error rate of $10^{-3}$, a distance-$16$ code reaches a logical error rate of $\\sim2\\times10^{-11}$ per logical qubit and round with fewer than four physical qubits per logical qubit, and an extrapolated $\\sim10^{-17}$ under erasure-dominated gate noise, as relevant for erasure conversion and detected atom loss. In static atom arrays, the estimated gate and readout times per logical qubit are two to three orders of magnitude shorter than in shuttling-based experiments. These results open a route to compact, fast quantum memories without qubit transport.",
-      "url": "https://arxiv.org/abs/2612.11514",
-      "pdf_url": "https://arxiv.org/pdf/2612.11514v1",
-      "published": "2026-12-07T17:11:07Z",
-      "updated": "2026-12-07T17:11:07Z",
-      "categories": [
-        "quant-ph"
-      ],
-      "keyword_score": 5,
-      "topics": [
-        "logical_qec"
-      ],
-      "keyword_matches": {
-        "logical_qec": [
-          "quantum error correction",
-          "logical error",
-          "qLDPC"
-        ]
-      },
-      "sources": [
-        "arxiv"
-      ],
-      "first_seen_at": "2026-12-08T10:58:59Z"
-    },
-    {
-      "doi": "",
-      "id": "2612.11491",
-      "version": 1,
-      "title": "Entangling two qubits with unequal couplings to a common cavity",
-      "authors": [
-        "Zheng-Hao Guo",
-        "Yi-Fan Ye",
-        "Zi-Min Li"
-      ],
-      "abstract": "When two qubits with equal bare frequencies couple unequally to a common cavity, different dispersive shifts break exchange resonance and limit entanglement generation. We develop a detuning-compensation scheme for Bell-state preparation and half-exchange entangling gates with fixed, unequal couplings. In the effective dispersive model, we derive the bare frequency offset that restores resonance and the surrounding window permitting equal excitation sharing. Choosing the stopping time at each frequency in this window implements the same effective half-exchange gate up to local phase rotations. In the full qubit-cavity dynamics, we separate incomplete vacuum return from mismatch in the qubit amplitudes and phases and show that compensation suppresses this mismatch. A longer gate near a window edge improves vacuum return, yet added decoherence can outweigh this gain. As a concrete benchmark, we apply the analytic offset as a smooth-pulse plateau to two tunable transmons with strongly unequal couplings. Once the duration is calibrated from single-excitation populations, a multilevel-enhanced conditional phase remains the dominant lossless error. Under weak cavity and qubit loss, compensation raises the three-level average logical gate fidelity from 0.9523 at equal bare frequencies to 0.9967. These results provide an analytically guided calibration route toward high-fidelity entangling gates in superconducting and hybrid platforms with fixed, asymmetric bus couplings.",
-      "url": "https://arxiv.org/abs/2612.11491",
-      "pdf_url": "https://arxiv.org/pdf/2612.11491v1",
-      "published": "2026-12-07T17:01:59Z",
-      "updated": "2026-12-07T17:01:59Z",
-      "categories": [
-        "quant-ph"
-      ],
-      "keyword_score": 7,
-      "topics": [
-        "benchmarking",
-        "adaptive_resources"
-      ],
-      "keyword_matches": {
-        "benchmarking": [
-          "gate fidelity"
-        ],
-        "adaptive_resources": [
-          "state preparation"
-        ]
-      },
-      "sources": [
-        "arxiv"
-      ],
-      "first_seen_at": "2026-12-08T10:58:59Z"
-    },
-    {
-      "doi": "",
-      "id": "2612.11384",
-      "version": 1,
-      "title": "An Arithmetic Characterization of Clifford-Cyclotomic Circuits",
-      "authors": [
-        "Mark Deaconu"
-      ],
-      "abstract": "Allowing one clean ancilla, we characterize the unitaries exactly implementable by the whole family of prime-power Clifford-cyclotomic circuits in every prime qudit dimension $p$. For any number of input wires, these are precisely the unitaries with entries in $\\mathbb{Z}[1/p,ζ_{p^k}]$, where $p^k$ is the order of the non-Clifford phase gate. One ancilla is optimal in the worst case, replacing the previous $k-3$ and $k$ upper bounds for qubit (Dinh and Ross) and qutrit (Glaudell et al.) cyclotomic synthesis, the former being improved only for $k\\ge5$. The proof uses arithmetic generation tools that also give ancilla-free arithmetic characterizations of the circuits on two or more wires. To our knowledge, these characterizations are all new except for qubit Clifford+$T$ (Kliuchnikov, Maslov and Mosca; Giles and Selinger) and qubit Clifford+$\\sqrt{T}$ with one clean ancilla (Dinh and Ross). For qutrit Clifford+$T$, an earlier construction of Kalra et al. used two ancillas.",
-      "url": "https://arxiv.org/abs/2612.11384",
-      "pdf_url": "https://arxiv.org/pdf/2612.11384v1",
-      "published": "2026-12-07T16:13:38Z",
-      "updated": "2026-12-07T16:13:38Z",
-      "categories": [
-        "quant-ph",
-        "math.GR",
-        "math.NT"
-      ],
-      "keyword_score": 6,
-      "topics": [
-        "magic_stabilizer",
-        "adaptive_resources"
-      ],
-      "keyword_matches": {
-        "magic_stabilizer": [
-          "non-Clifford"
-        ],
-        "adaptive_resources": [
-          "ancilla-free"
-        ]
-      },
-      "sources": [
-        "arxiv"
-      ],
-      "first_seen_at": "2026-12-08T10:58:59Z"
-    },
-    {
-      "doi": "",
-      "id": "2612.11332",
-      "version": 1,
-      "title": "State preparation by Grover-type amplification in dimension-reducing Hilbert spaces",
-      "authors": [
-        "Fengyu Xu"
-      ],
-      "abstract": "We study a sequential method for preparing n-qubit states of the form \"a few prescribed amplitudes on |0>,...,|K-1> followed by a uniform tail\". Starting from the uniform superposition, the method amplifies the basis states |0>,|1>,... one after another with Grover-type iterations that live in the subspace of the states not yet processed, so the amplitudes already fixed are left untouched. The iterations require the reflection about the uniform superposition over the suffix {k,...,N-1}, N = 2^n, not a Hadamard sandwich. We give an explicit, ancilla-free circuit for this reflection with O(n^2) elementary gates per iteration, built from a uniform-range state preparation and a global bit flip, and we make each step land exactly on its target amplitude by replacing only the last Grover iteration with a phase-matched one. Each step amplifies its basis state only to the prescribed amplitude, not to unit amplitude, so it costs far fewer than sqrt(N) iterations when the target is comparable to the uniform amplitude. We prove that the total number of iterations is at most K + (pi/4) N sqrt(ln(1/w)), where w is the weight of the uniform tail, so the total gate count is O(n^2 (K + N sqrt(ln(1/w)))). This is tight up to constants (Theta(N^(3/2)) for exponentially decaying targets) and is O~(N) for polynomial dynamic range; for K amplitudes boosted by at most a factor r over the uniform background the iteration count is O(K(1+r)), independent of N. The circuit is deterministic, uses two parametrised modules (an oracle and a diffuser) in classically controlled loops, and every prefix of the chain is itself a valid state of the same family. Gate-level simulations up to n = 10 reproduce the prescribed states with errors below 3e-12. We do not claim an asymptotic advantage over optimal generic state-preparation circuits; we discuss where the construction is competitive and what remains open.",
-      "url": "https://arxiv.org/abs/2612.11332",
-      "pdf_url": "https://arxiv.org/pdf/2612.11332v1",
-      "published": "2026-12-07T15:45:25Z",
-      "updated": "2026-12-07T15:45:25Z",
-      "categories": [
-        "quant-ph"
-      ],
-      "keyword_score": 4,
-      "topics": [
-        "adaptive_resources"
-      ],
-      "keyword_matches": {
-        "adaptive_resources": [
-          "ancilla-free",
-          "state preparation"
-        ]
-      },
-      "sources": [
-        "arxiv"
-      ],
-      "first_seen_at": "2026-12-08T10:58:59Z"
-    },
-    {
-      "doi": "",
-      "id": "2612.11329",
-      "version": 1,
-      "title": "Learning from the classical part of quantum echoes",
-      "authors": [
-        "Namit Anand",
-        "Ahmed A. Akhtar",
-        "Gaurav Gyawali",
-        "Masoud Mohseni"
-      ],
-      "abstract": "Quantum experiments with access to time-reversal can efficiently measure properties such as out-of-time-ordered correlators (OTOCs) and operator space entanglement, even when ordinary correlators have decayed to zero. This has motivated recent quantum advantage proposals to employ instance-wise higher-order OTOCs as a viable path for practical tasks such as Hamiltonian learning. However, it remains unclear whether one cannot already learn useful Hamiltonian properties from quantum echoes that are efficiently simulable classically. Here, we show that averaged four-point OTOCs in locally-scrambled quantum circuits, which are known to be efficiently simulable, suffice for the specific gate-learning task demonstrated in recent state-of-the-art quantum echo experiments. We generalize this approach to approximate higher-order quantum echoes leading to full learning of two-qubit gate invariants, that are otherwise inaccessible to averaged four-point echoes. Specifically, we simulate the dynamics of locally-scrambled higher-order OTOCs in a subspace where the operators diffuse classically. Our algorithm is exact for averaged four-point echoes in any dimension and geometry. It is also exact on the lightcone edge for eight-point echoes of any circuit composed of two-qubit locally-scrambled gates and to all orders for dual-unitary circuits. As our framework goes beyond Haar-random circuits, it could enable novel verification and validation protocols within quantum-HPC testbeds by simulating useful aspects of information scrambling at scale.",
-      "url": "https://arxiv.org/abs/2612.11329",
-      "pdf_url": "https://arxiv.org/pdf/2612.11329v1",
-      "published": "2026-12-07T15:44:52Z",
-      "updated": "2026-12-07T15:44:52Z",
-      "categories": [
-        "quant-ph",
-        "cond-mat.stat-mech",
-        "hep-th",
-        "math-ph"
-      ],
-      "keyword_score": 5,
-      "topics": [
-        "random_designs"
-      ],
-      "keyword_matches": {
-        "random_designs": [
-          "scrambling",
-          "Haar-random"
-        ]
-      },
-      "sources": [
-        "arxiv"
-      ],
-      "first_seen_at": "2026-12-08T10:58:59Z"
-    },
-    {
-      "doi": "",
-      "id": "2612.11132",
-      "version": 1,
-      "title": "Selected-Sequence Simulation",
-      "authors": [
-        "Onur Günlü",
-        "Matthieu Bloch"
-      ],
-      "abstract": "We study the selected-sample simulation problem, in which two terminals observe a fixed number of independent and identically distributed (i.i.d.) common samples with known distribution $p$, while one terminal transmits the index of a sample to the other to simulate a new distribution $q$, only known to the transmitting terminal. This setting is motivated by stochastic compression with side information, including federated learning scenarios, in which a client 1) selects the index of a sample in a list of shared samples generated according to a server-side proposal distribution $p$; and 2) communicates only the selected index to the server. When distributions $p$ and $q$ have finite supports, $q$ is absolutely continuous w.r.t. $p$, and the common samples are i.i.d. sequences of length $n$, the logarithm of the required number of samples to approximate $q$ in total variation is on the order of $nD(q\\|p)$, where $D(\\cdot\\|\\cdot)$ is the Kullback-Leibler divergence. We also characterize the exact second-order term and establish a strong converse. We finally consider a noisy channel extension of the problem and establish a first-order result.",
-      "url": "https://arxiv.org/abs/2612.11132",
-      "pdf_url": "https://arxiv.org/pdf/2612.11132v1",
-      "published": "2026-12-07T13:56:58Z",
-      "updated": "2026-12-07T13:56:58Z",
-      "categories": [
-        "cs.IT",
-        "cs.LG",
-        "eess.SP",
-        "eess.SY"
-      ],
-      "keyword_score": 3,
-      "topics": [
-        "data_hiding"
-      ],
-      "keyword_matches": {
-        "data_hiding": [
-          "side information"
-        ]
-      },
-      "sources": [
-        "arxiv"
-      ],
-      "first_seen_at": "2026-12-08T10:58:59Z"
-    },
-    {
-      "doi": "",
-      "id": "2612.11065",
-      "version": 1,
-      "title": "Steane-Like Enlargements Without Self-Orthogonality Via The Symplectic Product",
-      "authors": [
-        "Carlos Galindo",
-        "Fernando Hernando",
-        "Raúl Sastriques-Guardiola"
-      ],
-      "abstract": "Steane's enlargement of CSS codes produces stabilizer codes from two $q$-ary linear codes $C_2\\subseteq C$ such that $C_2$ contains its Euclidean dual. We show that this requirement can be weakened to $C^{\\perp}\\subseteq C_2\\subseteq C$, keeping the generator matrix of Steane's enlargement and its bound on the minimum distance, provided that the square matrix $A_1$ of the construction satisfies a symmetry condition with respect to a symmetric matrix $J_F$ determined by the codes. The existence of such a matrix $A_1$ without eigenvalues in the finite field $\\mathbb{F}_q$ with $q$ elements reduces to the following problem: given a symmetric matrix $J$, find a matrix $X$ without eigenvalues in $\\mathbb{F}_q$ such that $XJ=JX^{t}$. We solve it completely, with explicit solutions based on trace forms of finite fields. Applying our construction to binary cyclic codes, we obtain pure stabilizer codes with parameters $[[127,41,16]]_2$, $[[127,90,8]]_2$ and $[[255,213,8]]_2$, among others, whose minimum distances exceed by one the lower bounds of Grassl's tables.",
-      "url": "https://arxiv.org/abs/2612.11065",
-      "pdf_url": "https://arxiv.org/pdf/2612.11065v1",
-      "published": "2026-12-07T13:35:22Z",
-      "updated": "2026-12-07T13:35:22Z",
-      "categories": [
-        "cs.IT"
-      ],
-      "keyword_score": 3,
-      "topics": [
-        "magic_stabilizer"
-      ],
-      "keyword_matches": {
-        "magic_stabilizer": [
-          "stabilizer"
-        ]
-      },
-      "sources": [
-        "arxiv"
-      ],
-      "first_seen_at": "2026-12-08T10:58:59Z"
-    },
-    {
-      "doi": "",
-      "id": "2612.11014",
-      "version": 1,
-      "title": "Entropy Inequalities and Saturations",
-      "authors": [
-        "Lin Zhang",
-        "Mengxin Lai"
-      ],
-      "abstract": "Entropy inequalities are basic consistency conditions for quantum states, but their equality cases contain substantially more information than the inequalities alone. This paper gives a self-contained finite-dimensional account of subadditivity, the Araki-Lieb triangle inequality, strong subadditivity, and monotonicity of quantum relative entropy, with particular emphasis on the states and channels that saturate them. Subadditivity is saturated precisely by product states. Equality in the Araki-Lieb inequality is equivalent to a one-sided purification structure.Equality in strong subadditivity is characterized in three complementary ways: reversibility under a partial trace, exact recovery by the Petz map, and a direct-sum tensor-product decomposition of the conditioning system. We also explain what remains true under approximate saturation, including fidelity-of-recovery bounds and their limitations. The analytic part of the paper revisits continuity of entropy through the scalar function $η(x)=-x\\log x$. Its exact modulus on $[0,1]$, a sharp square-root envelope, and the two real branches of the Lambert $W$ function are used to separate exact inversion statements from dimension-dependent continuity bounds. The final section applies the equality criteria to the Holevo bound, quantum error correction, squashed entanglement, thermodynamic reversibility, multipartite Markov conditions, and quantum many-body systems.Throughout, logarithms are natural, support conditions are stated explicitly, and citations are placed with the results they substantiate.",
-      "url": "https://arxiv.org/abs/2612.11014",
-      "pdf_url": "https://arxiv.org/pdf/2612.11014v1",
-      "published": "2026-12-07T13:07:02Z",
-      "updated": "2026-12-07T13:07:02Z",
-      "categories": [
-        "quant-ph",
-        "cs.IT",
-        "math.FA"
-      ],
-      "keyword_score": 3,
-      "topics": [
-        "logical_qec"
-      ],
-      "keyword_matches": {
-        "logical_qec": [
-          "quantum error correction"
-        ]
-      },
-      "sources": [
-        "arxiv"
-      ],
-      "first_seen_at": "2026-12-08T10:58:59Z"
-    },
-    {
-      "doi": "",
-      "id": "2612.10881",
-      "version": 1,
-      "title": "Confinement-stabilized heralded quantum memory",
-      "authors": [
-        "Shreyas Sadugol",
-        "Daniel Serrano",
-        "Alexander Yosifov",
-        "Aditya Iyer",
-        "Vlatko Vedral",
-        "Jinzhao Sun"
-      ],
-      "abstract": "Quantum memories in interacting arrays face couplings that stay on during storage and can scramble information even without environmental noise. Code design, however, often assumes an idle Hamiltonian. Here we reverse the design order and build a confinement-stabilized Hamiltonian-aware memory around an always-on long-range Ising interaction, combining its passive dynamical protection with an error-detecting quantum code. We prove that diagonal short-range Hamiltonians cannot supply growing local gaps out of an encoding sector, whereas the long-range interaction can reduce total coherent leakage as more spins are added. In an open chain, the same interaction also confines excitations near the boundaries, without engineered disorder or external fields. We further construct a mirror active-pair code whose checks are conserved by the dynamics, and measure them after storage to flag residual local errors. Code placement becomes a design principle and can change coherent leakage by orders of magnitude even for identical checks and code distances. For a 20-spin chain under local spin-flip and dephasing noise, we reduce undetected logical error by more than 50-fold relative to an unencoded edge qubit, with about 5% of rounds discarded.",
-      "url": "https://arxiv.org/abs/2612.10881",
-      "pdf_url": "https://arxiv.org/pdf/2612.10881v1",
-      "published": "2026-12-07T11:42:36Z",
-      "updated": "2026-12-07T11:42:36Z",
-      "categories": [
-        "quant-ph"
-      ],
-      "keyword_score": 3,
-      "topics": [
-        "logical_qec"
-      ],
-      "keyword_matches": {
-        "logical_qec": [
-          "logical error"
-        ]
-      },
-      "sources": [
-        "arxiv"
-      ],
-      "first_seen_at": "2026-12-08T10:58:59Z"
-    },
-    {
-      "doi": "",
-      "id": "2612.10810",
-      "version": 1,
-      "title": "Entanglement-aware Quantum States Preparation via Local-Unitary Normalization and Graph Search",
-      "authors": [
-        "Yuanfeng Wang",
-        "Qiang Zheng",
-        "Yongzhen Xu",
-        "Zhaofeng Su",
-        "Keren Li",
-        "Qi Qin",
-        "Jiaxi Zhang",
-        "Shenggen Zheng"
-      ],
-      "abstract": "Quantum state preparation~(QSP) is a fundamental task in quantum computing and serves as a critical component in quantum algorithms, simulation, and benchmarking. Most existing QSP techniques synthesize target states directly from their amplitude representations, while largely overlooking the underlying entanglement structures. In this work, we exploit entanglement structure of the system and propose an efficient quantum state preparation framework for small-scale quantum states based on canonicalized local unitary standard forms. Numerical evaluations on on Dicke state and random sparse state demonstrate that our method achieves significantly reduced CNOT gate count compared to state-of-the-art approaches like exact-CNOT synthesis and Continuous-time quantum walk based method. Furthermore, we show that the circuit synthesized by our method reach theoretically optimal required number of CNOT gate for preparing certain Dicke states.",
-      "url": "https://arxiv.org/abs/2612.10810",
-      "pdf_url": "https://arxiv.org/pdf/2612.10810v1",
-      "published": "2026-12-07T10:44:00Z",
-      "updated": "2026-12-07T10:44:00Z",
-      "categories": [
-        "quant-ph"
-      ],
-      "keyword_score": 3,
-      "topics": [
-        "adaptive_resources"
-      ],
-      "keyword_matches": {
-        "adaptive_resources": [
-          "state preparation"
-        ]
-      },
-      "sources": [
-        "arxiv"
-      ],
-      "first_seen_at": "2026-12-08T10:58:59Z"
-    },
-    {
-      "doi": "",
-      "id": "2612.10562",
-      "version": 1,
-      "title": "Geometric engineering of Floquet bands in driven systems",
-      "authors": [
-        "Giuseppe Bevilacqua",
-        "Michele Burrello",
-        "Sandro Wimberger",
-        "Luca Lepori"
-      ],
-      "abstract": "Periodically driven ultracold atoms provide a versatile platform for engineering Floquet band structures with nontrivial topology. In a two-level system driven at two different frequencies, topological Floquet bands give rise to a quantized energy pump between the drives, which however cancels when both bands are equally populated, as typically occurs under heating or imperfect state preparation. Here we propose a scheme that trades topological protection for a direct control of the shape of the Floquet bands. In optical Raman $Λ$-schemes, a slowly modulated light-shift acting equally on both atomic levels breaks the effective particle-hole symmetry of the two-level dynamics. Combined with a sawtooth modulation, which breaks adiabaticity in a controlled way through a fast reset, it yields an energy exchange with the slower drive that is set continuously by the modulation amplitude rather than by topological invariants. We characterize this geometric energy exchange in two minimal models, both within and beyond the adiabatic regime of the faster drive. Our discussion is developed for both pure and mixed initial states. When both bands are equally populated -- corresponding to the infinite-temperature density matrix -- the energy exchanged during the sawtooth ramp is returned at the reset. All the other initial states induce instead a net, state-dependent energy exchange per cycle, which we derive in closed form. We discuss implementations based on simple optical schemes for ultracold atoms or trapped ions, without the introduction of any real-space lattice.",
-      "url": "https://arxiv.org/abs/2612.10562",
-      "pdf_url": "https://arxiv.org/pdf/2612.10562v1",
-      "published": "2026-12-07T07:59:46Z",
-      "updated": "2026-12-07T07:59:46Z",
-      "categories": [
-        "quant-ph",
-        "cond-mat.mes-hall",
-        "cond-mat.quant-gas",
-        "cond-mat.str-el"
-      ],
-      "keyword_score": 3,
-      "topics": [
-        "adaptive_resources"
-      ],
-      "keyword_matches": {
-        "adaptive_resources": [
-          "state preparation"
-        ]
-      },
-      "sources": [
-        "arxiv"
-      ],
-      "first_seen_at": "2026-12-08T10:58:59Z"
-    },
-    {
-      "doi": "",
-      "id": "2612.10466",
-      "version": 1,
-      "title": "Removing a Distance Bound of Lifted qLDPC Codes through Homological Torsion",
-      "authors": [
-        "Yuliang Xiong",
-        "Yicheng Guang",
-        "Yueqi Chen",
-        "Xun Gao"
-      ],
-      "abstract": "A lift enlarges a sparse stabilizer code while preserving its local check pattern, but a short logical operator that can be reproduced at every lift degree bounds the distance of the entire lift family. Existing constructions seldom trace such a bound to a specific short logical operator, or state which permutations of the lift remove it. We develop paired-frame lifts (PFL), a construction in which the qubits shared by any two check points are grouped in pairs, so that the labels that enforce stabilizer commutation also determine when syndrome contributions cancel. For PFL77, a mother structure with 77 qubits, we computed 90 exact distances over all frame assignments and all cyclic lifts at degrees three and five, and found that the distance of the mother code alone does not determine the distance of a lift. We prove that a logical operator of weight 11 survives every cyclic lift whose shifts are reductions of integer-valued labels, which gives $d\\leq11$ for this family at every lift degree. The integral homology of the pairing complex of PFL77 is $\\Z^2\\oplus\\Z_{23}^2$, and its order-23 torsion supplies additional cyclic lifts at degree 23. One such lift yields a $\\code{1771}{759}{d}$ code with check weight 14 and $12\\leq d\\leq16$. For this mother structure, the result turns a distance bound into a criterion for excluding lifts.",
-      "url": "https://arxiv.org/abs/2612.10466",
-      "pdf_url": "https://arxiv.org/pdf/2612.10466v1",
-      "published": "2026-12-07T07:00:04Z",
-      "updated": "2026-12-07T07:00:04Z",
-      "categories": [
-        "quant-ph"
-      ],
-      "keyword_score": 7,
-      "topics": [
-        "logical_qec",
-        "magic_stabilizer"
-      ],
-      "keyword_matches": {
-        "logical_qec": [
-          "syndrome",
-          "qLDPC"
-        ],
-        "magic_stabilizer": [
-          "stabilizer"
-        ]
-      },
-      "sources": [
-        "arxiv"
-      ],
-      "first_seen_at": "2026-12-08T10:58:59Z"
-    },
-    {
-      "doi": "",
-      "id": "2612.10464",
-      "version": 1,
-      "title": "A High-Rate qLDPC Code Encoding 970 Logical Qubits",
-      "authors": [
-        "Yuliang Xiong",
-        "Yicheng Guang",
-        "Yueqi Chen",
-        "Xun Gao"
-      ],
-      "abstract": "Fault-tolerant quantum algorithms operate on hundreds to thousands of logical qubits, so a code should be judged by the failure probability and the physical cost of holding all of them. Surface codes and bivariate bicycle (BB) codes encode few logical qubits per block, and such a task spans tens to hundreds of blocks. High-rate pair-partition codes can hold close to one thousand logical qubits in one block, but verified distance lower bounds and task-level evaluations are seldom established for such blocks. In this work, we present P241, a quasi-cyclic pair-partition code with parameters $\\code{2892}{970}{d}$ and weight-12 checks. We established $d\\geq32$ using a symmetry-reduced exhaustive search, and an explicit logical operator of weight 96 gives $d\\leq96$. Under data depolarization at $6.5\\%$ with perfect syndromes, P241 held 970 logical qubits in 2892 data qubits with a task failure probability of $1.30\\%$, whereas the 144- and 288-qubit BB codes needed 4.03 and 8.07 times as many data qubits and had task failure probabilities of $14.28\\%$ and $2.80\\%$. Under circuit-level noise, P241 used 4820 physical qubits including measurement ancillas, the fewest among the five codes compared. With a relay-BP decoder, we observed zero failures in 4096 samples in each of three noise conditions over six syndrome cycles, which bounds its task failure probability below $0.129\\%$ at 95\\% confidence.",
-      "url": "https://arxiv.org/abs/2612.10464",
-      "pdf_url": "https://arxiv.org/pdf/2612.10464v1",
-      "published": "2026-12-07T06:59:02Z",
-      "updated": "2026-12-07T06:59:02Z",
-      "categories": [
-        "quant-ph"
-      ],
-      "keyword_score": 4,
-      "topics": [
-        "logical_qec"
-      ],
-      "keyword_matches": {
-        "logical_qec": [
-          "syndrome",
-          "qLDPC"
-        ]
-      },
-      "sources": [
-        "arxiv"
-      ],
-      "first_seen_at": "2026-12-08T10:58:59Z"
-    },
-    {
-      "doi": "",
-      "id": "2612.10436",
-      "version": 1,
-      "title": "Wider, not deeper: Low-latency decoding of quantum LDPC codes by pruning degenerate faults",
-      "authors": [
-        "Hee-Youl Kwak",
-        "Sangbu Yun",
-        "Jaehee Kim",
-        "Youngjoo Lee",
-        "Young-Ik Sohn",
-        "Jong Yeon Lee",
-        "Dae-Young Yun"
-      ],
-      "abstract": "Accurate, low-latency decoding is essential for fault-tolerant computing with quantum low-density parity-check codes. Parallel ensembles of belief propagation (BP) decoders can avoid the accumulated latency of sequential decoders, but require diverse branches. We introduce WideBP, an ensemble in which each branch prunes a different set of degenerate faults without losing any logical class. The pruning changes which degenerate errors a branch keeps, turning degeneracy from an obstacle to BP into the source of this diversity. As the ensemble widens with more branches, WideBP becomes both more accurate and faster. On the $[[144,12,12]]$ bivariate-bicycle code at $p=0.1\\%$, it is more accurate than Relay-BP and decodes $29\\times$ faster on average and $464\\times$ faster in the worst case. Designed as a 28-nm ASIC decoder, WideBP reaches a logical error rate per round of $2.5\\times10^{-8}$ at a mean latency of $0.24\\,μ$s per round, below the $1\\,μ$s error-correction cycle of superconducting processors. On an ultra-high-rate $[[472,122,16]]$ code, WideBP also outperforms Relay-BP in both latency and logical error rate. These results establish ensemble width as a route to more accurate, lower-latency quantum decoding.",
-      "url": "https://arxiv.org/abs/2612.10436",
-      "pdf_url": "https://arxiv.org/pdf/2612.10436v1",
-      "published": "2026-12-07T06:39:27Z",
-      "updated": "2026-12-07T06:39:27Z",
-      "categories": [
-        "quant-ph",
-        "cs.IT"
-      ],
-      "keyword_score": 4,
-      "topics": [
-        "logical_qec"
-      ],
-      "keyword_matches": {
-        "logical_qec": [
-          "logical error",
-          "quantum LDPC"
-        ]
-      },
-      "sources": [
-        "arxiv"
-      ],
-      "first_seen_at": "2026-12-08T10:58:59Z"
-    },
-    {
-      "doi": "",
       "id": "2612.10265",
       "version": 1,
       "title": "Unraveling the structure of topological entanglement entropy through irreducible correlations",
@@ -52133,43 +52706,6 @@
         "arxiv"
       ],
       "first_seen_at": "2026-12-08T10:58:59Z"
-    },
-    {
-      "id": "doi:10.1103/w3wp-9wc5",
-      "version": 1,
-      "title": "Typical Entanglement in Anyon Chains: Page Curves Beyond Lie Group Symmetries",
-      "authors": [
-        "Yale Yauk, Lucas Hackl, and Alexander Hahn"
-      ],
-      "abstract": "We study bipartite entanglement statistics in one-dimensional anyon chains, whose Hilbert spaces are constrained by fusion rules of unitary pre-modular categories. Our setup generalizes previous frameworks on symmetry-resolved entanglement entropy for non-Abelian Lie group symmetries to the setting of quantum groups. We derive analytical expressions for the Haar-averaged anyonic entanglement entropy and its variance within a fixed total topological charge sector. Surprisingly, despite the constrained Hilbert space structure, the large L expansion has no universal O ( L ) or O ( 1 ) symmetry-type corrections except for a subleading topological correction term that produces a Page curve asymmetry. We further show that the variance decays exponentially with system size, establishing the typicality. Numerical simulations of the integrable and quantum-chaotic golden chain Hamiltonian show that chaotic mid-spectrum eigenstates match the Haar-random predictions, supporting the use of eigenstate entanglement as a diagnostic of quantum chaos. Our results establish the anyonic Page curve as an appropriate chaotic benchmark in topological many-body systems and connect anyonic entanglement to Page-type universality in quantum many-body physics.",
-      "abstract_basis": "crossref_abstract",
-      "abstract_source_url": "https://api.crossref.org/journals/2691-3399/works?filter=from-online-pub-date%3A2026-12-06%2Cuntil-online-pub-date%3A2026-12-09%2Ctype%3Ajournal-article&rows=1000&sort=published-online&order=desc",
-      "url": "https://journals.aps.org/prxquantum/abstract/10.1103/w3wp-9wc5",
-      "pdf_url": "",
-      "published": "2026-12-08T10:00:00Z",
-      "updated": "2026-12-08T10:00:00Z",
-      "categories": [],
-      "sources": [
-        "prx_quantum"
-      ],
-      "publication": {
-        "journal_id": "prx_quantum",
-        "journal": "PRX Quantum",
-        "doi": "10.1103/w3wp-9wc5",
-        "url": "https://journals.aps.org/prxquantum/abstract/10.1103/w3wp-9wc5",
-        "published": "2026-12-08T10:00:00Z",
-        "date_basis": "publisher_rss"
-      },
-      "keyword_score": 4,
-      "topics": [
-        "random_designs"
-      ],
-      "keyword_matches": {
-        "random_designs": [
-          "Haar-random"
-        ]
-      },
-      "first_seen_at": "2026-12-09T01:02:32Z"
     }
   ],
   "screened": {
@@ -58688,10 +59224,9 @@
       "metadata_fingerprint": "6ad18a7454ba1303e24fa515119fc0061e49c1c82012a520b3b8a94cf98990eb"
     },
     "doi:10.1103/w3wp-9wc5": {
-      "status": "keyword_rejected",
-      "score": 0,
-      "at": "2026-10-17T04:34:51Z",
-      "metadata_fingerprint": "70b5c5ec69f4d43a2e6f1291ce35319d3284e63f9f8e615399441a6ddbcf93cd"
+      "status": "ai_rejected",
+      "score": 58,
+      "at": "2026-12-09T01:08:27Z"
     },
     "doi:10.1103/ng8n-h3c6": {
       "status": "keyword_rejected",
@@ -96457,15 +96992,25 @@
       "score": 0,
       "at": "2026-12-09T01:02:32Z",
       "metadata_fingerprint": "e15b03cf4b73bd3dd31295651eea01a239ce0f690b895253ff9de07d7aa53f5d"
+    },
+    "2612.11132": {
+      "status": "ai_rejected",
+      "score": 8,
+      "at": "2026-12-09T01:08:27Z"
+    },
+    "2612.10562": {
+      "status": "ai_rejected",
+      "score": 20,
+      "at": "2026-12-09T01:08:27Z"
     }
   },
   "last_successful_run": "2026-12-09T01:02:32Z",
   "last_run": {
     "fetched": 598,
     "keyword_candidates": 0,
-    "analyzed": 0,
-    "selected": 0,
-    "pending": 276,
+    "analyzed": 10,
+    "selected": 8,
+    "pending": 255,
     "lookback_days": 7,
     "source": "all",
     "date_basis": "initial_submission",
@@ -96474,11 +97019,11 @@
   },
   "is_demo": false,
   "last_collection_run": "2026-12-09T01:02:32Z",
-  "last_analysis_run": "2026-12-08T01:10:30Z",
+  "last_analysis_run": "2026-12-09T01:08:27Z",
   "last_analysis_batch": {
     "analyzed": 10,
-    "selected": 6,
-    "pending": 231
+    "selected": 8,
+    "pending": 255
   },
   "topic_labels": {
     "benchmarking": "Benchmarking / SPAM",
