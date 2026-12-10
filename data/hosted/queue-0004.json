@@ -4,6 +4,44 @@
       "kind": "analysis",
       "paper": {
         "doi": "",
+        "id": "2610.27929",
+        "version": 1,
+        "title": "Constant-Depth Quantum Barrier Option Pricing via a Static Bivariate Oracle Framework",
+        "authors": [
+          "Ji-Hui Mo",
+          "Yuan-Hong Tao"
+        ],
+        "abstract": "Quantum amplitude estimation offers a theoretical quadratic speedup over classical Monte Carlo methods for financial derivative pricing. However, extending gate-based algorithms to path-dependent barrier options has historically been hampered by sequential path discretization, where tracking price paths across $d$ monitoring dates incurs a linear escalation in qubit footprint and gate depth ($\\mathcal{O}(d)$), posing severe coherence challenges for near-term quantum processors. In this work, we present a constant-depth quantum pricing framework that fundamentally eliminates the temporal dependency of barrier monitoring. Leveraging the Brownian reflection principle and Girsanov theorem, we project the continuous supremum dynamics onto a static bivariate joint distribution of the terminal price $S_T$ and running supremum $M_T$. This allows decoupling dynamic boundary checks into a static bivariate oracle comprising two parallel comparators and a dual-controlled rotation gate. We prove this architecture reduces circuit depth and comparator complexity from $\\mathcal{O}(d)$ to an invariant $\\mathcal{O}(1)$, while supporting discrete monitoring via zero-quantum-cost boundary corrections. Transpilation benchmarks for daily monitoring ($d = 252$) show our framework slashes physical CNOT count by 98.59% (from 2262 to 32) and compresses two-qubit depth by 98.02% (from 1514 to 30 layers). Under a realistic 127-qubit IBM Eagle noise model, the shallow circuit achieves a 7.84% relative valuation error with M3 readout mitigation. Finally, the framework seamlessly extends to nonlinear exotic payoffs lacking analytical solutions, establishing a noise-resilient pathway toward practical quantum advantage in computational finance.",
+        "url": "https://arxiv.org/abs/2610.27929",
+        "pdf_url": "https://arxiv.org/pdf/2610.27929v1",
+        "published": "2026-10-20T09:40:36Z",
+        "updated": "2026-10-20T09:40:36Z",
+        "categories": [
+          "quant-ph"
+        ],
+        "keyword_score": 6,
+        "topics": [
+          "logical_qec",
+          "adaptive_resources"
+        ],
+        "keyword_matches": {
+          "logical_qec": [
+            "decoupling"
+          ],
+          "adaptive_resources": [
+            "circuit depth"
+          ]
+        },
+        "sources": [
+          "arxiv"
+        ],
+        "first_seen_at": "2026-10-21T04:56:40Z"
+      }
+    },
+    {
+      "kind": "analysis",
+      "paper": {
+        "doi": "",
         "id": "2610.27596",
         "version": 1,
         "title": "Stabilizer Rényi moments beyond entanglement",
@@ -1567,79 +1605,6 @@
             "quantum error correction",
             "logical error",
             "syndrome"
-          ],
-          "magic_stabilizer": [
-            "stabilizer"
-          ]
-        },
-        "sources": [
-          "arxiv"
-        ],
-        "first_seen_at": "2026-10-19T04:48:43Z"
-      }
-    },
-    {
-      "kind": "analysis",
-      "paper": {
-        "doi": "",
-        "id": "2610.22689",
-        "version": 1,
-        "title": "Circuit Synthesis for Variational Quantum Algorithms: The Depth of Algebra and Geometry",
-        "authors": [
-          "Boris Tsvelikhovskiy"
-        ],
-        "abstract": "The analysis of Hamiltonian Variational Ansätze centers on three fundamental questions: which states are exactly reachable from a given initial state, what native control depth suffices for local and global synthesis, and whether a bounded circuit extension can expose a direction of decreasing cost at a suboptimal output. We address these challenges by leveraging the dynamical Lie algebras (DLAs) associated with the circuits and the geometry of the initial state's orbit under the action of the corresponding dynamical Lie group $G$. We show that an initial state has a closed projective orbit whenever it is a nondegenerate eigenstate of a control Hamiltonian. Combined with asymptotic QAOA convergence, this guarantees exact, finite depth ground state preparation for architectures employing diagonal problem Hamiltonians and irreducible stoquastic mixers. We bound the number of native control exponentials required for local unitary synthesis and state preparation using DLA commutator filtration growth alongside reachable orbit dimensions. Complementing these local results, we construct global frameworks on invariant sectors equipped with full unitary or special unitary dynamical Lie algebras. These constructions yield explicit applications to Pauli-generated systems and constrained maximum independent set multi-angle QAOA circuits; specifically, we show that their native control costs are directly determined by commutator filtration depth and independent-set toggle-group geometry, respectively. Finally, if the dynamical Lie group is compact, the observable $H_P$ generates an admissible evolution ($iH_P \\in \\mathfrak{g}$, where $\\mathfrak{g}$ is the DLA), and the projective orbit of the initial state contains a ground state ray of $H_P$, then a bounded depth, identity-initialized circuit extension exhibits either first-order descent or negative curvature at every suboptimal circuit output.",
-        "url": "https://arxiv.org/abs/2610.22689",
-        "pdf_url": "https://arxiv.org/pdf/2610.22689v1",
-        "published": "2026-10-15T21:56:24Z",
-        "updated": "2026-10-15T21:56:24Z",
-        "categories": [
-          "quant-ph"
-        ],
-        "keyword_score": 3,
-        "topics": [
-          "adaptive_resources"
-        ],
-        "keyword_matches": {
-          "adaptive_resources": [
-            "state preparation"
-          ]
-        },
-        "sources": [
-          "arxiv"
-        ],
-        "first_seen_at": "2026-10-19T04:48:43Z"
-      }
-    },
-    {
-      "kind": "analysis",
-      "paper": {
-        "doi": "",
-        "id": "2610.22476",
-        "version": 1,
-        "title": "Typical Superpositions are Magical",
-        "authors": [
-          "Joshuah T. Heath",
-          "Andrew Urilyon",
-          "Damien Quinn",
-          "Graham Kells"
-        ],
-        "abstract": "The non-stabilizerness, or \"magic\", of a quantum state is a common metric for the hardness of simulation on a classical computer, and is often quantified by the stabilizer Rényi entropy (SRE). We show how random superpositions of classically simulable states saturate the SRE to the symmetry-restricted Haar-random maximum. For any large-$N$ random pure-state ensemble satisfying the conditions of Schur's lemma, the average SRE of the $m$-component superposition $\\langle M_2(m)\\rangle=N-\\log_2[\\langle W(m)\\rangle]$ is governed by an average witness $\\langle W(m)\\rangle$ that universally decomposes into a Haar floor and an ensemble-specific excess. As the number of components $m$ increases, the excess is suppressed, resulting in a logarithmic scaling of the SRE before plateauing at the Haar-valued maximum. We derive a general closed form for $\\langle W(m)\\rangle$ in the thermodynamic limit, and numerically verify our result for random stabilizer states and random Gaussian states.",
-        "url": "https://arxiv.org/abs/2610.22476",
-        "pdf_url": "https://arxiv.org/pdf/2610.22476v1",
-        "published": "2026-10-15T18:00:09Z",
-        "updated": "2026-10-15T18:00:09Z",
-        "categories": [
-          "quant-ph"
-        ],
-        "keyword_score": 7,
-        "topics": [
-          "random_designs",
-          "magic_stabilizer"
-        ],
-        "keyword_matches": {
-          "random_designs": [
-            "Haar-random"
           ],
           "magic_stabilizer": [
             "stabilizer"
