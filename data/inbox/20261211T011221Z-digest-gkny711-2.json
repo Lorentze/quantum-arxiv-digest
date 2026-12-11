@@ -1,0 +1,395 @@
+{
+  "analyses": [
+    {
+      "id": "2612.14154",
+      "version": 1,
+      "analysis": {
+        "summary": "作者提出 product pseudorandom unitary functions（⊗PRUFs）和 unitaries（⊗PRUs），将参照 ensemble 改为单 qubit Haar unitaries 的张量积。所得密文与 tags 可为无纠缠 product states；不是声称 product unitaries 逼近全局 Haar randomness。",
+        "problem": "量子密码原语可能不以 classical one-way functions 为必要条件，但常见 Haar 型资源高度纠缠；能否降低纠缠访问要求？",
+        "setting": "计算不可区分的 tensor-product unitaries；安全性仍基于所提出原语的存在假设。",
+        "main_results": [
+          "Quantum-computable PRGs 存在可推出 ⊗PRUFs；另构造 unitary oracle，令 ⊗PRUFs 存在而即使允许 negligible errors 的 quantum-computable PRGs 仍不存在。",
+          "⊗PRUFs 可推出 quantum-accessible PRFSGs。",
+          "从 ⊗PRUFs 或 ⊗PRUs 构造 IND-CPA SKE、one-time SKE、EUF-CMA MACs，量子 ciphertexts 和 tags 是单 qubit 态乘积。",
+          "给 candidate constructions 和 cryptanalysis；候选构造不等于无条件安全证明，oracle separation 也不等于现实世界已证明 OWFs 不存在。"
+        ],
+        "techniques": [
+          "Product ensemble 的计算不可区分；密码归约与 oracle separation。"
+        ],
+        "assumptions": [
+          "对手访问模型、原语存在及 computational security；摘要未列全部 oracle-query 限制。"
+        ],
+        "limitations": [
+          "没有通用 entanglement-free 量子计算结论；不同应用的归约条件需正文核对。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "紧密对应 pseudorandom quantum、纠缠资源和信息访问；把“看起来随机”相对于哪个 ensemble 说清楚很关键。"
+        ],
+        "follow_up": [
+          "读者建议：逐项比较 classical/quantum queries、可重复调用与 side information，核对安全参数和态制备成本。"
+        ],
+        "relevance_score": 94,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-11T01:12:11+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.14154v1"
+      }
+    },
+    {
+      "id": "2612.14126",
+      "version": 1,
+      "analysis": {
+        "summary": "作者通过 degree-three hexagonal connectivity 的 dynamic surface code 设计模块边界，旨在用每轮 d 对 intermodule Bell pairs 维持 distance-d surgery，避免方形 Bell-measurement surgery 缩短 detector-graph logical paths 的代价。",
+        "problem": "常规 distance-d seam merge 的每轮 2d−1 对 Bell pairs 能否减少而不损失距离？",
+        "setting": "模块 surface-code lattice surgery；d 轮 syndrome-extraction 的 merge。",
+        "main_results": [
+          "所述接口每轮消耗 d Bell pairs，d 轮合计 d²；不能把每轮和整个 merge 的资源混为一谈。",
+          "作者将模块边界的时空几何用作容错资源，解决所比较方形接口的路径缩短问题。"
+        ],
+        "techniques": [
+          "Dynamic-code detector geometry 与 teleportation-based seam operations。"
+        ],
+        "assumptions": [
+          "指定接口、连接度及 syndrome schedule；噪声链接仍需相应 fault model。"
+        ],
+        "limitations": [
+          "摘要未给阈值、Bell-pair generation 时间、buffer/memory 成本或 finite-distance logical failure 数值；distance preservation 不保证任意相关噪声下相同错误率。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "直接连接逻辑 primitive、syndrome 数据和互联资源；适合固定 gadget 的性能评估。"
+        ],
+        "follow_up": [
+          "读者建议：核对 Bell-pair 噪声、等待和重复尝试如何进入 detector graph，并比较相同总运行时间的逻辑错误。"
+        ],
+        "relevance_score": 97,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-11T01:12:11+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.14126v1"
+      }
+    },
+    {
+      "id": "2612.14103",
+      "version": 1,
+      "analysis": {
+        "summary": "作者为 QLDPC 的 Pauli-based computation 构建逻辑 compiler，同时优化 commuting non-Clifford 操作的调度和 Pauli product measurement 的权重。Magic factory throughput 是显式约束，线路深度与 code-surgery 空间因此必须联立比较。",
+        "problem": "贪心并行化不能充分利用 magic deliveries 之间的等待，也可能保留过重的 Pauli generators；怎样重排与改写而不改变逻辑计算？",
+        "setting": "QLDPC generalized code surgery 可原生执行多 qubit PPM；外部 magic-state factories 供应有限。",
+        "main_results": [
+          "Graph scheduling 将 commuting operations 分批；在等待 magic 时通过 generator shuffling 和选择性重引 Clifford gates 降低 Pauli weights。",
+          "在 63 个 QASMBench 和 11 个 FTCircuitBench Hamiltonian-simulation circuits 上，作者报告相对 greedy parallelizer 平均 logical depth 降低 30–70%。",
+          "一个代表性 factory/code configuration 中，canonicalization 再降低 space overhead 18.6–25.0%，总 runtime 仅小幅改变。",
+          "关键 compiler stages 的变换在 Lean 4 中验证；不等于完整硬件堆栈或所有优化的正确性均形式化。"
+        ],
+        "techniques": [
+          "Commutation graph 调度；测量生成元改写；Lean 4 verification。"
+        ],
+        "assumptions": [
+          "固定 factory supply、code-surgery 成本模型和基准集。"
+        ],
+        "limitations": [
+          "平均改进非任意实例保证；space 是指定逻辑架构模型的 overhead，不是裸 Pauli weight 即实际所有 physical qubits。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "直接对应 depth、magic、logical PPM 与空闲资源的共同优化。"
+        ],
+        "follow_up": [
+          "读者建议：纳入 factory failure、storage noise 和 feedforward latency，评估相同端到端错误预算的资源。"
+        ],
+        "relevance_score": 94,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-11T01:12:11+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.14103v1"
+      }
+    },
+    {
+      "id": "2612.14086",
+      "version": 1,
+      "analysis": {
+        "summary": "本文对经典 TSP 上 EQC 与 probabilistic nearest-neighbor 的启发式表现进行实证比较。",
+        "problem": "浅层 EQC 是否优于充分采样的经典贪心基线。",
+        "setting": "TSP 和 TSPLIB 实例，EQC depth 1–3。",
+        "main_results": [
+          "提高 PNN sampling budget 后 EQC 优势消失；adversarial instances 上输出无统计可辨差别。"
+        ],
+        "techniques": [
+          "经验基线与采样预算比较。"
+        ],
+        "assumptions": [
+          "有限实例和所试深度。"
+        ],
+        "limitations": [
+          "没有量子数据学习保证或本文关注的资源下界。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "低相关拒绝：经典优化实例上的启发式量子线路比较不符合当前主题。"
+        ],
+        "follow_up": [],
+        "relevance_score": 24,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-11T01:12:11+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.14086v1"
+      }
+    },
+    {
+      "id": "2612.14056",
+      "version": 1,
+      "analysis": {
+        "summary": "作者从 quaternionic congruence quotients 和 directional cube complexes 构造 binary quantum Tanner codes，并声称在固定 local component codes 下得到任意预设 rate 的 asymptotically good qLDPC family。解码承诺来自 exact syndromes，不能外推到 noisy syndrome 的电路级容错。",
+        "problem": "如何让算术构造、局部坐标变化和 robust component pairs 兼容，获得可构造的好码和解码算法？",
+        "setting": "每个正 arithmetic characteristic、预设 R∈(0,1)；固定局部数据后取渐近码长 n。",
+        "main_results": [
+          "作者声称 rate 至少 R、relative distance 为正常数，并有 exact-syndrome linear-time decoder。",
+          "Sparse check matrices 可从 congruence data 以 O(n polylog n) bit operations 构造。",
+          "Spectral distance/decoding theorem 允许 compatible square data 的局部坐标变化；strict Cartesian framings 配合 two-sided product expansion 给终止的有限局部码选择程序。",
+          "更高维 tensor checks 采用 non-antipodal corner selectors 保证 commutation，并给 dimension、sparsity 和 fiber decomposition 结果。"
+        ],
+        "techniques": [
+          "Arithmetic quotients、Ramanujan bounds、minimum-line-norm 与 mismatch arguments。"
+        ],
+        "assumptions": [
+          "固定 component codes，精确 syndrome 和论文中的兼容/扩张条件。"
+        ],
+        "limitations": [
+          "摘要未列距离常数、可纠 error fraction、局部码选择的实际成本；渐近 linear-time 不保证小码低延迟。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "直接关联 qLDPC 编码、解码和资源可构造性。"
+        ],
+        "follow_up": [
+          "读者建议：核对常数、decoder 噪声假设及在 noisy syndrome 下所需额外时空资源。"
+        ],
+        "relevance_score": 92,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-11T01:12:11+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.14056v1"
+      }
+    },
+    {
+      "id": "2612.13920",
+      "version": 1,
+      "analysis": {
+        "summary": "论文把永久耦合的 XX-chain junction 看作可复用 quantum multiport，并研究 local phase gates 如何克服对称性对 W-state preparation 的限制。资源是 revival periods 和最大耦合，不是通用量子线路的任意门深度最优性。",
+        "problem": "仅依靠自由演化和局部相位控制，怎样在远端 qubits 的单激发子空间实现可编程态路由与制备？",
+        "setting": "m 条相同 XX chains 共接 hub；arm 与加 hub 的有效链同步周期。",
+        "main_results": [
+          "以 Hahn polynomials 解 inverse spectral problem；revival 在端点实现 permutation-invariant multiport。",
+          "m≥3 且 revival operator 非标量时，穿插 local phase gates 可实现端点单激发子空间的任意 unitary。",
+          "单次 revival 的 balanced W state 只可能在 m≤4；作者将障碍推广到目标点上 two-transitive symmetry 的网络。",
+          "Local phases 可实现最少 revival periods 的 balanced W 制备和任意端点 perfect routing；三条双站点 arm 的示例在最大 coupling 2π×10 MHz 下预测 50 ns，5% static disorder 的数值 mean fidelity 为 0.977。"
+        ],
+        "techniques": [
+          "对称性、谱反演与相位门序列。"
+        ],
+        "assumptions": [
+          "保持单激发子空间、指定网络耦合和可用 phase control。"
+        ],
+        "limitations": [
+          "50 ns 是模型预测，0.977 是所设 disorder 数值结果；不是实验验证或任意噪声保证。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "具体连接 state-preparation 资源、控制访问和对称限制。"
+        ],
+        "follow_up": [
+          "读者建议：把 revival 次数转为含相位操作及误差校准的总时长，并比较相同误差容限下的局域门制备。"
+        ],
+        "relevance_score": 85,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-11T01:12:11+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.13920v1"
+      }
+    },
+    {
+      "id": "2612.15209",
+      "version": 1,
+      "analysis": {
+        "summary": "作者通过 coordinate factorization 将空间局域 Pauli SELECT 的地址解码按坐标共享，以 measurement-assisted fanout 把行、列和 term-type flags 送到固定数据端口。贡献是把紧凑地址、局域线路布局和清理成本放在同一模型内：balanced fixed-dimensional lattice 上，exact Clifford+T 的量子层深度 O(log log N)、T-depth O(1)、T-count O(N)，预留 ancillary sites O(N)。这些不是含经典通信延迟的总执行时间界。",
+        "problem": "Qubitization 每个 walk step 用 SELECT 按叠加地址相干选择 Pauli term。向每个 cell 分发完整地址会重复存储与比较；抽象连接下的浅线路也未必能在最近邻布局同成本实现。目标是减少重复解码并保留 coherent address。",
+        "setting": "N 是 coordinate–type slots 数，包括 boundary identity 和 binary padding，而非 data qubits 的任意同义词。固定 d≥2、有限 range、常数 term types/support/overlap coloring；compact address 初始局域，允许单 qubit Pauli measurements、reset 和全局经典 feedforward。",
+        "main_results": [
+          "L×L 单站点选择将 L² 个完整地址测试换成 2L 个坐标测试，再每 cell 合并 flags；有界 range 的多点 Pauli 通过常数 conflict colors 调度。",
+          "二维一般矩形 Lx×Ly，预留 ancillary sites 为 O(N+Lx²+Ly²)；Clifford+T 的 T-count 为 O(N+Lx log Lx+Ly log Ly)，depth 为 O(log log Lmax)。只有 balanced family 才简化为上述 O(N) 空间与 T 数。",
+          "任意 exact single-qubit rotations 视为单位成本时深度 O(1)；exact Clifford+T 则由 coordinate equality decoder 的 Clifford/测量层产生 O(log log N)，但 sequential T-layers 仍为常数。两种 gate model 不应混用。",
+          "动态 fanout 经最近邻 mediator、Bell/cluster 类资源和反馈校正传控制；资源态准备、局域门、测量、校正、reset 和 workspace cleanup 均纳入量子层与预留站点计数。",
+          "分支精确性要求校正后 Kraus operator CmKm=γm SELECT，γm 与输入无关，Σm∣γm∣²=1；测量记录因此不泄漏地址信息。清理后的工作寄存器回到指定状态。",
+          "T-count O(N) 不表示无需 magic-state factories；作者明确将 syndrome cycles、code distance、magic supply 作为容错执行的额外成本。"
+        ],
+        "techniques": [
+          "先分别解码每轴坐标，再共享 flags，避免每 cell 重复全地址比较；利用测量辅助 path fanout 和多控制 equality。",
+          "用 fixed ports、routing tracks、conflict coloring 与 XOR uncomputation 证明可组合的局域实现。"
+        ],
+        "assumptions": [
+          "固定维数与局域密度，s、support q、range ρ、color χ 不随 N 增长；balanced side lengths 才有线性 ancillary-site 总界。",
+          "经典控制器可从全格点历史计算下一层，深度不计经典处理与通信 latency；理想测量、重置和精确 gate set。"
+        ],
+        "limitations": [
+          "与 abstract-connectivity 或输入已给 check bits 的 SELECT 比较时，地址转化、PREPARE 和布局条件不同；本文只界定 SELECT，不是完整 Hamiltonian simulation 复杂度。",
+          "若 classical communication 按几何距离收费，或 exact arbitrary rotations 需合成，实际时间与资源会改变；不能据量子层深度违反传播速度限制。",
+          "本报告阅读指定 v1 的 HTML 正文节选，提取文本至多 60000 字符；未逐项核查全部证明、附录和图表，公式宏与图中文字可能提取不完整。作者结论不等于独立证明核验。"
+        ],
+        "relevance": [
+          "直接回答 locality、adaptive measurement、depth、ancilla 与 magic 的联合成本；特别区分 constant T-depth 和更大的全量子层深度。"
+        ],
+        "follow_up": [
+          "读者建议：在同一 error tolerance 和 magic throughput 下 replay 所有依赖，并把经典通信延迟加入总 runtime。",
+          "读者建议：检验 slender boxes 或增长的 term-type count 下线性站点保证如何变化。"
+        ],
+        "relevance_score": 98,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-11T01:12:11+00:00",
+        "evidence_level": "full_text_excerpt",
+        "source_url": "https://arxiv.org/html/2612.15209v1"
+      }
+    },
+    {
+      "id": "2612.14600",
+      "version": 1,
+      "analysis": {
+        "summary": "论文从 16-qubit heavy-hex 子图上三种未 twirl 的 CZ layer 数据学习完整噪声，采用符合硬件图的 locally purified density operator（LPDO）。关键不是把较低 infidelity 当作更好预测，而是用 held-out likelihood 比较 coherent、stochastic 和 correlated noise，并检验 SPAM 归因。结果支持局部 coherent error 对所测输出概率的重要性，但没有无可信 SPAM 的一般门认证保证。",
+        "problem": "Pauli channel 适合 twirled device，却抹去 coherent errors。小角旋转对 infidelity 是二阶，对某些输出概率是一阶；如何用可扩展模型学习 untwirled channel，并判断哪些参数真正由数据固定？",
+        "setting": "IBM Heron 的 16 个 qubits，含一个 12-site cycle；每层 1000 个随机 product-SIC 输入/Pauli 测量 settings，每 setting 1000 shots，即主数据每层 10⁶ shots。800 settings training、100 validation、100 final test；另外收 readout calibration 和后续 control session。",
+        "main_results": [
+          "LPDO 按 heavy-hex connectivity 放置 tensor；bond dimension 控制 correlations，Kraus dimension 控制 stochastic 成分。完全正性由表示保证，trace preservation 通过训练 penalty 而非网络自动严格保证。",
+          "模型先经典施加已知 ideal CZ，再学习 residual noise Λ，使 E=Λ∘U；门前局部误差被 CZ 共轭后可表现为两体相关，不能见两体项就断言 intrinsic crosstalk。",
+          "同一 held-out 数据上比较八种 restricted models。摘要报告单 qubit coherent errors 解释大部分可预测结构，但对多数 gate 的 infidelity 只占少数；两种指标不能等同。",
+          "含门前局部误差和 initialization error 的模型，恢复 LPDO 相对 ideal circuit（已含实测 readout）的 improvement 超过 90%。这里 improvement 指预测 likelihood 的改善，非错误率下降 90%。",
+          "选最少参数且与最好 validation loss 无统计可辨差异的配置，还检查随机种子训练波动；没有显著差异不意味着模型物理等价。General three-qubit channels 的部分方向未被 800 settings 线性固定，CP 约束也会影响推断。",
+          "Readout 必须同 session 校准；校准的 P(1∣0) 也包括初始化残余激发。CZ 传播使某些 initialization 与 measurement effects 可区分，单纯 prepare-measure calibration 却分不开。"
+        ],
+        "techniques": [
+          "Hardware-graph tensor-network channel；paired held-out tests、synthetic-data resolution calibration 和 restricted-model ablations。",
+          "用独立 product confusion matrices 建模 readout，并以邻近条件、同步错误及每 shot 错误数分布检查该近似。"
+        ],
+        "assumptions": [
+          "假设已知 ideal layer 和 product input model，单 qubit preparation/basis rotations 的误差并入 SPAM；readout 近似独立且在 session 内足够稳定。",
+          "三层共用 settings，不是统计独立 replicas；validation 与 test 位于 job 前后两半，training 跨整段，漂移需控制。"
+        ],
+        "limitations": [
+          "原文仅对选定小子图、门层和预算检验；参数数随 n 线性不表示任意图 contraction、训练或 shots 均线性。",
+          "无 barriers 的 idle qubits 上 preparation/basis rotations 可合并，使 Z-axis errors 不可见；所学 idle channel 不等于任意已制备输入的存储噪声。",
+          "未核查节选之外全部结果、附录训练细节与参数误差表；不将此拟合视为 gauge-free、无 SPAM 假设的 process-fidelity certificate。",
+          "本报告阅读指定 v1 的 HTML 正文节选，提取文本至多 60000 字符；未逐项核查全部证明、附录和图表，公式宏与图中文字可能提取不完整。作者结论不等于独立证明核验。"
+        ],
+        "relevance": [
+          "直接对应固定 noisy gate 的可识别性、SPAM 与预测/认证的区别；说明相同 infidelity 下 coherent noise 对任务的影响可能不同。"
+        ],
+        "follow_up": [
+          "读者建议：为特定 logical gadget 的输出设计持出验证，报告 setting、shots 与 target-layer calls，并检验 non-repeatable SPAM 的鲁棒界。",
+          "读者建议：比较可拟合 channel 与可认证功能的范围，明确 gauge 及 idle 盲区。"
+        ],
+        "relevance_score": 98,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-11T01:12:11+00:00",
+        "evidence_level": "full_text_excerpt",
+        "source_url": "https://arxiv.org/html/2612.14600v1"
+      }
+    },
+    {
+      "id": "2612.14493",
+      "version": 1,
+      "analysis": {
+        "summary": "作者用十个 [[8,3,2]] error-detecting blocks，在 80 physical qubits 上运行 30 logical-qubit IQP circuits。In-place entangling gates 与 double-CZ primitive 减少运输和门数；最有价值的结果是把后选择质量与 raw-shot 产率同时列出。20.5% 是严格后选择 ensemble 的 normalized linear XEB 分数，不是整个处理器或逻辑通道的保真度证书。",
+        "problem": "中性原子可重排连接，但阵列运输、atom loss 和 stabilizer rejection 会共同降低输出率。怎样以编码门和硬件 co-design 获得逻辑 IQP 信号，并避免只展示筛后质量？",
+        "setting": "十个编码 block 各存三个 logical qubits；in-block Z、CZ、CCZ 由 physical phase gates 实现，interblock double-CZ 用四个 physical CZ。主 hypergraph 的理想输出均匀支撑在 2¹⁸ 个 strings 上，总空间 2³⁰，uniform baseline 命中率 1/4096。",
+        "main_results": [
+          "Double-CZ 的四个 physical entangling gates 实现一对 logical CZ，比直接实现同一逻辑作用的十六门少四倍；不能与不同逻辑作用的八门 transversal CNOT 混为同一 benchmark。",
+          "Hypergraph 线路只有一次 array reconfiguration moment，但实际包含三次移动流程；把“一个时刻”解读成只移动一次不准确。",
+          "88218 raw shots 中，strict postselection 留 39 条完整 logical strings，其中 8 条在 ideal support；对应 NL-XEB 最大似然估计 20.5%，anytime-valid 95% interval [5.8%,44.2%]。",
+          "每 block 允许恢复一次已知 erasure 时，同一 raw dataset 留 1408 条，其中 96 条命中 support，NL-XEB 6.8%，95% interval [4.6%,9.6%]。命中样本数提高 12 倍，但条件分布分数降低；raw-shot 成功率须用 8/88218 和 96/88218 比较。",
+          "摘要所称 accepted shots 的 support 比例提高 2262 倍伴随相应 shot overhead，不能当作无条件采样提速。NL-XEB 在本 uniform support 上只看 support mass，不区分支撑内均匀分布还是集中少量 strings。",
+          "第二个九 mortgage 的合成 QUBO 案例得到最大 payoff 的 89.7%，是应用演示；本文没有建立经典难度或量子优势。"
+        ],
+        "techniques": [
+          "编码 IQP、in-place optical addressing、interblock gate cancellation；loss/stabilizer 联合后处理和 anytime-valid inference。",
+          "末端 X-basis readout 同时恢复 logical X 与 lone X stabilizer，但不读取 Z stabilizers。"
+        ],
+        "assumptions": [
+          "[[8,3,2]] 距离为 2，对 unlocated Z errors 是检测而非一般纠正；state-preparation circuit 明确不完全 fault tolerant。",
+          "Strict policy 要所有 block 无 loss 且通过 parity；恢复缺失 bit 用剩余七位 parity，消耗该 block 的错误检测冗余。"
+        ],
+        "limitations": [
+          "末端恢复 bit 不会补回早期 atom loss 导致遗漏的相互作用；额外 surviving-bit error 可变成错误 logical output。",
+          "局部六 logical-qubit marginals 用局部后选择，不能替代全寄存器接受 ensemble；XEB 的“fidelity”名称不能消除其分布盲区。",
+          "严格筛选只剩 39 个样本，interval 很宽；代表性 CZ fidelity 98.8% 条件于原子保留，且未与主数据同时完整测所有连接。",
+          "本报告阅读指定 v1 的 HTML 正文节选，提取文本至多 60000 字符；未逐项核查全部证明、附录和图表，公式宏与图中文字可能提取不完整。作者结论不等于独立证明核验。"
+        ],
+        "relevance": [
+          "直接连接 logical output benchmarking、postselection、magic/CCZ 与 transport 资源；固定编码和接受策略是解释性能的必要部分。"
+        ],
+        "follow_up": [
+          "读者建议：在相同 raw-shot、transport 时间和 loss model 下比较端到端收益，并设计同时检验 support 内概率的统计量。",
+          "读者建议：为该固定 gadget 明确独立 SPAM 信息与未检测 fault，避免把 NL-XEB 映射成通用 logical fidelity。"
+        ],
+        "relevance_score": 98,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-11T01:12:11+00:00",
+        "evidence_level": "full_text_excerpt",
+        "source_url": "https://arxiv.org/html/2612.14493v1"
+      }
+    },
+    {
+      "id": "2612.13846",
+      "version": 1,
+      "analysis": {
+        "summary": "Quantum Nature Import（QNI）把受限 probe Hamiltonian learning 与 HPYK recovery 结合，从不可微观控制的自然系统向可编程处理器相干转移未知态。关键是学得 mirror decoder，而非逆转自然系统本身。作者同时追踪接受概率与条件保真度，指出 Grover amplification 可提高接受率却未必保持保真度，也不能消除 symmetry ceilings。",
+        "problem": "自然系统的微观态无法直接施门和 tomography；常规 teleportation 需要源端操作，而已知 Hamiltonian 的 scrambling recovery 又不适用于未知耦合。仅可控制 probe 时能否先学习 dynamics，再实现相干 state import？",
+        "setting": "学习阶段自然系统近 infinite-temperature，拟合已知 parametric H(λ)；导入阶段 A 携带未知态，probe B 为 EPR pair 的一半，与 A 自由演化后被相干收集。处理器另备 A′R′ EPR pair，并在 A′B′ 上施 U*=exp(+iH*t)，最后作 D,D′ 的 Φ projection。",
+        "main_results": [
+          "iTAM 用单温度 probe autocorrelations 拟合耦合；local identifiability 的充分条件是参数到信号的 Jacobian full column rank。需要已知模型族及 overall Hamiltonian sign，不能说完全无 prior。",
+          "对固定 pure input，未放大 protocol 的接受率和 conditional fidelity 有 reduced dynamics 的精确表达。Strong scrambling 下，接受率可到 O(dA⁻²) 而保真度趋近 1；高质量不代表高产率。",
+          "输入在 conserved-charge sectors 的分布限制 conditional fidelity；长时间演化与 amplification 都不能一般突破 symmetry ceiling。",
+          "Amplification 对 reduced-channel Choi spectrum 施加 filter；非平坦谱时会改变接受态，从而改变 fidelity，不是任意 dynamics 下免费的确定性 teleportation。",
+          "每次尝试消耗一份输入并只进行一次自然系统自由演化；m 轮放大每次用 2m+1 次 mirror calls。每个接受输出平均需 1/pm 份输入、(2m+1)/pm 次 mirror calls，二者不能混计成额外自然系统调用。",
+          "作者声称 Hamiltonian fitting error 对接受率和 fidelity 的扰动线性传播，常数依赖 mirror calls，fidelity 还依赖接受概率；本次节选未覆盖稳定性定理全式，因此不补写精确常数。"
+        ],
+        "techniques": [
+          "Infinite-temperature autocorrelation matching；EPR transpose identity 与 HPYK/Petz-type recovery；Choi spectral filtering。",
+          "与 exact-Hamiltonian oracle decoder 比较学习误差和自然 dynamics 的限制，Dicke 等数值模型检验。"
+        ],
+        "assumptions": [
+          "两阶段 Hamiltonian 必须稳定，学习时可近似最大混合背景；导入不要求输入已知或高温。",
+          "可相干收集 probe、制备辅助 EPR、实现所学 mirror 及 inverse/reflections，并维持 coherence；一般 complex H 需 H*，只有指定 real models 才化为 H。",
+          "重复输出需要每轮重新供应相同未知态；一次性出现的态仅有单次接受机会，失败不会保留原态。"
+        ],
+        "limitations": [
+          "QNI 是转移而非 cloning；accepted overlap pF 在证明中有用，作者不将其单独用作性能排名。",
+          "本次阅读前 60000 字符中的模型、资源和部分恢复分析，未覆盖全部稳定性证明、平台时间预算及 numerical appendices；不宣称已验证高温模型误差或可扩展实验。",
+          "数值 learned decoder 接近 oracle 不等于自然 dynamics 已充分 scrambling，也不证明对任意 Hamiltonian 的高效全局辨识。",
+          "本报告阅读指定 v1 的 HTML 正文节选，提取文本至多 60000 字符；未逐项核查全部证明、附录和图表，公式宏与图中文字可能提取不完整。作者结论不等于独立证明核验。"
+        ],
+        "relevance": [
+          "高度相关于 restricted information access、scrambling/decoupling 与 quantum-data learning；清楚分开经典学习记录、相干 memory 和恢复调用。"
+        ],
+        "follow_up": [
+          "读者建议：设计可证 finite-shot iTAM 的 end-to-end fidelity 界，把模型失配、coherence 时间和接受率同时计入。",
+          "读者建议：针对有 conservation law 的输入族比较不放大、Grover 和更一般 spectral filter 的样本及 mirror 预算。"
+        ],
+        "relevance_score": 99,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-11T01:12:11+00:00",
+        "evidence_level": "full_text_excerpt",
+        "source_url": "https://arxiv.org/html/2612.13846v1"
+      }
+    }
+  ]
+}
