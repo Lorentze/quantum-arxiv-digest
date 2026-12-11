@@ -1,0 +1,346 @@
+{
+  "analyses": [
+    {
+      "id": "2612.15446",
+      "version": 1,
+      "analysis": {
+        "summary": "作者提出统一的经典算法框架，把局域 Hamiltonian 的配分函数和基态能量估计化为 paired operators 的 trace，再通过线性规模 tensor-network contraction 处理。其意义是为量子 Gibbs 任务提供更强经典基线，不能据摘要断言任意物理态都可高效经典模拟。",
+        "problem": "一般局域 Hamiltonian 的平衡性质估计此前通常需要指数时间；能否兼顾亚指数时间与多项式空间？",
+        "setting": "总相互作用强度为 extensive 的系统；有限温度与零温给不同精度承诺。",
+        "main_results": [
+          "任意固定正温度下，作者声称以 inverse-polynomial relative error 估计配分函数，并给 Gibbs state 的紧凑近似。",
+          "零温时，基态能量加性误差是总相互作用强度的任意小常数比例，并给低能纯态的紧凑描述。",
+          "作者据此声称反驳 quantum gap exponential-time hypothesis；这是论文主张，本报告未核查该复杂性结论的证明。"
+        ],
+        "techniques": [
+          "Paired-operator trace 表示；tensor-network contraction。"
+        ],
+        "assumptions": [
+          "固定正温度、extensive interaction strength 及所述精度规范。"
+        ],
+        "limitations": [
+          "摘要没有列出亚指数指数、Gibbs 态近似的距离或可采样保证；紧凑描述不自动等于高效计算任意 observable。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "属于理论复杂性结果而非模拟器软件工程；为 Gibbs sampling 与 quantum-data 优势比较提供基线。"
+        ],
+        "follow_up": [
+          "读者建议：核对态近似范数、局域性假设及从紧凑表示提取目标信息的时间。"
+        ],
+        "relevance_score": 76,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-11T01:12:11+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.15446v1"
+      }
+    },
+    {
+      "id": "2612.15365",
+      "version": 1,
+      "analysis": {
+        "summary": "摘要用 Hagedorn wave packets 加速中性原子三维输运模拟，并在给定输运 benchmark 中优化速度与单原子损失。",
+        "problem": "更快输运会加热和损失原子。",
+        "setting": "波包窄且不分裂、不辐射的输运模型。",
+        "main_results": [
+          "作者报告约两百基函数可解析低于 10⁻⁴ 的 infidelity，并给相对谐波捷径的速度改善。"
+        ],
+        "techniques": [
+          "随原子移动的波包基展开。"
+        ],
+        "assumptions": [
+          "窄波包近似有效。"
+        ],
+        "limitations": [
+          "虽以逻辑错误作动机，摘要没有 syndrome、逻辑通道认证或 QEC gadget 分析。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "低相关拒绝：主要是输运数值模型，未形成当前研究问题所需的具体逻辑 QEC 或认证任务。"
+        ],
+        "follow_up": [],
+        "relevance_score": 58,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-11T01:12:11+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.15365v1"
+      }
+    },
+    {
+      "id": "2612.15295",
+      "version": 1,
+      "analysis": {
+        "summary": "Guided Frontier 用 belief propagation（BP）估计未处理 fault 如何满足局部 check blocks，并据此在有限内存下保留更可能完成的部分错误模式。作者给出三个 qLDPC memory 的 CPU 解码比较；不是一般最优解码或实时容错保证。",
+        "problem": "Frontier 按 fault locations 扫描，将具有相同 unsatisfied checks 和 logical action 的部分模式合并并求和；内存有限时怎样避免过早删掉最终重要的模式？",
+        "setting": "Gross [[144,12,12]]、BB288 [[288,12,18]]、Mitten [[300,60,14]] memory；比较单核 CPU 时间与 logical error rate。",
+        "main_results": [
+          "一套固定配置在这些测试上，比已发表的高预算 PriorTilt 和 Relay-BP 设置获得更低逻辑错误率，同时 CPU 时间相当或更低。",
+          "BP 分数用于 pruning，而不是把 BP 输出直接当最终最大似然 logical class。"
+        ],
+        "techniques": [
+          "逻辑类概率累加的 dynamic programming；BP 引导局部满足概率和内存剪枝。"
+        ],
+        "assumptions": [
+          "性能结论限所测码、噪声和预算；摘要未完整说明物理/电路级噪声模型。"
+        ],
+        "limitations": [
+          "没有给阈值、复杂度最坏界或低延迟硬件实现；CPU 时间不等于 syndrome 周期内完成解码。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "直接关联逻辑 QEC 的 syndrome 到 logical action 推断；适合作为固定码和 recovery 的性能研究。"
+        ],
+        "follow_up": [
+          "读者建议：在统一内存、线程数及 circuit-level correlated noise 下比较，并核对尾延迟和失效模式。"
+        ],
+        "relevance_score": 91,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-11T01:12:11+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.15295v1"
+      }
+    },
+    {
+      "id": "2612.14841",
+      "version": 1,
+      "analysis": {
+        "summary": "本文综述集成 QKD 的器件、系统和网络部署，讨论材料平台与量子经典共存。",
+        "problem": "集成 QKD 如何扩展到可互通的多用户网络。",
+        "setting": "光子集成及实际光通信网络。",
+        "main_results": [
+          "摘要提供技术版图与部署挑战综述。"
+        ],
+        "techniques": [
+          "平台比较与网络系统综述。"
+        ],
+        "assumptions": [
+          "依各协议和平台的适用范围。"
+        ],
+        "limitations": [
+          "摘要没有聚焦 SPAM 认证、逻辑 QEC、design、magic 或量子数据学习的具体方法。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "低相关拒绝：通信基础设施综述与当前理论研究问题不匹配。"
+        ],
+        "follow_up": [],
+        "relevance_score": 28,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-11T01:12:11+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.14841v1"
+      }
+    },
+    {
+      "id": "2612.14749",
+      "version": 1,
+      "analysis": {
+        "summary": "摘要比较经典图像的量子编码与去噪路线，并指出 state preparation 是主要成本。",
+        "problem": "像素数增长下的图像去噪计算成本。",
+        "setting": "FRQI、NEQR 与量子滤波、线性方程和 autoencoder 路线。",
+        "main_results": [
+          "作者将三类经典去噪数学路线映射到量子子程序。"
+        ],
+        "techniques": [
+          "编码与算法成本讨论。"
+        ],
+        "assumptions": [
+          "输入是经典图像；需计入装载和恢复。"
+        ],
+        "limitations": [
+          "没有给量子数据任务的严格样本优势或新的 depth、ancilla、magic 界。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "低相关拒绝：主题主要是经典数据图像算法综述，成本意识本身不足以达到本轮阈值。"
+        ],
+        "follow_up": [],
+        "relevance_score": 50,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-11T01:12:11+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.14749v1"
+      }
+    },
+    {
+      "id": "2612.14560",
+      "version": 1,
+      "analysis": {
+        "summary": "作者以 unary thermometer register 编码截断 bosonic pseudomode，并与 Ding–Li–Lin ancilla-reset collision model 结合。具体关联来自多控制旋转编译与固定 qubit 预算的精度分配，不能把模型内误差降低当成任意非 Markov 浴的高效模拟定理。",
+        "problem": "Ohmic bath correlation 的 1/t² 尾部使低频 pseudomode 显著位移，单 qubit hard-core 编码不够；如何增加 mode levels 而避免指数 Pauli 展开？",
+        "setting": "零温 Ohmic spin-boson、α=1；N 个 mode、截断参数 M，采用 ancilla reset 和 Trotter。",
+        "main_results": [
+          "结构化多控制旋转编译使用 O(N²M²) gates；生成元层面扩展是精确的，不代表有限步线路无误差。",
+          "四能级 M=3 时，所报 σz hard-core 误差 0.068 降至截断收敛残差低于 0.005；D-L-L 与 Trotter 编码误差仍约 10⁻³。",
+          "固定 16 qubits 下，N=6,M=2 相对 N=4,M=3 将 BCF 拟合误差减半，0≤t≤2 的最大偏差由 0.068 降至 0.027，且 transpiled CNOT 更少。",
+          "作者以 TEMPO 作数值参照，并指出所试 HEOM hierarchy-depth 扫描未收敛；有限 mode 的 BCF 拟合才是该测试的主要误差。"
+        ],
+        "techniques": [
+          "Unary bosonic encoding；ancilla-reset dilation；多控制旋转的结构化 compiler。"
+        ],
+        "assumptions": [
+          "限定模型、耦合、时间窗及截断；TEMPO 本身也需收敛检查。"
+        ],
+        "limitations": [
+          "摘要没有完整 qubit 分解、深度或 magic 成本；O(N²M²) 是 gates 不是 shots，也不是对任意浴的总复杂度保证。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "提供 ancilla、局域 mode 维数和离散化误差的具体资源取舍。"
+        ],
+        "follow_up": [
+          "读者建议：把 BCF、截断、Trotter、采样误差分别列预算，并比较相同 observable 精度下的总深度。"
+        ],
+        "relevance_score": 78,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-11T01:12:11+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.14560v1"
+      }
+    },
+    {
+      "id": "2612.14542",
+      "version": 1,
+      "analysis": {
+        "summary": "本文将神经网络 activation 编译成可相干调用的可逆 Clifford+T 线路，研究的是 oracle 内非线性函数的容错成本。经典数据集仅检验近似对任务精度的影响，不提供量子学习优势。",
+        "problem": "当网络作为 Grover search 或 amplitude estimation 的 oracle，浮点 activation 必须改成可逆整数函数；如何按误差要求选择低成本实现？",
+        "setting": "16-bit input 的 sigmoid，以及 DPWL-0、DPWL-SM 两类 dyadic piecewise-linear approximation；允许 mid-circuit measurement。",
+        "main_results": [
+          "摘要报告 sigmoid 在宽松容差耗 19–27 Toffolis，中等容差 47–113，比 measurement-cleaned SELECT-SWAP table 少 4.5–14 倍；与先前 table circuits 的 T-depth 相当而 qubits 约少 880 倍。",
+          "Symbolic simulator 对所有输入和全部中途测量结果证明线路正确；此正确性与目标实函数的近似误差应分开。",
+          "测试网络中 activation 的 Toffoli 占比可很小；sigmoid-attention transformer 中为 0.25%，量子寄存器乘法成为主成本。",
+          "20 个数据集交叉验证的平滑 activation 精度与浮点在 ±0.25 percentage points 内一致；这是所测任务的数值验证。"
+        ],
+        "techniques": [
+          "精度自适应函数编译、dyadic 分段线性近似与符号验证。"
+        ],
+        "assumptions": [
+          "可逆 fixed-point 表示、目标误差及允许测量操作给定；摘要中的倍数属于指定基线。"
+        ],
+        "limitations": [
+          "没有声称神经网络端到端量子加速；相同 T-depth 不等于相同总门深度、factory 时间或 shots。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "具体连接非 Clifford、qubit 和深度资源；避免因经典 ML 应用而误读为泛化量子学习优势。"
+        ],
+        "follow_up": [
+          "读者建议：在同一输入精度和误差范数下计入反计算、magic-state supply 与乘法成本。"
+        ],
+        "relevance_score": 88,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-11T01:12:11+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.14542v1"
+      }
+    },
+    {
+      "id": "2612.14439",
+      "version": 1,
+      "analysis": {
+        "summary": "摘要比较简化早期宇宙模型中 Dirac 与 Majorana neutrino 产生的 magic。",
+        "problem": "中微子类型是否与所用非经典度量不同有关。",
+        "setting": "简化产生模型与现实参数。",
+        "main_results": [
+          "作者称 Dirac 情形产生的 magic 少得多。"
+        ],
+        "techniques": [
+          "Magic 量的模型比较。"
+        ],
+        "assumptions": [
+          "模型和参数选择。"
+        ],
+        "limitations": [
+          "未给可操作量子任务、稳定子模拟成本或计算优势保证。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "低相关拒绝：使用 magic 术语但没有连接当前资源或信息访问问题。"
+        ],
+        "follow_up": [],
+        "relevance_score": 42,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-11T01:12:11+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.14439v1"
+      }
+    },
+    {
+      "id": "2612.14324",
+      "version": 1,
+      "analysis": {
+        "summary": "论文把 doubled Hilbert space 中的确定性非线性 Kraus dynamics 解释为重加权 trajectory ensemble。关键是采用 squared-Born weights，不是常规 Born 平均，因此“无需随机轨迹”的结果不能直接当作物理监测协议的 purification 行为。",
+        "problem": "双副本施加相同测量记录后，归一化的非线性演化究竟对应哪个轨迹统计？",
+        "setting": "离散 monitored circuits；两副本共享 record c；从最大混合态研究 purification。",
+        "main_results": [
+          "Doubled map 非 trace-preserving；归一化后 observable 的精确轨迹解释采用 p̃c=pc²/Σc′pc′²。",
+          "Stabilizer simulation 在 squared-Born 重加权下复现 deterministic purity。",
+          "相同有限 size/time 下，该重加权相较 Born 平均在中间 measurement probabilities 抑制 purification。",
+          "有限尺寸显示 purification phase transition 的迹象；并非已确定热力学极限临界点。"
+        ],
+        "techniques": [
+          "Kraus replica construction、条件归一化和稳定子数值比较。"
+        ],
+        "assumptions": [
+          "两副本同 record；重加权 ensemble 与实际记录分布不同。"
+        ],
+        "limitations": [
+          "摘要没有给大尺寸标度、实验实现或 finite-shot 代价；single-shot deterministic 是数学动力学描述，不等于实验一 shot 能测 purity。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "直接关联 monitored circuits、纯化和 measurement record 的信息访问，提醒区分不同 ensemble。"
+        ],
+        "follow_up": [
+          "读者建议：量化从真实 Born samples 估计 squared-Born observable 的方差与罕见记录代价。"
+        ],
+        "relevance_score": 85,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-11T01:12:11+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.14324v1"
+      }
+    },
+    {
+      "id": "2612.14278",
+      "version": 1,
+      "analysis": {
+        "summary": "这是以图形形式介绍量子信息的入门书，涵盖量子态、门、通信和 QEC。",
+        "problem": "降低量子信息学习的数学门槛。",
+        "setting": "高中和初学者教育。",
+        "main_results": [
+          "提供练习、项目及与标准数学框架的衔接。"
+        ],
+        "techniques": [
+          "图形教学。"
+        ],
+        "assumptions": [
+          "基础教学范围。"
+        ],
+        "limitations": [
+          "摘要没有针对当前研究问题的新技术结果。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "低相关拒绝：教育材料不符合本摘要的研究报告筛选目标。"
+        ],
+        "follow_up": [],
+        "relevance_score": 30,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-11T01:12:11+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.14278v1"
+      }
+    }
+  ]
+}
