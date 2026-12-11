@@ -1,0 +1,120 @@
+{
+  "analyses": [
+    {
+      "id": "doi:10.1103/xk9x-3741",
+      "version": 1,
+      "analysis": {
+        "summary": "论文将从多个 noisy copies 产生可继续用于计算的高质量量子态定义为 quantum purity amplification（QPA）。作者声称解决 unbiased stochastic noise 下任意输入态的最小 sample complexity，并提出 exact modular 与 approximate tunable-depth 两种线路实现。可复用输出使其区别于只估计一个 observable 的误差缓解。",
+        "problem": "强噪声下怎样在不依赖特定任务结构和细致噪声表征时，用尽可能少的 noisy copies 产生单个更高保真输出？",
+        "setting": "Arbitrary quantum state 的 noisy copies；unbiased stochastic noise；输出仍为 quantum state，而非只给 classical estimate。",
+        "main_results": [
+          "作者称相对先前方法，strong-noise regime 对 noise parameter 的 sample-complexity scaling 有指数改善；摘要未列具体函数，不能补写指数或 ε 依赖。",
+          "Depolarized inputs 的 optimal protocol 唯一，general spectra 有 asymptotic uniqueness；两个结论的适用范围不同。",
+          "GQPE-OQPA 是 modular exact optimal implementation，SWAPNET 以可调 depth 近似实现；“exact”修饰 protocol implementation，不意味着实际门无噪声。",
+          "Digital/analog quantum tasks 的数值以及 superconducting processors 实验展示 finite-size realization 和 approximation。"
+        ],
+        "techniques": [
+          "Symmetry/reversibility 导向的 optimal QPA；两种 circuit constructions。"
+        ],
+        "assumptions": [
+          "Unbiased stochastic noise 与所述输入谱条件；不依赖 detailed characterization 不等于能抗任意 adversarial/coherent noise。"
+        ],
+        "limitations": [
+          "仅取得 exact DOI 的 Crossref 正式摘要，publisher 返回 403；未阅读证明、噪声模型细则、资源表及实验数据。",
+          "摘要未给 copies 数、ancillas、magic、成功概率或实验 error bars，不能推断实际最优总成本。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "直接关联 noisy-state processing、single/multi-copy access 及 depth/sample 取舍。"
+        ],
+        "follow_up": [
+          "读者建议：核对最小 sample complexity 的误差定义、输出条件与 quantum-memory 需求，并与同访问模型的 purification 基线比较。"
+        ],
+        "relevance_score": 96,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-11T01:12:11+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://api.crossref.org/works/10.1103/xk9x-3741",
+        "publication_significance": [
+          "以下是基于正式摘要的读者推断，不是 PRX Quantum 的实际编辑或审稿理由。新意在于将可复用量子输出的最小 copy 成本与 optimal protocol 的唯一性放在统一 QPA 问题中。",
+          "核心障碍是强噪声时从任意态的 noisy copies 中提取更纯输出，而不依赖问题结构；作者声称的指数改善只就 noise-parameter scaling 而言。",
+          "证据由摘要报告的理论最优性、唯一性、两种线路以及数值和超导实验构成。本次只有摘要，无法判断证明质量、先前工作比较是否完备或实验系统误差。",
+          "物理意义在于输出可以继续参与量子计算；其 operational role 比只校正 expectation values 更直接，但内存、门误差与重试成本仍需正文确认。",
+          "覆盖 digital/analog tasks 与 exact/approximate depth 实现，提示跨任务适用性；适用噪声仍受 unbiased stochastic 假设约束，不能泛化为所有噪声。",
+          "与 PRX Quantum 面向量子信息方法、资源与实验实现的范围相符，是期刊契合度的有限推断；摘要不足以评价其相对全部 prior art 的突破程度。"
+        ]
+      }
+    },
+    {
+      "id": "doi:10.1038/s41567-026-03506-x",
+      "version": 1,
+      "analysis": {
+        "summary": "正式摘要报告在电子显微镜中生成 electron–photon entanglement，并以位置/动量相关的 entanglement witness 检验。",
+        "problem": "自由电子与光子体系是否可观察到纠缠。",
+        "setting": "Transition radiation 产生 pairs，coincidence-based imaging 取得相关性。",
+        "main_results": [
+          "作者称违反 classical-state bound 超过 24 standard deviations。"
+        ],
+        "techniques": [
+          "Heisenberg position–momentum bound 的 entanglement witness。"
+        ],
+        "assumptions": [
+          "指定 witness 和实验统计。"
+        ],
+        "limitations": [
+          "本次只读 exact DOI Crossref 摘要；未审查系统误差或 witness 证明。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "低相关拒绝：是有明确证据的纠缠实验，但摘要没有连接目标 gate/SPAM benchmarking、逻辑 QEC 或所关注的量子数据学习任务。"
+        ],
+        "follow_up": [],
+        "relevance_score": 55,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-11T01:12:11+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://api.crossref.org/works/10.1038/s41567-026-03506-x",
+        "publication_significance": [
+          "低相关拒绝：Nature Physics 的正式摘要讨论自由电子–光子纠缠观察，与当前重点问题的具体方法关联不足；不据此作期刊契合度结论。"
+        ]
+      }
+    },
+    {
+      "id": "doi:10.1126/science.aej0828",
+      "version": 1,
+      "analysis": {
+        "summary": "摘要研究 mTORC1 相关疾病中癫痫和认知障碍的不同分子机制，并测试小鼠和神经元中的干预。",
+        "problem": "区分神经疾病的分子机制。",
+        "setting": "Depdc5-deficient mice 与 human neurons。",
+        "main_results": [
+          "不同干预对 seizures 和 memory deficits 的作用不同。"
+        ],
+        "techniques": [
+          "分子生物学和动物模型实验。"
+        ],
+        "assumptions": [
+          "限所用疾病模型。"
+        ],
+        "limitations": [
+          "没有量子信息、量子线路或逻辑纠错方法。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "低相关拒绝：decoupling 是分子病理机制的分离，不是 quantum decoupling；Science 期刊声望不构成主题资格。"
+        ],
+        "follow_up": [],
+        "relevance_score": 0,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-11T01:12:11+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://api.crossref.org/works/10.1126/science.aej0828",
+        "publication_significance": [
+          "无关医学研究，按主题拒绝；不作期刊契合度判断。"
+        ]
+      }
+    }
+  ]
+}
