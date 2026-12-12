@@ -1,0 +1,367 @@
+{
+  "analyses": [
+    {
+      "id": "2612.17337",
+      "version": 1,
+      "analysis": {
+        "summary": "作者以每周期 Gutzwiller projection 强制 single occupancy，研究 brickwork hopping 后的非幺正态选择。与本主题的具体联系是通过重复投影制备 sector-dependent Dicke state，而非一般材料现象。",
+        "problem": "能否以投影而非能量惩罚产生局域占据约束及纠缠态选择？",
+        "setting": "Spinful fermions 的 Floquet brickwork；每周期投影，magnetization conserved。",
+        "main_results": [
+          "各 magnetization sector 中 Dicke state 是唯一 nondecaying state。",
+          "One-magnon spectrum 的精确解给出 mode-dependent exceptional points，区分弛豫和阻尼振荡。",
+          "SU(2) symmetry 将精确模式扩展到其他 sectors；many-body 数值跟踪 Dicke fidelity、spin correlations 和 entropy。"
+        ],
+        "techniques": [
+          "Singlet filtering、spin exchange 与非幺正 spectrum。"
+        ],
+        "assumptions": [
+          "保持投影、对称性与指定线路；nondecaying 不等于任意输入必以高概率制备。"
+        ],
+        "limitations": [
+          "摘要未给投影成功率、总 shots 或准备精度的成本；没有 unitary-design 定理。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "相关于 measurement-assisted state preparation；资源优势仍需计入投影代价。"
+        ],
+        "follow_up": [
+          "读者建议：核对条件态收敛和无条件产率，比较相同成功概率的制备资源。"
+        ],
+        "relevance_score": 75,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-12T01:07:28+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.17337v1"
+      }
+    },
+    {
+      "id": "2612.17296",
+      "version": 1,
+      "analysis": {
+        "summary": "作者将小 qLDPC codes 映射到具 conveyor-mode shuttling 的量子点阵列，在 device-specific coherent correlated noise 下评估逻辑 memory。贡献是把实际运输与相关噪声放入固定 gadget 仿真，而非以 Pauli twirling 的结果代表原始器件。",
+        "problem": "非局域 checks 如何适配近二维 spin-qubit array，噪声简化会怎样影响逻辑失效率？",
+        "setting": "54-dot device，2×N/3×N arrays；code memory circuits 含 dynamical decoupling，SPAM 仍作为 stochastic Pauli errors。",
+        "main_results": [
+          "对 [[7,1,3]]、[[12,2,3]]BB、[[12,3,3]]，coherent correlated errors 的 LFR 高于其 Pauli-twirled 版本。",
+          "所试 break-even 参数提示 shuttling >2 m/s、CZ <260 ns、pulse error <3×10⁻³；readout 长至30 μs仍可容忍。",
+          "讨论同设备内 [[12,2,3]]BB 两 logical qubits 的 Bell preparation。"
+        ],
+        "techniques": [
+          "Stabilizer placement 优化、器件特定 circuit-level noise 与 memory simulation。"
+        ],
+        "assumptions": [
+          "参数要求依所用噪声、码、schedule；SPAM 处理比 coherent transport 模型更简化。"
+        ],
+        "limitations": [
+          "这些是仿真中的设计条件，不是独立实验门槛或通用阈值；摘要未给完整 LFR 置信区间。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "直接关联 logical recovery、相关噪声及 memory 假设。"
+        ],
+        "follow_up": [
+          "读者建议：在相同总 storage time 和 SPAM 漂移下比较 twirled/untwirled gadget，报告运输及测量占用。"
+        ],
+        "relevance_score": 92,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-12T01:07:28+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.17296v1"
+      }
+    },
+    {
+      "id": "2612.17294",
+      "version": 1,
+      "analysis": {
+        "summary": "论文给一类 stabilizer Hamiltonians 的低温相稳定条件，同时连接 passive memory 的 Hilbert-space bottlenecks。它研究热与局域扰动下的保护机制，不是任意 bath dynamics 下已证明可用的主动 QEC decoder。",
+        "problem": "零温 order 在有限温度和弱局域 Hamiltonian perturbations 下能否保持？",
+        "setting": "含4D toric及某些 qLDPC Hamiltonians；三类局域 order/excitation 条件。",
+        "main_results": [
+          "条件包括 ground-state local indistinguishability、local/global ground-space consistency，以及小连通 excitation components 可由邻域局域算符移除。",
+          "Convergent partition-function expansion 给 free-energy analyticity 和支撑 long-lived passive memory 的 bottleneck robustness。",
+          "有限空间维中还给 thermal states 的双向 local-channel-circuit equivalence。"
+        ],
+        "techniques": [
+          "Spacetime path integral 与量子 cluster expansion。"
+        ],
+        "assumptions": [
+          "限满足三条件的模型与足够低温、足够弱局域扰动；不是全部 stabilizer codes。"
+        ],
+        "limitations": [
+          "摘要没有显式温度范围、存储寿命、bath mixing 或读出恢复成本，不能补写指数寿命公式。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "具体关联 passive QEC 和 thermal memory 的物理假设。"
+        ],
+        "follow_up": [
+          "读者建议：区分静态 bottleneck、具体浴生成元的寿命和可执行 recovery，并核对有限尺寸常数。"
+        ],
+        "relevance_score": 88,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-12T01:07:28+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.17294v1"
+      }
+    },
+    {
+      "id": "2612.17243",
+      "version": 1,
+      "analysis": {
+        "summary": "作者用 small-code embedding 把 cultivated resource states 并行装入 high-rate qLDPC host，再通过与相同 data code 的 transversal entanglement 和 host measurement 实现 addressable non-Clifford gates。核心是保持多 logical-qubit 编码优势的同时提供选址 magic。",
+        "problem": "高编码率 memory 的单个 logical qubit 非 Clifford 操作怎样避免吞掉空间节省？",
+        "setting": "Small resource codes 嵌入 larger host，按满足的兼容条件 postselected code switching。",
+        "main_results": [
+          "所述构造实现选址 T、√T、CS、CCZ，涵盖 bicycle、tricycle 和 ultra-high-rate families。",
+          "作者报告相对所选 state-of-the-art protocols，spacetime volume 最多省8倍、logical error rate 最多低40倍。",
+          "将组件用于 arithmetic 与 quantum simulation circuits，得到算法资源和累计逻辑错误的改善。"
+        ],
+        "techniques": [
+          "Magic cultivation、parallel embedding、code switching 和 transversal gate teleportation。"
+        ],
+        "assumptions": [
+          "嵌入必须满足保留 logical information 的条件；比较限指定协议和噪声设置。"
+        ],
+        "limitations": [
+          "摘要未给具体 host 参数、接受率、buffering、error model 或误差棒；最大倍数不是所有实例保证，也不能只凭 marginal error 推断联合输出质量。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "高度对应 magic、logical gadgets 和 depth/space 联合优化。"
+        ],
+        "follow_up": [
+          "读者建议：核对同等目标精度下全部拒绝重试、factory throughput 及 cross-logical correlations。"
+        ],
+        "relevance_score": 96,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-12T01:07:28+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.17243v1"
+      }
+    },
+    {
+      "id": "2612.17210",
+      "version": 1,
+      "analysis": {
+        "summary": "论文把 quantum-code local deformations 转为 decoding equivalences：将 syndrome 问题映射到有 decoder 的另一代码，再映回 correction。关键是确定映射怎样保持非零阈值，而不是只证明抽象 codespace 对应。",
+        "problem": "能否把已知码的 decoder 迁移到新码，并控制噪声传播？",
+        "setting": "一般 quantum codes 的局域变形；code-capacity 与 data/measurement noise 两层设置。",
+        "main_results": [
+          "作者给保持 nonzero threshold 的条件，并把 code-capacity equivalences 推广至 data 和 measurement noise。",
+          "对 quantum/classical code tensor product 等 homological constructions 建立映射；映到任一 factor 需要 classical code 的额外假设。",
+          "Numerical simulations 检验映射所得 decoder 的表现。"
+        ],
+        "techniques": [
+          "Code deformation、解码问题归约和 noise-locality 控制。"
+        ],
+        "assumptions": [
+          "Threshold preservation 需要映射满足论文条件；不是所有 code equivalences 自动保阈值。"
+        ],
+        "limitations": [
+          "摘要没有 threshold 数值、解码时空 overhead 或充分条件全式，未核对证明。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "具体连接固定 code/recovery 的性能迁移与 noisy syndrome。"
+        ],
+        "follow_up": [
+          "读者建议：比较映射导致的 error correlations、syndrome redundancy 与运行时间，并给 finite-distance bounds。"
+        ],
+        "relevance_score": 93,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-12T01:07:28+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.17210v1"
+      }
+    },
+    {
+      "id": "2612.17196",
+      "version": 1,
+      "analysis": {
+        "summary": "作者给 multipartite steering 的精确 activation boundaries，明确区分 genuine entanglement 和给定 measurement access 下能认证的 GMS。稳定子不等式用于不理想 trusted marginals，是与本主题直接相关的认证方法。",
+        "problem": "设备部分不可信时，纠缠何时能转化为可观察的 steering certificate？",
+        "setting": "一个或 k 个 untrusted labs；后二者每 qubit block 使用等 sharpness 的 orthogonal unbiased binary measurement pairs。",
+        "main_results": [
+          "k-lab 设置中存在可生 GMS 的共享态，当且仅当 Πjηjmax>1/√2。",
+          "Converse 通过完整 assemblage 的 biseparable realization，而非只对一个 witness 不违反作推断。",
+          "Stabilizer inequalities 在 structured graph states 达到 device boundary；随机 G(n,1/2) graph states 对每个 size-k subset 在 k=o(n) 时高概率达到。",
+          "给 globally depolarized five-cycle 两相邻 untrusted vertices 的精确条件 v(4ηAηB−2√2+2)>2。"
+        ],
+        "techniques": [
+          "Measurement effects decomposition、stabilizer witnesses 与 graph-state analysis。"
+        ],
+        "assumptions": [
+          "Boundaries 依赖所列 measurement family、block structure、visibility/noise model；不能任意推广到所有 POVMs。"
+        ],
+        "limitations": [
+          "摘要没有有限 shots 的 confidence guarantee 或 trusted-device calibration cost；精确边界不代表无 SPAM 假设。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "对应 stabilizer certification 与 measurement-access 限制下的信息差异。"
+        ],
+        "follow_up": [
+          "读者建议：构造带 finite-shot confidence 和 trusted-SPAM 偏差界的版本，保留完整 assemblage 与 witness 的区别。"
+        ],
+        "relevance_score": 87,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-12T01:07:28+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.17196v1"
+      }
+    },
+    {
+      "id": "2612.17014",
+      "version": 1,
+      "analysis": {
+        "summary": "ASCEND 以 causal multi-scale convolutions 同时处理 atom-loss syndrome decoding 与替换控制。它给特定 circuit-noise simulations 中的经验改进，尚非所有码长的 decoder correctness theorem。",
+        "problem": "中性原子损失既改变 syndrome 又需主动补位，能否用同一在线模型协调两者？",
+        "setting": "Surface codes d=3至19；逐轮 streaming，无 recurrent state；另加 per-site loss-probability head。",
+        "main_results": [
+          "d=19 时 logical error 为 envelope matching 的0.15倍、correlated variant 的0.44倍。",
+          "有 final-readout loss flags 时 effective loss distance 近似随d增长；这与无末端信息的在线任务不同。",
+          "d=9 连续1025轮中每轮 logical error 稳定。",
+          "d=7 projected rubidium model、one-round feedback delay 下，closed-loop 替换相对最佳 periodic schedule 近乎减半 logical error，而替换次数约六分之一。"
+        ],
+        "techniques": [
+          "Causal multi-scale CNN、渐进码长训练与损失概率反馈。"
+        ],
+        "assumptions": [
+          "指定训练/测试 noise distribution、终端 flags 与反馈延迟；模拟器与真实器件可能失配。"
+        ],
+        "limitations": [
+          "没有一般阈值证明；一次评估每轮不等于硬件 latency 小于 syndrome cycle；需计入训练及 readout cost。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "直接关联 logical output、loss memory 与 adaptive control 的任务性能。"
+        ],
+        "follow_up": [
+          "读者建议：独立测试 drift/correlated loss，区分 terminal-information decoder 与实时 replacement policy 的可访问信息。"
+        ],
+        "relevance_score": 94,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-12T01:07:28+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.17014v1"
+      }
+    },
+    {
+      "id": "2612.16862",
+      "version": 1,
+      "analysis": {
+        "summary": "作者证明某些 random PEPS 的 local observables 可多项式经典估计，同时同一典型输入的指定 paired-index importance sampling 仍有指数 sign problem。两者说明表示中的 sign difficulty 不等于该物理任务本身不可经典计算。",
+        "problem": "局部读出、部分投影与全部投影为何有不同可模拟性？",
+        "setting": "Square torus 上 i.i.d. zero-mean complex Gaussian tensors，physical p、bond D；tracing 未测 legs 产生 bath-induced locality。",
+        "main_results": [
+          "在 p=2,D≥5；p=3,D≥3；p≥4,D≥2 条件下，固定有限支撑 Hermitian O 的估计有 additive ε∥O∥、成功率≥1−η，arithmetic time 为 poly(N,ε⁻¹,η⁻¹)。",
+          "同样典型输入，指定 norm expansion 即使允许 input-dependent bond gauges 和 bounded-component contraction，unbiased importance sampling 在固定 relative RMS error 下仍需指数样本。",
+          "Checkerboard 或近全密度 strips 的采样结论不等于 noiseless 全站点采样。",
+          "Binary readout noise 0<q≤1/2 在大固定D时留下 partial trace，可恢复 locality 并多项式采样全部 reported bits；完整无噪投影移除该机制。"
+        ],
+        "techniques": [
+          "Random tensor concentration、cavity locality、sign bound 与 adaptive sampling。"
+        ],
+        "assumptions": [
+          "固定 local dimensions、指定 Gaussian ensemble 和 observable；noise 存在及大D条件不可去掉。"
+        ],
+        "limitations": [
+          "摘要还含 replica/original-law 不同加权的相关性结论，不能互换；arithmetic complexity 不自动包含 bit precision。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "具体涉及随机态、measurement access 与经典模拟基线的严格区分。"
+        ],
+        "follow_up": [
+          "读者建议：量化有限 readout noise 下采样复杂度对q和D的依赖，并比较实际 measurement task 所需误差范数。"
+        ],
+        "relevance_score": 89,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-12T01:07:28+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.16862v1"
+      }
+    },
+    {
+      "id": "2612.16703",
+      "version": 1,
+      "analysis": {
+        "summary": "作者把历史中的 relational information 编入 quantum memory，查询到达后才选择 readout，在受控语言模型任务中比较相同容量的 classical memory。优势来自 query-dependent retrieval，不能理解为读回任意长原始文本或无损压缩所有 tokens。",
+        "problem": "有限 context storage 能否利用后到 query 实现超越同容量经典记忆的答题准确率？",
+        "setting": "受控 relational task；Quantinuum H2，frozen language model 仅将 readout 转成自然语言答案。",
+        "main_results": [
+          "作者给任意固定容量 classical memory 的 accuracy upper bound，并报告量子实验超越。",
+          "存64和128人的关系时，single-shot accuracy 分别0.965和0.882。",
+          "12 qubits 的扩展存储语境超过100000 tokens；关于几十 logical qubits 对应几百万 tokens 的说法是带 error correction 的外推。"
+        ],
+        "techniques": [
+          "Relational encoding、query-dependent quantum measurement 与 classical-memory bound。"
+        ],
+        "assumptions": [
+          "必须比较同一 query distribution、capacity 和 side-information access；量子态读取通常消耗或改变 memory。"
+        ],
+        "limitations": [
+          "摘要未列 classical bound 公式、编码 cost、重复查询限制或 error bars；tokens 数不是独立可恢复 bits 数，也不是任意语言任务保证。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "直接匹配 quantum-data information access 与 quantum/classical memory separation；与普通经典数据 VQC 实证不同，有任务特定经典界。"
+        ],
+        "follow_up": [
+          "读者建议：核对 one-shot 与多查询 memory reuse，计入 state preparation、测量和经典辅助存储，再评估 separation 随任务规模的增长。"
+        ],
+        "relevance_score": 95,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-12T01:07:28+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.16703v1"
+      }
+    },
+    {
+      "id": "2612.16702",
+      "version": 1,
+      "analysis": {
+        "summary": "作者在 QKD 常规 basis sifting 后加入由发送方宣布随机 outcome subset 的 second sifting，把 key alphabet d 的选择推迟到测量之后。具体联系是 timing of classical side information 与信息泄露预算。",
+        "problem": "高物理维度带来更多噪声时，key dimension 是否必须预先固定？",
+        "setting": "D-mode HD-QKD；公开含自己 symbol 的d-element subset，接收方只留 outcome 在subset内的轮次。",
+        "main_results": [
+          "保留每个正确 detection、滤掉固定比例错误，同时公开 log₂(D/d) bits。",
+          "该策略面向能产 composable finite-key 的 decoy-state BB84-like protocols。",
+          "所试 realistic 4D 参数下，同 acquired data 的 net key 提高70%；不是传播距离或所有协议统一改善70%。"
+        ],
+        "techniques": [
+          "Post-measurement classical disclosure、第二轮筛选与 finite-key accounting。"
+        ],
+        "assumptions": [
+          "公开 subset 的泄漏必须计入安全证明；沿用相应协议设备及有限样本假设。"
+        ],
+        "limitations": [
+          "摘要未给完整安全归约、距离数值或参数敏感性；不直接回答 fixed-gate SPAM certification。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "中等相关，提供后到 classical information 改变可用读出和资源取舍的具体例子。"
+        ],
+        "follow_up": [
+          "读者建议：比较相同 detected samples 和 composable security parameter 下的 net yield，而非只看筛后 error rate。"
+        ],
+        "relevance_score": 79,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-12T01:07:28+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.16702v1"
+      }
+    }
+  ]
+}
