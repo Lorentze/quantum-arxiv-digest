@@ -1,0 +1,366 @@
+{
+  "analyses": [
+    {
+      "id": "2612.15680",
+      "version": 1,
+      "analysis": {
+        "summary": "论文对finite-mode pure bosonic Gaussian states证明低replica-index genuine multi-entropy会退化为低party数多熵组合，并给non-Gaussian反例。连接magic的部分是qubit nonlocal-magic witness讨论，不可把Gaussian non-Gaussianity直接等同T资源。",
+        "problem": "Multipartite invariant是否真的检测新的高阶结构，还是在特定态类中被低阶量决定？",
+        "setting": "Integer replica n、q parties，2≤n<q；不要求permutation symmetry。",
+        "main_results": [
+          "GM塌缩到至多min(n,q−2) parties的multi-entropies的state-independent linear combination。",
+          "n=2时odd q的GM为0，even q与Rényi-2 (q−1)-partite information成比例。",
+          "给n≥q时Gaussian中塌缩可失效的例子，以及non-Gaussian扰动使所列GM量非零。",
+          "指定GM非零排除与pure bosonic Gaussian state的local-unitary equivalence；另讨论qubit nonlocal magic。"
+        ],
+        "techniques": [
+          "Fourier-space determinant、replica factorization与purity identities。"
+        ],
+        "assumptions": [
+          "Pure、finite-mode、integer n与n<q条件；不同special parameter取值须分别处理。"
+        ],
+        "limitations": [
+          "未据摘要推断copy-efficient估计或operational advantage；Gaussian类别与qubit stabilizer类别不等同。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "关联stabilizer/magic结构及高阶量是否带来独立信息。"
+        ],
+        "follow_up": [
+          "读者建议：明确测该量的copies/measurement access，比较其与可操作nonlocal-magic任务的关系。"
+        ],
+        "relevance_score": 83,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-13T01:07:55+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.15680v1"
+      }
+    },
+    {
+      "id": "2612.13818",
+      "version": 1,
+      "analysis": {
+        "summary": "作者在odd-prime qudits中把noncontextual state preparation纳入free set，证明任意contextual state配合该扩展自由操作足以universal computation。它改变的是资源理论的free preparations，不能误读成所有bound magic在传统stabilizer model中可单独distill。",
+        "problem": "Contextuality已知必要，却因bound magic不足以单独保证传统distillation；选什么free set才刻画computational boundary？",
+        "setting": "Stabilizer operations加two-qudit noncontextual ancillas；再供应任意contextual state copies。",
+        "main_results": [
+          "仅扩展自由操作仍efficiently classically simulable。",
+          "加入任意contextual state copies后得到universality；ancilla teleportation隔离inequality violation、放大并转成magic。",
+          "从传统magic-state视角，这是activation of bound magic；最终simulation/universality分界以量子计算不可高效经典模拟为条件解释。"
+        ],
+        "techniques": [
+          "Noncontextuality inequalities、two-qudit ancilla teleportation与violation amplification。"
+        ],
+        "assumptions": [
+          "Odd-prime dimensions及扩展free-state preparation；copies和ancillas是必要资源。"
+        ],
+        "limitations": [
+          "摘要没有distillation rate、误差依赖或ancilla制备物理成本；不应宣传为无额外资源的bound-magic解锁。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "高度关联magic/stabilizer与free-ancilla选择对操作优势的影响。"
+        ],
+        "follow_up": [
+          "读者建议：核对样本、success probability和接近noncontextual边界时的资源发散，并比较传统free set。"
+        ],
+        "relevance_score": 96,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-13T01:07:55+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.13818v1"
+      }
+    },
+    {
+      "id": "2612.13664",
+      "version": 1,
+      "analysis": {
+        "summary": "作者用binary qLDPC的lift结构，将binary syndrome组织成finite-field symbol checks，先nonbinary BP再从bit marginals生成与syndrome相容的binary correction。",
+        "problem": "能否在不改变physical checks的情况下利用lift algebra改善decoder？",
+        "setting": "适当basis下second-lift sparse blocks对应finite-field乘法；perfect syndrome depolarizing channel。",
+        "main_results": [
+          "每check六个blocks、每row/column至多两个ones，因此weight≤12；四个rate-1/3例子X/Z均达到该值。",
+          "[[1458,486,14]] 在depolarizing probability0.050时，observed frame error从binary decoder的4.07×10⁻⁴降至1.07×10⁻⁶，约1/380。"
+        ],
+        "techniques": [
+          "Lift-to-symbol mapping、nonbinary BP与binary consistency correction。"
+        ],
+        "assumptions": [
+          "有限码例、perfect syndrome与指定baseline/预算。"
+        ],
+        "limitations": [
+          "Frame error不是per-logical error或threshold；摘要没给runtime、shot uncertainty和measurement-noise表现。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "直接关联logical decoding和representation结构。"
+        ],
+        "follow_up": [
+          "读者建议：在同runtime/memory budget下测试noisy syndrome及circuit-level correlated errors。"
+        ],
+        "relevance_score": 90,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-13T01:07:55+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.13664v1"
+      }
+    },
+    {
+      "id": "2612.13536",
+      "version": 1,
+      "analysis": {
+        "summary": "IcePack在4K阶段对QEC syndrome stream作lossless compression，降低向室温decoder的带宽和热负载。具体相关性是保留完整syndrome信息的处理链，而非decoder本身纠错性能提高。",
+        "problem": "Cryogenic readout扩展后上行数据成为瓶颈，如何在4K资源约束下减少传输而不损失syndrome？",
+        "setting": "Digital readout，superconducting delay elements与deep pipelines。",
+        "main_results": [
+          "Spatial/temporal clustering减少发送indices并改编码；报告相对未压缩digital stream数据量减少300倍，相对新compression techniques改善2.4–4倍。",
+          "所评估per-qubit upstream thermal load降低11倍、latency降低10倍。",
+          "关键组件已fabricate并实验验证，不代表完整大规模系统已验证。"
+        ],
+        "techniques": [
+          "Lossless index encoding、streaming microarchitecture。"
+        ],
+        "assumptions": [
+          "Digital readout、所用syndrome statistics和4K integration条件。"
+        ],
+        "limitations": [
+          "摘要未列完整功耗、码距、fault patterns及worst-case buffer；数据压缩不改变需解码的物理错误率。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "直接连接syndrome access、带宽、latency和memory资源。"
+        ],
+        "follow_up": [
+          "读者建议：在burst faults/极端syndrome密度下验证无丢失、buffer容量与端到端deadline。"
+        ],
+        "relevance_score": 85,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-13T01:07:55+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.13536v1"
+      }
+    },
+    {
+      "id": "2612.16230",
+      "version": 1,
+      "analysis": {
+        "summary": "论文将cavity dissipative spin squeezing与signal acquisition同时进行，通过homodyne监测实现continuous sensing。",
+        "problem": "核对论文是否匹配当前研究问题。",
+        "setting": "Quasi-static大dynamic range与weak time-dependent waveform estimation。",
+        "main_results": [
+          "主要结果限摘要所述研究对象。"
+        ],
+        "techniques": [
+          "摘要所述理论或数值方法。"
+        ],
+        "assumptions": [
+          "限定其模型与适用条件。"
+        ],
+        "limitations": [
+          "没有据标题补写额外资源或认证结果。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "低相关拒绝：明确的metrology方案，但摘要未连接本profile关注的gate/SPAM认证、logical QEC、design、magic或quantum-data学习任务；不因state preparation关键词入选。"
+        ],
+        "follow_up": [],
+        "relevance_score": 60,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-13T01:07:55+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.16230v1"
+      }
+    },
+    {
+      "id": "2612.15969",
+      "version": 1,
+      "analysis": {
+        "summary": "论文比较两原子Redfield动力学中不同reservoir couplings是否趋于唯一Gibbs态。",
+        "problem": "核对论文是否匹配当前研究问题。",
+        "setting": "Independent/local/common reservoirs及dark-state symmetry。",
+        "main_results": [
+          "主要结果限摘要所述研究对象。"
+        ],
+        "techniques": [
+          "摘要所述理论或数值方法。"
+        ],
+        "assumptions": [
+          "限定其模型与适用条件。"
+        ],
+        "limitations": [
+          "没有据标题补写额外资源或认证结果。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "低相关拒绝：开放系统thermalization本身，摘要未给目标Gibbs-learning/sampling资源任务或QEC方法。"
+        ],
+        "follow_up": [],
+        "relevance_score": 35,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-13T01:07:55+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.15969v1"
+      }
+    },
+    {
+      "id": "2612.15959",
+      "version": 1,
+      "analysis": {
+        "summary": "论文讨论common-environment spin arrays驱动转变中的纠缠criterion及Kibble–Zurek标度。",
+        "problem": "核对论文是否匹配当前研究问题。",
+        "setting": "有限spin轨迹与四atom drive/recovery模拟。",
+        "main_results": [
+          "主要结果限摘要所述研究对象。"
+        ],
+        "techniques": [
+          "摘要所述理论或数值方法。"
+        ],
+        "assumptions": [
+          "限定其模型与适用条件。"
+        ],
+        "limitations": [
+          "没有据标题补写额外资源或认证结果。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "低相关拒绝：虽以QEC作引子，未给明确code、syndrome、logical recovery或目标resource任务；entanglement存活不等于逻辑信息受保护。"
+        ],
+        "follow_up": [],
+        "relevance_score": 55,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-13T01:07:55+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.15959v1"
+      }
+    },
+    {
+      "id": "2612.15933",
+      "version": 1,
+      "analysis": {
+        "summary": "QuantumBenchPhase把phase-diagram simulation、算法、mitigation和backend封装成Python workflow。",
+        "problem": "核对论文是否匹配当前研究问题。",
+        "setting": "VQE/IQPE/DMRG及硬件application benchmark。",
+        "main_results": [
+          "主要结果限摘要所述研究对象。"
+        ],
+        "techniques": [
+          "摘要所述理论或数值方法。"
+        ],
+        "assumptions": [
+          "限定其模型与适用条件。"
+        ],
+        "limitations": [
+          "没有据标题补写额外资源或认证结果。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "低相关拒绝：主要是软件工作流和应用误差比较，没有新的SPAM/gate certificate、logical QEC或目标信息访问保证。"
+        ],
+        "follow_up": [],
+        "relevance_score": 38,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-13T01:07:55+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.15933v1"
+      }
+    },
+    {
+      "id": "2612.16497",
+      "version": 1,
+      "analysis": {
+        "summary": "论文证明具有extensive Pauli displacement的controlled-Clifford gates，即使允许小误差、adaptive measurements和按分支平均T成本，仍需Θ(n) magic；joint compilation也不能把每copy成本降为常数。与此同时，若任务仅需要最后control measurement统计，可用破坏性的target-only measurement大幅省magic。两类结果并不矛盾，因为后者不实现完整物理channel。",
+        "problem": "Controlled-SWAP与cultivation的controlled transversal Hadamard常用于信息提取，但它们最多将stabilizer rank放大两倍，且只dephase control便变为free channel。这种magic脆弱性是否允许固定误差下sublinear T-count？",
+        "setting": "误差为normalized diamond distance ½∥E−U∥diamond；deterministic adaptive Clifford+T可用stabilizer ancillas、Pauli measurements、feedforward、randomness及discard，但保留所有结果而无postselection。Worst-case/average均先对input取worst case，再对protocol优化。",
+        "main_results": [
+          "Robust stabilizer nullities分别处理最坏branch及expected T-count。对Clifford C的Pauli displacement δ(C)≥2、ε<1/2，worst-case lower为ceil([δ+1+log₂(1−2ε)]+)，average lower为(δ+1)[1−2ε/(1−2^(−δ−1))]+。固定ε下若δ=Θ(n)，两者均线性。",
+          "Controlled-SWAP交换两个n/2-qubit systems，n是总target数；controlled H⊗n也有δ=n。结合exact O(n) construction给Θ(n)。与multi-controlled Toffoli在固定误差可显著省magic的现象不同。",
+          "共同编译m copies时，只要求每个output channel在discard其他outputs后ε<1/4，仍需Θ(mδ) T；不要求全joint diamond error小。反向从m个ideal controlled-Clifford仅能平均恢复O(m)高质量T gates，说明资源转换不可逆。",
+          "若C在[[n,k,d]]上作non-Pauli logical Clifford，传播量b(C)=maxweight-1 P wt(CPC†P†)满足d≤b(C)δ(C)。有界spread迫使δ=Ω(d)，从而完整physical controlled gate有线性distance的T下界。",
+          "这不是任意cultivation gadget下界：codespace-only任务可换physical representative，含中途recovery/teleportation/postselection的协议也未必实现一个有界spread全空间unitary。",
+          "若C²为phase×Pauli，任何control observable的分布可由target-only destructive protocol以每sample至多一个T精确复现，无额外sampling overhead；conditional target state不保证保留，后续还需使用target时不能直接替换。",
+          "对ψ=V∣s⟩、V在third Clifford-hierarchy level，有无auxiliary qubit、至多一个trusted T的test，拒绝率(1−⟨ψ∣ρ∣ψ⟩)/2。Independent copies下，infidelity≥η可用ceil((2/η)ln(1/α))次test以≥1−α概率拒绝。"
+        ],
+        "techniques": [
+          "由pure-state fidelity–nullity tradeoff构造robust resource certificates，再对reference-entangled probes把channel approximation转为ensemble约束。",
+          "Pauli displacement刻画C改变的Pauli结构；joint lower分析各output blocks的fidelity，measurement replacement以直接eigenvalue readout消除control-coherence需求。"
+        ],
+        "assumptions": [
+          "下界针对所列trace-preserving model和全物理channel；error tolerance的1/2与joint per-copy的1/4不可互换。",
+          "Certification需要可信T和stabilizer operations，非SPAM-free；多copy拒绝率陈述要求独立输入。"
+        ],
+        "limitations": [
+          "本次读v1前60000字符中的主定理、resource definitions和task-dependent结论，未逐行复核所有附录证明。",
+          "常数T/sample不是常数Clifford gates、depth或classical compilation；state magic extensive也不自动表示verification需extensive magic。",
+          "本报告未把文中引用的其他论文结论当作独立已核验文献。",
+          "本报告阅读指定 v1 的 HTML 正文节选，提取文本至多 60000 字符；未逐项核查全部证明、附录和图表，公式宏与图中文字可能提取不完整。作者结论不等于独立证明核验。"
+        ],
+        "relevance": [
+          "直接联系magic cost、adaptive resources、logical error spread与certification；尤其清楚展示“实现门”和“读出所需信息”有不同资源下界。"
+        ],
+        "follow_up": [
+          "读者建议：对fixed noisy target gate的实际readout任务检查能否采用destructive replacement，同时保持原SPAM假设。",
+          "读者建议：在统一error metric下比较总shots、T、Clifford depth与target calls，避免用one-T test掩盖其余成本。"
+        ],
+        "relevance_score": 99,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-13T01:07:55+00:00",
+        "evidence_level": "full_text_excerpt",
+        "source_url": "https://arxiv.org/html/2612.16497v1"
+      }
+    },
+    {
+      "id": "2612.15679",
+      "version": 1,
+      "analysis": {
+        "summary": "Coherent quantum learning将参数作为quantum degrees of freedom，在loss potential下演化后测量。论文指出单独报训练物理时间可被Hamiltonian强度任意缩放；不变量是loss action Λ=∫b(t)dt。它证明loss concentration仍可阻碍相干训练，并对无结构black-box landscapes给最多quadratic query gain；这不是对所有有结构学习问题的无加速定理。",
+        "problem": "绕过逐步classical optimization和gradient shots，是否就能绕过barren plateaus与精度代价？必须先匹配coherent和sample access资源。",
+        "setting": "参数网格G有N=2^(mP)点；L:G→[0,1]、HL=ΣθL(θ)∣θ⟩⟨θ∣。初态、driver H0(t)及非负schedule b(t)均与L无关。Quantum access允许evaluation unitary WL、inverse和controlled versions；sample query只返Bernoulli mean L(θ)。",
+        "main_results": [
+          "自由trajectory去掉loss potential；正文Duhamel argument将最终态偏离自由演化的norm界为∫b(t) st dt，st是自由trajectory沿途loss standard deviation。",
+          "Uniform start且driver保持uniform时，对任何subset S，输出概率相对∣S∣/N的变化≤σGΛ。若欲提高δ，Λ≥δ/σG；var loss exponentially small时仍需exponential action。",
+          "固定confidence下，分辨Bernoulli loss均值相差σ的shots为Θ(σ⁻²)，相干action下界对应其平方根；这里shots是量子测量次数，不是独立training examples总数。",
+          "无结构needle family需Ω(√N) quantum queries/action而sample model需Ω(N)。对s个marked points、I=log₂(N/s)，constant success的action为Ω(2^(I/2))；这是对整个unstructured family的worst-case guarantee，不限制单个有结构landscape。",
+          "Product-type coherent batch loss在每θ至少k个examples均有success≤1−κ时，σ≤(1−κ)^k，产生batch-size plateau。不能把此结论泛化为所有mean-loss batching。",
+          "Phase-learning例中QFI≤Λ²，ν independent repetitions的locally unbiased estimator标准差≥1/(√νΛ)。相比single-pass hybrid的shot-noise bound，quadratic gain来自repeated coherent phase access，不是消除Heisenberg限制。",
+          "若b(t)≤bmax，则physical duration≥Λ/bmax；driver simulation及smooth schedules满足所述假设时，interaction-picture simulation用约Õ(Λ) coherent evaluations。Λ不是无条件等于全部gate count。"
+        ],
+        "techniques": [
+          "Free-trajectory perturbation bound、oracle/query lower bounds、Bernoulli minimax estimation及quantum Fisher information。",
+          "用time reparametrization分离clock choice与实际资源，再把landscape concentration和可访问信息联系。"
+        ],
+        "assumptions": [
+          "Uniform plateau corollary另需uniform-preserving driver；general result用free-trajectory variance，不是任意warm start都同界。",
+          "Access model给inverse/control，强于仅采样或固定未知门；bounded-strength才可将action转换为physical time。"
+        ],
+        "limitations": [
+          "本次读v1前60000字符中setting、主定理与query比较，未逐项核查附录和引用的query theorem。",
+          "Classical/quantum comparisons限无结构black-box类；自然数据的结构可允许更大separation。",
+          "End-to-end optimizer需多coordinates、多iterations；单次Bernoulli precision成本不是整个训练样本复杂度。",
+          "本报告阅读指定 v1 的 HTML 正文节选，提取文本至多 60000 字符；未逐项核查全部证明、附录和图表，公式宏与图中文字可能提取不完整。作者结论不等于独立证明核验。"
+        ],
+        "relevance": [
+          "具体关联coherent information access、measurement资源与学习下界；避免把一般classical-data ML示例当优势，重点在严格oracle模型和可量化resource ceiling。"
+        ],
+        "follow_up": [
+          "读者建议：对特定quantum-data任务定义可用evaluation access，寻找可突破无结构界的可验证landscape结构。",
+          "读者建议：计入oracle构造、inverse、controlled access及driver gates，分别报告action、physical time和实验shots。"
+        ],
+        "relevance_score": 95,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-13T01:07:55+00:00",
+        "evidence_level": "full_text_excerpt",
+        "source_url": "https://arxiv.org/html/2612.15679v1"
+      }
+    }
+  ]
+}
