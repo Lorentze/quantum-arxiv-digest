@@ -1,0 +1,364 @@
+{
+  "analyses": [
+    {
+      "id": "2612.16538",
+      "version": 1,
+      "analysis": {
+        "summary": "Banana codes 是非CSS [[5ℓ,2ℓ,3]] 家族，以heavy-hex五qubit单元支持局部逻辑信息。重点是固定distance-3但高编码率的memory，不是随码长提高全局distance的容错家族。",
+        "problem": "能否在局域低连接度架构中，比小surface codes保护更多logical qubits？",
+        "setting": "ℓ≥3；每单元两个logical qubits，weight-5 stabilizers；可从周期几何切成近同rate的平面码。",
+        "main_results": [
+          "Data encoding rate为40%，接近所述weight-5条件下约42.9%的渐近上界，并超过CSS distance-3 weight-5的1/3上界。",
+          "两种fault-tolerant syndrome circuits的net rates分别2/11和1/4，已计syndrome/flag qubits；连接分别为bulk planar degree≤4和thickness-2 degree≤6。",
+          "p=10⁻³、不同idle rates的memory simulations中，每logical每轮错误近distance-3 surface code，net rate改善3.1倍/4.3倍。",
+          "足够分离的多个错误可局部纠正，指定logical的marginal error不依ℓ；不是整块任意多错都可纠。"
+        ],
+        "techniques": [
+          "Non-CSS局部编码、flagged syndrome extraction及memory仿真。"
+        ],
+        "assumptions": [
+          "固定局部distance和指定noise/schedule；全局batch failure与单logical marginal不同。"
+        ],
+        "limitations": [
+          "摘要未给完整阈值、长时间correlated-noise保证或可扩展逻辑门资源；40%不能与含ancilla的net rate混用。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "直接连接non-CSS QEC、连接度、measurement ancillas及逻辑性能。"
+        ],
+        "follow_up": [
+          "读者建议：比较相同总physical qubits、storage time和置信区间下的whole-block failure及gadget成本。"
+        ],
+        "relevance_score": 95,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-13T01:07:55+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.16538v1"
+      }
+    },
+    {
+      "id": "2612.16440",
+      "version": 1,
+      "analysis": {
+        "summary": "作者沿odd-degree code lift将小码中cultivated magic state原位长入processor code，并证明指定lift growth不降低fault distance。接口是quotient支持cultivation，而非任意小码都能直接扩展到任意大码。",
+        "problem": "独立magic factory与processor间转移昂贵，processor能否利用自身quotient原位制备？",
+        "setting": "小resource code及其odd-degree lift；显式growth protocol。",
+        "main_results": [
+          "一般code growth可能降低fault distance，作者对沿lift的协议给不降低的证明。",
+          "若processor quotient支持cultivation，则可按该路线原位制备；也形成搜索cultivatable codes的准则。",
+          "Gross实例用full non-Clifford simulation验证，另有mitten/two-block examples。"
+        ],
+        "techniques": [
+          "Code quotients/lifts、原位cultivation和fault-distance analysis。"
+        ],
+        "assumptions": [
+          "Odd-degree及所定义growth条件必须满足；不是仅保静态code distance。"
+        ],
+        "limitations": [
+          "摘要未列具体接受率、infidelity、gate depth或routing/buffering成本；模拟验证不是硬件演示。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "高度相关magic与logical QEC接口，补充单纯码参数之外的fault-path约束。"
+        ],
+        "follow_up": [
+          "读者建议：核对同目标精度下每delivered state的重试与syndrome开销，并比较并行供给。"
+        ],
+        "relevance_score": 96,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-13T01:07:55+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.16440v1"
+      }
+    },
+    {
+      "id": "2612.16341",
+      "version": 1,
+      "analysis": {
+        "summary": "论文用code projector决定的两个integer lattices描述transversal diagonal gates的logical group，并给全transversal actions有限性的充要条件。此结构结论不限Pauli stabilizer codes。",
+        "problem": "如何刻画全部transversal logical actions，而不只逐个找gate或引用Eastin–Knill排除universality？",
+        "setting": "有限维Hilbert space上任意quantum code；diagonal subgroup与全部transversal gates分别讨论。",
+        "main_results": [
+          "Diagonal logical action group是两个integer lattices商的Pontryagin dual。",
+          "全部transversal logical actions构成有限群，当且仅当每个保持codespace的single-qudit Hermitian terms之和都是detectable。",
+          "给transversal diagonal gate总rotation angle关于logical phase difference及diagonal distance的tight lower bound。"
+        ],
+        "techniques": [
+          "Integer-lattice quotient、group duality与error detectability。"
+        ],
+        "assumptions": [
+          "Finite-dimensional code；detectable与preserving-code是不同条件；diagonal distance不是随意替换为通常distance。"
+        ],
+        "limitations": [
+          "摘要未列angle bound公式、角度分支约定或tightness实例；不能据此补写常数，也不意味着一般multi-qudit gates同样受限。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "直接关联transversal resource限制和logical action结构。"
+        ],
+        "follow_up": [
+          "读者建议：核对有限群判据如何用于具体码，以及angle成本是否对应物理duration或magic synthesis成本。"
+        ],
+        "relevance_score": 94,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-13T01:07:55+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.16341v1"
+      }
+    },
+    {
+      "id": "2612.16311",
+      "version": 1,
+      "analysis": {
+        "summary": "LA-CNN直接把syndromes和延迟erasure heralds映到logical error，避免每shot重构loss-dependent error model。其价值在于可用信息与固定推断图的延迟，而不是假设精确知道丢失时刻。",
+        "problem": "Atom loss只在readout发现时，未知发生时间如何影响连续qLDPC decoding？",
+        "setting": "Bivariate bicycle circuit-level simulations；摘要码参数宏未正确呈现，不据此猜测具体[[n,k,d]]。",
+        "main_results": [
+          "Physical p=10⁻³、60% loss fraction时，per-round per-logical error为3.9×10⁻⁸，比uniform-mixture Relay-BP低4.4倍，接近知道精确loss timing的oracle。",
+          "Consumer GPU上一次处理六轮syndrome，mean latency0.249 ms、99th percentile0.306 ms。",
+          "Stateless sliding windows连续9216轮保持固定inference memory及稳定effective per-round error。"
+        ],
+        "techniques": [
+          "Loss-aware CNN、delayed heralds和固定计算图。"
+        ],
+        "assumptions": [
+          "训练/测试noise model及herald timing给定；oracle多了额外信息，不能作同access comparison。"
+        ],
+        "limitations": [
+          "摘要未给训练成本、置信区间及所有hardware延迟；single-shot一次网络推断不等于QEC理论single-shot recovery。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "直接关联syndrome、后到side information和online decoder资源。"
+        ],
+        "follow_up": [
+          "读者建议：独立检验drift、loss correlations及窗口边缘；分开采集等待、网络计算和反馈总延迟。"
+        ],
+        "relevance_score": 93,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-13T01:07:55+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.16311v1"
+      }
+    },
+    {
+      "id": "2612.16200",
+      "version": 1,
+      "analysis": {
+        "summary": "作者按biased、spatially nonuniform和correlated noise优化QEC codes，比较patch Clifford deformation、global deformation与direct search。结论强调模型失配而非只宣称最优码参数。",
+        "problem": "针对器件噪声定制码的收益是否能跨code-capacity与circuit-level模型迁移？",
+        "setting": "Surface/color/BB codes；三种搜索成本不同的优化。",
+        "main_results": [
+          "Code-capacity下优化的deformation迁移到circuit-level可能很差，码长也会改变结果。",
+          "Bias无需精确知道，但不应低估；较贵搜索常有较大收益，而固定patch搜索空间不随codesize增长。",
+          "Strong bias下所测最大码的patch优化logical performance改善30–90倍。"
+        ],
+        "techniques": [
+          "Clifford deformation与noise-tailored code search。"
+        ],
+        "assumptions": [
+          "必须足够准确描述目标噪声、syndrome circuits和code size。"
+        ],
+        "limitations": [
+          "最大倍数仅属所测强bias场景；摘要未给通用threshold、置信区间或漂移适应成本。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "直接关联固定code/recovery的noise assumptions与逻辑性能。"
+        ],
+        "follow_up": [
+          "读者建议：用独立器件表征和失配测试验证改进，计入更改checks后的测量资源。"
+        ],
+        "relevance_score": 92,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-13T01:07:55+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.16200v1"
+      }
+    },
+    {
+      "id": "2612.16049",
+      "version": 1,
+      "analysis": {
+        "summary": "论文研究surface-code streaming decoder的平均吞吐和逻辑结果交付延迟。Exact fusion允许修订先前matches，sliding window以一块lookahead后commit，二者不是相同最优性保证。",
+        "problem": "测量控制的逻辑门必须等待decoded bit，平均每轮速度够快时终端结果是否仍延迟？",
+        "setting": "Rotated surface-code X-memory，d=13/15/17，X/Z syndromes；Beyond Blossom engine。",
+        "main_results": [
+          "p=0.1% circuit noise下，单CPU core两方法平均每轮均低于1μs，可跟上1MHz stream。",
+          "d=15两decoder cores时，从scheduled final round至delivery平均低于8μs。",
+          "一亿条各10000轮轨迹中，两方法与同engine full-graph reference所有logical bits和matching weights一致。"
+        ],
+        "techniques": [
+          "Streaming matching、exact fusion与sliding windows。"
+        ],
+        "assumptions": [
+          "给定noise rate、benchmark机器和memory circuits；一致性是测试结果。"
+        ],
+        "limitations": [
+          "没有证明sliding window对所有输入等于全局minimum；平均耗时不能替代tail latency和backlog风险。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "对应logical feedforward、syndrome处理与memory time预算。"
+        ],
+        "follow_up": [
+          "读者建议：联合报告worst-tail、终端flush和drift下的deadline miss，并测试非memory gadgets。"
+        ],
+        "relevance_score": 92,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-13T01:07:55+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.16049v1"
+      }
+    },
+    {
+      "id": "2612.16042",
+      "version": 1,
+      "analysis": {
+        "summary": "作者把Choi-state preparation的T-count与执行对应isometry的complexity联系，给低magic Choi态的解码上界。黑洞是动机，具体结果是state与channel resource之间的可构造关系。",
+        "problem": "容易制备Choi state是否意味着容易实现其isometry，哪些额外资源能闭合这一差距？",
+        "setting": "n-qubit Choi state由Clifford+T circuit以ν个T制备。",
+        "main_results": [
+          "摘要给对应V的complexity上界 O(n²/log n)+O(ν4^ν)。",
+          "当magic ν小，可能得到简单isometry/decoder；指数依赖仍在ν，不能称一般多项式。",
+          "重新讨论python’s-lunch Choi decoder与state preparation circuits的关系。"
+        ],
+        "techniques": [
+          "Choi correspondence、magic-sensitive circuit reconstruction/decoding。"
+        ],
+        "assumptions": [
+          "已知具体制备资源，操作模型与isometry定义依原文；不是只给一个未知Choi copy即可免费重建。"
+        ],
+        "limitations": [
+          "摘要有链接替换异常；未给全部access/precision约定或非unitary isometry实现细节，不补写最优性。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "具体关联magic与quantum information access，而非仅引力叙事。"
+        ],
+        "follow_up": [
+          "读者建议：核对approximate Choi fidelity如何传播为channel误差，以及所需copies、classical computation和inverse access。"
+        ],
+        "relevance_score": 94,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-13T01:07:55+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.16042v1"
+      }
+    },
+    {
+      "id": "2612.15922",
+      "version": 1,
+      "analysis": {
+        "summary": "作者比较boundary-driven open-chain steady-state circuits，用每步随机选一个compensated jump降低单线路门/reset开销，并离线调步长。相关点是quantum simulation的depth/ancilla/sampling取舍，而不是任意开放系统优势。",
+        "problem": "减少dissipative simulation深度时，是否把代价转移到统计采样和stationary bias？",
+        "setting": "Coherent shared-label dilation、dynamic feedforward和rate-weighted randomized dissipation；boundary-driven chains。",
+        "main_results": [
+          "随机单jump给endpoint-local N+2 qubits的Lie–Trotter circuit。",
+          "Warped-cosine步长前粗后细，在所测NESS任务step counts减少超过80%，N=100最高85.6%；也测试XXZ。",
+          "结合N≤100资源估计与10-site IBM-Phoenix实验，讨论sampling overhead和observable-dependent mitigation。"
+        ],
+        "techniques": [
+          "随机jump sampling、ancilla reset及exact covariance propagation验证的offline schedule。"
+        ],
+        "assumptions": [
+          "模型、observable和Trotter误差目标给定；步长在离线已优化。"
+        ],
+        "limitations": [
+          "摘要链接替换损失部分reset描述，未列总shots或严格通用复杂度；单circuit压缩不等于总采样成本同倍降低。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "具体对应adaptive resources、ancillas与depth及统计成本的分拆。"
+        ],
+        "follow_up": [
+          "读者建议：在相同终态observable误差和confidence下核对总gates×shots、offline优化和mitigation成本。"
+        ],
+        "relevance_score": 80,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-13T01:07:55+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.15922v1"
+      }
+    },
+    {
+      "id": "2612.15901",
+      "version": 1,
+      "analysis": {
+        "summary": "论文用LQG调节长时间gate drift，small coherent error下quadratic infidelity使控制目标可直接关联gate fidelity。最优性只在linear dynamics、Gaussian noise与quadratic cost的模型内成立。",
+        "problem": "间歇测量能否在保持gate质量的同时降低反复全量校准成本？",
+        "setting": "可控drift、RPE估计coherent error；超导processor上single/two-qubit gates一周控制。",
+        "main_results": [
+          "在小误差近似下infidelity是error state的quadratic function，LQG最优控制对应优化该代价。",
+          "实验中使用RPE intermittent observations的LQG variant维持高fidelity并降低相对standard procedures的calibration overhead。"
+        ],
+        "techniques": [
+          "State-space drift model、RPE observations与linear-quadratic-Gaussian feedback。"
+        ],
+        "assumptions": [
+          "Linear/Gaussian/小coherent error；观测误差和control可实现性依模型。"
+        ],
+        "limitations": [
+          "摘要未给shots、drift谱、SPAM robustness界或improvement数值；不能称一般CPTP drift下最优，也不是无需拟合的固定门认证协议。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "高度匹配gate calibration、SPAM/漂移研究边界与维护资源。"
+        ],
+        "follow_up": [
+          "读者建议：将RPE最大sequence length、shots、target calls及反馈稳定性分开评估，并测试non-Gaussian漂移。"
+        ],
+        "relevance_score": 95,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-13T01:07:55+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.15901v1"
+      }
+    },
+    {
+      "id": "2612.15748",
+      "version": 1,
+      "analysis": {
+        "summary": "论文研究资源不可靠的reverse Shannon simulation：sender不知道entanglement/communication资源是否可用，receiver知道，要求同一encoding同时支持guaranteed与extended outputs。优势/限制来自access asymmetry。",
+        "problem": "怎样避免资源可用性未知时必须改encoding，仍保证基本quantum output？",
+        "setting": "Heralded entanglement motivating asymmetry；fixed input one-shot与asymptotic rate region。",
+        "main_results": [
+          "给fixed-input one-shot achievability及regularized asymptotic inner/outer bounds；不声称全部single-letter capacity region已闭合。",
+          "先blind source compression重建guaranteed output和auxiliary quantum information，再在资源存在时以state redistribution恢复extended output。",
+          "另确定receiver side information由input经给定isometry产生时的universal system-transfer optimal rate。"
+        ],
+        "techniques": [
+          "Sequential decoding、blind compression、quantum state redistribution。"
+        ],
+        "assumptions": [
+          "Receiver知道资源状态，sender不知道；重建目标、side-information生成方式和资源模型给定。"
+        ],
+        "limitations": [
+          "摘要无具体rate公式、误差范数和资源概率；不能代入标准fully reliable reverse-Shannon成本。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "具体关联side information、信息访问和quantum communication资源。"
+        ],
+        "follow_up": [
+          "读者建议：比较相同资源可用性模型的inner/outer gap，并核对one-shot error与多轮可靠性。"
+        ],
+        "relevance_score": 89,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-13T01:07:55+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.15748v1"
+      }
+    }
+  ]
+}
