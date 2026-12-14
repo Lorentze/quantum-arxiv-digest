@@ -1,0 +1,396 @@
+{
+  "analyses": [
+    {
+      "id": "2612.11944",
+      "version": 1,
+      "analysis": {
+        "summary": "作者研究stabilizer code的local-unitary orbit及CSS代表，证明同一LU orbit中的任意两个CSS code spaces必LC等价，并给任意logical维数的构造算法。重要应用是transversal T可在改变编码的同时实现logical T†，但局域等价和distance保存本身不是带噪code-switching fidelity证书。",
+        "problem": "判断两个编码是否仅差single-qubit basis changes，以及何时transversal non-Clifford layer把CSS code送入另一个stabilizer encoding，而不要求回到原码。",
+        "setting": "同一组labelled physical qubits上的[[n,k]] signed stabilizer codes；LU为⊗i Ui，LC为逐qubit Pauli-axis permutations。Code-space等价先不选logical bases，讨论logical gate时另指定Clifford encoders。",
+        "main_results": [
+          "LU对每个区域的operator algebra保持支撑，因此LU-equivalent codes有相同distance和correctable erasure masks；这不表示相同噪声分布下LER相同，物理通道需随basis变换。",
+          "一般stabilizer states的单一LU orbit可有指数多个LC classes，但CSS subset至多落在一个LC class。不能扩成任意stabilizer codes均LU=LC。",
+          "关键把code projector vectorize成2n-qubit canonical purification：∣Ψ_C⟩=vec(Π_C)/√(2^k)。物理LU对应U⊗U*，对全部2nqubits仍local，避免只放k个logical reference时可能需entangling reference gate的障碍。",
+          "两个deterministic算法分别判LU equivalence并返回gates，及从一个code寻找CSS representative或证无。Independent generators时ordinary bit cost Õ(n⁴)；正文对m个含冗余generators给O(mn²+n⁴log³(n+1))，不可把所有输入size隐藏。",
+          "给定CSS coset coordinates，diagonal layer相位写成g(b)h(a,b)。Image为stabilizer iff coset-relative h为joint translation/coset labels上的diagonal Clifford phase；logical gate在所选encoder bases中由diag g(b)给。",
+          "Distance3例中一层physical transversal T把整个CSS code space映到其LC class没有CSS代表的stabilizer code；适当logical bases下第一logical qubit施T†，其余不变。Encoded ∣+⟩因此直接成新编码中的magic态。",
+          "“没有CSS代表”针对output的LC class，不是整个LU orbit：原CSS input本来就在同一LU orbit，不能矛盾地写LU orbit无CSS。"
+        ],
+        "techniques": [
+          "Canonical projector purification、pure CSS graph/cut-rank结构与local Clifford moves。",
+          "Minimal stabilizer supports约束graph搜索，再归约binary affine equations。",
+          "逐coset相位追踪分离stabilizer image条件和logical phase。"
+        ],
+        "assumptions": [
+          "Physical labels固定、不默认额外qubit permutation免费；exact tableau和signed checks。",
+          "Logical T† statement依赖input/output logical basis选择；code-space orbit theorem不自行固定logical action。",
+          "Transversal local layer的depth不含制备input、syndrome extraction或后续noise recovery。"
+        ],
+        "limitations": [
+          "本次核对引言、主定理、purification与相位判据，未逐项重推后部minimal-support算法、附录complexity及distance3实例的全部certificates。",
+          "保持distance/erasures是理想operator-support性质，未给faulty conversion、measurement/SPAM或correlated-noise的logical fidelity界。",
+          "构造single-qubit gates的exact algebraic输出仍需离散门集synthesis和真实control误差计费。",
+          "本报告阅读指定 v1 的 HTML 正文节选，提取文本至多 60000 字符；未逐项核查全部证明、附录和图表，公式宏与图中文字可能提取不完整。作者结论不等于独立证明核验。"
+        ],
+        "relevance": [
+          "直接连接stabilizer/CSS结构、transversal magic与code switching中“转换编码同时执行logical gate”。",
+          "有助于先定义input/output encoders和logical map，再选择可认证observables，避免把物理T layer当原码内logical T。"
+        ],
+        "follow_up": [
+          "读者建议：为切换gadget固定logical Pauli frames和decoder，求syndrome-conditioned channel，再设计与memory error分离的benchmark。",
+          "读者建议：独立检查输入输出signed generators及T† action，并对噪声basis-dependence做模拟。"
+        ],
+        "relevance_score": 99,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-14T01:00:37+00:00",
+        "evidence_level": "full_text_excerpt",
+        "source_url": "https://arxiv.org/html/2612.11944v1"
+      }
+    },
+    {
+      "id": "2612.10263",
+      "version": 1,
+      "analysis": {
+        "summary": "论文以fault triples的projective geometry给七比特Steane logical T-state preparation的resource/accuracy下界。正文明确区分固定CNOT/T线路类𝔠、一般adaptive stabilizer protocols及noisy-input distillation；末端ideal code projection和输出交付时刻会改变所认证的条件误差与idle成本。",
+        "problem": "达到cubic suppression究竟需要多少T gates，且同样T预算下最小leading infidelity coefficient是什么？只报15-to-1输入数无法审核所有physical operation faults和output idles。",
+        "setting": "𝔠为fixed sequence的∣0⟩/∣+⟩preps、X/Z readouts、CNOT及T±，指定detector parities和Pauli frame；ancilla/depth不受限。每gate后independent depolarizing Pauli faults，prep/report flips概率p，live idles概率q，固定η=q/p有限并取p→0。",
+        "main_results": [
+          "定义accepted output σ，再施ideal Steane projector P_C。Joint acceptance A=Tr(P_Cσ)，I_C=Tr[(P_C−P_T)σ]/A，条件同时包含physical acceptance与ideal code projection；不是仅实际checks通过后的无条件输出fidelity。",
+          "Theorem1只在𝔠中给抑制orders1、2、3最少T±数(1,14,15)，fourth order不可达。不能把14写成所有stabilizer协议二阶下界：正文q=0时其他native Clifford fixed-order可10，允许postselection可9。",
+          "Phase-polynomial labels的odd-multiplicity结构在15–22预算时给15个nonzero points，对应PG(3,2)的35条lines；三sign faults可undetected logical Z。Physical fault weights和输出Fano lines共同给leading coefficient，不只数35个triples。",
+          "在𝔠的15–22 gates cubic plateau，B*(0)=21859/6750；η达到约.74419后饱和5194/1125，含q=p。更多budget可降coefficient，但这些budget-by-budget最优结论仍限𝔠。",
+          "Theorem3在independent input Z flips、noise-independent ideal stabilizer protocols、positive clean acceptance下，经computer-assisted exhaustive classification给n_min(T,3)=15。Gate corollary计每个clean-successful history的T gates，包含该history之前失败尝试，非仅最终branch门数。",
+          "15-gate coefficient扩到adaptive/postselected physical protocols仍依赖computer-assisted branch classification、finite local-weight minimizations、native Clifford gates及output delivery convention。无idle时同21859/6750；有idle时不得忽略feedback等待期间七输出仍live。",
+          "“fourth unreachable”不是一般distillation无四阶；正文给一般noisy-input fourth-order区间20至35。一般protocol16–18gates的最优coefficient仍open，不可把𝔠平台扩成unrestricted。",
+          "Finite-p例q=p=10⁻³的37-layer、28-qubit、15-gate schedule给I_C约1.4536×10⁻⁸、A约60.8%，均为作者计算。Cubic asymptotic不必在该p准确，尤其noisy-idle circuit有高阶修正。"
+        ],
+        "techniques": [
+          "Phase-polynomial fault labels、Reed–Muller support constraints、projective/Fano line计数与nonnegative fault losses。",
+          "Adaptive branches归约noisy magic inputs；computer-assisted support/phase census和local fault minimization。"
+        ],
+        "assumptions": [
+          "固定noise-independent protocols和independent Pauli fault模型；p/3、p/15为一/二比特非identity assignments，T±均计1。",
+          "Ideal final code projection、noisy/无噪storage和simultaneous output delivery是不同resource/error convention。",
+          "不限制ancilla/depth的T-count optimality不代表spacetime最优。"
+        ],
+        "limitations": [
+          "本次核对模型、Theorems1–4、coefficients与restriction说明；未下载执行作者census/archives或独立重算finite minima，computer-assisted部分仍为作者证据。",
+          "保留后infidelity必须与A及重试开销同报；最终ideal projector为强理想化，不可宣称完整物理factory已达此logical fidelity。",
+          "引用prior输入下界和generality时需分清q=0、native gates与可否postselect。",
+          "本报告阅读指定 v1 的 HTML 正文节选，提取文本至多 60000 字符；未逐项核查全部证明、附录和图表，公式宏与图中文字可能提取不完整。作者结论不等于独立证明核验。"
+        ],
+        "relevance": [
+          "直接命中magic资源、logical error suppression、postselection、ancilla/depth和gate-noise假设。",
+          "对T-state/CCZ/codeswitch benchmark的启发是先统一acceptance、terminal checks和delivered-output定义再比较。"
+        ],
+        "follow_up": [
+          "读者建议：在noisy terminal extraction下重新界定deliverable logical channel，并把acceptance、storage和decoder成本并入factory资源。",
+          "读者建议：独立运行classification及fault-weight证书，再比较固定T-count下的depth/ancilla Pareto frontier。"
+        ],
+        "relevance_score": 99,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-14T01:00:37+00:00",
+        "evidence_level": "full_text_excerpt",
+        "source_url": "https://arxiv.org/html/2612.10263v1"
+      }
+    },
+    {
+      "id": "2612.10212",
+      "version": 1,
+      "analysis": {
+        "summary": "作者研究仅看stabilizer-probe输出的标量magic response能否判unknown diagonal gate的intrinsic Clifford-hierarchy level。Fixed probe即使知道所有global Pauli moments也可能失败；保留affine support标签并变换probe则可在exact-response模型识别所有non-Clifford levels。有限shots和高效classical decoding未被解决。",
+        "problem": "Gate hierarchy是离散代数性质，输出magic依赖输入且高level相位可趋近identity，故不能从“magic较大”排序level。如何在forward-only、每output只用一次gate的接口下精确识别？",
+        "setting": "Promise U为有限level diagonal n-qubit unitary。每query准备known stabilizer ∣ψ⟩，施U一次并得到exact F2=ΣP∣⟨P⟩∣⁴，等价M2=n−log₂F2；记录probe label，不保留individual Pauli expectations。不许inverse、controlled-U、同state反复powers或coherent reuse。",
+        "main_results": [
+          "对n≥4的每个fixed stabilizer probe，存在不同finite-level diagonal U,V，使所有整数α≥2的global Fα输出都相同。Support不足会隐藏phase，full support也可能因聚合抹去Pauli-label信息。",
+          "对任意diagonal unitaries，affine lines/planes/cubes（support维数1/2/3）上的labelled F2 responses决定全部stabilizer-input F2 responses；在n≥4，仅维数≤2一般不足，且level3与4可collision。",
+          "在finite hierarchy promise下，这组response table决定每个k≥3；k≤2保持一个不可区分class，因为diagonal Cliffords将所有stabilizer probes仍映成stabilizer。不能声称完整gate tomography或分开Pauli/Clifford。",
+          "Adaptive randomized procedure无先验level cap；K≥4时Q≤C n(K+ln(2/ε)) 2^(2^(K−1))，K=3为O(n log(2/ε))，K≤2一query。ε是algorithm failure probability，不是entropy measurement precision。",
+          "Linear-in-n限固定level和失败概率；level dependence doubly exponential。Query统计exact scalar requests，不含重复independent output preparations。F2可由four-copy observable估计，但每次gate application/shot预算不由该query bound给出。",
+          "更丰富模型保留signed/labelled Pauli correlations时可得到higher Gowers norms与full-support hierarchy criteria；这些不能偷用于只返回一个global scalar的模型。",
+          "Distinct gates仍可能共享全部response和level label，因此“response completeness”指同类observable response而非unitary唯一重构。"
+        ],
+        "techniques": [
+          "Affine stabilizer supports与Gowers U³ correlations、incidence reconstruction。",
+          "Line reconstruction、plane compatibility与carry-aware cube rigidity，利用dyadic phases的算术结构。",
+          "Random restrictions与one-sided rejection certificates构造无level cap算法。"
+        ],
+        "assumptions": [
+          "Exact entropy access、known pure stabilizer probes及finite diagonal hierarchy promise为主要条件；输出noise会改变response。",
+          "Probe support维数与physical qubits数、query数是不同资源。",
+          "一个oracle response的一次gate use定义不禁止为估计它重复制备，但这些uses须另计。"
+        ],
+        "limitations": [
+          "本次阅读observation model、主定理A–E及解释，未逐项重推长附录rigidity、randomized algorithm和signed-Pauli identities。",
+          "文中明确未建立polynomial classical running time、finite-shot complexity或noise-robust separation；没有precision bound不能宣称实验高效认证。",
+          "高K相位靠近Clifford可令不同levels的response gap很小；exact-response可识别不自动给稳健margin。",
+          "本报告阅读指定 v1 的 HTML 正文节选，提取文本至多 60000 字符；未逐项核查全部证明、附录和图表，公式宏与图中文字可能提取不完整。作者结论不等于独立证明核验。"
+        ],
+        "relevance": [
+          "直接关联magic/stabilizer learning、未知gate的信息访问、single-forward-call限制和观测不可识别性。",
+          "对认证设计，展示额外换probe/support标签比单一更高moment可能更重要。"
+        ],
+        "follow_up": [
+          "读者建议：在max level或minimum phase precision承诺下推finite-shot separation，分别报告settings、copies、target calls与postprocessing。",
+          "读者建议：研究SPAM/noise下的robust distinguishability，并保持scalar-only与labelled-Pauli模型界限。"
+        ],
+        "relevance_score": 99,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-14T01:00:37+00:00",
+        "evidence_level": "full_text_excerpt",
+        "source_url": "https://arxiv.org/html/2612.10212v1"
+      }
+    },
+    {
+      "id": "2612.13528",
+      "version": 1,
+      "analysis": {
+        "summary": "本文用brain connectome先验选择IQP generative model的qubit layout，任务为经典MRI数据分布建模，作者也明确circuits classically simulable且不声称quantum advantage，低相关筛除。",
+        "problem": "有限couplers下如何把先验相关变量放到相邻qubits？",
+        "setting": "HCP120subjects训练、60held-out，IBM硬件最多100qubits/300CZ，不做error mitigation。",
+        "main_results": [
+          "Connectome layouts比random layouts解释更多pairwise co-activation variance，hardware与classical predictions相关.98–.99。"
+        ],
+        "techniques": [
+          "经典训练的IQP model与data-informed layout。"
+        ],
+        "assumptions": [
+          "特定brain parcellation、datasets与hardware connectivity。"
+        ],
+        "limitations": [
+          "没有quantum-data learning、SPAM certification或logical QEC保证，hardware规模不改变任务性质。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "符合classic-data QML排除项，不因IQP或quantum readout收录。"
+        ],
+        "follow_up": [],
+        "relevance_score": 8,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-14T01:00:37+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.13528v1"
+      }
+    },
+    {
+      "id": "2612.13434",
+      "version": 1,
+      "analysis": {
+        "summary": "Overlapotron从分子信息直接预测state-preparation circuit，不在测试分子上重新优化；收录点是initial overlap与T-count/T-depth的明确资源比较，而非普通化学能量计算。",
+        "problem": "Fault-tolerant chemistry需高target overlap，能否跨分子转移准备电路并降低在线预处理？",
+        "setting": "Equivariant orbital encoder，固定learned weights与随molecule size变化的heads；UCCSD/CEO及brickwall circuits。",
+        "main_results": [
+          "Fixed-bond-dimension DMRG MPS使overlap以tensor contraction训练，规模超过statevector。",
+          "一个model在最多88qubit的25877QM7states上训练，迁移到90–112qubitQM9 targets。",
+          "摘要称其overlap超过逐target直接编译的nonvariational baseline，T-count为其84%、T-depth为19%。",
+          "Hydrogen chains68–100qubits上的overlap margin平均5倍、最长8倍；不等于算法总时间5–8倍。"
+        ],
+        "techniques": [
+          "跨分子equivariant learning、tensor-network overlap objective与circuit prediction。"
+        ],
+        "assumptions": [
+          "Targets为特定CASCI或fixed-bond MPS近似；relative overlap受baseline和target质量影响。"
+        ],
+        "limitations": [
+          "摘要无完整fault-tolerant synthesis精度、ancilla或total QPE成功成本，不能把predicted overlap直接作true ground-state fidelity。",
+          "训练数据/DMRG成本不可忽略。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "明确关联state preparation、magic/depth成本和资源可迁移性。"
+        ],
+        "follow_up": [
+          "读者建议：固定target误差及ground-state overlap后，计入training、data generation和后续QPE重复成本。"
+        ],
+        "relevance_score": 85,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-14T01:00:37+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.13434v1"
+      }
+    },
+    {
+      "id": "2612.13352",
+      "version": 1,
+      "analysis": {
+        "summary": "论文证明在给定confidence与fidelity下界时，distributed graph-diagonal characterization的local Bell sampling可达fully coherent measurement同阶minimax samples。这里LOCC在各节点local做跨copy Bell measurement，不等于对每份态逐qubit独立测量。",
+        "problem": "网络资源分布在不同节点，是否必须跨节点coherent readout才能高效学习graph-diagonal components？",
+        "setting": "Bell Sampling for Quantum Networks；local Bell outcomes和classical postprocessing，完整重建对象为incoherent graph-state mixtures。",
+        "main_results": [
+          "作者证明fixed confidence、lower-bounded fidelity下sample complexity与fully coherent setup匹配。",
+          "一般density matrix可估graph-diagonal entries；只有incoherent mixture才由这些entries完成full reconstruction。",
+          "Lightweight版本只学一项含fidelity，减少classical overhead，数值支持样本效率。"
+        ],
+        "techniques": [
+          "Local Bell sampling、classical decoding/postprocessing与minimax comparison。"
+        ],
+        "assumptions": [
+          "Graph/目标resource结构、fidelity lower bound和fixed confidence是定理条件。"
+        ],
+        "limitations": [
+          "摘要未列dimension、accuracy依赖和constants；不能宣称任意state tomography的LOCC优势普适。",
+          "Local Bell测量仍需相邻copies共同access及重复制备，不能只写无quantum memory。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "直接关联quantum-state learning、distributed measurement access及sample lower bounds。"
+        ],
+        "follow_up": [
+          "读者建议：明确noise、loss和有限memory下的copy/setting/shot成本，并区分一项fidelity与全diagonal重建的classical时间。"
+        ],
+        "relevance_score": 97,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-14T01:00:37+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.13352v1"
+      }
+    },
+    {
+      "id": "2612.13040",
+      "version": 1,
+      "analysis": {
+        "summary": "本文自称对“Parity不属于QAC⁰”的近期证明作exposition，并讨论state preparation、learning及pseudorandomness推论。本报告只转述已读摘要的作者主张，没有独立核查所述原始突破、正式证明或新增推论。",
+        "problem": "浅层量子线路能否计算parity，以及相关lower-bound方法能约束哪些准备/学习任务？",
+        "setting": "QAC⁰及相关circuit models；摘要未列ancilla、gate fan-in、approximation/error与其他精确定义。",
+        "main_results": [
+          "作者声称给accessible explanation和self-contained formal derivation，并据技术建立若干beyond-QAC⁰结果。",
+          "摘要没有定理公式、strengthened bounds、具体prior-art比较，不能推断所有constant-depth quantum circuits都不能做parity。"
+        ],
+        "techniques": [
+          "Quantum circuit lower-bound方法的说明与推论整理；具体机制需正文核查。"
+        ],
+        "assumptions": [
+          "必须核对QAC⁰ gate set、ancilla/size、uniformity、exact-vs-approximate等定义后才能使用该结论。"
+        ],
+        "limitations": [
+          "未审正文证明和原始来源；标题中的归属与“解决长期猜想”为作者表述，不作为本任务独立验证的新闻结论。",
+          "不能由摘要补写depth、T-count或noise-robustness界。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "与depth lower bounds、state preparation和quantum pseudorandomness直接相关，适合作为需深入核查的理论线索。"
+        ],
+        "follow_up": [
+          "读者建议：阅读正式主定理及依赖原文，逐一确认ancilla和error convention后再应用于目标random/adaptive circuit模型。"
+        ],
+        "relevance_score": 84,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-14T01:00:37+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.13040v1"
+      }
+    },
+    {
+      "id": "2612.12874",
+      "version": 1,
+      "analysis": {
+        "summary": "作者将含intragate projective noise或外加entanglement的brickwork RQC近似映到不同几何RTN，研究local dimension和connectivity维持volume-law entanglement的互补作用。Qutrit抗噪优势为conjecture，不能直接当原始Haar circuits定理。",
+        "problem": "改变物理局域维度与tensor-network几何能否抵消projective noise对entanglement的破坏？",
+        "setting": "用Gaussian gate ensembles替代Haar ensembles，得到square、honeycomb、triangular RTNs。",
+        "main_results": [
+          "Permutation spin-model mapping后，quenched limit的duality和tensor renormalization均预测critical bond dimension依triangular、square、honeycomb增加。",
+          "D=2时square/triangular为volume law、honeycomb为area law；D=3时三者均预测volume law。",
+          "作者据此猜想qutrit computers可承受会破坏qubit volume law的intragate projective noise。"
+        ],
+        "techniques": [
+          "Replica/permutation spin mapping、duality与tensor-renormalization估计。"
+        ],
+        "assumptions": [
+          "Gaussian替换、quenched limits及具体noise对应是模型前提。"
+        ],
+        "limitations": [
+          "Critical dimensions为所述方法预测，非所有原始RQC的rigorous thresholds；volume-law不等于有用quantum computation或QEC容量。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "直接关联random circuits、measurement/noise与dimension/entanglement资源。"
+        ],
+        "follow_up": [
+          "读者建议：检验Gaussian-to-Haar替换误差，明确finite-size scaling和physical noise rate与network几何的映射。"
+        ],
+        "relevance_score": 84,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-14T01:00:37+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.12874v1"
+      }
+    },
+    {
+      "id": "2612.12458",
+      "version": 1,
+      "analysis": {
+        "summary": "论文把qLDPC实例搜索写成adversarial game：环境找low-weight undetectable errors，optimizer改变code使这些errors可检测。Truncated weight enumerator是便宜proxy，需与真实LER区分。",
+        "problem": "同family内部实例差异大，而逐候选logical simulation太贵，能否以结构化错误信息加速设计？",
+        "setting": "Symmetric HGP通过Tanner graph modifications，BB通过polynomial modifications；reported sizes至HGP2500、BB800qubits。",
+        "main_results": [
+          "作者报告搜索通常提高distance且降低相对initial codes的LER。",
+          "Representative HGP例的runtime比以LER作cost的random-walk/simulated-annealing方法少若干数量级。",
+          "Cost用truncated weight enumerator，重用已发现的minimum-weight undetectable patterns。"
+        ],
+        "techniques": [
+          "Adversarial code optimization、fault-support search与low-weight cost proxy。"
+        ],
+        "assumptions": [
+          "对初始code、allowed modifications和找到errors的完整性有依赖；heuristic search不保证global optimum。"
+        ],
+        "limitations": [
+          "摘要没有逐码distance证书、runtime、noise/decoder细节；未找到短logical不能当已证distance lower bound。",
+          "Proxy改善与circuit-level memory收益不必一致。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "直接关联qLDPC construction、short-logical认证与资源优化。"
+        ],
+        "follow_up": [
+          "读者建议：为best candidates补充exact distance certificates和noisy extraction比较，并单独统计proxy与LER的相关性。"
+        ],
+        "relevance_score": 92,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-14T01:00:37+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.12458v1"
+      }
+    },
+    {
+      "id": "2612.12259",
+      "version": 1,
+      "analysis": {
+        "summary": "论文在NV magnetometry用continuous dynamical decoupling实现Rabi-frequency RF sensing和synchronized readout。摘要未连接目标SPAM gate certification、logical QEC或quantum-data access任务，按聚焦范围低相关拒绝。",
+        "problem": "不用spin-flip pulses/amplitude modulation，怎样延长RF interrogation并在Rabi frequency获得高sensitivity？",
+        "setting": "NV spins同时受microwave与target RF field驱动，doubly dressed representation。",
+        "main_results": [
+          "观测phase-dependent amplitude modulation，理论π-periodic response与实验一致；用于同步读出延长interrogation。"
+        ],
+        "techniques": [
+          "Continuous decoupling、synchronization和doubly dressed spins。"
+        ],
+        "assumptions": [
+          "RF phase、coherence和specificdrive模型。"
+        ],
+        "limitations": [
+          "Decoupling在此是传感控制，不是encoding decoupling；未给本profile的操作资源分离或certification保证。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "主要为专用magnetometry，与目标研究问题联系不足。"
+        ],
+        "follow_up": [],
+        "relevance_score": 45,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-14T01:00:37+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.12259v1"
+      }
+    }
+  ]
+}
