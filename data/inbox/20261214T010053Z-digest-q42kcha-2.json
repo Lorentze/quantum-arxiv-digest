@@ -1,0 +1,366 @@
+{
+  "analyses": [
+    {
+      "id": "2612.12161",
+      "version": 1,
+      "analysis": {
+        "summary": "HINT研究surface-code compute与qLDPC idle-memory的disaggregated hierarchy，通过提高compute intensity与memory-level parallelism隐藏访问延迟。它是条件化architecture scheduling结果，不是量子存储相对经典的编码空间分离。",
+        "problem": "快compute与高容量memory分属不同硬件时，能否通过访问调度减轻slow memory的wall-clock代价？",
+        "setting": "模型中memory subsystem比compute慢1000倍；superconducting compute与neutral-atom memory为例。",
+        "main_results": [
+          "摘要称suboptimal schedule令DA-FTQC比ideal fast/high-capacity模型慢13.4倍。",
+          "HINT优化每memory access对应的计算量与并行access，将slowdown降至1.8倍，按所定义指标弥合93.7%gap。"
+        ],
+        "techniques": [
+          "Memory-stream scheduling、compute intensity与并发预取/访问资源管理。"
+        ],
+        "assumptions": [
+          "1000倍平台差、workloads、通信与code接口成本决定结果。"
+        ],
+        "limitations": [
+          "摘要没有给resource-state、code switching、link errors与buffer memory详细预算，不能当实际系统性能承诺。",
+          "93.7% gap closure不等于运行时间降93.7%。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "具体关联logical memory hierarchy、qLDPC空间容量及latency tradeoff。"
+        ],
+        "follow_up": [
+          "读者建议：加入跨code transfer的syndrome、logical risk和buffer成本，以固定成功率比较整体spacetime。"
+        ],
+        "relevance_score": 88,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-14T01:00:37+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.12161v1"
+      }
+    },
+    {
+      "id": "2612.12122",
+      "version": 1,
+      "analysis": {
+        "summary": "作者报告Ba-133离子快速state preparation及single-shot readout，提供明确SPAM操作和误差/时长数据。该结果是特定qubit的物理制备读出性能，不自动构成SPAM-robust gate benchmark。",
+        "problem": "无motional ground-state cooling时，怎样兼顾快速optical pumping、shelving与高置信single-shot discrimination？",
+        "setting": "Doppler-cooled133Ba+，hyperfine-resolved pumping、四个依次优化optical pulses和fluorescence detection。",
+        "main_results": [
+          "Combined preparation/readout354μs，average infidelity(5.3^(+1.1)_(-.9))×10⁻⁵。",
+          "Optical pumping10μs，infidelity(7^(+7)_(-3))×10⁻⁶，摘要称相对既有trapped-ion fidelity benchmark快350倍。",
+          "Fluorescence detection300μs，即使hundreds of motional phonons仍可使用。"
+        ],
+        "techniques": [
+          "Hyperfine optical pumping、metastable shelving与single-shot readout。"
+        ],
+        "assumptions": [
+          "Quoted uncertainties、specificion和laser/control conditions；平均SPAM infidelity非worst-case diamond error。"
+        ],
+        "limitations": [
+          "摘要未给systematic-error accounting或fidelity estimator完整假设；350倍需核对同精度比较。",
+          "不能由good SPAM推断SPAM误差repeatable或与gate独立。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "直接涉及state preparation/measurement成本，对shot-dominated certification实验资源有具体意义。"
+        ],
+        "follow_up": [
+          "读者建议：测试长期drift和state-dependent errors，并把354μs每shot时间计入gate-certification总成本。"
+        ],
+        "relevance_score": 84,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-14T01:00:37+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.12122v1"
+      }
+    },
+    {
+      "id": "2612.12102",
+      "version": 1,
+      "analysis": {
+        "summary": "论文以state discrimination定义one-shot classification，把随样本提供的physical record作为输入一部分。核心提醒是单次可认证信息由完整input决定，不能把记录里泄露的label归为classifier的quantum advantage。",
+        "problem": "一个quantum sample被测即消耗，何时能certainty分类，coherent readout相对block-diagonal readout究竟使用了什么额外信息？",
+        "setting": "含class标签的量子输入ensemble及accompanying physical records；受限readouts与coherent joint measurement比较。",
+        "main_results": [
+          "作者称certainty当且仅当opposite classes supports正交；ancilla或处理circuit不能使nonorthogonal输入变成deterministic discrimination。",
+          "Incomplete record resolution下给blockwise optimal error和dephasing gap；特殊family的classical-direct readout始终uninformed，而joint coherent readout可certainty。",
+          "有限calibration copies可括住声明input的bound，低于bound的error提示undeclared channel；摘要给relative leak λ检测scaling Θ(λ⁻²ε⁻¹)。"
+        ],
+        "techniques": [
+          "Helstrom-like discrimination、record decomposition与dephasing comparison；具体公式未由摘要提供。"
+        ],
+        "assumptions": [
+          "必须固定prior、records、allowed readouts、single vs repeated copies；λ和ε的检测语义需正文确认。"
+        ],
+        "limitations": [
+          "未核查closed forms、optimal detection proof或对classical data/Deutsch–Jozsa的广泛解释。",
+          "精确nonorthogonal支持条件与有限sample置信界不同；更多copies虽不能使非正交pure states有限次严格正交，但可降低error。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "直接关联quantum-data classification、measurement access、side-information timing与data leakage认证。"
+        ],
+        "follow_up": [
+          "读者建议：逐一声明输入record和allowed measurement，再按固定confidence检验dephasing gap，避免信息泄露伪优势。"
+        ],
+        "relevance_score": 93,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-14T01:00:37+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.12102v1"
+      }
+    },
+    {
+      "id": "2612.11973",
+      "version": 1,
+      "analysis": {
+        "summary": "论文用streamlined及extended RB比较ensemble NV的常规与composite π/2微波脉冲，发现更大signal contrast不必对应更低control error或purity loss。Longer pulse的decoherence成本可抵消校准鲁棒性。",
+        "problem": "Composite pulses是否在真实ensemble sensor中总能改善gate quality，且结论如何依赖sequence相对T2的长度？",
+        "setting": "两实现用校准Xπ/2与ZXZXZ decomposition产生同一single-qubit Clifford group；sequences覆盖短于、接近和长于T2。",
+        "main_results": [
+          "Composite pulses measured contrast更大，但control error/purity loss不持续更优。",
+          "短与中长度sequences常规pulses更好，长sequences二者接近。",
+          "含SPAM、MW miscalibration和stochastic noise的simulations支持duration会抵消某些control-error robustness。"
+        ],
+        "techniques": [
+          "Streamlined/extended randomized benchmarking与相同Clifford decomposition下的对照。"
+        ],
+        "assumptions": [
+          "同一目标Clifford、pulse duration、ensemble inhomogeneity及fit/error模型限定比较。"
+        ],
+        "limitations": [
+          "摘要没有per-Clifford数值、confidence intervals、fit law或具体SPAM assumptions，不能据“RB”就宣布对任意drifting SPAM严格鲁棒。",
+          "Contrast、purity和control error是不同observable/derived指标。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "直接命中benchmarking/SPAM和shots、sequence length、physicalduration的分离。"
+        ],
+        "follow_up": [
+          "读者建议：在fixed target calls、fixed wall-clock和fixed depth三种预算下分别比较，检查nonexponential decay与drift bias。"
+        ],
+        "relevance_score": 98,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-14T01:00:37+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.11973v1"
+      }
+    },
+    {
+      "id": "2612.11881",
+      "version": 1,
+      "analysis": {
+        "summary": "作者把dominant fluctuation learning定义为在给定local operator subspace中找最大variance方向，用PCA与shadow-inspired measurement给provable sample complexity。不是无约束重建整个many-body state。",
+        "problem": "如何从量子数据自动找最显著collective fluctuation，并以系统尺寸和order-strength精确衡量学习难度？",
+        "setting": "n-body state，prescribed local operator subspace；dominant variance按n^γ增长，0<γ≤1。",
+        "main_results": [
+          "作者给learning direction和variance均O(n^(1−γ))copies、up to logarithms最优。",
+          "SSB的γ=1可O(1)，critical state的难度受最relevant scaling dimension影响。",
+          "Spin-model数值与相同data训练的RNN比较；扩到third-order correlations出现computational hardness。"
+        ],
+        "techniques": [
+          "Covariance/PCA估计、shadow-tomography-inspired protocols及sample lower bounds。"
+        ],
+        "assumptions": [
+          "Variance normalization、local basis、accuracy/confidence及γ-promise须沿用正文；O(1)限相应order-strength regime。"
+        ],
+        "limitations": [
+          "摘要未给ε、gap和dimension of operator subspace的全部依赖；learning最大方向可能受near-degeneracy影响。",
+          "Sample-optimal不意味着任意高阶目标classical runtime高效。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "直接涉及quantum-data unsupervised learning、shadows和copy complexity。"
+        ],
+        "follow_up": [
+          "读者建议：核对spectral gap/approximation criterion，并分别计variance estimation与maximizing operator recovery的shots和classical成本。"
+        ],
+        "relevance_score": 97,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-14T01:00:37+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.11881v1"
+      }
+    },
+    {
+      "id": "2612.10265",
+      "version": 1,
+      "analysis": {
+        "summary": "论文在stabilizer codes分解topological entanglement entropy的irreducible correlations，解释spurious contributions；摘要没有给logical recovery、编码decoupling或magic/measurement任务保证，按当前聚焦低相关筛除。",
+        "problem": "哪类localized long-range correlations会产生spurious TEE？",
+        "setting": "Selected stabilizer-code states与numerical correlation analysis。",
+        "main_results": [
+          "将TEE按underlying correlation nonlocality分解，区分true long-range与localized spurious贡献。"
+        ],
+        "techniques": [
+          "Irreducible correlation decomposition及数值。"
+        ],
+        "assumptions": [
+          "具体state/region choices决定解释。"
+        ],
+        "limitations": [
+          "使用stabilizer codes作为物态算例不自动等于QEC性能或resource theorem。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "与稳定子形式有交集，但目标操作任务连接不足。"
+        ],
+        "follow_up": [],
+        "relevance_score": 63,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-14T01:00:37+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.10265v1"
+      }
+    },
+    {
+      "id": "2612.10163",
+      "version": 1,
+      "analysis": {
+        "summary": "作者用charge conservation提高高阶OTOC signal，结合trapped-ion实验提出shot-efficient heuristic quantum advantage。优势证据是与所用state-of-the-art classical methods比较，不是无条件classical hardness证明。",
+        "problem": "无守恒random circuits在classical simulation变难时signal已衰减，能否同时保留order-one信号和classical挑战？",
+        "setting": "U(1) charge-conserving random circuits，sector-wise Haar late-time predictions；Helios98-qubit processor上的single circuit fourth-order OTOC。",
+        "main_results": [
+          "各charge sector的second/fourth-order late-time平均有closed form，away half filling时order-one。",
+          "Fourth-order分成classical charge random walk和coherent remainder，above half filling时近乎抵消。",
+          "作者估计相对无守恒方案约1000倍shot efficiency；dilute/nearly-full sectors可exact solve，用于one-parameter mitigation。",
+          "中间charge区实验精度超过所评估Pauli-path与tensor-network方法的能力。"
+        ],
+        "techniques": [
+          "Sector-wise Haar averaging、charge dependence、OTOC实验和可解sector校准。"
+        ],
+        "assumptions": [
+          "Late-timeensemble prediction与single-circuit output不同；mitigation假设一个参数能跨charge regimes应用。"
+        ],
+        "limitations": [
+          "摘要未给sampling置信区间、full circuit depth及总target calls；1000倍是特定comparison。",
+          "Heuristic advantage非complexity-theoretic证明，也非任意gate certification。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "直接关联random circuits、scrambling、higher-order access和shots成本。"
+        ],
+        "follow_up": [
+          "读者建议：检验calibration parameter跨sector的bias，区分ensemble-average可模拟部分与instance-specific residue，并记录reverse-circuit资源。"
+        ],
+        "relevance_score": 94,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-14T01:00:37+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.10163v1"
+      }
+    },
+    {
+      "id": "2612.10155",
+      "version": 1,
+      "analysis": {
+        "summary": "论文以vacuum entanglement与modular Hamiltonian重新讨论Casimir force，主要为场论解释与待检验entropy identification，摘要无目标认证、QEC或quantum-data任务，筛除。",
+        "problem": "板间Casimir energy/force能否写成有效temperature与entanglement entropy相关形式？",
+        "setting": "Ideal conductors、massless fields与explicit UV cutoff。",
+        "main_results": [
+          "作者定义S_C=−E/T_C并给force identity，同时提出其代表plate-induced vacuum entanglement及lattice test建议。"
+        ],
+        "techniques": [
+          "Cutoff cancellation、modular Gibbs form与thermodynamic analogy。"
+        ],
+        "assumptions": [
+          "理想边界、field及normalization约定。"
+        ],
+        "limitations": [
+          "Modular Hamiltonian的Gibbs表示不等于可高效Gibbs sampling；proposed entropy解释非已验证操作结果。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "一般场论entanglement背景不符合本次profile。"
+        ],
+        "follow_up": [],
+        "relevance_score": 18,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-14T01:00:37+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.10155v1"
+      }
+    },
+    {
+      "id": "2612.14674",
+      "version": 1,
+      "analysis": {
+        "summary": "FTCertQOS 将fault-tolerant services的调度和时限作为系统正确性的一部分。其与本主题的具体联系是控制idle time与QEC服务截止时间，避免多进程争用损害logical memory；不是直接实验验证整个量子操作系统。",
+        "problem": "复杂hybrid controller不仅要算对，还要及时服务encoded qubits，如何在并发进程下保证deadlock、starvation与fault-tolerance deadlines？",
+        "setting": "1838行C microkernel，管理process/qubit memory/fault-tolerance services及classical traffic；Lean形式化，另建三类硬件full-stack digital design system。",
+        "main_results": [
+          "作者形式化并证明no deadlock、no starvation、on-time fault tolerance、C-kernel refinement四项性质。",
+          "12935个带proved latency bounds的system calls在所测workloads均在bounds内完成；测试与证明适用范围应分开。",
+          "模拟workloads完成时间比exclusive machine use快2.9倍，reserving processes等待不比exclusive run更长。",
+          "16 concurrent processes、1436 physical qubits配置中，trapped-ion模拟的worst block LER为4.7×10⁻⁴/round。"
+        ],
+        "techniques": [
+          "Microkernel scheduling、Lean verification与hardware/control-stack digital evaluation。"
+        ],
+        "assumptions": [
+          "Latency与safety取决formal model、resource reservation及硬件时序假设；所列LER依noise/code/decoder。"
+        ],
+        "limitations": [
+          "没有实际large-scale quantum computer验证；摘要未给完整proof trusted base、错误模型和tail latency。",
+          "这不是gate-fidelity certificate；形式化调度正确不自动证明物理noise假设正确。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "中等相关，明确涉及logical QEC的memory时间、实时services与bounded resource，而非一般classical-simulator软件工程。"
+        ],
+        "follow_up": [
+          "读者建议：核对proved deadlines如何映到logical memory error，并独立测试drift、decoder stalls和通信拥堵。"
+        ],
+        "relevance_score": 77,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-14T01:00:37+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.14674v1"
+      }
+    },
+    {
+      "id": "2612.10090",
+      "version": 1,
+      "analysis": {
+        "summary": "作者以qubitless control workload展示distance-3 surface-code logical iterative phase estimation的controller–decoder协调。关键是把heralded abort/retry、decoded-outcome更新和pulse feedforward串在同一real-time flow；不是已经执行physical logical non-Clifford gate的硬件QEC实验。",
+        "problem": "Magic preparation和non-Clifford logic要求按syndrome决定重试或脉冲，控制与decoder通信是否能跟上流程？",
+        "setting": "真实controller/decoder处理完整classical workload，但不使用physical qubits；distance-3 surface code，CPU MWPM与PPU内嵌decoder动态选择。",
+        "main_results": [
+          "p=0.3% error model下，90% shots latency<3.2μs，75%<2.84μs，包含decoding、双向communication和feedforward。",
+          "所有ancillas测为0时走embedded decoder，deterministic decoding latency236ns。",
+          "Decoder selection后average decoding latency在p=0.1%为349ns，在p=0.3%为558ns；平均值与90th-percentile和deterministic fast-path是不同统计量。",
+          "每shot包含heralded preparation abort/retry及decoded logical outcomes驱动的gate-parameter updates。"
+        ],
+        "techniques": [
+          "Controller integration、MWPM/embedded-decoder selection及低延迟feedforward。"
+        ],
+        "assumptions": [
+          "给定synthetic noise、code和syndrome/control workload；fast-path依明确measurement pattern。"
+        ],
+        "limitations": [
+          "没有physical qubits，未验证logical fidelity、真实readout transport、SPAM或pulse执行误差；代码/平台独立性是架构目标，不是所有码相同latency保证。",
+          "摘要未给全tail、每retry时间或total magic供给成本。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "直接连接logical non-Clifford gadget、postselection/retry及decoder反馈时间，适合与memory error及target-call预算联立评估。"
+        ],
+        "follow_up": [
+          "读者建议：加入实际measurement/transport接口，报告每delivered logical result的接受率、shots、最长retry chain和tail deadline misses。"
+        ],
+        "relevance_score": 93,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-14T01:00:37+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.10090v1"
+      }
+    }
+  ]
+}
