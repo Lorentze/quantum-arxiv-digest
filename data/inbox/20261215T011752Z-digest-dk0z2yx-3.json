@@ -1,0 +1,49 @@
+{
+  "analyses": [
+    {
+      "id": "doi:10.1038/s41534-026-01442-5",
+      "version": 1,
+      "analysis": {
+        "summary": "作者把GKP oscillator-to-oscillator QEC嵌入continuous-variable MDI-QKD，用syndrome-conditioned corrective displacement抑制loss及operation noise。收录来自具体bosonic纠错机制，而不是QKD主题本身；fault-tolerant一词不能替代完整逻辑通道与资源核查。",
+        "problem": "CV-MDI-QKD虽可deterministic运行，实际secure range仍受噪声限制；GKP纠错如何在不等待classical heralding的方案中改进？",
+        "setting": "GKP oscillator-to-oscillator codes；data/ancilla经一对symplectic transforms相关化噪声，再测ancilla stabilizers。",
+        "main_results": [
+          "Ancilla syndrome用于data corrective displacement，作者称loss与operation errors可压至break-even以下。",
+          "Numerical analysis给collective attack下composable finite-size security，覆盖ideal/noisy GKP、wired/wireless configurations。",
+          "Concatenation可进一步降residual errors，但层数与finite GKP squeezing存在取舍。"
+        ],
+        "techniques": [
+          "Symplectic encoding/decoding、GKP stabilizer syndrome及conditional displacement。"
+        ],
+        "assumptions": [
+          "限定GKP noise/squeezing、collective attack和finite-key security模型；MDI不代表source、encoder或所有control均无需信任。"
+        ],
+        "limitations": [
+          "出版商页面返回303，仅阅读exact DOI Crossref正式摘要；未核查proof、security parameters、error models和比较图表。",
+          "摘要未给distance、key-rate、squeezing threshold、ancilla和latency数值，不能补写硬件可实现break-even或quantum-repeater普适保证。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "中等偏高相关：明确连接bosonic logical error correction、syndrome及non-Gaussian resource；未直接解决fixed-gate SPAM certification。"
+        ],
+        "follow_up": [
+          "读者建议：以固定squeezing、success probability与finite-key ε核对每个corrected output的resource和残余logical noise。"
+        ],
+        "relevance_score": 82,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-15T01:17:34+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://api.crossref.org/works/10.1038/s41534-026-01442-5",
+        "publication_significance": [
+          "以下为基于正式摘要的读者推断，不是 npj Quantum Information 的实际编辑或审稿理由。新意在于把 GKP oscillator-to-oscillator纠错与CV-MDI-QKD的noise/security预算结合。",
+          "具体障碍是loss与operation noise限制secure range；symplectic noise correlation、ancilla stabilizer syndrome和corrective displacement提供机制，而非只声称材料或设备改善。",
+          "证据为摘要报告的numerical finite-size security analysis，包含noisy GKP和不同link configurations；本次没有读正文，无法评价证明质量、attack-model完备性或prior-art比较。",
+          "物理意义是非Gaussian GKP资源对传输和操作噪声的抑制，但break-even依所用误差指标，摘要没有阈值或实验实现数据。",
+          "Concatenation与finite squeezing的取舍提示资源层级，wired/wireless覆盖增加应用广度；不能据此推广到任意attack或一般fault-tolerant computation。",
+          "与 npj Quantum Information 的量子通信、纠错及资源应用范围契合，这是有限证据下的期刊契合度推断；摘要不足以独立断言其新颖性强弱。"
+        ]
+      }
+    }
+  ]
+}
