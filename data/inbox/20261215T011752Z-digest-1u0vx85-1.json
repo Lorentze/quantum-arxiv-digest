@@ -1,0 +1,360 @@
+{
+  "analyses": [
+    {
+      "id": "2612.19024",
+      "version": 1,
+      "analysis": {
+        "summary": "作者给permutation-invariant quantum codes纠正deletions的最小blocklength最优标度，并用fixed-excitation bosonic correspondence转成loss-correcting编码的总激发数成本。",
+        "problem": "对固定logical dimension K、local dimension q和t deletions，PI symmetry额外付多少编码代价？",
+        "setting": "Permutation-invariant qudit codes；Sq(K,t)是symmetric quantum Singleton bound允许的最小blocklength。",
+        "main_results": [
+          "nmin(K,q,t)=Θ((1+t/(q−1))Sq(K,t))，同时有下界与常数因子内存在性。",
+          "对应q个bosonic modes中编码K维logical system并纠t losses的最小total excitation number。"
+        ],
+        "techniques": [
+          "对称子空间维数/Singleton约束与matching code existence。"
+        ],
+        "assumptions": [
+          "K是logical Hilbert dimension而非logical qubit数；t是deletions/losses，不能替换任意一般noise。"
+        ],
+        "limitations": [
+          "摘要未给Sq显式式、常数及高效construction/decoder；存在性最优不保证实现资源最优。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "直接关联QEC和bosonic资源标度。"
+        ],
+        "follow_up": [
+          "读者建议：核对constructive complexity、logical gate及syndrome/readout成本，分开qudit数和总激发数。"
+        ],
+        "relevance_score": 93,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-15T01:17:34+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.19024v1"
+      }
+    },
+    {
+      "id": "2612.18976",
+      "version": 1,
+      "analysis": {
+        "summary": "作者以cylindrisation在syndrome extraction时解耦toric code两个logical qubits，构造可选址Clifford与magic cultivation，形成universal logic框架。性能结论限指定noise和比较gadget。",
+        "problem": "如何利用toric code的并行门而不牺牲对单个logical qubit的寻址？",
+        "setting": "Circuit-level uniform depolarizing p=0.1%；addressable logic与rotated planar code对照。",
+        "main_results": [
+          "固定target logical error时，所测toric logic/memory较rotated planar code省1.3–5倍qubits。",
+          "Magic cultivation报告每T logical error5.9×10⁻⁷、expected cost1.6×10³ qubit-rounds，均在p=0.1%。",
+          "结合global transversal Clifford，可并行teleport T并进行所需addressable S correction。"
+        ],
+        "techniques": [
+          "Cylindrisation、syndrome geometry与magic-state cultivation。"
+        ],
+        "assumptions": [
+          "比较需固定target、noise、接受和volume定义；所列expected cost含何种重试须正文核查。"
+        ],
+        "limitations": [
+          "摘要未给全部decoder、routing、error bars和spacetime schedule，不能据qubit节省直接推全算法同倍提速。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "直接对应logical gadgets、magic和addressability资源。"
+        ],
+        "follow_up": [
+          "读者建议：统一accepted error、整批产率和memory costs后比较toric与planar switching/logic。"
+        ],
+        "relevance_score": 98,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-15T01:17:34+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.18976v1"
+      }
+    },
+    {
+      "id": "2612.18734",
+      "version": 1,
+      "analysis": {
+        "summary": "Gradual patch rotation在持续syndrome extraction中逐步移动logical corners，以倾斜space-time world lines压缩surface-code logical Hadamard资源。",
+        "problem": "传统每次空间变形后等d轮的方案能否在保fault distance时减少spacetime volume？",
+        "setting": "Corners每两轮移两行；growth/contraction分配形成space/time取舍的family，six-layer extraction rule。",
+        "main_results": [
+          "Family中最小leading volume3d³/2，约d轮实现，是已知回到原support旋转的四分之一；作者给相应leading-order下界。",
+          "加transversal H和in-place background-lattice change得到同volume节省的logical H，并保circuit fault distance d。",
+          "SI1000 p=1.3×10⁻³、d=3–11时，logical error比先前time-like H低34%–65%。"
+        ],
+        "techniques": [
+          "Space-time code deformation、corner trajectories及distance-preserving syndrome schedule。"
+        ],
+        "assumptions": [
+          "Leading-order最优限所述return-to-support任务与资源模型；不是任意架构Hadamard的无条件最优。"
+        ],
+        "limitations": [
+          "摘要未列finite-d常数、辅助区routing和decoder成本；volume、round数与LER改进为不同指标。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "高度关联logical primitive、fault distance与depth/ancilla tradeoff。"
+        ],
+        "follow_up": [
+          "读者建议：为相同patch邻域约束和噪声评估全部idle与measurement资源，检验lower-bound允许的操作模型。"
+        ],
+        "relevance_score": 98,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-15T01:17:34+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.18734v1"
+      }
+    },
+    {
+      "id": "2612.18666",
+      "version": 1,
+      "analysis": {
+        "summary": "论文比较XY chain ground states的两种non-local magic，显示measure选择会改变临界增长和非解析结构。Gaussian-restricted优化不是任意local basis优化。",
+        "problem": "Entanglement spectrum相同的参数变换是否也保留non-local magic？",
+        "setting": "Gapped及Ising/XX critical lines；stabilizer-fidelity min-relative entropy与限制local fermionic Gaussian transformations的SRE。",
+        "main_results": [
+          "Gapped phases中两measure渐近仅依Möbius-invariant cross ratio，沿相同entanglement curves不变。",
+          "Fidelity-based measure有最优Bell-pair数变化导致的非解析；Gaussian-restricted measure在gapped区域内平滑。",
+          "Critical lines前者double-log、后者log subsystem length；不应把两种标度合并。"
+        ],
+        "techniques": [
+          "XY dualities、entanglement spectrum及受限magic优化。"
+        ],
+        "assumptions": [
+          "渐近subsystem limit、模型可解性和具体free transformation set。"
+        ],
+        "limitations": [
+          "摘要未给完整系数、finite-size或操作任务；不能仅由measure增长推distillation/区分任务优势。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "具体关联magic与局域变换限制。"
+        ],
+        "follow_up": [
+          "读者建议：核对不同local operations下的可操作意义，并比较估计该量的copy成本。"
+        ],
+        "relevance_score": 85,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-15T01:17:34+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.18666v1"
+      }
+    },
+    {
+      "id": "2612.18586",
+      "version": 1,
+      "analysis": {
+        "summary": "作者证明单stabilizer qubit的prepare–measure统计虽有noncontextual model，任何ontological解释仍需让states或measurements至少一方比操作允许的更易区分。这里约束是两种discrimination limits同时保持。",
+        "problem": "Classically simulable stabilizer统计是否能忠实保存其可区分性限制？",
+        "setting": "两个Pauli eigenstates、两个Pauli measurements；joint preparation–measurement pair identification。",
+        "main_results": [
+          "一个outcome可确定所选pair，但分别测试时不能perfectly分开states或measurements。",
+          "保持两种limits的ontological models有tight pair-identification bound，任意distinct nonorthogonal pure stabilizer pair可配Pauli measurements违反。",
+          "给unrestricted discrimination的exact maximum；qubits对每组limits达到，stabilizer qubit达任意operational theory允许的最大violation。"
+        ],
+        "techniques": [
+          "Ontological discrimination constraints、tight operational inequalities及Pauli实例。"
+        ],
+        "assumptions": [
+          "Pair identification与分别state/measurement discrimination是不同实验；不否认单qubit stabilizer的classical simulation。"
+        ],
+        "limitations": [
+          "摘要没有bound公式或多copy/resource scaling，不能补写exponential classical overhead或magic必要性。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "直接对应stabilizer restrictions与信息访问的操作差异。"
+        ],
+        "follow_up": [
+          "读者建议：核对adversary/probe access、prior和finite-shot robustness，避免把ontic distinguishability当实验可读信息。"
+        ],
+        "relevance_score": 96,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-15T01:17:34+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.18586v1"
+      }
+    },
+    {
+      "id": "2612.17841",
+      "version": 1,
+      "analysis": {
+        "summary": "论文在最小H₂ VQE中分开logical encoding对execution bias与对optimizer得到状态的影响。收录点是固定[[5,1,3]] recovery下的noise order和qubit-shot资源比较，不是化学算例本身。",
+        "problem": "QEC后再做mitigation何时值得，rotation injection与recovery faults是否破坏二阶收益？",
+        "setting": "Exact two-qubit H₂ problem，19-qubit encoded logical-level simulation；ideal syndrome extraction和single-fault recovery。",
+        "main_results": [
+          "Protected Clifford对energy/gradient误差从λC一阶降为二阶，pre-encoding rotation-state noise仍一阶。",
+          "λC=.05时final energy error降低195mHa，其中176来自execution、19来自学习状态变化；后者对optimizer tuning敏感。",
+          "固定qubit-shot budget下第二concatenation level只在超过break-even shots后有益。",
+          "即使PEC squared one-norm overhead仅1.002，有限样本variance仍可能大于QEC后bias；recovery faults可恢复first-order residual。"
+        ],
+        "techniques": [
+          "Paired training、frozen-parameter evaluation及error-mitigation bias/variance分解。"
+        ],
+        "assumptions": [
+          "Ideal recovery、指定noise/code与toy problem；lambda参数不能直接读为硬件门infidelity。"
+        ],
+        "limitations": [
+          "摘要未给一般gadget threshold；没有实现真实19-qubit硬件QEC，semi-empirical规则非universal theorem。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "具体关联logical fidelity/noise assumptions与accepted shots成本。"
+        ],
+        "follow_up": [
+          "读者建议：加入noisy syndrome/decoder与真实accepted yield，按相同成功率比较mitigation after correction。"
+        ],
+        "relevance_score": 86,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-15T01:17:34+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.17841v1"
+      }
+    },
+    {
+      "id": "2612.17839",
+      "version": 1,
+      "analysis": {
+        "summary": "作者给planar local stabilizer codes的full-radius deterministic decoding及distance-preserving destructive readout。精确保证限ideal syndrome或限定总fault数，不能直接当一般实时noisy memory threshold。",
+        "problem": "能否仅给local generators和coordinates就纠全部weight<d/2错误，并避免终端readout缩短fault distance？",
+        "setting": "n-qubit planar code，density q、check range r有界；decoder获ideal syndrome。",
+        "main_results": [
+          "每个Pauli error weight<d/2可在n^(O(qr²))时间纠正；固定q,r才是polynomial。",
+          "单logical、X/Z spaces相同的CSS子类中，parity rule在全部full-radius binary decoders中达independent bit flips的最小leading failure coefficient。",
+          "一般planar local CSS destructive readout以repeated tree-verified Shor cat ancillas，结合verification与final bits，在总faults<d/2时恢复全部measured-basis logical bits。"
+        ],
+        "techniques": [
+          "Planar locality、full-radius decoding与verified cat-state extraction。"
+        ],
+        "assumptions": [
+          "Ideal syndrome下的Pauli correction；readout结论按总faults计，非任意高噪声。"
+        ],
+        "limitations": [
+          "Polynomial exponent可能很大；未给实际latency、cat ancilla/depth和阈值；特定leading coefficient最优不能扩展全部codes/noise。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "高度关联logical readout、syndrome可识别性和fault-distance保持。"
+        ],
+        "follow_up": [
+          "读者建议：统一terminal syndrome/readout资源，检验小码上的runtime与noisy measurement total-fault模型。"
+        ],
+        "relevance_score": 99,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-15T01:17:34+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.17839v1"
+      }
+    },
+    {
+      "id": "2612.17818",
+      "version": 1,
+      "analysis": {
+        "summary": "随机Clifford matchgate circuits的Majorana cluster图精确描述unitary、measurement和dephasing，显示纯态critical entangling phase对任意有限dephasing脆弱。",
+        "problem": "含dephasing的mixed-state trajectories怎样出现fermion-parity strong-to-weak SSB？",
+        "setting": "Monitored random Clifford matchgate circuits，Majorana clusters可merge/split。",
+        "main_results": [
+          "任意finite dephasing rate把纯态critical entangling phase转为SWSSB，伴macroscopic cluster。",
+          "高measurement rates进入小clusters的trivial phase，transition属2D percolation universality class。"
+        ],
+        "techniques": [
+          "Exact cluster mapping与monitored-circuit phase analysis。"
+        ],
+        "assumptions": [
+          "限定gate ensemble、measurements及dephasing模型；strong/weak symmetry分别作用的含义需正文。"
+        ],
+        "limitations": [
+          "摘要没有finite-size exponents、error rates或logical protection保证；entanglement phase不等于编码容量。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "具体关联random monitored circuits、fermionic stabilizer与噪声信息结构。"
+        ],
+        "follow_up": [
+          "读者建议：比较phase observables与operational recovery/decoupling指标，检验非Clifford扰动。"
+        ],
+        "relevance_score": 85,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-15T01:17:34+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.17818v1"
+      }
+    },
+    {
+      "id": "2612.17800",
+      "version": 1,
+      "analysis": {
+        "summary": "PanDEMonium并行运行K份原BP decoder，以不同seed扰动DEM priors，并返回首个syndrome-consistent correction。减少串行等待以额外classical并发资源换取。",
+        "problem": "BP循环或slow convergence能否通过不改内核的parallel races缓解？",
+        "setting": "Bivariate-bicycle、surface、color codes，以及IQM/Quantinuum measured syndromes。",
+        "main_results": [
+          "所测BP mean iterations少65%、per-round LER从7%至3%；Relay-BP/BP+OSD迭代少47–65%/64%，LER相当或更低。",
+          "对已parallel racing的GARI仍快16%，LER相近；在iteration caps/reduced precision测试下保持收益。"
+        ],
+        "techniques": [
+          "Seeded DEM-prior perturbations与embarrassingly parallel copies。"
+        ],
+        "assumptions": [
+          "K、hardware cores、baseline compute预算和syndrome-valid early termination给定。"
+        ],
+        "limitations": [
+          "Syndrome满足不证明logical正确；iterations不是墙钟latency、总ops或energy；摘要无最坏保证。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "直接关联QEC decoder、classical resources和feedback delay。"
+        ],
+        "follow_up": [
+          "读者建议：同总cores/memory与tail latency预算比较，核对错误终止及并发DEM访问成本。"
+        ],
+        "relevance_score": 94,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-15T01:17:34+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.17800v1"
+      }
+    },
+    {
+      "id": "2612.17724",
+      "version": 1,
+      "analysis": {
+        "summary": "作者通过只要求Fp-linear而非Fq-linear stabilizers构造无限多distance>d=q+1边界之外的quantum MDS codes。这里d>q+1，不是突破quantum Singleton bound。",
+        "problem": "以往仅少量sporadic例子的高distance MDS能否形成无限族？",
+        "setting": "q=p^h，N=(q²−1)/(p+1)；pure quantum MDS stabilizer codes over Fq。",
+        "main_results": [
+          "Construction可给distance最高N+2，并包含无限多d>q+1实例；附small q,n tables。"
+        ],
+        "techniques": [
+          "利用stabilizer的Fp-linearity自由度。"
+        ],
+        "assumptions": [
+          "q为prime power且构造的其他参数约束需正文；MDS仍满足相应Singleton equality。"
+        ],
+        "limitations": [
+          "摘要未列length/dimension全式、decoder或syndrome locality，不可声称低资源fault-tolerant实现。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "直接关联code parameter结构与stabilizer search约束。"
+        ],
+        "follow_up": [
+          "读者建议：核对实例完整参数和高weight-check实现代价，再比较可纠noise模型。"
+        ],
+        "relevance_score": 90,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-15T01:17:34+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.17724v1"
+      }
+    }
+  ]
+}
