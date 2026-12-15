@@ -1,0 +1,362 @@
+{
+  "analyses": [
+    {
+      "id": "2612.17690",
+      "version": 1,
+      "analysis": {
+        "summary": "论文给strictly local dissipation与exact global thermalization的no-go，针对几乎全部interacting systems。相关点是Gibbs-state preparation的locality限制；其non-positive构造不是可直接实现的physical channel。",
+        "problem": "只在局部耗散energy是否足以使每个initial state到global Gibbs？",
+        "setting": "Time-dependent linear dissipators，可非Markov；区分dissipating region与bulk大小及positivity。",
+        "main_results": [
+          "Dissipating region≤bulk时作者称thermalization impossible；即使region更大，local evolution保持positive仍一般失败。",
+          "Region>bulk可构造non-positive local dissipator驱动所有态到Gibbs，从而展示positivity约束的重要性。"
+        ],
+        "techniques": [
+          "Local/global evolution constraints与thermalization no-go。"
+        ],
+        "assumptions": [
+          "Exact目标、strict locality与generic interacting条件；不覆盖所有special Hamiltonians。"
+        ],
+        "limitations": [
+          "摘要未给approximate finite-time bounds或precise positivity domain；不应推广为所有local Lindblad Gibbs samplers都不可能。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "具体关联state preparation的访问模型与局域资源边界。"
+        ],
+        "follow_up": [
+          "读者建议：研究ε-approximate目标和增加作用区域时的time/space tradeoff，并保持CPTP物理要求。"
+        ],
+        "relevance_score": 77,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-15T01:17:34+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.17690v1"
+      }
+    },
+    {
+      "id": "2612.17631",
+      "version": 1,
+      "analysis": {
+        "summary": "GRU surface-code decoder以architecture compression及quantization折中准确率、参数和FPGA资源。论文明确correlated MWPM在部分尺寸仍更好，不能只对较弱baseline宣传优势。",
+        "problem": "端侧有限硬件能否在decoder accuracy和real-time周期之间折中？",
+        "setting": "d=5,7,9 rotated surface codes，simulated circuit noise p=.3%,.4%,.5%。",
+        "main_results": [
+          "Single-basis GRU相对uncorrelated MWPM降低LER14.3–41.8%。",
+          "p=.4%共享X/Z recurrent layers减少31–50%参数，distillation在d5/7减3.68/3.31倍。",
+          "Correlated MWPM在d7/9优于joint GRU；d9 mixed precision在所测samples无可检测退化。",
+          "FPGA synthesis d5 estimated initiation interval5.44μs@200MHz，小于nominal shot5.5μs。"
+        ],
+        "techniques": [
+          "GRU、teacher–student distillation、quantization与FPGA synthesis。"
+        ],
+        "assumptions": [
+          "限定noise、码和hardware timing model；initiation interval为pipeline吞吐而非单次end-to-end latency。"
+        ],
+        "limitations": [
+          "估计synthesis不是完整实时硬件demonstration；未给跨drift泛化或logical threshold。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "直接关联syndrome decoding与classical timing/resources。"
+        ],
+        "follow_up": [
+          "读者建议：报告pipeline fill、tail latency、communication及同correlated MWPM预算的accuracy比较。"
+        ],
+        "relevance_score": 92,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-15T01:17:34+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.17631v1"
+      }
+    },
+    {
+      "id": "2612.17546",
+      "version": 1,
+      "analysis": {
+        "summary": "论文在特定multiqubit Pauli prepare–transform–measure family中求transformation contextuality的exact robustness。维数无关界限依赖实验结构及common-noise action，不是任意量子channel的magic robustness。",
+        "problem": "可否以可实现common noise精确达到behavior-level generalized robustness optimum？",
+        "setting": "Nonidentity Pauli A生成四transformations；Pauli preparations/binary measurements。Noise对anticommuting及nonidentity commuting components分别缩放α、β。",
+        "main_results": [
+          "Physical parameter region内noncontextual iff ∣α∣≤1/2，robustness=max{0,(2∣α∣−1)/3}。",
+          "Analytic inequality与preserve one-step action relations的explicit ontological models匹配。",
+          "Single-qubit stabilizer理想behavior robustness1/3，以phase-flip mixture p=1/4达到；depolarizing threshold为1/2，两个noise模型数值不可混用。"
+        ],
+        "techniques": [
+          "Noncontextuality bounds、explicit models及physical auxiliary channel。"
+        ],
+        "assumptions": [
+          "限定完整behavior和所规定preparation/effect equivalences；β虽不入最终式仍受physical constraints。"
+        ],
+        "limitations": [
+          "摘要未给finite-shot/SPAM-robust estimator；不能将contextuality bound直接当gate fidelity certificate。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "相关stabilizer measurements、noise与操作资源指标。"
+        ],
+        "follow_up": [
+          "读者建议：核对experiment equivalences的误差敏感性，并比较behavior robustness与实际magic/T成本。"
+        ],
+        "relevance_score": 87,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-15T01:17:34+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.17546v1"
+      }
+    },
+    {
+      "id": "2612.18863",
+      "version": 1,
+      "analysis": {
+        "summary": "论文以source polarization和importance resampling近似模拟经典memoryless channel。",
+        "problem": "判断是否匹配当前profile的研究任务。",
+        "setting": "经典P(Y∣X)、iid source与AWGN数值。",
+        "main_results": [
+          "主要结果属于摘要所述领域。"
+        ],
+        "techniques": [
+          "摘要所述分析或实验框架。"
+        ],
+        "assumptions": [
+          "限定所用任务与数据。"
+        ],
+        "limitations": [
+          "未从标题扩展为新的QEC或认证保证。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "低相关拒绝：channel simulation在此是经典信息论任务，不涉及quantum-data、量子通道或目标QEC资源。"
+        ],
+        "follow_up": [],
+        "relevance_score": 0,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-15T01:17:34+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.18863v1"
+      }
+    },
+    {
+      "id": "2612.18730",
+      "version": 1,
+      "analysis": {
+        "summary": "PyQuantumKit提供跨平台IR、backend adapters及measurement-result normalization。",
+        "problem": "判断是否匹配当前profile的研究任务。",
+        "setting": "多平台可移植程序与软件验证。",
+        "main_results": [
+          "主要结果属于摘要所述领域。"
+        ],
+        "techniques": [
+          "摘要所述分析或实验框架。"
+        ],
+        "assumptions": [
+          "限定所用任务与数据。"
+        ],
+        "limitations": [
+          "未从标题扩展为新的QEC或认证保证。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "低相关拒绝：软件集成与复现工程，没有目标gate/SPAM certificate、logical QEC或资源下界。"
+        ],
+        "follow_up": [],
+        "relevance_score": 25,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-15T01:17:34+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.18730v1"
+      }
+    },
+    {
+      "id": "2612.18650",
+      "version": 1,
+      "analysis": {
+        "summary": "论文在strongly disordered chains中先作partial SDRG再运行VQE，以perturbative约简节省qubits/gates。",
+        "problem": "判断是否匹配当前profile的研究任务。",
+        "setting": "Ising/Ashkin–Teller chains，classical reduction及小规模noisy VQE。",
+        "main_results": [
+          "主要结果属于摘要所述领域。"
+        ],
+        "techniques": [
+          "摘要所述分析或实验框架。"
+        ],
+        "assumptions": [
+          "限定所用任务与数据。"
+        ],
+        "limitations": [
+          "未从标题扩展为新的QEC或认证保证。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "低相关拒绝：主要是condensed-matter VQE预处理，未连接profile的量子数据学习、认证或logical QEC任务；省qubits本身不足以入选。"
+        ],
+        "follow_up": [],
+        "relevance_score": 52,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-15T01:17:34+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.18650v1"
+      }
+    },
+    {
+      "id": "2612.18015",
+      "version": 1,
+      "analysis": {
+        "summary": "论文以小cluster、磁嵌入与amplitude estimation研究具体反铁磁材料的弱各向异性响应。",
+        "problem": "判断是否匹配当前profile的研究任务。",
+        "setting": "CuSb2O6的spin-flop与torque profile。",
+        "main_results": [
+          "主要结果属于摘要所述领域。"
+        ],
+        "techniques": [
+          "摘要所述分析或实验框架。"
+        ],
+        "assumptions": [
+          "限定所用任务与数据。"
+        ],
+        "limitations": [
+          "未从标题扩展为新的QEC或认证保证。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "低相关拒绝：材料响应为中心，未建立目标量子数据/认证/QEC任务的保证；采用amplitude estimation不自动匹配。"
+        ],
+        "follow_up": [],
+        "relevance_score": 40,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-15T01:17:34+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.18015v1"
+      }
+    },
+    {
+      "id": "2612.17702",
+      "version": 1,
+      "analysis": {
+        "summary": "NASQ以校准信息和heuristic reliability score进行quantum cloud routing与wire cutting。",
+        "problem": "判断是否匹配当前profile的研究任务。",
+        "setting": "云backend选择、噪声模拟及benchmark executions。",
+        "main_results": [
+          "主要结果属于摘要所述领域。"
+        ],
+        "techniques": [
+          "摘要所述分析或实验框架。"
+        ],
+        "assumptions": [
+          "限定所用任务与数据。"
+        ],
+        "limitations": [
+          "未从标题扩展为新的QEC或认证保证。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "低相关拒绝：backend orchestration及经典模拟软件为主，没有当前要求的gate certificate或logical information保证。"
+        ],
+        "follow_up": [],
+        "relevance_score": 28,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-15T01:17:34+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.17702v1"
+      }
+    },
+    {
+      "id": "2612.18989",
+      "version": 1,
+      "analysis": {
+        "summary": "作者把一次计算中N次noisy T作为允许量子memory的固定causal network R，直接估计其对N次ideal T的Choi fidelity。Randomized routing仅用三个tester qubits和stabilizer operations，additive-error所需runs不随N增长；总target calls仍为N乘runs。主模型不允许跨run漂移，也不提供一般SPAM-robust guarantee。",
+        "problem": "单次T gate的fidelity不能代表有coherent/correlated memory的多次使用。是否能用廉价稳定子tester，不拟合sequence decay，就评估整个non-Clifford resource network？",
+        "setting": "F(R)=4^(−N)Tr(Jideal JR)，N个slots固定因果次序；tester初始stabilizer preparation、Clifford gates和末端测量，无中途adaptive measurement。Memory可在单run slots间传播，跨runs则fresh independent same R。",
+        "main_results": [
+          "每slot独立dihedral Clifford twirl把network化成G0=T、G1=ZT、G2=X∘Δ的classically correlated product-mixture，全部G0 pattern概率即F。Twirl后任何同一R和ideal stabilizer tester的event probability偏差≤1−F；untwirled coherent errors不满足此线性界。",
+          "每slot随机路由至X、Z、idle三线，概率1/2、1/4、1/4。X线相干累积T相位，末端S†清理；Z线检测bit flip。计X线slot数m，输出Y=(√2)^(m mod2)xX xZ，∣Y∣≤√2且E[Y]=F。",
+          "k=ceil(4 ln(2/λ)/ε²) fresh runs保证additive precision ε、failure≤λ，independent of N；每run用N target slots和O(N) Clifford gates，总Nk。三qubits不计factory、injection ancillas和error correction。",
+          "若选M个random circuits各执行s shots，unbiasedness保持，所述bound是M≥4ln(2/λ)/ε²；增加同circuit shots只平均measurement，不能替代对routing/twirl的抽样。",
+          "下界以ideal T network与全部ZT network的mixture归约coin estimation，即使允许任意quantum operations、adaptivity及跨run quantum memory，也需Ω(ε⁻²ln(1/λ)) runs。",
+          "Rational random-choice tester若所有ideal outcome probabilities都rational，Galois symmetry使其不能区别全T和全ZT；仅有确定性trap checks不足。协议允许ideal gates下仍随机的odd-m读出。",
+          "Pauli tester-noise extension要求operation/assignment-dependent noise不依twirl bits，并有额外commutation及independence条件。E[Y∣t]=κ(t)Eexact[Y∣t]；已知nonzero κ可校正bias，但sample bound增加κmin⁻²，κ可能随N指数衰减。"
+        ],
+        "techniques": [
+          "Network Choi/twirling与randomized routing消去nonzero error patterns；相干累积把separate-readout product的(3/2)^N second moment降为3/2。",
+          "Galois law解释必须保留的统计随机性，two-point mixture给最优run下界。"
+        ],
+        "assumptions": [
+          "主模型A1 exact tester；A2 noise只作用slot内qubit且无idle crosstalk；A3每run fresh same R且其memory不与tester初态相关；A4 network不获tester random routing等classical side information。",
+          "任意slot内memory不等于任意跨run drift；实际routing/scheduling可能违反A2/A4。"
+        ],
+        "limitations": [
+          "本次读v1前60000字符中setting、estimator、optimality和Pauli-noise extension，未逐项复核全部附录。",
+          "适合injected logical T的访问模型，不能直接套用physical virtual-Z T且Cliffords更吵的processor。",
+          "只约束同一resource network的twirled computations；没有对implemented stabilizer operations的完整composable error bound。",
+          "Single number为network fidelity，不是每slot单门fidelity的独立估计，run-independent成本不等于sequence长度独立。",
+          "本报告阅读指定 v1 的 HTML 正文节选，提取文本至多 60000 字符；未逐项核查全部证明、附录和图表，公式宏与图中文字可能提取不完整。作者结论不等于独立证明核验。"
+        ],
+        "relevance": [
+          "高度匹配fixed-gate/network certification、memory、SPAM限制及shot/sequence/target-call分拆；给非拟合直接估计的精确模型。"
+        ],
+        "follow_up": [
+          "读者建议：在真实injection architecture核查routing secrecy与crosstalk，再建立small non-repeatable SPAM偏差界。",
+          "读者建议：分别报告circuits、shots、N和总target calls，避免校正κ后只报unbiasedness而隐去variance。"
+        ],
+        "relevance_score": 99,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-15T01:17:34+00:00",
+        "evidence_level": "full_text_excerpt",
+        "source_url": "https://arxiv.org/html/2612.18989v1"
+      }
+    },
+    {
+      "id": "2612.18669",
+      "version": 1,
+      "analysis": {
+        "summary": "论文在single-copy non-adaptive Gaussian measurement类中，给mixed tomography、pure tomography及nearest-pure learning的matching sample bounds，heterodyne加高效classical reconstruction达到最优。主要现象是mixed-state energy依赖从单mode近线性跳到任意n≥2的quadratic；精确purity promise与小impurity不能互换。",
+        "problem": "简单homodyne/heterodyne无需反馈，多mode时能否避免heterodyne vacuum noise造成的energy代价？若输入略混合，只学最近pure Gaussian resource会省多少copies？",
+        "setting": "n bosonic modes，covariance convention vacuum=I/2；约束∥Σ∥op≤E而非total photon/oscillator energy，displacement μ不受限。每copy独立Gaussian measurement、所有seed covariances事先固定，不能用早期data对齐后期测量。误差为trace distance ε、failure δ。",
+        "main_results": [
+          "n≥2、E≥1和足够小ε时，mixed tomography的matching bound Θ((nE²/ε²)(n²+ln(1/δ)))。固定confidence即Θ(n³E²/ε²)，与n=1已知近Θ(E/ε²)不同。",
+          "Nearest pure target为mixed Gaussian state在trace distance下最近pure state，matching complexity Θ((E²/ε²)(n²+ln(1/δ)))；去掉thermal spectrum学习省一个n，却仍需E²。",
+          "精确pure input的tomography在n≥1为Θ((E/ε²)(n²+ln(1/δ)))。下界已可用zero-mean states，upper同时估不受限μ；不能把covariance E当作含μ的total-energy上界。",
+          "Heterodyne数据是classical normal N(μ,Σ+I/2)，统一估mean/covariance。Mixed reconstruction将deconvolved covariance的unphysical symplectic eigenvalues clip到1/2；若非positive definite则abort，计入failure δ。",
+          "Nearest pure在Williamson frame中把全部thermal eigenvalues换成1/2，保留μ及symplectic frame；geometric-mean公式提供高效重建。输出应接近ρp，不是承诺与原mixedρ的距离≤ε。",
+          "Lower bounds以hidden Haar-random passive squeezing frame构造trace-separated states。Frame在全部non-adaptive measurements后才公开；seed-uniform averaged KL加总后由Fano/Le Cam给copies下界，这不把frame作为可提前使用side information。",
+          "n≥5时mixed lower bound甚至适用于1−Trρ²=O(ε)；所以“几乎pure”不自动获得pure-state的linear E。Nearest-pure对应的小impurity promise又不同，不能合并成同一robustness statement。"
+        ],
+        "techniques": [
+          "Gaussian covariance estimation、Williamson/geometric-mean reconstruction及physicality恢复；hidden-frame packing与classical information bounds。"
+        ],
+        "assumptions": [
+          "未知输入确为Gaussian，能量条件为largest covariance variance；Gaussian noise可让输入变mixed，但不是对任意non-Gaussian contamination的agnostic保证。",
+          "限制单copy、无adaptivity、Gaussian measurement；collective/non-Gaussian或adaptive unsqueezing可以改变最优界。"
+        ],
+        "limitations": [
+          "本次读v1前60000字符中模型、主上下界及reconstruction，未逐项复核附录packing、continuity与全部proofs。",
+          "高效classical algorithm依赖数值linear algebra精度，未将实验detector inefficiency、calibration/SPAM系统误差全计入。",
+          "“Heterodyne optimal”只限所规定测量类；不排除更昂贵access在E或n上更省copies。",
+          "本报告阅读指定 v1 的 HTML 正文节选，提取文本至多 60000 字符；未逐项核查全部证明、附录和图表，公式宏与图中文字可能提取不完整。作者结论不等于独立证明核验。"
+        ],
+        "relevance": [
+          "高度匹配quantum-data learning、single-copy measurement与adaptivity资源；准确展示额外access及purity promises如何改变sample scaling。"
+        ],
+        "follow_up": [
+          "读者建议：在有限detector efficiency与非Gaussian模型失配下求robust风险，再比较adaptive alignment的额外quantum control成本。",
+          "读者建议：分开covariance-energy、total energy、copy数及mode数，在目标实验参数下评估哪个测量限制是真正瓶颈。"
+        ],
+        "relevance_score": 99,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-15T01:17:34+00:00",
+        "evidence_level": "full_text_excerpt",
+        "source_url": "https://arxiv.org/html/2612.18669v1"
+      }
+    }
+  ]
+}
