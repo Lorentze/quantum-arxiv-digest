@@ -1,0 +1,345 @@
+{
+  "analyses": [
+    {
+      "id": "2612.21421",
+      "version": 1,
+      "analysis": {
+        "summary": "本文在 decoded quantum interferometry 中改变 syndrome 表示，在保持码与 syndrome 比特数的同时改变局域 bit-flipping decoder 能恢复的错误。它给出逻辑门预算下的具体数值改善，但主要证据是理想模拟，且部分指标排除了态制备。",
+        "problem": "等价 parity-check matrices 是否在固定启发式 decoder 下具有不同的接受与最优解命中表现。",
+        "setting": "binary MAX-XORSAT；可逆行变换 H=UA，测量后用 x=Uᵀx′ 返回原问题坐标；比较 BP1 解码规则。",
+        "main_results": [
+          "若两张图恢复相同错误，则映射后接受输出分布一致；表示变化可改变这一恢复集合。",
+          "四顶点 Max-Cut 例中两者解码成功率同为 75%，但接受且采到最优解的概率从 37.2% 升至 45.5%。",
+          "16–24 clauses 理想模拟中，按每逻辑门接受率选择表示，平均最优命中概率提高 1.25–1.67 倍，每门最优命中概率提高 1.45–2.14 倍。",
+          "128–512 clauses 的另一个得分指标把拒绝样本记零；排除态制备门后，均匀随机实例的每门得分增益从 6% 降至 2%，特制重复变量对家族约三倍。"
+        ],
+        "techniques": [
+          "可逆校验表示；局域 bit-flipping；按接受收益与门成本选择候选。"
+        ],
+        "assumptions": [
+          "不同规模用的指标不同，不能把小实例最优解概率倍数移植到大实例得分；逻辑门计数不等于物理容错门成本。"
+        ],
+        "limitations": [
+          "合成实例依赖明显；汽车程序合成样例按最稀疏候选选择仅 0.97–1.07 倍；无带噪声硬件或普适量子加速证明。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "与 syndrome 处理和量子算法逻辑门成本有关，相关度有限，价值在于揭示解码表示与实际资源指标的耦合。"
+        ],
+        "follow_up": [
+          "读者建议：补齐态制备与候选搜索成本，检查带噪声执行后总每门收益。"
+        ],
+        "relevance_score": 72,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-16T01:03:46+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.21421v1"
+      }
+    },
+    {
+      "id": "2612.22262",
+      "version": 1,
+      "analysis": {
+        "summary": "研究后训练语言模型的水印与输出熵，不进入本期量子信息专题。",
+        "problem": "提升经典语言模型水印检测能力。",
+        "setting": "KL 正则对齐、Frontier-DPO 与 GPU 解码。",
+        "main_results": [],
+        "techniques": [],
+        "assumptions": [],
+        "limitations": [
+          "摘要围绕经典 token 分布和语言模型水印，未提出量子数据、量子测量访问或容错资源任务。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "摘要围绕经典 token 分布和语言模型水印，未提出量子数据、量子测量访问或容错资源任务。"
+        ],
+        "follow_up": [],
+        "relevance_score": 5,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-16T01:03:46+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.22262v1"
+      }
+    },
+    {
+      "id": "2612.22015",
+      "version": 1,
+      "analysis": {
+        "summary": "研究二元自对偶循环码的距离界；摘要虽提及与量子纠错的联系，但具体结果停留在经典码。",
+        "problem": "改进经典循环码距离分析。",
+        "setting": "BCH 型构造、自对偶二元码、Plotkin 型解码。",
+        "main_results": [],
+        "techniques": [],
+        "assumptions": [],
+        "limitations": [
+          "没有给出明确量子 CSS 参数、逻辑纠错协议、syndrome 认证或容错门资源连接，未达相关度阈值。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "没有给出明确量子 CSS 参数、逻辑纠错协议、syndrome 认证或容错门资源连接，未达相关度阈值。"
+        ],
+        "follow_up": [],
+        "relevance_score": 30,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-16T01:03:46+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.22015v1"
+      }
+    },
+    {
+      "id": "2612.21826",
+      "version": 1,
+      "analysis": {
+        "summary": "通过无限温链中的局域测量与后续动力学读出 SSH 拓扑，含 16 比特硬件演示；本轮不生成长报告。",
+        "problem": "在无基态制备条件下检测拓扑相。",
+        "setting": "自由/相互作用 SSH 链、chiral displacement 与 Floquet edge modes。",
+        "main_results": [],
+        "techniques": [],
+        "assumptions": [],
+        "limitations": [
+          "摘要的具体任务是凝聚态拓扑探测；未建立 benchmarking/SPAM、逻辑 QEC、量子数据学习或信息访问复杂度的联系。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "摘要的具体任务是凝聚态拓扑探测；未建立 benchmarking/SPAM、逻辑 QEC、量子数据学习或信息访问复杂度的联系。"
+        ],
+        "follow_up": [],
+        "relevance_score": 38,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-16T01:03:46+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.21826v1"
+      }
+    },
+    {
+      "id": "2612.21648",
+      "version": 1,
+      "analysis": {
+        "summary": "提出经典跳频序列集合的 lifting constructions，不属于量子 decoupling。",
+        "problem": "兼顾多址干扰与跟随干扰下的相关性和频率间隔。",
+        "setting": "频率跳变序列、整数嵌入与 Hamming correlation。",
+        "main_results": [],
+        "techniques": [],
+        "assumptions": [],
+        "limitations": [
+          "这里 decoupling 指经典相关与频隙约束的分离，与随机量子线路、量子纠错或信息访问任务无具体联系。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "这里 decoupling 指经典相关与频隙约束的分离，与随机量子线路、量子纠错或信息访问任务无具体联系。"
+        ],
+        "follow_up": [],
+        "relevance_score": 8,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-16T01:03:46+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.21648v1"
+      }
+    },
+    {
+      "id": "2612.21488",
+      "version": 1,
+      "analysis": {
+        "summary": "研究 giant-atom 波导阵列中的自主 spin squeezing 和多体纠缠；未达到当前专题阈值。",
+        "problem": "在暗子空间中生成并保护压缩与纠缠。",
+        "setting": "共同真空波导、路径干涉、QFI 与暗态计算。",
+        "main_results": [],
+        "techniques": [],
+        "assumptions": [],
+        "limitations": [
+          "摘要涉及资源态物理生成与 QFI 趋势，但未提出 profile 所需的认证样本成本、逻辑 QEC、magic 或量子数据任务；不能仅因纠缠和 decoupling 关键词入选。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "摘要涉及资源态物理生成与 QFI 趋势，但未提出 profile 所需的认证样本成本、逻辑 QEC、magic 或量子数据任务；不能仅因纠缠和 decoupling 关键词入选。"
+        ],
+        "follow_up": [],
+        "relevance_score": 39,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-16T01:03:46+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.21488v1"
+      }
+    },
+    {
+      "id": "doi:10.1103/qhss-mgkt",
+      "version": 1,
+      "analysis": {
+        "summary": "该 PRX Quantum 论文针对同时单比特门的微波串扰，将解析误差模型驱动的频率优化与 CTS pulse shaping 结合，并在 49 比特超导处理器上验证。依据是精确 DOI 的 Crossref 摘要，出版社页面返回访问限制，未读取正文。",
+        "problem": "独立门性能不能代表并行门性能；频率拥挤和寄生驱动如何增加同时操作的错误，并限制扩展。",
+        "setting": "49 比特超导处理器；专用微波控制线在邻近跃迁频率与波函数重叠条件下也驱动其他比特；建模明确依赖脉冲形状。",
+        "main_results": [
+          "作者建立并实验验证同时单比特门微波串扰误差解析模型，以模型优化器件比特频率。",
+          "报告 16 ns 门时长下平均同时单比特门 fidelity 为 99.96%，接近平均独立门 fidelity；摘要未给其具体估计协议和置信区间。",
+          "CTS 抑制引发泄漏和串扰的跃迁附近谱能量；结合频率优化后，实验展示高保真并行门所需频率带宽的系统性降低。",
+          "另有最多 1000 比特的模拟支持扩展性；这不是 1000 比特硬件演示。"
+        ],
+        "techniques": [
+          "脉冲形状相关解析误差模型；model-based frequency optimization；crosstalk transition suppression。"
+        ],
+        "assumptions": [
+          "结果依赖所研究超导器件及微波串扰机制；99.96% 是平均同时单比特门指标，不是多比特联合过程保真度。"
+        ],
+        "limitations": [
+          "仅有摘要，未核查模型适用范围、校准漂移、SPAM 鲁棒性、门保真度估计和统计方法，也未验证正文证明或系统先验比较。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "与具体门误差表征、并行门噪声缓解及硬件扩展限制直接相关；未解决无需可信逆门的通用认证问题。"
+        ],
+        "follow_up": [
+          "读者建议：检查同时 RB 或其他估计协议的 SPAM 假设，按目标调用次数和校准成本重新评估收益。"
+        ],
+        "relevance_score": 85,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-16T01:03:46+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://api.crossref.org/works/10.1103/qhss-mgkt",
+        "publication_significance": [
+          "读者推断，并非实际编辑或审稿理由：新意在把脉冲形状相关的并行门串扰模型、频率优化与 CTS 共同用于多比特器件；针对的障碍是频率拥挤使并行操作误差高于独立门。",
+          "摘要证据为 49 比特器件实验、16 ns 下平均同时单比特门保真度 99.96%，以及所需频率带宽降低；扩展到 1000 比特的部分属于模拟。",
+          "物理意义是抑制寄生驱动与泄漏相关谱成分，缓解并行门对可用频带的压力；潜在广度在超导处理器并行控制，尚不能推广到所有硬件和噪声机制。",
+          "读者推断其与 PRX Quantum 的契合在于面向可扩展量子计算的控制机制、定量模型和器件证据结合；摘要不足以判断证明质量、完整 prior-art 差异和跨平台可迁移性。"
+        ]
+      }
+    },
+    {
+      "id": "2612.22836",
+      "version": 1,
+      "analysis": {
+        "summary": "这篇论文把固定第一类错误的量子二元假设检验推进到三阶精度：除了 nD 和 √n 的高斯修正，作者证明还存在正的 ½log₂n 项，余项有界。核心困难在于非对易状态的经典似然分数并不自动对应可实施的量子测量。作者利用共同置换对称性分块，在保留的表示寄存器中做一次 binary test，使可达界匹配已有 converse。本报告阅读 v1 引言、问题定义及主结果节选；这里的精度是样本量渐近精度，并非测量线路的门复杂度最优性。",
+        "problem": "给定 n 份同分布状态，要区分 ρ⊗n 与 σ⊗n。规定接受 ρ 的效应算符为 T，第一类错误 α=Tr[(I−T)ρ⊗n]≤ε，最小化第二类错误 β=Tr[Tσ⊗n]。原有二阶展开留下 O(log n) 的不确定性，不能判断 β 的多项式前因子。对易情形可直接沿用经典似然阈值分析；非对易情形则需要新的物理测量来实现相同精度。",
+        "setting": "有限维 d 和一对状态固定；suppρ⊆suppσ，相对熵有限且方差 V(ρ∥σ)>0；ε 固定在 (0,1)。所有 log 以 2 为底，信息单位是 bits、方差为 bits²。允许 ρ 非满秩、重复特征值及特征向量间零重叠；可将空间限制到 suppσ。使用跨 n 份副本的联合测量，不是单副本局域或无量子记忆协议。",
+        "main_results": [
+          "作者主定理为 D_H^ε(ρ⊗n∥σ⊗n)=nD+√(nV)Φ⁻¹(ε)+½log₂n+O(1)，其中 D_H=−log₂β*，Φ⁻¹ 为标准正态分位数。余项对 ε 的任意固定紧子区间一致有界，常数可依赖固定状态与维数。",
+          "这意味着 β* 由主指数、高斯修正和 n⁻¹ᐟ² 前因子确定到与 n 无关的乘法常数；不是精确有限 n 错误率，也不是可以忽略常数的实验拟合式。",
+          "作者分别控制两类错误：对任意阈值 a，ρ 下拒绝概率不超过 Nussbaum–Szkoła 阈值概率加 O(n⁻¹ᐟ²)，σ 下接受概率不超过 C·2⁻ᵃ/√n。再对 a 作常数平移以满足 α≤ε。",
+          "结合已知 converse 得到匹配三阶展开，并将极小副本数确定到 δ→0 时的加性常数量级；传播到通信界时仍有任务特定的误差及保密开销，不能原样搬用 ½log n 系数。"
+        ],
+        "techniques": [
+          "Schur–Weyl duality 给两种张量幂状态精确的共同分块。先实施 Schur transform 并读出标签 λ，共享的 multiplicity register 在两种假设下同为最大混合，可在不引入多项式损失的情况下舍去。",
+          "保留 representation register 后作一个 Neyman–Pearson 二元检验。证明引入对第二状态的 spectral shift，并通过平方根迹比较、集体方差与 weighted Cauchy–Schwarz 得到阈值一致的 O(n⁻¹ᐟ²) averaged overlap bound。",
+          "Nussbaum–Szkoła 分数用于分析均值 D 与方差 V，不等于在原系统上依次测量两个本征基。两类错误分开估计，避免给第一类错误的阈值概率乘上不必要常数。"
+        ],
+        "assumptions": [
+          "张量积副本独立同分布、两候选态已知且维数固定；正方差是主展开的必要陈述条件。",
+          "ε 不能随 n 任意趋近端点；V=0、维数随 n 增长、状态相关或未知参数估计不由本定理直接覆盖。"
+        ],
+        "limitations": [
+          "没有从正文节选获得该完整测量在一般输入状态下的最优 gate、ancilla 或 depth 成本；构造性 Schur 变换不自动使后续二元检验高效。",
+          "未独立复核阈值一致迹不等式及引用 converse；没有把通信可达界重新推导，故只报告其与任务误差开销有关的定性适用范围。",
+          "本报告阅读指定 v1 的 HTML 正文节选，提取文本至多 60000 字符；未逐项核查全部证明、附录和图表，公式宏与图中文字可能提取不完整。作者结论不等于独立证明核验。"
+        ],
+        "relevance": [
+          "直接关联 quantum hypothesis testing 与信息访问的最优副本成本；精确区分固定错误、样本规模与计算资源。",
+          "共同对称性分解对研究随机设计与有限量子记忆测量也提供方法线索，但本文没有给出此类受限访问模型的最优界。"
+        ],
+        "follow_up": [
+          "读者建议：在具体低维态对上数值检查三阶项与有限 n 常数的大小，避免只用渐近式估算实验预算。",
+          "读者建议：另行评估 Schur 变换、寄存器保留和块内二元检验的门数与量子记忆成本。"
+        ],
+        "relevance_score": 97,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-16T01:03:46+00:00",
+        "evidence_level": "full_text_excerpt",
+        "source_url": "https://arxiv.org/html/2612.22836v1"
+      }
+    },
+    {
+      "id": "2612.22763",
+      "version": 1,
+      "analysis": {
+        "summary": "本文针对 T 态和 CCZ 态的张量幂给出 approximate stabilizer rank 的指数下界，解决固定 Euclidean 误差下能否使用次指数个 stabilizer 态线性组合的问题。作者把一个态近似转化为对恒等张量的近似，然后使用 planar tensor stability 迫使 stabilizer 项数指数增长。关键是范数误差、平方保真度和项数三种量分别控制；该结论限制特定 stabilizer-decomposition 模拟路线，并不证明任意经典算法都有同样运行时间。",
+        "problem": "Clifford+T 模拟可把 m 个非 Clifford 资源替换为 m 份 T 态，再用稳定子态线性组合处理。精确 rank 大不代表目标离低 rank 张成空间有定量距离。作者希望在允许固定 δ<1 的向量近似误差时仍排除次指数项数，并保留对任意长度与 fidelity 的控制。",
+        "setting": "χδ(ψ) 是用复系数、稳定子态线性组合逼近单位向量 ψ 到 Euclidean norm 误差≤δ 所需最少项数；近似向量本身不必归一化。t_m 为 m 个单比特 T 态，c_m 为 m 个三比特 CCZ∣+++⟩；两者的 m 均表示资源态份数，CCZ 目标总计 3m 比特。文中 log 为二进制。",
+        "main_results": [
+          "作者对任意 m≥1、0≤δ<1 给出 χδ(ψ_m)≥(1−δ²)2^(cm)，T 的 c=0.003403，CCZ 的 c=0.013612。",
+          "对固定 δ<1，主定理还陈述所有充分大 m 有 χδ≥2^(cm)；不能把该渐近无前因子版本当作所有有限 m 都成立的同一界。",
+          "对任意同寄存器非零向量 v，有 χ(v)≥2^(cm)·∣⟨ψ_m,v⟩∣²/∥v∥₂²。因此 rank 为 R 的归一化近似与目标的平方 fidelity 至多 R·2^(−cm)。",
+          "这些界排除固定误差下的次指数 stabilizer 分解。正文 related work 明列其他同期 fidelity bounds，包括 T 态指数约 0.003452 的结果；本报告不把本文系数称为已知最强。"
+        ],
+        "techniques": [
+          "选取二元线性码并构造可交换 partial swaps，其共同 Bell 基的选定特征空间给出投影恒等式：恒等矩阵等于缩放投影减去带字符符号的精确非恒等 swaps。",
+          "从单份 CCZ 张量幂近似反复随机分半，检验两半的逐坐标乘积是否匹配；再用随机线性 hash 区分竞争 Bell 标签。将目标 Bell 向量投影到试验共同列空间，构造近似矩阵 W。",
+          "以 WW† 替换原投影，并保持 swap 修正项精确。平面放置使恒等连线与 swap 的几何代价分离，modular approximation/comparison 定理控制 Frobenius 误差下的谱代价。",
+          "tripartite stabilizer normal form 把几何代价转成项数界；最后结合目标的 Clifford 对称平均与张量幂论证，把固定误差结果转为所有输入长度的 fidelity 界。"
+        ],
+        "assumptions": [
+          "结论针对指定纯态资源和任意复系数线性组合，δ 是二范数向量误差，不是任意输出分布总变差或每门噪声率。",
+          "使用外部 modular approximation theorem 等张量几何结果作为证明输入；正文节选明确承认这些依赖。"
+        ],
+        "limitations": [
+          "未独立核查所引用几何比较定理或每一步误差传递；提取的前 60000 字符范围足以覆盖本文约 36946 字符文本，但本报告只细读主结果、引言与构造机制。",
+          "未得到一般量子线路、任意 mixed-state decomposition、任意 sampling 模拟的下界；rank 下界也不等于物理 T-count 或 magic distillation 成本下界。",
+          "本报告阅读指定 v1 的 HTML 正文节选，提取文本至多 60000 字符；未逐项核查全部证明、附录和图表，公式宏与图中文字可能提取不完整。作者结论不等于独立证明核验。"
+        ],
+        "relevance": [
+          "高度关联 magic/stabilizer 资源与经典模拟可行性；明确的误差口径可用于比较受限资源的量子优势。",
+          "同一 m 的 T 与 CCZ 指数不能直接按总物理比特数或门数比较，应先统一资源单位。"
+        ],
+        "follow_up": [
+          "读者建议：逐项检查向量误差到 fidelity 的转换，以及平面比较定理对近似张量的适用条件。",
+          "读者建议：把结论放入具体 stabilizer simulator 的端到端成本模型，保留它只约束该分解路线的范围。"
+        ],
+        "relevance_score": 96,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-16T01:03:46+00:00",
+        "evidence_level": "full_text_excerpt",
+        "source_url": "https://arxiv.org/html/2612.22763v1"
+      }
+    },
+    {
+      "id": "2612.22786",
+      "version": 1,
+      "analysis": {
+        "summary": "本文把量子过程学习的查询预算与计算预算同时纳入分析，区分探针制备、查询间控制、数据采集及读出后处理。作者给出三个不同层面的障碍：常深度 QAC⁰ 探针不能获得多项式 QFI 增强；固定 IQP 读出虽保留统计信息，却可有基于 LWE 的后处理困难；对 signal-cleanable 幺正族，超越标准量子极限需要持续支付查询间控制门成本。其意义是揭示样本或查询最优的实验仍可能计算昂贵，而不是给所有量子学习任务一个统一无条件困难性定理。",
+        "problem": "仅统计未知过程被调用 Q 次，无法评价一个估计方案是否高效。初态与末端测量有时只支付一次，其每查询平均成本可随目标精度提高而趋零；但控制可能每次调用之间都需要。作者问，在规定查询精度与成功概率下，哪些计算资源可以摊销，哪些不能。读出又分成量子测量获得经典记录和对记录做经典或量子后处理，避免把难计算隐藏在抽象 POVM 标签中。",
+        "setting": "学习未知参数化过程，允许辅助记忆；一般 PAC 成功条件为对每个参数以至少 2/3 概率达到指定误差。Q 是目标过程调用次数，n 是传感比特数，两者不同。制备定理的 Hamiltonian 是固定 k-local，且每传感比特总相互作用强度有与 n 无关的上界；中间控制定理针对含固定半径超立方体的 p 参数空间和足够小最大坐标误差 ε。",
+        "main_results": [
+          "制备方面：由乘积态经 polynomial-size、constant-depth QAC⁰ 电路得到的探针，即使允许多项式多 ancillas，对每个固定 α>0 仍有 QFI=o(n^(1+α))。门集含任意单比特门与无界 fan-in Toffoli；结论不排除所有超线性小增益，也不能沿用到允许 unbounded fan-out 的更强模型。",
+          "读出方面：构造的二分 IQP 实验每次用新探针，在固定 X basis 测量；依赖 quantum hardness of decisional LWE，经典或量子多项式时间估计器即使拿到多项式份记录也不能统一达到常数误差和 2/3 成功率。",
+          "同一 IQP 读出在几乎处处参数保持 CFI=QFI，且在承诺二值参数下典型实例单 shot 信息论上足够区分；这不等于存在高效解码。正文还指出改用另一个、超出固定 IQP 读出模型的测量基可以高效解码。",
+          "对 (r,κ,β)-cleanable 族，中间双比特门 G 与调用 Q 必须满足 κ ε min{Q,1+G/r}+βQε²≳p。固定正 κ、β，G=o(rp/ε) 时需 Q=Ω(p/ε²)；实现 Q=Θ(p/ε) 则需 G=Ω(rp/ε)。",
+          "exact cleaning 即 β=0 时，Q=Ω(p/ε) 和 G=Ω(rp/ε) 同时必要；作者构造 encoded reflections 使两者联合量级可达。"
+        ],
+        "techniques": [
+          "用浅线路态制备的复杂度限制约束局域 Hamiltonian 的 QFI；通过密码学归约将固定 X 读出记录中的参数解码关联到 LWE。",
+          "signal cleaning 表示一阶参数变化可由避开任意小于 r 个传感比特区域的基底旋转消去；低支持控制与旋转交换，连续查询之间旋转相消，响应只能留在区段端点。",
+          "r 量化控制必须接触的空间规模，κ 控制联合旋转强度，β 控制二阶余项；形式定义还要求联合解析性及复数小邻域的余项界。"
+        ],
+        "assumptions": [
+          "LWE 是条件性计算困难假设；QAC⁰ 障碍是对特定制备模型；gate-query 界需要 signal cleaning 和解析正则性，三者前提互不替代。",
+          "控制界允许不限初态制备与末端测量，G 只统计中间双比特门；不能把它报为整个实验总门数或测量 shot 数。"
+        ],
+        "limitations": [
+          "阅读 v1 前 60000 字符内的引言与主要结果，没有逐条复核密码归约、形式定理和附录；因此只复述已读的作者界及条件。",
+          "未将 QFI 保留当作有限样本有效估计保证；未把特定 encoded logical unitaries 的成本障碍推广到任意逻辑门认证。",
+          "本报告阅读指定 v1 的 HTML 正文节选，提取文本至多 60000 字符；未逐项核查全部证明、附录和图表，公式宏与图中文字可能提取不完整。作者结论不等于独立证明核验。"
+        ],
+        "relevance": [
+          "高度对应量子过程学习、逻辑幺正识别、深度与 ancilla 资源以及测量后信息可访问性。",
+          "将目标调用、shot、控制门及经典计算区分，正好支持 profile 关注的端到端认证成本分析。"
+        ],
+        "follow_up": [
+          "读者建议：检查目标逻辑 gate family 是否满足 signal cleaning，先确定 r、κ、β 再代入成本界。",
+          "读者建议：在具体估计协议中分别核算制备、控制、采样和后处理，不以 QFI 或 query 最优替代总成本评估。"
+        ],
+        "relevance_score": 98,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-16T01:03:46+00:00",
+        "evidence_level": "full_text_excerpt",
+        "source_url": "https://arxiv.org/html/2612.22786v1"
+      }
+    }
+  ]
+}
