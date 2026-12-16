@@ -1,0 +1,367 @@
+{
+  "analyses": [
+    {
+      "id": "2612.22733",
+      "version": 1,
+      "analysis": {
+        "summary": "作者构造一个五量子比特量子信道，表明跨次使用时对输入做纠缠可以提高经典通信速率。报告仅依据摘要，重点是低维显式反例的机制，不能据此宣称所有五比特信道均有超可加性。",
+        "problem": "如何把量子信道经典通信的超可加性落实到较小、可明确描述的构造，并改进一次与两次使用的比较。",
+        "setting": "构造沿用并修改基于 quantum error-correcting codes 的框架；涉及 150 维空间内的 25 维码及配套幺正误差。",
+        "main_results": [
+          "作者称显式信道作用于五量子比特，纠缠输入提高经典通信速率。",
+          "一次使用的估计采用 semidefinite programming relaxation；两次使用则在最大纠缠态中引入并优化相位，以改进标准最大纠缠输入的估计。"
+        ],
+        "techniques": [
+          "纠错码型信道构造；SDP 松弛；带相位的纠缠输入优化。"
+        ],
+        "assumptions": [
+          "比较针对所构造信道及其一次、两次使用估计；不能把底层 150 维码空间直接等同于五比特信道输入空间。"
+        ],
+        "limitations": [
+          "摘要未列具体通信速率差、精确矩阵、SDP 约束及最优性证明；未复算数值。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "直接关联量子信息访问与纠缠输入资源，并用纠错码连接信道通信任务。"
+        ],
+        "follow_up": [
+          "读者建议：核查正文中五比特信道与辅助码空间的映射，以及相位优化是否给出可验证的严格间隙。"
+        ],
+        "relevance_score": 79,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-16T01:03:46+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.22733v1"
+      }
+    },
+    {
+      "id": "2612.22713",
+      "version": 1,
+      "analysis": {
+        "summary": "本文用 invariant theory 研究具有完整 transversal Clifford 门的 qubit/qutrit stabilizer codes，并把 weight enumerator 约束用于码距和 magic state distillation。摘要提供了一个明确的无限 qutrit Strange-state 蒸馏码族结论，但没有给出阈值或每个输出态的资源成本。",
+        "problem": "如何从横向门对称性导出编码与魔态蒸馏性能的代数约束。",
+        "setting": "研究由两份自正交二元或三元码构成的 CSS codes；qutrit 与 qubit 结果分开陈述。",
+        "main_results": [
+          "作者称存在无穷多个具有三次噪声抑制且成功概率非零的 qutrit Strange-state 蒸馏码，包括所有长度 n≡11 mod 12 的 qutrit quadratic residue codes。",
+          "利用不变量理论建立码距与蒸馏性能的线性规划界。",
+          "对假定存在的长度 72、96 极值 Type II 二元码，genus-two enumerator 与所检查约束相容；长度 120、144 的候选 enumerator 范围受到明显压缩。"
+        ],
+        "techniques": [
+          "权重枚举多项式的不变量理论；CSS 对称性；linear programming。"
+        ],
+        "assumptions": [
+          "三次噪声抑制结论针对所述 qutrit 码与 Strange states；非零成功率不等于与码长无关的常数成功率。"
+        ],
+        "limitations": [
+          "摘要未给噪声输入模型、蒸馏阈值、产率与门成本；约束相容并不证明极值码存在。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "同时命中 logical QEC、transversal Clifford 和 magic distillation，代数条件可帮助筛选低资源编码。"
+        ],
+        "follow_up": [
+          "读者建议：检查噪声抑制展开与成功概率随码长的变化，再与目标容错成本对照。"
+        ],
+        "relevance_score": 91,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-16T01:03:46+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.22713v1"
+      }
+    },
+    {
+      "id": "2612.22642",
+      "version": 1,
+      "analysis": {
+        "summary": "作者把光学元件噪声映射到 GKP 物理比特测量误差，再评估三维 RHG cluster 中的缺陷型逻辑 Clifford 门。关键价值是把光学噪声、逻辑门性能和资源连接起来；摘要中的 10⁻⁶ 估计仅限逻辑 X 错误扇区，不能当作完整逻辑门错误率。",
+        "problem": "已有光子量子存储阈值不足以说明完整缺陷型逻辑门集在同一噪声模型下的表现。",
+        "setting": "GKP 编码物理比特，RHG lattice 上以拓扑缺陷编码逻辑比特；测量误差由单一物理噪声参数导出。",
+        "main_results": [
+          "编译并验证逻辑 Clifford 门，包括无需 magic states 的 phase gate；非 Clifford 门仅概述通过 state injection 加入的方案。",
+          "在无噪声时间边界、计算深度随晶格尺寸增长的条件下，量子存储阈值约为每光学元件噪声参数 18.2 dB。",
+          "在 21.4 dB 时，对跨十个测量层的门，达到 X̄ 扇区每门逻辑错误概率 10⁻⁶ 的估计为 d=21、每逻辑比特约 3.2×10³ 个物理比特。"
+        ],
+        "techniques": [
+          "physics-informed 光学噪声模型；逻辑门编译与作用验证；带噪声数值模拟。"
+        ],
+        "assumptions": [
+          "时间边界理想；阈值涉及随晶格尺寸增加的深度；所述 d 扩展并未同时增大 Z̄ 扇区码距。"
+        ],
+        "limitations": [
+          "该资源估计不含 Z̄ 错误，其码距在构造中固定；摘要不支持完整通用门集阈值或非 Clifford 门资源结论。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "直接回答固定编码与门 gadget 的物理噪声假设、逻辑性能和资源开销问题。"
+        ],
+        "follow_up": [
+          "读者建议：优先核查同时扩大两个逻辑错误扇区码距及带噪声时间边界后的成本。"
+        ],
+        "relevance_score": 94,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-16T01:03:46+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.22642v1"
+      }
+    },
+    {
+      "id": "2612.22522",
+      "version": 1,
+      "analysis": {
+        "summary": "36 比特超导处理器上的实验把 distance-4 bivariate bicycle code 从量子存储推进到四逻辑比特的逻辑操作。作者用 logical randomized benchmarking 分开报告存储错误与横向门附加错误；这些数值的每周期、每门和每逻辑比特单位必须保留。",
+        "problem": "高编码率 qLDPC 已有存储演示，如何在同一码块执行并评估逻辑门。",
+        "setting": "36 个物理比特；距离 4 的 bivariate bicycle code 编码四个逻辑比特；长程耦合超导平台。",
+        "main_results": [
+          "实现三类逻辑门，其中包括六种不同的 transversal logical Clifford 操作。",
+          "通过经由 check qubits 置换 data qubits，实现 shift automorphisms 和 fold-Hadamard。",
+          "存储错误率为每逻辑比特每周期 5.83%；逻辑 RB 得到横向 Clifford 的附加错误为每逻辑比特每门 1.17%。",
+          "shift 与 fold-Hadamard 平均有效错误率为每逻辑比特每门 6.69%；还制备逻辑 GHZ 和 Bell 态并认证纠缠。"
+        ],
+        "techniques": [
+          "横向门；码自同构与物理置换；logical randomized benchmarking；纠缠认证。"
+        ],
+        "assumptions": [
+          "数字对应此硬件、固定距离与实验协议；附加 RB 错误与包含存储贡献的有效错误率口径不同。"
+        ],
+        "limitations": [
+          "摘要未说明 RB 对 SPAM、时变噪声和门依赖误差的假设；未提供统计置信区间或距离扩展后的阈值证据。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "高度对应 logical benchmarking 与固定 code/gadget 的逻辑输出认证，并涉及低开销操作。"
+        ],
+        "follow_up": [
+          "读者建议：核查 RB 拟合与参考门序列、syndrome 条件化及误差条，并统一不同门的周期成本。"
+        ],
+        "relevance_score": 97,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-16T01:03:46+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.22522v1"
+      }
+    },
+    {
+      "id": "2612.22390",
+      "version": 1,
+      "analysis": {
+        "summary": "本文把 non-Hermitian skin effect 与 many-body magic 联系起来，以局域粒子数涨落限制纯态 stabilizer Rényi entropy。直接相关之处是非稳定子性资源的可证明约束；数值相变与可证明的典型本征态结果应区别对待。",
+        "problem": "边缘堆积是否必然消除多体 magic，还是可与广延非稳定子性共存。",
+        "setting": "半填充 Hatano–Nelson chain；比较洁净开链、不同 hopping asymmetry、Néel quench 和无序。",
+        "main_results": [
+          "导出以 onsite number fluctuations 表示的纯态 stabilizer Rényi entropy 上界；广延 magic 需要有限比例格点持续有涨落。",
+          "固定非零均匀跃迁不对称时，证明典型多体本征态的 magic 次广延。",
+          "中等不对称下基态的广延 magic 获数值支持；淬火后无序驱动的次广延至广延转变也是数值证据。",
+          "强无序时可出现广延 magic 与 area-law entanglement 共存。"
+        ],
+        "techniques": [
+          "局域涨落熵界；与 Hermitian 对应态 emptiness formation probability 的联系；数值淬火分析。"
+        ],
+        "assumptions": [
+          "纯态 magic 度量；特定模型和边界；典型本征态结论不自动适用于基态。"
+        ],
+        "limitations": [
+          "摘要未给指数、误差界或模拟规模；不能由 magic 广延性推断通用计算能力或蒸馏产率。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "对 magic 与 entanglement 的资源区分及局域结构约束具有明确联系。"
+        ],
+        "follow_up": [
+          "读者建议：检查该涨落上界能否给出可测量的 magic 认证方案，并计入测量样本量。"
+        ],
+        "relevance_score": 79,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-16T01:03:46+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.22390v1"
+      }
+    },
+    {
+      "id": "2612.22373",
+      "version": 1,
+      "analysis": {
+        "summary": "作者研究两个独立 Haar–Stinespring random channels 的 quantum switch，比较相干顺序控制和固定顺序的经典通信能力。结论依赖系统与环境维数如何共同增长：固定系统维数下可保留正的优势，而系统也增大时优势可以消失。",
+        "problem": "结构化噪声信道上的 switch 优势是否在典型随机信道中仍成立。",
+        "setting": "系统维数 d、环境维数 k；比较 Holevo capacity 与 regularized classical capacity，二者不能混同。",
+        "main_results": [
+          "通过 Weingarten calculus 精确计算 Choi moments，结合 concentration、距离连续性与 purity 推出容量差上界。",
+          "固定 d、k→∞ 时，随机信道趋近完全退极化；switch 与固定顺序的容量差依概率趋于两个完全退极化信道 switch 所对应的严格正值。",
+          "d 也增大时，k≫d 足以使两种 Holevo 容量依概率消失；经典容量消失使用更强条件 k≫d(log d)²。",
+          "在 d≪k≪d² 中，单个随机信道仍远离完全退极化，但其复合已接近 Haar 平均行为。"
+        ],
+        "techniques": [
+          "随机信道矩；Weingarten 积分；概率集中与容量连续界。"
+        ],
+        "assumptions": [
+          "两个信道独立抽样；结论为指定渐近区域内的依概率行为，不是任意实例确定性优势。"
+        ],
+        "limitations": [
+          "摘要未列有限维上界的全部常数，也未计入控制顺序硬件与纠缠制备成本。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "联系 Haar 随机性、信息访问和相干控制的资源价值；维数极限区分对判断优势尤其重要。"
+        ],
+        "follow_up": [
+          "读者建议：核查有限 d、k 时容量界是否可转化为可操作的优势证书和控制资源预算。"
+        ],
+        "relevance_score": 86,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-16T01:03:46+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.22373v1"
+      }
+    },
+    {
+      "id": "2612.22336",
+      "version": 1,
+      "analysis": {
+        "summary": "本文给出 digital counterdiabatic Hamiltonian simulation 的复杂度界，并结合 eigenstate filtering 构造高精度态制备与量子线性系统求解方案。摘要强调线性系统求解的最优查询复杂度依赖已获得对目标解的常数重叠；这项前提本身可能有制备成本。",
+        "problem": "如何把 counterdiabatic driving 的性能改善转为可计算的数字模拟复杂度。",
+        "setting": "给定绝热路径，复杂度依赖驱动的大小及变化率；之后使用本征态过滤提高精度。",
+        "main_results": [
+          "作者称导出沿路径的数字 counterdiabatic 模拟复杂度界。",
+          "应用到 quantum linear system solver，在达到目标解常数重叠的前提下获得最优 query complexity。"
+        ],
+        "techniques": [
+          "反绝热驱动的数字模拟；eigenstate filtering；量子线性系统算法。"
+        ],
+        "assumptions": [
+          "常数 overlap 是求解结论的条件；输入访问模型与精度约定仍需正文确认。"
+        ],
+        "limitations": [
+          "摘要未列 κ、ε 依赖和门复杂度，不能补写具体最优界；query 最优不意味着 gate、ancilla 或 depth 同时最优。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "与态制备资源和查询成本界相关，但未直接解决 profile 中多个资源同时最优的问题。"
+        ],
+        "follow_up": [
+          "读者建议：核查 overlap 获取成本、过滤成功率以及总门数是否抵消查询节省。"
+        ],
+        "relevance_score": 73,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-16T01:03:46+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.22336v1"
+      }
+    },
+    {
+      "id": "2612.22277",
+      "version": 1,
+      "analysis": {
+        "summary": "分布式验证的资源不能只按逐条链路质量评估。本文针对 Werner 态区分证明 whole-block excess purity 决定局域 Bell 读出下的最优数据副本成本，并构造逐链路边缘态相同、整体验证成本却指数不同的资源源。",
+        "problem": "单链路标定能否预测网络验证的样本效率，以及跨链路相关是否具有操作价值。",
+        "setting": "区分对称与反对称 Werner states；资源块经过标定且 Bell diagonal；基准测量是 local Bell readout。",
+        "main_results": [
+          "匹配的上下界表明，只要资源块相对最大混合态的 excess purity 非零，其倒数决定固定错误概率下的最优 data-copy 成本，即使允许完整记录的最优经典处理。",
+          "进一步在 unrestricted LOCC 下构造指数分离：各对边缘态均最大混合，独立均匀 Bell 误差导致指数成本，而整个块共享一个均匀误差可使成本保持有界。",
+          "后者直接实现而不需要 entanglement distillation，改善来自块相关，而非任一链路变好。"
+        ],
+        "techniques": [
+          "匹配上下界；块纯度定律；相关 Bell 错误构造；局域测量与 LOCC 区分。"
+        ],
+        "assumptions": [
+          "第一条最优性针对校准 Bell-diagonal 资源及 local Bell 读出；更一般 LOCC 分离是另外的构造。"
+        ],
+        "limitations": [
+          "摘要未给维数中的精确系数或全部误差容限；data-copy 成本不包含资源供应、块标定和制备开销。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "直接命中 quantum-data discrimination、样本复杂度及信息访问限制；展示局域边缘信息不足。"
+        ],
+        "follow_up": [
+          "读者建议：估算块相关标定所需样本与资源供应成本，再评估总实验预算是否仍有优势。"
+        ],
+        "relevance_score": 96,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-16T01:03:46+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.22277v1"
+      }
+    },
+    {
+      "id": "2612.21931",
+      "version": 1,
+      "analysis": {
+        "summary": "本文构造可由 OPLM 激活的 mixed-state 局域不可区分集合，其非局域性在任意有限副本数下仍保留。与纯态集合的有限副本可区分结论对照，关键资源是支撑子空间的不可扩展性，而非仅仅态间正交。",
+        "problem": "如何突破有限正交纯态集合在多副本 LOCC 下可完全区分的限制。",
+        "setting": "从局域可区分 mixed-state ensembles 出发，实施 orthogonality-preserving local measurements；分析每个二分割的局域区分。",
+        "main_results": [
+          "基线是 n 个互相正交纯态至多用 n−1 个副本即可由自适应 LOCC 完全区分。",
+          "作者构造激活后在任意有限副本数、每个二分割仍不可局域区分的 mixed-state 集合。",
+          "一个混合态支撑取适当 nonorthogonal unextendible product basis 张成空间，可得到甚至 PPT-POVM 也不可区分的集合。",
+          "相应的 orthogonal UPB 构造则总有可完全区分集合的 PPT-POVM，不能混为一谈。"
+        ],
+        "techniques": [
+          "混合态支撑设计；OPLM 激活；nUPB 与 oUPB 比较；PPT 测量限制。"
+        ],
+        "assumptions": [
+          "讨论的是完美区分的可行性，有限副本不可完美区分不自动等于固定误差下的指数样本下界。"
+        ],
+        "limitations": [
+          "摘要未提供态的显式矩阵、尺寸、近似区分误差或可组合密码安全证明。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "直接关联 data hiding、adaptive measurement 与副本访问模型。"
+        ],
+        "follow_up": [
+          "读者建议：检查激活成功概率和近似区分时的误差下界，评估实际信息隐藏协议。"
+        ],
+        "relevance_score": 90,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-16T01:03:46+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.21931v1"
+      }
+    },
+    {
+      "id": "2612.21770",
+      "version": 1,
+      "analysis": {
+        "summary": "作者研究环境测量记录与有限量子记忆共同决定的功提取能力。即使条件系统态纯，记录也可能不告诉实验者具体是哪一个纯态；保留副本与重复记录匹配可弥补这部分信息。报告保留平均恢复和逐源精确恢复之间的区别。",
+        "problem": "监测轨迹的经典记录、量子记忆和基底知识如何限制可操作的热力学信息。",
+        "setting": "Haar-random source，系统与环境维数 a、b；已获得一条环境测量记录，另有 N 个未测量联合态副本；简并能级情形。",
+        "main_results": [
+          "同基底测量存储环境可保留全部相关功增益；若 k 个存储副本复现已观测记录，从 k+1 个相同系统的对称子空间膨胀提取 log₂[a(k+1)/(a+k)] 比特的功，每比特为 k_B T ln 2。",
+          "固定 a，获得低于 log₂a 的固定正增益需要 order b 个副本；a 增大时，距满增益仅固定比特差需要 order ab 个副本。",
+          "稀有匹配且条件均值几乎处处最大混合时，相干记忆相对已测记忆至多有对数优势；固定相对相位源可达该量级。",
+          "增益假设已知基底并允许按源平均恢复记忆；有限热浴循环引擎若要求每个源精确恢复，则 Haar 平均正功被排除。"
+        ],
+        "techniques": [
+          "随机源平均；记录匹配；对称子空间功提取；记忆恢复约束。"
+        ],
+        "assumptions": [
+          "相干优势上界具有额外条件，不能推广到任意源；k 是记录匹配数而非总副本数 N。"
+        ],
+        "limitations": [
+          "摘要未完整列出相干记忆定理的技术条件；秘密独立 Haar 基底即使无限记忆仍有等于平均纠缠熵的功缺口。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "直接涉及 quantum data、经典侧信息时序、相干访问和副本复杂度。"
+        ],
+        "follow_up": [
+          "读者建议：把记录匹配的统计波动与记忆制备、恢复成本纳入有限 N 的端到端预算。"
+        ],
+        "relevance_score": 90,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-16T01:03:46+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.21770v1"
+      }
+    }
+  ]
+}
