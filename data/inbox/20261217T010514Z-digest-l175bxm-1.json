@@ -1,0 +1,337 @@
+{
+  "analyses": [
+    {
+      "id": "2612.21408",
+      "version": 1,
+      "analysis": {
+        "summary": "作者从 one-way group actions 构造经典公钥、量子密文的 IND-CPA 安全量子公钥加密，并从 abelian OWGA 构造四消息 oblivious state preparation。重点是降低假设，而非提供无条件密码安全。",
+        "problem": "能否把基于 pseudorandom group actions 的构造降至仅需 one-wayness。",
+        "setting": "经典公钥与量子密文；OSP 的群作用另需 abelian。",
+        "main_results": [
+          "作者称回答了仅从 OWGA 构造此类 QPKE 的开放问题。",
+          "四消息 OSP 将此前 extended linear hidden shift 假设降为 one-wayness。",
+          "通过已有 OSP 归约得到 proofs of quantumness、qubit test、盲经典委托和经典验证等应用。"
+        ],
+        "techniques": [
+          "群作用密码构造；oblivious state preparation；已知任务归约。"
+        ],
+        "assumptions": [
+          "安全依赖 one-wayness；OSP 需交换群作用。"
+        ],
+        "limitations": [
+          "仅摘要，未核查安全定义细节、消息长度、量子资源与归约损失；与 LWE 的相互蕴含关系未知。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "与量子态制备、经典控制和验证的访问模型有具体联系。"
+        ],
+        "follow_up": [
+          "读者建议：检查 OSP 的实验资源、交互轮次及验证任务的假设差异。"
+        ],
+        "relevance_score": 82,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-17T01:04:56+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.21408v1"
+      }
+    },
+    {
+      "id": "2612.20977",
+      "version": 1,
+      "analysis": {
+        "summary": "本文在具有 linear confinement 的 qLDPC 码模型中严格分析有限能量密度下 emergent logical symmetry 的稳定性，连接逻辑信息保护与受扰动力学。",
+        "problem": "低但非零能量密度下的涌现对称性能否被精确定义并证明对扰动稳定。",
+        "setting": "可解 fixed-point qLDPC 码，线性 confinement；施加任意但足够小的 q-local perturbations。",
+        "main_results": [
+          "若固定点码距比 log n 增长更快，大量低能量密度态上的非局域 dressed logical symmetry operators 在随 n 发散的时间尺度上近似守恒。",
+          "逻辑对称代数类比 expander graph 上的 1-form symmetry。"
+        ],
+        "techniques": [
+          "适用于幺正动力学的 quantum bottleneck theorem；quantum Peierls condition；次广延自由能屏障。"
+        ],
+        "assumptions": [
+          "小 q-local 扰动；特定低能量密度态集合；码距增长条件。"
+        ],
+        "limitations": [
+          "摘要未列时间尺度的具体函数、扰动阈值和守恒误差；近似守恒不自动给出带浴噪声下可恢复的逻辑保真度。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "直接关联 qLDPC confinement 与逻辑信息保护机制。"
+        ],
+        "follow_up": [
+          "读者建议：核查 dressed operators 的可操作读出，以及闭系统守恒向纠错性能的转换条件。"
+        ],
+        "relevance_score": 90,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-17T01:04:56+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.20977v1"
+      }
+    },
+    {
+      "id": "2612.20408",
+      "version": 1,
+      "analysis": {
+        "summary": "作者在显式低噪声区域给出 CSS 和 stabilizer 码通过无记忆 qubit Pauli channels 的精确单字母容量公式，证明该区域 hashing rate 对这两类码最优。这里的码类容量不等于已经解决任意量子编码的信道容量。",
+        "problem": "何时块编码的 coherent-information 增益无法超过 hashing 基准。",
+        "setting": "无记忆 Pauli 信道；分别考察 CSS 与 stabilizer 两个受限码类。",
+        "main_results": [
+          "先给统一正则化表征，将超出块 hashing 的净增益写成两个经典熵量之差。",
+          "独立 bit/phase 错误概率 a,b 在满足给定单字母条件时，两码类容量均为 1−h(a)−h(b)；a=b=t 时覆盖 0≤t≤约 0.08539416。",
+          "总非恒等错误概率为 p 的 depolarizing channel，在 0≤p≤约 0.14639457 时，两容量均为 1−h(p)−p log₂3。",
+          "p 的该边界是所用判据能满足的最大值，不是作者宣称所有码类容量公式失效的必要边界。"
+        ],
+        "techniques": [
+          "线性子空间与 symplectic orthogonal complement 的噪声对偶；convolution norm 与 Shannon entropy 比较；tensorization。"
+        ],
+        "assumptions": [
+          "无记忆、给定 Pauli 噪声分布；h 单位为 bits。"
+        ],
+        "limitations": [
+          "摘要未列单字母条件全部公式或编码/解码效率；未审阅证明和未明示假设，也未独立验证数值边界。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "与 QEC 编码极限、stabilizer 约束和 hashing 基准高度相关。"
+        ],
+        "follow_up": [
+          "读者建议：检查低噪声判据能否为具体码族的有限长度性能提供可计算对照。"
+        ],
+        "relevance_score": 96,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-17T01:04:56+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.20408v1"
+      }
+    },
+    {
+      "id": "2612.20255",
+      "version": 1,
+      "analysis": {
+        "summary": "本文将电荷守恒随机线路的 late-time OTOC 理论推广到任意 compact symmetry groups，并给出非 Abelian 对称下的精确平均公式和有限规模误差。",
+        "problem": "非对称局域算符的高阶 OTOC 如何在对称随机线路中计算并用于实验对照。",
+        "setting": "幺正在各 symmetry sector 内 Haar 随机；任意初态与算符；SU(2) spin-1/2 链是具体应用。",
+        "main_results": [
+          "四点 OTOC 有精确公式，其结构对应在对称代数上 amalgamation 的 free probability；给出各阶 non-crossing expansion。",
+          "误差在 sector multiplicities 的逆数二阶有界，且对 sector 数一致，并证明单个随机幺正接近平均。",
+          "SU(2) 无限温结果包括 Pauli–Pauli 的 2/N、Pauli–exchange 的 1/N、exchange–exchange 的 4/N²。",
+          "特定含有限比例上下自旋的乘积态，2k 阶 OTOC 以 O(1/N) 误差趋向指定自由随机变量矩；有限群 late-time 信号则随 N 指数小。"
+        ],
+        "techniques": [
+          "表示分区；free probability with amalgamation；矩展开与集中估计；最多十比特 Monte Carlo。"
+        ],
+        "assumptions": [
+          "sector-Haar 是基准假设；局域 SU(2) 门足够的结论不提供达到该 late-time 分布的完整混合深度。"
+        ],
+        "limitations": [
+          "摘要未给所有误差常数与深度；模拟与 leading-order 公式误差在 0.014 内，不是硬件测量误差条。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "直接联系 random circuits、scrambling、对称性与可对照的实验 OTOC。"
+        ],
+        "follow_up": [
+          "读者建议：核查有限深度设计误差如何叠加到 sector-Haar 公式和实验 shots 预算。"
+        ],
+        "relevance_score": 91,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-17T01:04:56+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.20255v1"
+      }
+    },
+    {
+      "id": "2612.20207",
+      "version": 1,
+      "analysis": {
+        "summary": "作者在匹配采样数和经典子空间尺寸的量子化学计算中检查能量改善来自哪一步，特别通过 dephasing 对照区分相干性与配置选择贡献。",
+        "problem": "固定预算下更低 CI 能量是否真的由量子态制备或相干性带来。",
+        "setting": "无噪声模拟；量子测量选择电子组态后经典 diagonalization；比较激发选择、轨道基、Givens 门及 refinement。",
+        "main_results": [
+          "[2Fe-2S] 的同一目标波函数，按 2-RDM 选激发时预设轨道旋转把增益从 15.6 降至 0.8 mEh，自然轨道提高至 28.8 mEh。",
+          "Cu2 中 refinement 将初始 16.5 mEh 增益降至 0.3 mEh。",
+          "在七组 informed gain>1 mEh 比较中，六组逐激发 dephasing 后能量在 1 mEh 内等价，尽管采样分布已变化。",
+          "逐基本激发 dephasing 后，含末端 Givens 的全线路可用每 draw 多项式成本经典采样。"
+        ],
+        "techniques": [
+          "匹配样本和子空间预算；逐步骤对照；dephasing；经典采样构造。"
+        ],
+        "assumptions": [
+          "具体体系和无噪声设置；等价能量不等于分布相同或所有体系相干性均无用。"
+        ],
+        "limitations": [
+          "摘要未给统计区间和总体复杂度常数；未核查正文证明与隐含假设。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "通过具体测量采样与相干访问对照关联 fermionic/quantum-data 优势，区别于单纯能量计算。"
+        ],
+        "follow_up": [
+          "读者建议：将端到端测量与经典筛选成本计入预算，再评价相干资源的必要性。"
+        ],
+        "relevance_score": 75,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-17T01:04:56+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.20207v1"
+      }
+    },
+    {
+      "id": "2612.20063",
+      "version": 1,
+      "analysis": {
+        "summary": "本文把 reusable phase-kickback catalysts 当作加权门集，研究增长率与单比特旋转综合 T-count 的关系，并明确报告增长率预测在无测量确定性综合中失效。",
+        "problem": "三个已知催化比特的 mixed-fallback 节省如何产生，更多催化态能否继续改进。",
+        "setting": "Clifford+T 旋转综合；分别考察含回退测量协议与 deterministic measurement-free 协议。",
+        "main_results": [
+          "精确枚举 T-count≤12 的 294840 个单比特 Clifford+T 算符，三个已知催化态覆盖≤4 T 的所有 kickback phases，新相位需 5 T。",
+          "对 catalyst bank B 建立群 normal form、给定 T-cost 可实现算符数上界及增长率 ρ_B。",
+          "成本随 1/log₂ρ_B 的假设无拟合重现三个已发表 slope ratios 至 2% 内；自有七组 mixed-fallback 优化中比值仍有 1.6–5.5% 的显著偏离。",
+          "确定性综合的比值偏差为 −26% 至 +46%；但 ε=2⁻⁹ 时平均 T-count 仍降低 37–71%。",
+          "催化态不能在 Clifford+T 中精确制备，作者称其制备误差只进入误差预算一次。"
+        ],
+        "techniques": [
+          "精确门枚举；加权群增长；协议优化；误差预算分析。"
+        ],
+        "assumptions": [
+          "expected T-count 与 deterministic T-count 不同；经验 scaling hypothesis 不等于已证明最优综合界。"
+        ],
+        "limitations": [
+          "摘要未列催化态制备成本、ancilla 生命周期和一般 ε 常数；未独立审阅证明。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "直接关联 magic、催化 ancillas、测量自适应和 T-cost 资源权衡。"
+        ],
+        "follow_up": [
+          "读者建议：在同一误差预算下加入催化态制备门数，再比较有测量和确定性方案。"
+        ],
+        "relevance_score": 94,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-17T01:04:56+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.20063v1"
+      }
+    },
+    {
+      "id": "2612.19687",
+      "version": 1,
+      "analysis": {
+        "summary": "本文在单粒子一维离散时间量子行走中，用正向演化概率精确求局域 phase-flip 的四点 OTOC，强调区分真正 scrambling 与相干色散。",
+        "problem": "能否避免 backward evolution 并解释 OTOC 波前。",
+        "setting": "单粒子 DTQW；局域 phase flip；初始 coin polarization 可破坏反射对称。",
+        "main_results": [
+          "弹道光锥内部，真正四点干涉项按 t⁻² 衰减，留下由单粒子色散主导的 t⁻¹ bulk decay。",
+          "边界为 Airy caustic，宽度 t^(1/3)、信号 t⁻²ᐟ³；横向 coin polarization 给出 (1+sinθ)/(1−sinθ) 非对称比。"
+        ],
+        "techniques": [
+          "正向单粒子概率恒等式；波前渐近分析。"
+        ],
+        "assumptions": [
+          "特定单粒子模型，不是多体随机线路 scrambling 定理。"
+        ],
+        "limitations": [
+          "摘要未给 finite-time 误差常数、shots 或硬件数据；未核查证明。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "对无逆演化的 OTOC 表征及 scrambling 基准有具体方法联系。"
+        ],
+        "follow_up": [
+          "读者建议：检查公式对实验噪声和 coin 制备误差的稳定性，避免用色散信号冒充多体 scrambling。"
+        ],
+        "relevance_score": 77,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-17T01:04:56+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.19687v1"
+      }
+    },
+    {
+      "id": "2612.21357",
+      "version": 1,
+      "analysis": {
+        "summary": "未达到当前专题相关度阈值，不生成公开长报告。",
+        "problem": "对摘要所述任务作相关度筛选。",
+        "setting": "QOrder: Benchmarking classical and quantum learning of feature interactions by varying measurement body order",
+        "main_results": [],
+        "techniques": [],
+        "assumptions": [],
+        "limitations": [
+          "QOrder 是由量子 teacher 生成的经典输入分类基准；摘要比较有限模型准确率，没有量子数据访问保证或资源下界。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "QOrder 是由量子 teacher 生成的经典输入分类基准；摘要比较有限模型准确率，没有量子数据访问保证或资源下界。"
+        ],
+        "follow_up": [],
+        "relevance_score": 25,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-17T01:04:56+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.21357v1"
+      }
+    },
+    {
+      "id": "2612.20881",
+      "version": 1,
+      "analysis": {
+        "summary": "未达到当前专题相关度阈值，不生成公开长报告。",
+        "problem": "对摘要所述任务作相关度筛选。",
+        "setting": "The Capacity-Achieving Input of Peak-Limited Gaussian Channels: Certified Transition Maps and Second-Order Transitions",
+        "main_results": [],
+        "techniques": [],
+        "assumptions": [],
+        "limitations": [
+          "研究峰值受限经典 Gaussian channel 最优输入，无量子测量或逻辑编码任务。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "研究峰值受限经典 Gaussian channel 最优输入，无量子测量或逻辑编码任务。"
+        ],
+        "follow_up": [],
+        "relevance_score": 8,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-17T01:04:56+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.20881v1"
+      }
+    },
+    {
+      "id": "2612.20847",
+      "version": 1,
+      "analysis": {
+        "summary": "未达到当前专题相关度阈值，不生成公开长报告。",
+        "problem": "对摘要所述任务作相关度筛选。",
+        "setting": "The electron as a rotational mode: Dirac equivalence, local coupling and the decoupling of ultraviolet mode weighting",
+        "main_results": [],
+        "techniques": [],
+        "assumptions": [],
+        "limitations": [
+          "研究电子 rotational mode 与电磁耦合，decoupling 不涉及本专题的量子信息任务。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "研究电子 rotational mode 与电磁耦合，decoupling 不涉及本专题的量子信息任务。"
+        ],
+        "follow_up": [],
+        "relevance_score": 5,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-17T01:04:56+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.20847v1"
+      }
+    }
+  ]
+}
