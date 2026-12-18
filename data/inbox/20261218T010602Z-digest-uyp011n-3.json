@@ -1,0 +1,45 @@
+{
+  "analyses": [
+    {
+      "id": "2612.26147",
+      "version": 1,
+      "analysis": {
+        "summary": "本文提出 control-assisted interleaved randomized benchmarking，并在超导线路测量 non-Clifford qubit、two-qubit 和 qutrit gates。核心做法是在目标 G 后添加定制辅助 A，使 AG 为 Clifford（实例取恒等），先估计门对误差，再在辅助与目标噪声相近的假设下拆出目标误差。关键贡献是可设计控制下的实用方法；它没有消除辅助反向控制或指数拟合要求，因此不能直接解决只调用固定 noisy target gate 的认证问题。",
+        "problem": "标准 Clifford IRB 的恢复门易于求逆编译，插入一般非 Clifford 后不再保持相同结构。作者通过自定义辅助控制把目标转换为可 benchmark 的复合 Clifford，但由复合误差识别单门误差又需要噪声结构。论文对标准 IRB 适用性的措辞是作者论述，本报告不把它扩写成所有非 Clifford benchmarking 方法均无效。",
+        "setting": "参考 RB 用随机 Clifford、最后 recovery 和 survival probability。gate-independent 噪声下拟合 F(m)=Ap^m+B，r=(1−p)(d−1)/d；A/B 吸收固定 SPAM 与末端恢复误差。CIRB 每个间隔插入 G 及 A，实验中的辅助由 time-reversed control 或单比特修正实现。",
+        "main_results": [
+          "paired IRB 得 rpair=(1−ppair/p)(d−1)/d。通过 A=G† 的设计与近似相同噪声，作者使用 rG≈rA≈rpair/2；这是带噪声假设的分离，不是任意 CPTP pair fidelity 的精确恒等式。",
+          "还假设辅助噪声可按文中交换/重排关系通过 G；噪声 weak、approximately Markovian、由随机 twirl 有效 depolarize，并符合 gate-independent RB 框架。",
+          "50 ns 单比特脉冲下 Xπ/4、Xπ/2、X3π/4 的分离误差约 2.9(2)、2.9(3)、3.1(2)×10⁻⁴，随 gate width 的趋势接近 T1 limit。",
+          "two-qubit CZ 常规 IRB 得 3.1(6)×10⁻³；CIRB 结合辅助控制及单比特误差修正，CP(π)、CP(π/2) 得 3.1(3)、2.8(5)×10⁻³。不能简单把所有门对数值除二代替其具体实验修正。",
+          "qutrit H、Σx(π/4) 报告分离错误约 3.4(4)×10⁻³、1.2(2)×10⁻³；作者另称 time-reversal 协议可给 rigorous upper bound，本报告未核验其完整推导，保留为作者主张。"
+        ],
+        "techniques": [
+          "定制辅助控制把非 Clifford pair 变为 Clifford；参考与 interleaved decay 比率分离参考噪声。",
+          "实验包括 qubit microwave pulses、coupler CP gates 与 transmon 最低三能级 qutrit；目标与辅助的轨迹/时长设计用于近似匹配主导噪声。"
+        ],
+        "assumptions": [
+          "固定 SPAM 由拟合幅度吸收不意味着对每次不重复 SPAM 或漂移鲁棒；正文明确不讨论 gate-dependent noise 情形。",
+          "额外辅助门需要可控实现，不能作为免费可信逆门；时反演噪声相似性也需实验检验。"
+        ],
+        "limitations": [
+          "每长度随机 realization 数在图示为 30，误差条有跨 realization 标准差和拟合 95% 区间两种口径；未读到完整 shot 预算，不能补写样本复杂度。",
+          "未独立证明复合误差上界、相关噪声或强 coherent cancellation 下的可辨识性；公式只按已读假设陈述。",
+          "本报告阅读指定 v1 的 HTML 正文节选，提取文本至多 60000 字符；未逐项核查全部证明、附录和图表，公式宏与图中文字可能提取不完整。作者结论不等于独立证明核验。"
+        ],
+        "relevance": [
+          "高度相关 SPAM、gate certification 与 fixed-gate access 的比较：它提供辅助控制可用时的实验基准，并明确留下固定门-only 模型的差距。"
+        ],
+        "follow_up": [
+          "读者建议：在拟合前检验 target/auxiliary 的噪声关系与漂移；分别报告 shots、最大序列长度、目标调用和辅助调用。"
+        ],
+        "relevance_score": 98,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-18T01:05:50+00:00",
+        "evidence_level": "full_text_excerpt",
+        "source_url": "https://arxiv.org/html/2612.26147v1"
+      }
+    }
+  ]
+}
