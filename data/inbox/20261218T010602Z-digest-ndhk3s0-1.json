@@ -1,0 +1,361 @@
+{
+  "analyses": [
+    {
+      "id": "2612.26983",
+      "version": 1,
+      "analysis": {
+        "summary": "本文给出 qubit/qutrit magic states 的 recursive exact stabilizer decompositions，改进稳定子 rank 上界并导出精确幅度计算算法。它讨论的是可构造分解上界，不是经典模拟下界。",
+        "problem": "如何压低 magic 张量幂的精确稳定子展开指数。",
+        "setting": "qubit 对称子空间与 qutrit T 态；另考察 Clifford+T 幅度计算。",
+        "main_results": [
+          "构造 O(2^((0.39−δ)n)) 个稳定子态的共同集合，其张成空间包含整个 n-qubit symmetric subspace，δ 为某正常数。",
+          "generic qubit exponent 从 1/2 降到低于 0.39；qutrit T 态 base-three exponent 从 1/2 降至低于 0.471，不能混用二进制与三进制底数。",
+          "给对应 T-gate 指数速率、确定性 polynomial-space 的精确幅度算法；qubit 算法一次运行可求共享相位参数的完整 amplitude polynomial。"
+        ],
+        "techniques": [
+          "qubit polynomial interpolation；ternary carry Fourier analysis；递归稳定子分解。"
+        ],
+        "assumptions": [
+          "exact rank 与 approximate rank 不同；symmetric subspace 不等于所有任意 n-qubit 态空间。"
+        ],
+        "limitations": [
+          "摘要未给 δ 数值、全部多项式因子或采样复杂度；未核查正文证明与未说明假设。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "直接关联 magic/stabilizer 资源与模拟复杂度。"
+        ],
+        "follow_up": [
+          "读者建议：对照具体 T 态近似容差，区分精确幅度与输出分布采样的端到端成本。"
+        ],
+        "relevance_score": 95,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-18T01:05:50+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.26983v1"
+      }
+    },
+    {
+      "id": "2612.26838",
+      "version": 1,
+      "analysis": {
+        "summary": "qliff 将物理非 Pauli 噪声与 Clifford QEC 电路编译为共同表示，尝试避免仅用 Pauli twirl 造成的模型失真。其与本专题的联系在具体逻辑纠错噪声建模；速度排名本身不是入选理由。",
+        "problem": "如何把非 Pauli 器件噪声接入 syndrome、DEM、decoder 和噪声拟合。",
+        "setting": "Clifford 电路与物理噪声模型；frame 与 signed-weight tableau 采样。",
+        "main_results": [
+          "作者称无 twirling 跟踪 amplitude-damping reset branches、leakage、atom loss、hidden-state correlated noise，并对 coherent over-rotations 保留到四阶。",
+          "signed-weight channel 使用 stratified quasi-probability tableau sampler；相同程序生成 DEM、接入 decoder、rare-event estimator 和设备 shots 拟合。",
+          "distance-11、11-round surface-code memory 的单线程基准报告 frame 采样比 Stim 快 7.3 倍；这只说明所选实现与基准。"
+        ],
+        "techniques": [
+          "统一中间表示；分支/准概率采样；非 Pauli 故障模型与设备数据拟合。"
+        ],
+        "assumptions": [
+          "四阶 coherent expansion 有截断，不能称为对任意强相干噪声精确。"
+        ],
+        "limitations": [
+          "摘要未列拟合可辨识性、截断误差界或全部比较设置；未核查正文与隐藏假设。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "具体连接 QEC 逻辑噪声、syndrome 与非 Pauli 设备表征。"
+        ],
+        "follow_up": [
+          "读者建议：用可独立精确模拟的小码检验 coherent 截断偏差，再比较逻辑错误而非仅吞吐量。"
+        ],
+        "relevance_score": 80,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-18T01:05:50+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.26838v1"
+      }
+    },
+    {
+      "id": "2612.26797",
+      "version": 1,
+      "analysis": {
+        "summary": "本文用 structural summaries 与 pseudoweight features 快速筛选 bivariate bicycle codes，再用少量 decoding trials 修正预测。结果是针对具体码族的经验排序工具，不是严格逻辑误差保证。",
+        "problem": "自动码搜索中，完整解码试验成本过高，能否用结构特征预筛。",
+        "setting": "比较等价和不等价但结构摘要匹配的码；decision tree 预测逻辑错误排序。",
+        "main_results": [
+          "两个源于校验矩阵的 pseudoweight 特征区分多数非等价码对，并在所有测试等价码对一致。",
+          "预测排序与解码模拟相关，包含来自未见 group presentations 的码。",
+          "较高物理错误率下，少量解码试验改善排名和最佳码选择；较低错误率时主要帮助排除差码。"
+        ],
+        "techniques": [
+          "校验矩阵特征；decision-tree ranking；少量解码试验校正。"
+        ],
+        "assumptions": [
+          "等价性经验符合不等于两个特征为完备码不变量；效果依赖物理错误率与 decoder。"
+        ],
+        "limitations": [
+          "摘要未给相关系数、误差区间或跨噪声模型保证；未核查正文与未明示假设。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "与具体 qLDPC 逻辑性能评估和试验预算直接相关。"
+        ],
+        "follow_up": [
+          "读者建议：用固定恢复器和不同噪声模型检验外推，保留独立 decoding validation。"
+        ],
+        "relevance_score": 76,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-18T01:05:50+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.26797v1"
+      }
+    },
+    {
+      "id": "2612.26794",
+      "version": 1,
+      "analysis": {
+        "summary": "Bootstrap decoder 为 self-dual code 的 transversal 架构实时解码 logical SU(2) 注入序列，输出逻辑 flip 或 erasure flag。查询成本是对 inner decoder 的调用数，不是目标门调用或 shots。",
+        "problem": "Clifford+T 合成中，如何仅用近期 syndrome 判定需实时执行的逻辑修正。",
+        "setting": "inner minimum-weight code-capacity decoder 保证纠正单码块 weight≤t 的 Pauli errors。",
+        "main_results": [
+          "flip uniqueness 保证：与近期 syndrome 相容且每 O(log t) 个连续 injections 内至多 t 个错误的 Pauli faults，都给同一 logical flip。",
+          "Bootstrap 用 O(t^1.45) 次 inner-decoder queries 求该 flip；不存在这类相容故障时举 erasure flag，可作 hierarchical decoder 第一阶段。"
+        ],
+        "techniques": [
+          "滑动注入窗口；logical flip uniqueness；对 inner decoder 的查询。"
+        ],
+        "assumptions": [
+          "Pauli fault 的窗口约束；内层 decoder 的纠错保证；self-dual transversal 架构。"
+        ],
+        "limitations": [
+          "摘要未给实时墙钟延迟、物理电路级阈值或 erasure 概率；未核查全部证明与假设。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "直接对应 logical primitives、syndrome 与 adaptive feedforward。"
+        ],
+        "follow_up": [
+          "读者建议：把 inner 查询转换为硬件解码延迟，检查窗口故障条件在相关噪声下是否成立。"
+        ],
+        "relevance_score": 94,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-18T01:05:50+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.26794v1"
+      }
+    },
+    {
+      "id": "2612.26713",
+      "version": 1,
+      "analysis": {
+        "summary": "本文用几何和群作用刻画 quantum LDPC 的 spatial coupling，给表示存在的充要条件，而非声称空间耦合自动改善阈值。",
+        "problem": "哪些有限 Pauli 校验矩阵具有多维 tail-biting spatially coupled 表示。",
+        "setting": "欧氏空间周期 tessellation 的局部 stabilizer pattern，推广到有限双曲商与一般有限矩阵。",
+        "main_results": [
+          "适当 period cell 下，每坐标 coupling memory 至多一。",
+          "一般矩阵有该表示，当且仅当非平凡有限 Abelian 群在 check 和 qubit 标签上都自由作用并保留 Pauli entries。",
+          "若删去的 qubits 对适当子群不变，CSS paired puncturing/shortening 保留 spatially coupled 表示。"
+        ],
+        "techniques": [
+          "几何周期化；自由群作用；校验矩阵结构。"
+        ],
+        "assumptions": [
+          "群需在两类标签上自由作用；不只是任意码自同构。"
+        ],
+        "limitations": [
+          "摘要未给解码阈值增益、有限长度资源或一般最优 memory；未审阅证明和未明示条件。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "直接关联 qLDPC 构造与局域校验组织。"
+        ],
+        "follow_up": [
+          "读者建议：检查目标码的群作用与连接图，再单独评估 decoder 和布局开销。"
+        ],
+        "relevance_score": 83,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-18T01:05:50+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.26713v1"
+      }
+    },
+    {
+      "id": "2612.26673",
+      "version": 1,
+      "analysis": {
+        "summary": "作者补齐 physical surface-code circuits 的 spatial Hadamard pipe 与 spatial Y-basis block，使 Clifford spacetime diagrams 的方向转换有具体低开销电路。",
+        "problem": "抽象时空图中的空间—时间旋转为何在物理电路实现受阻。",
+        "setting": "码距 d 的 surface code；lattice surgery 与 circuit-level noise。",
+        "main_results": [
+          "spatial Hadamard pipe 可原地实现且不增加额外 overhead；spatial Y-basis block 使用 d×d×d 时空体积。",
+          "Monte Carlo 采样评估两构造在电路级噪声下的性能。"
+        ],
+        "techniques": [
+          "时空电路构造；逻辑 Clifford primitives；电路级 Monte Carlo。"
+        ],
+        "assumptions": [
+          "成本针对所述码距与构造；无额外 overhead 不表示无噪声或无需 syndrome 操作。"
+        ],
+        "limitations": [
+          "摘要未给阈值、逻辑错误曲线或测量轮数细节；未核查正文证明。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "直接关联 logical gadget 的空间、深度与测量资源。"
+        ],
+        "follow_up": [
+          "读者建议：对同一布局和噪声模型比较不同朝向的逻辑错误与体积。"
+        ],
+        "relevance_score": 92,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-18T01:05:50+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.26673v1"
+      }
+    },
+    {
+      "id": "2612.26636",
+      "version": 1,
+      "analysis": {
+        "summary": "共享 global drive line 的两 transmon 实验用 RB 和 Hadamard IRB 对照本地控制线，提供具体门表征证据。该两比特器件验证不等于百万比特可扩展性已实现。",
+        "problem": "共用微波线是否损害门保真度与并行控制。",
+        "setting": "片上 global line 分为两等长分支，耦合两个 superconducting transmons。",
+        "main_results": [
+          "电磁模拟与实验表征结合；RB/IRB 显示共用线与同芯片 local lines 性能相当或更好。",
+          "一个 drive tone 实现两个比特并行单比特门。"
+        ],
+        "techniques": [
+          "电磁模拟；randomized/interleaved benchmarking；同芯片控制线比较。"
+        ],
+        "assumptions": [
+          "只涉及所测两比特芯片与驱动；扩展频率拥挤和串扰需另测。"
+        ],
+        "limitations": [
+          "摘要未列门 fidelity 数值、误差区间或 SPAM/漂移假设；未审阅正文。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "有明确 benchmarking 任务，超出单纯材料或线路演示。"
+        ],
+        "follow_up": [
+          "读者建议：核查并行 RB 的 SPAM、串扰和时间稳定性，并统计控制校准成本。"
+        ],
+        "relevance_score": 79,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-18T01:05:50+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.26636v1"
+      }
+    },
+    {
+      "id": "2612.26230",
+      "version": 1,
+      "analysis": {
+        "summary": "本文对 erasure errors 构造 measurement-free 容错 QEC 框架，以 [[4,1,2]] code 将 erasure 检测与转换接入逻辑处理。",
+        "problem": "如何在不依赖中途测量反馈的纠错底层处理 erasures。",
+        "setting": "[[4,1,2]] 码、标记 erasures 的 detection units，以及将其转为 Pauli errors 的 transformation units。",
+        "main_results": [
+          "给显式纠错、任意逻辑态编码与 universal gate set，作者称验证其 fault tolerance。",
+          "数值以 Kraus channels 表征逻辑噪声并在实验相关错误率范围找到 break-even。",
+          "底层输出 erasure-free logical qubits，余下 Pauli errors 由更高层标准纠错处理。"
+        ],
+        "techniques": [
+          "相干检测和误差转换；容错 gadget；逻辑 Kraus-channel 模拟。"
+        ],
+        "assumptions": [
+          "erasure-free 不等于无残余 Pauli 噪声；上层仍需纠错。"
+        ],
+        "limitations": [
+          "摘要未列 break-even 数值、门/ancilla 成本及噪声细节；未核查证明和未明示假设。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "直接对应 logical QEC、measurement-free 资源与层级恢复。"
+        ],
+        "follow_up": [
+          "读者建议：核查 erasure 标记的物理访问条件及所有 detection/transformation faults 如何传播。"
+        ],
+        "relevance_score": 92,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-18T01:05:50+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.26230v1"
+      }
+    },
+    {
+      "id": "2612.26042",
+      "version": 1,
+      "analysis": {
+        "summary": "本文给 multi-twisted codes 的自正交充要判据，并明确构造 ternary quantum stabilizer code [[34,5,10]]₃，具有具体量子编码应用。",
+        "problem": "如何在 constituent 层面控制 Euclidean/symplectic self-orthogonality 和 hull。",
+        "setting": "有限域 MT codes，symplectic dual decomposition 与 Construction X。",
+        "main_results": [
+          "给 Euclidean 与 symplectic 自正交的 constituent-level 充要条件。",
+          "控制 symplectic hull 维数，从 nearly self-orthogonal MT code 得 [[34,5,10]]₃；作者称参数刷新纪录，并有多组匹配既有表格。"
+        ],
+        "techniques": [
+          "线性映射判据；symplectic constituent decomposition；Construction X。"
+        ],
+        "assumptions": [
+          "纪录为作者按其比较时点的声明；此处未独立核对在线参数表。"
+        ],
+        "limitations": [
+          "摘要未给具体矩阵、解码效率或容错门集；未核查正文证明。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "给出明确 quantum stabilizer 参数，区别于仅泛提量子应用的经典码文章。"
+        ],
+        "follow_up": [
+          "读者建议：检查码矩阵、局域校验权重及可用逻辑门，避免仅以距离判断实现开销。"
+        ],
+        "relevance_score": 80,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-18T01:05:50+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.26042v1"
+      }
+    },
+    {
+      "id": "2612.26041",
+      "version": 1,
+      "analysis": {
+        "summary": "本文用 stabilizer-orbit expansion 聚合逻辑类中简并错误的概率质量，修正只选最小能量物理错误的 decoder。",
+        "problem": "最可能物理错误不一定给最大概率逻辑类，如何在固定搜索预算下计入简并。",
+        "setting": "rotated surface codes；code-capacity depolarizing noise，非 circuit-level syndrome noise。",
+        "main_results": [
+          "CP-SB 在独立 stabilizer-generator 坐标中保持可行性；SOE 对各类最低能候选附近完整 generator-space Hamming ball 求 Boltzmann 权重和。",
+          "radius two 时，bounded locality 下 overlap-corrected histogram 可线性时间计算局部质量。",
+          "54 个 held-out 条件中胜过所选 matching 与 correlated BP+OSD；distance≤9 距 exact/MPS reference≤1.1513 倍。",
+          "distance 13 的 14197 配置 radius-two 聚合约 0.816 ms，比所比聚合实现快约 4300 倍。"
+        ],
+        "techniques": [
+          "constraint-preserving simulated bifurcation；有限半径 orbit expansion；重叠修正 histogram。"
+        ],
+        "assumptions": [
+          "完整指局部 Hamming ball，不是全 stabilizer orbit；其余轨道质量未全部求和。"
+        ],
+        "limitations": [
+          "经验结果不能提升为严格 maximum-likelihood decoder；未审阅噪声外推、证明和未说明条件。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "直接关联逻辑类概率与 QEC 恢复，具体解决简并而非仅软件加速。"
+        ],
+        "follow_up": [
+          "读者建议：在 noisy-syndrome 电路模型下评估漏掉的轨道质量和解码延迟。"
+        ],
+        "relevance_score": 87,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-18T01:05:50+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.26041v1"
+      }
+    }
+  ]
+}
