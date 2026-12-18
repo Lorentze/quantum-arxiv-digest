@@ -62294,7 +62294,7 @@
         "doi": "10.1038/s41467-026-81190-4",
         "url": "https://www.nature.com/articles/s41467-026-81190-4",
         "published": "2026-12-18",
-        "date_basis": "publisher_rss"
+        "date_basis": "crossref_published-online"
       },
       "keyword_score": 3,
       "topics": [
@@ -62305,7 +62305,1108 @@
           "syndrome"
         ]
       },
-      "first_seen_at": "2026-12-18T01:01:31Z"
+      "first_seen_at": "2026-12-18T01:01:31Z",
+      "doi": "10.1038/s41467-026-81190-4"
+    },
+    {
+      "doi": "",
+      "id": "2612.29412",
+      "version": 1,
+      "title": "Information-Optimal Correlated Decoding of Quantum LDPC Codes",
+      "authors": [
+        "Zac Tobias",
+        "Benedikt Placke"
+      ],
+      "abstract": "We introduce a variational framework for correlated decoding in quantum error correction and derive from it two general and efficient reweighting algorithms. Many practical decoders map the detector error model (DEM) of a noisy circuit onto a simpler DEM that is more efficient to decode, for example by decomposing hyperedges into the edges of a matching graph or by splitting the decoding problem of a CSS code into separate $X$ and $Z$ components. Such mappings discard correlations between error mechanisms, which correlated decoders aim to recover through syndrome-dependent reweighting. We formulate the goal of reweighting as minimising the Kullback--Leibler divergence between the distribution over errors induced by the original DEM and that of the simplified DEM, conditioned on the observed syndrome. For a fixed mapping, we show that the resulting information-optimal weights are those for which the simplified DEM reproduces the marginal probabilities of individual error mechanisms predicted by the original DEM. We derive two algorithms for approximating these optimal weights: one based on belief propagation, and one that uses error configurations returned by the decoder of the simplified DEM, generalising existing multi-pass decoding schemes. We demonstrate our framework across a range of codes and decoders. For the split $X/Z$ decoding problem of the gross code, our BP-based algorithm reduces the logical error rates of Tesseract and Relay-BP by factors of up to 16 and 20, respectively. For the surface code, both algorithms outperform existing correlated matching schemes and BeliefMatching. For the colour code, our approach substantially improves Chromobius.",
+      "url": "https://arxiv.org/abs/2612.29412",
+      "pdf_url": "https://arxiv.org/pdf/2612.29412v1",
+      "published": "2026-12-17T18:56:37Z",
+      "updated": "2026-12-17T18:56:37Z",
+      "categories": [
+        "quant-ph"
+      ],
+      "keyword_score": 6,
+      "topics": [
+        "logical_qec"
+      ],
+      "keyword_matches": {
+        "logical_qec": [
+          "quantum error correction",
+          "logical error",
+          "syndrome",
+          "quantum LDPC"
+        ]
+      },
+      "sources": [
+        "arxiv"
+      ],
+      "first_seen_at": "2026-12-18T05:30:44Z"
+    },
+    {
+      "doi": "",
+      "id": "2612.29409",
+      "version": 1,
+      "title": "The price of reversing unknown quantum noise",
+      "authors": [
+        "Chenxu Li",
+        "Caisheng Cheng"
+      ],
+      "abstract": "An unknown unitary can be inverted exactly with finitely many black-box queries. For noisy channels the canonical reversal is the Petz recovery map, the quantum analogue of Bayes' rule, and one may expect that it, too, can be implemented exactly from finitely many queries to the unknown channel. We show that this fails already for unital noise, even with the aid from indefinite causal order. At the uniform prior, the worst-case cost for unital channels in dimension $d$ of Kraus rank at most $r$ is $Θ(d^2r/\\varepsilon)$ ordinary queries for error $0<\\varepsilon\\le1/4$ and $2\\le r\\le d^2$. Raising the rank cap from one to two thus changes an exact task of cost $Θ(d^2)$ into one whose cost diverges with the precision. The transpose-channel decoder of quantum error correction inherits the exact impossibility and the ordinary-query lower bounds. Access to the environment output of a forward dilation suffices for the quantum switch but does not suffice for universal exact Petz recovery with finitely many calls. For unital channels at the uniform prior, a unitary extension suffices.",
+      "url": "https://arxiv.org/abs/2612.29409",
+      "pdf_url": "https://arxiv.org/pdf/2612.29409v1",
+      "published": "2026-12-17T18:54:51Z",
+      "updated": "2026-12-17T18:54:51Z",
+      "categories": [
+        "quant-ph"
+      ],
+      "keyword_score": 3,
+      "topics": [
+        "logical_qec"
+      ],
+      "keyword_matches": {
+        "logical_qec": [
+          "quantum error correction"
+        ]
+      },
+      "sources": [
+        "arxiv"
+      ],
+      "first_seen_at": "2026-12-18T05:30:44Z"
+    },
+    {
+      "doi": "",
+      "id": "2612.29389",
+      "version": 1,
+      "title": "High-fidelity in-place preparation of logical states in qLDPC codes for universal computation",
+      "authors": [
+        "Boren Gu",
+        "Yanyan Chen",
+        "Xinyang Yu",
+        "Zhihao Zhang",
+        "Jens Eisert",
+        "Arthur Pesah",
+        "Xiaopeng Li"
+      ],
+      "abstract": "Gate teleportation offers a route to addressable universal computation in high-rate quantum low-density parity-check codes, but it requires suitable logical resource states within a single resource block. Preparing and transferring these inhomogeneous states can incur substantial overhead, creating a bottleneck for logical computation even when the code provides an efficient quantum memory. In this work, we introduce in-place escape, which addresses this bottleneck by transferring an arbitrary logical state from separate code patches into a shared block by measuring the target stabilisers on the same data qubits. We establish conditions for this transfer to preserve logical information in general stabiliser codes and derive an exact expression for the escape distance against incoming data errors under ideal measurements. These conditions guide the construction of Abelian and non-Abelian two-block group-algebra codes whose clustered logical $X$ and $Z$ operators are inherited from the patches, allowing resources prepared by different methods to be combined while preserving entanglement between them. Ten distance-five colour-code patches yield a $[[170,10,17]]$ code, while four distance-seven quantum Golay patches yield a $[[92,4,13]]$ code, in both cases retaining the full patch distance during escape. These resource blocks enable $T$, $S$ and controlled-$Z$ layers with one or two transversal CNOTs and logical $Z$ readouts. Three transversal CNOT layers with stabiliser resources suffice for Hadamard gates, completing an addressable universal gate set. Exact end-to-end non-Clifford simulations of preparation and in-place escape into a $[[170,10,17]]$ block yield logical error rates near $10^{-10}$ per logical $|T\\rangle$ state under circuit-level depolarising noise at $p=10^{-3}$, with spacetime costs as low as $1.89\\times10^4$ qubit$\\cdot$layers per output.",
+      "url": "https://arxiv.org/abs/2612.29389",
+      "pdf_url": "https://arxiv.org/pdf/2612.29389v1",
+      "published": "2026-12-17T18:50:16Z",
+      "updated": "2026-12-17T18:50:16Z",
+      "categories": [
+        "quant-ph"
+      ],
+      "keyword_score": 9,
+      "topics": [
+        "logical_qec",
+        "magic_stabilizer"
+      ],
+      "keyword_matches": {
+        "logical_qec": [
+          "logical error",
+          "qLDPC",
+          "transversal"
+        ],
+        "magic_stabilizer": [
+          "stabiliser",
+          "non-Clifford"
+        ]
+      },
+      "sources": [
+        "arxiv"
+      ],
+      "first_seen_at": "2026-12-18T05:30:44Z"
+    },
+    {
+      "doi": "",
+      "id": "2612.29370",
+      "version": 1,
+      "title": "False vacuum decay near a tricritical point on quantum hardware",
+      "authors": [
+        "Joana Fraxanet",
+        "James Ingoldby",
+        "Michael Spannowsky",
+        "Simon Williams",
+        "Matthew Wingate"
+      ],
+      "abstract": "False-vacuum decay is a paradigmatic non-perturbative phenomenon whose real-time dynamics remain challenging to simulate classically. Quantum computers offer a promising alternative, but resolving these dynamics on noisy hardware requires careful validation. The O'Brien-Fendley spin chain provides a controlled setting to test semiclassical predictions and assess the capabilities of present-day quantum processors. The model supports a phase with three coexisting vacua, near to its tricritical point, whose degeneracy is lifted by a longitudinal symmetry-breaking magnetic field to produce metastable states. We show using tensor-network simulations that the decay rates exhibit the expected semiclassical scaling, consistent with predictions based on an independently calculated kink mass. We implement the corresponding Trotterised dynamics on an IBM quantum processor using 80 qubits. Benchmarking the hardware results against TDVP and noiseless Trotterised tensor-network simulations distinguishes Trotterisation errors from hardware noise and identifies the limitations imposed by circuit depth. Among the error-mitigation techniques tested, operator decoherence renormalisation substantially improves agreement with noiseless circuit simulations, enabling the hardware measurements to resolve how false-vacuum dynamics depends on the magnetic field strength.",
+      "url": "https://arxiv.org/abs/2612.29370",
+      "pdf_url": "https://arxiv.org/pdf/2612.29370v1",
+      "published": "2026-12-17T18:45:24Z",
+      "updated": "2026-12-17T18:45:24Z",
+      "categories": [
+        "quant-ph",
+        "hep-lat"
+      ],
+      "keyword_score": 3,
+      "topics": [
+        "adaptive_resources"
+      ],
+      "keyword_matches": {
+        "adaptive_resources": [
+          "circuit depth"
+        ]
+      },
+      "sources": [
+        "arxiv"
+      ],
+      "first_seen_at": "2026-12-18T05:30:44Z"
+    },
+    {
+      "doi": "",
+      "id": "2612.29357",
+      "version": 1,
+      "title": "Automorphism Finding and Logical Clifford Analysis for Quantum and Classical Codes",
+      "authors": [
+        "Stergios Koutsioumpas",
+        "Mark Webster"
+      ],
+      "abstract": "Code automorphisms have important applications in cryptography, decoding and logical operations for quantum error-correcting codes. Finding code automorphisms can be done using Leon's algorithm or by mapping to a graph automorphism problem. For general codes, existing methods for calculating automorphisms (such as Magma) involve the enumeration of all codewords, limiting them to relatively small codes. We extend the range of codes where automorphism groups can be generated exactly by using the Brouwer--Zimmermann algorithm to generate weight classes. For larger codes, we use heuristic methods based on the random information-set algorithm, complemented by the Lee--Brickell, Canteaut--Chabaud and Stern algorithms. An important application of these methods is finding a generating set of low-weight detectors for a given detector error model, which we illustrate. For quantum codes, analysis of the group of logical actions we can implement fault-tolerantly is an important problem. Given a set of logical Clifford generators, we show how to compute the logical group order and test whether a desired logical Clifford is in the group using stabiliser-chain algorithms. We also give computational methods for extracting fold-transversal gates from involutive automorphisms and determining the logical groups they generate. We benchmark our methods using classical and quantum codes from codetables.de: for smaller codes where Magma gives a result, our results are fast and accurate, whilst allowing much larger codes to be analysed. We then apply our methods to bivariate bicycle, Tanner, QGPU and affine-permutation qLDPC code families. In particular, for affine-permutation codes on up to 9216 qubits we obtain fold-extended logical Clifford groups of order exceeding $10^{57}$.",
+      "url": "https://arxiv.org/abs/2612.29357",
+      "pdf_url": "https://arxiv.org/pdf/2612.29357v1",
+      "published": "2026-12-17T18:40:33Z",
+      "updated": "2026-12-17T18:40:33Z",
+      "categories": [
+        "quant-ph"
+      ],
+      "keyword_score": 8,
+      "topics": [
+        "logical_qec",
+        "magic_stabilizer"
+      ],
+      "keyword_matches": {
+        "logical_qec": [
+          "quantum error-correcting",
+          "qLDPC",
+          "transversal"
+        ],
+        "magic_stabilizer": [
+          "stabiliser"
+        ]
+      },
+      "sources": [
+        "arxiv"
+      ],
+      "first_seen_at": "2026-12-18T05:30:44Z"
+    },
+    {
+      "doi": "",
+      "id": "2612.29350",
+      "version": 1,
+      "title": "Certified mirror randomized benchmarking without assuming exponential decay",
+      "authors": [
+        "Nicolo Colombo"
+      ],
+      "abstract": "Mirror randomized benchmarking (MRB) underlies several error metrics hardware developers report, such as layer error rates, layer fidelities, and errors per layered gate. Computing their uncertainty requires assuming the process polarization decays exponentially with the circuit depth. The assumption rarely holds in real-world hardware. We compute error bars that are valid without it and for a finite number of circuits. The distribution of the random circuits is also arbitrary and can be fixed in advance. We only require that the circuits are sampled independently: the device may drift during a run, and the guarantees then hold for its performance averaged over the run. Focusing on MRB, we obtain our certified confidence intervals for the process polarization using a recent testing-by-betting statistical approach. The intervals hold simultaneously for every depth range. To compare with standard RB all-depth average error rates, we use the certified intervals to design a test of the exponential decay assumption. When the test rejects the assumption, we quantify the departure from an exponential decay within the certified intervals for all depths. We prove our claims theoretically and test them against traditional approaches, such as $χ^2$ and bootstrap, on simulations matched to, and runs on, Rigetti and IBM superconducting processors. Remarkably, we rejected the exponential-decay hypothesis in all our hardware runs, showing the practical need for assumption-free certification.",
+      "url": "https://arxiv.org/abs/2612.29350",
+      "pdf_url": "https://arxiv.org/pdf/2612.29350v1",
+      "published": "2026-12-17T18:38:12Z",
+      "updated": "2026-12-17T18:38:12Z",
+      "categories": [
+        "quant-ph",
+        "math.ST",
+        "stat.ME"
+      ],
+      "keyword_score": 7,
+      "topics": [
+        "benchmarking",
+        "adaptive_resources"
+      ],
+      "keyword_matches": {
+        "benchmarking": [
+          "randomized benchmarking"
+        ],
+        "adaptive_resources": [
+          "circuit depth"
+        ]
+      },
+      "sources": [
+        "arxiv"
+      ],
+      "first_seen_at": "2026-12-18T05:30:44Z"
+    },
+    {
+      "doi": "",
+      "id": "2612.29331",
+      "version": 1,
+      "title": "Classification of quantum codes from symmetry and duality",
+      "authors": [
+        "Alexander Essery",
+        "Nikolas P. Breuckmann"
+      ],
+      "abstract": "Many families of quantum codes, such as the toric, colour and bivariate bicycle codes, are symmetric under translations. A foundational result shows that translation-invariant quantum codes in 2D Euclidean space are equivalent to copies of the toric code. This and later results rest on the commutativity of the translation group. In this work we classify equivariant quantum codes, the generalisation of translation-invariant codes beyond commutative symmetry groups, that satisfy Poincaré duality. An equivariant code is determined, up to coarse-graining, ancillas and a constant-depth Clifford circuit, by its group of topological charges, and that group is finite exactly when every charge is mobile. Where earlier work established finiteness using the commutativity of the translation group, we establish it from a more abstract property of the symmetry group related to Poincaré duality, extending the classification beyond Euclidean space. In particular, we show that equivariant CSS codes defined in D-dimensional hyperbolic space, where translations do not commute, are equivalent to copies of homological codes under a constant-depth local Clifford circuit. This extends the classification of Li-Williamson beyond Euclidean space and from qubits to prime-dimensional qudits. Our proof is constructive and yields an explicit bound on the depth of the circuit. We also extend the 2D case to codes with metachecks, generalising the classification of Haah beyond Euclidean space for stabiliser codes. Furthermore, we upper bound the parameter scaling of equivariant stabiliser codes on hyperbolic surfaces, showing they scale at best like homological codes. This is in contrast to constraining locality alone, which permits asymptotically good codes to be embedded into hyperbolic surfaces with constant spatial overhead. The bound is therefore a consequence of symmetry rather than of the geometry.",
+      "url": "https://arxiv.org/abs/2612.29331",
+      "pdf_url": "https://arxiv.org/pdf/2612.29331v1",
+      "published": "2026-12-17T18:30:52Z",
+      "updated": "2026-12-17T18:30:52Z",
+      "categories": [
+        "quant-ph",
+        "cond-mat.str-el",
+        "math-ph",
+        "math.AT"
+      ],
+      "keyword_score": 4,
+      "topics": [
+        "magic_stabilizer"
+      ],
+      "keyword_matches": {
+        "magic_stabilizer": [
+          "stabiliser",
+          "Clifford circuit"
+        ]
+      },
+      "sources": [
+        "arxiv"
+      ],
+      "first_seen_at": "2026-12-18T05:30:44Z"
+    },
+    {
+      "doi": "",
+      "id": "2612.29324",
+      "version": 1,
+      "title": "Complete classification of distance-hereditary graphs and graph states: Local complementation orbits and entanglement classes",
+      "authors": [
+        "Lukas Haller",
+        "Roderich Moessner",
+        "Pieter W. Claeys"
+      ],
+      "abstract": "The classification of graphs is an important problem in both graph theory and quantum information. Graphs support a notion of local equivalence through local complementation, with the corresponding graph states in quantum information supporting a similar notion of equivalence under stochastic local operations and classical communication (SLOCC). For distance-hereditary (DH) graphs, whose graph states include GHZ, linear cluster, and repeater states, the two notions are known to coincide. We present a complete classification of the equivalence classes known as local complementation orbits for all labeled DH graphs. This directly yields an entanglement classification for the corresponding graph states that extends to all stabilizer states of entanglement width at most one. We show that these classes are fully determined by bipartite entanglement. In graph-theoretical terms, a DH graph is related by local complementations to every graph with the same cut-rank function, proving for DH graphs a conjecture of Bouchet that is false in general. Our classification builds on the split decomposition of graphs. We find a local complementation invariant bit for every junction of the strong split tree of the graph, i.e. every inner node with no graph vertex attached. The strong split tree and these bits completely specify each orbit, and a strong split tree with $β$ junctions carries exactly $2^β$ orbits. The tree and the bits are both determined by bipartite entanglement, with each bit given by the parity of the entanglement across a single bipartition read off from the tree. The classification is constructive and gives efficient algorithms to decide local equivalence in linear time, reach a normal form, and compute orbit sizes.",
+      "url": "https://arxiv.org/abs/2612.29324",
+      "pdf_url": "https://arxiv.org/pdf/2612.29324v1",
+      "published": "2026-12-17T18:24:59Z",
+      "updated": "2026-12-17T18:24:59Z",
+      "categories": [
+        "quant-ph",
+        "cond-mat.stat-mech",
+        "cs.DM",
+        "math.CO"
+      ],
+      "keyword_score": 3,
+      "topics": [
+        "magic_stabilizer"
+      ],
+      "keyword_matches": {
+        "magic_stabilizer": [
+          "stabilizer"
+        ]
+      },
+      "sources": [
+        "arxiv"
+      ],
+      "first_seen_at": "2026-12-18T05:30:44Z"
+    },
+    {
+      "doi": "",
+      "id": "2612.29316",
+      "version": 1,
+      "title": "Optimal learning of quantum spin chains at any temperature",
+      "authors": [
+        "Leeseok Kim",
+        "Luis Pedro García-Pintos"
+      ],
+      "abstract": "Learning the parameters of a many-body Hamiltonian from its Gibbs states is a fundamental task in quantum science. Despite substantial effort, whether optimal protocols exist across all temperature regimes has remained open even for one-dimensional (1D) systems. We close this gap by proposing a sample- and time-optimal protocol that learns unknown 1D finite-range Hamiltonians from their Gibbs states at any temperature $β^{-1}$, using only local Pauli measurements. Building on the framework of Anshu et al. [\\href{https://www.nature.com/articles/s41567-021-01232-0}{Nature Physics \\textbf{17}, 931-935 (2021)}], we achieve optimal sample complexity by exploiting the spatial locality of thermal correlations to bound the propagation of errors from local expectation values to Hamiltonian parameters independently of the system size. Optimal time complexity follows from a new classical algorithm that computes all required local expectation values of $n$-qubit 1D Gibbs states to accuracy $ζ$ in time $\\mathcal O(ne^{\\mathcal O(β)}ζ^{-p})$ for any fixed $p>0$. The same construction yields a classical algorithm for approximating the full Gibbs state in time $e^{\\mathcal O(β)}\\operatorname{poly}(n,1/\\varepsilon)$, yielding, to our knowledge, the first polynomial-time guarantee for $β=\\mathcal O(\\log n)$.",
+      "url": "https://arxiv.org/abs/2612.29316",
+      "pdf_url": "https://arxiv.org/pdf/2612.29316v1",
+      "published": "2026-12-17T18:20:39Z",
+      "updated": "2026-12-17T18:20:39Z",
+      "categories": [
+        "quant-ph",
+        "cond-mat.stat-mech"
+      ],
+      "keyword_score": 4,
+      "topics": [
+        "quantum_learning"
+      ],
+      "keyword_matches": {
+        "quantum_learning": [
+          "sample complexity",
+          "Gibbs state"
+        ]
+      },
+      "sources": [
+        "arxiv"
+      ],
+      "first_seen_at": "2026-12-18T05:30:44Z"
+    },
+    {
+      "doi": "",
+      "id": "2612.29274",
+      "version": 1,
+      "title": "The cost of independence in quantum state preparation and channel simulation",
+      "authors": [
+        "Ludovico Lami",
+        "Yinan Li",
+        "Bartosz Regula",
+        "Xin Wang",
+        "Chengkai Zhu"
+      ],
+      "abstract": "We show that, among all multipartite states with given bipartite marginals, the product of those marginals minimizes the entanglement cost. We establish an analogous result for the parallel simulation of quantum channels with prescribed marginal channels. This implies that correlations cannot lower the entanglement cost; however, we show that they can affect the rate at which the optimal fidelity of entanglement dilution decays when the supply of entanglement falls below this cost. Specifically, we prove that correlations among $k$ pairs can reduce the strong converse exponent by a factor of at most $k$, and that this bound is tight. As applications, we characterize the parallel entanglement cost of a quantum channel as the asymptotic quantum communication rate per port guaranteed when only the common marginal channel is known, and the receiver has access to a complete environment measurement record. We further derive expressions for the classical and potential classical capacities of quantum channels in terms of entanglement cost and conditional entanglement cost, respectively.",
+      "url": "https://arxiv.org/abs/2612.29274",
+      "pdf_url": "https://arxiv.org/pdf/2612.29274v1",
+      "published": "2026-12-17T17:59:00Z",
+      "updated": "2026-12-17T17:59:00Z",
+      "categories": [
+        "quant-ph"
+      ],
+      "keyword_score": 3,
+      "topics": [
+        "adaptive_resources"
+      ],
+      "keyword_matches": {
+        "adaptive_resources": [
+          "state preparation"
+        ]
+      },
+      "sources": [
+        "arxiv"
+      ],
+      "first_seen_at": "2026-12-18T05:30:44Z"
+    },
+    {
+      "doi": "",
+      "id": "2612.29264",
+      "version": 1,
+      "title": "Estimating molecular ground state energies using a quantum Gaussian-filtered search",
+      "authors": [
+        "Wendy M. Billings",
+        "Martin Head-Gordon",
+        "K. Birgitta Whaley"
+      ],
+      "abstract": "Estimating the ground state energy of molecular systems in the clamped nucleus approximation is a promising application of fault-tolerant quantum computers. However, approaches such as standard quantum phase estimation (QPE) have rigorous demands in terms of circuit depth and number of logical qubits required. In this work we explore the application of the quantum multiple eigenvalue Gaussian-filtered search (QMEGS) to molecular ground state energy estimation. Using several small molecular systems we empirically validate its Heisenberg-limited scaling and demonstrate that it can achieve similar accuracy to QPE using much shallower circuits. We investigate the dependence of QMEGS performance on the overlap of the trial state with the ground eigenstate and propose strategies to enable energy estimation even for trial states with very small overlaps. Throughout this work we make extensive use of the classical filter function signal that comes from processing the quantum data and show that its inspection can provide additional qualitative and quantitative insights. Finally, we consider the application of QMEGS in a blind situation where the true molecular solutions are not classically known, corresponding to the desired future use case of the algorithm. We propose and demonstrate an improved protocol for estimating ground state energies in this realistic application.",
+      "url": "https://arxiv.org/abs/2612.29264",
+      "pdf_url": "https://arxiv.org/pdf/2612.29264v1",
+      "published": "2026-12-17T17:56:37Z",
+      "updated": "2026-12-17T17:56:37Z",
+      "categories": [
+        "quant-ph",
+        "physics.chem-ph"
+      ],
+      "keyword_score": 3,
+      "topics": [
+        "adaptive_resources"
+      ],
+      "keyword_matches": {
+        "adaptive_resources": [
+          "circuit depth"
+        ]
+      },
+      "sources": [
+        "arxiv"
+      ],
+      "first_seen_at": "2026-12-18T05:30:44Z"
+    },
+    {
+      "doi": "",
+      "id": "2612.29199",
+      "version": 1,
+      "title": "Symplectic Group-Algebra Quantum LDPC Codes Beyond the CSS Barrier",
+      "authors": [
+        "Xinyang Yu",
+        "Yanyan Chen",
+        "Shuaifan Cao",
+        "Zhihao Zhang",
+        "Siyuan Wang",
+        "Dong Chen",
+        "Xiangdong Zeng",
+        "Yueyang Min",
+        "Shaoyu Yin",
+        "Xiaopeng Li"
+      ],
+      "abstract": "Reducing the qubit overhead of quantum error correction is a central challenge for fault-tolerant quantum computation. While structured high-rate quantum low-density parity-check (qLDPC) codes promise substantial savings, previous studies mainly focus on Calderbank-Shor-Steane (CSS) codes that separate checks into pure $X$ and pure $Z$ operators. Here, we show that omitting $Y$ operators imposes an intrinsic check-overhead barrier. In contrast, balanced $X$, $Y$, and $Z$ checks reduce the number of checks per qubit by up to 25% for the same single-qubit syndrome weight $σ$, opening a high-rate regime inaccessible to CSS or two-Pauli constructions. To reach this regime, we construct symplectic group-algebra (SGA) codes by lifting compact base matrices over finite group algebras into commuting mixed-Pauli check matrices. We establish a sharp algebraic separation: fixed-base-shape abelian lifts are capped at code distance $d = O(1)$, whereas non-abelian lifts achieve constant rate and linear distance $k, d = Θ(n)$ strictly inside the CSS-inaccessible regime. Pairing symmetry-guided search with our exact binary-symplectic distance certifier (PauliVise), we discover finite-length non-CSS codes that shrink block lengths by up to 58% relative to CSS baselines (e.g., weight-6 [[72,12,8]], weight-10 [[236,61,22]], and weight-12 [[294,148,12]]) and reach design rates up to 2/3. Finally, time-reversed bare-ancilla schedules exploit three-Pauli mixing to suppress hook errors, preserving full circuit distance up to $d = 12$. In circuit-level memory simulations decoded with our all-GPU three-stage decoder (PauliSieve), the weight-8 [[124,32,12]] code achieves a logical error rate of $3.4 \\times 10^{-12}$ at physical error rate $p = 10^{-3}$. These results establish native non-CSS group-algebra codes as a practical framework for ultra-compact fault-tolerant quantum computing.",
+      "url": "https://arxiv.org/abs/2612.29199",
+      "pdf_url": "https://arxiv.org/pdf/2612.29199v1",
+      "published": "2026-12-17T17:24:57Z",
+      "updated": "2026-12-17T17:24:57Z",
+      "categories": [
+        "quant-ph"
+      ],
+      "keyword_score": 6,
+      "topics": [
+        "logical_qec"
+      ],
+      "keyword_matches": {
+        "logical_qec": [
+          "quantum error correction",
+          "logical error",
+          "syndrome",
+          "qLDPC",
+          "quantum LDPC"
+        ]
+      },
+      "sources": [
+        "arxiv"
+      ],
+      "first_seen_at": "2026-12-18T05:30:44Z"
+    },
+    {
+      "doi": "",
+      "id": "2612.29166",
+      "version": 1,
+      "title": "Quantum Thermal States Are Globally Markov at Any Temperature",
+      "authors": [
+        "Hideaki Nishikawa",
+        "Tomotaka Kuwahara"
+      ],
+      "abstract": "We prove that the quantum Gibbs state of any short-range interacting spin system is an approximate quantum Markov network at every positive temperature. For an arbitrary partition of the entire system into $A$, $B$, and $C$, the conditional mutual information between $A$ and $C$ conditioned on $B$ is at most $\\mathcal{O}(β\\min(|\\partial A|,|\\partial C|)) e^{-R/ξ_β}$, where $R$ is the distance between $A$ and $C$, $|\\partial A|$ and $|\\partial C|$ are the sizes of their boundaries, and the Markov length is $ξ_β=\\mathcal{O}(β)$. The bound holds on arbitrary interaction graphs, hence in all dimensions and for regions $A$ and $C$ of arbitrary size, without any assumption on the spectral gap, mixing, or decay of correlations. It establishes the global Markov property, the strongest form of the quantum Markov conjecture, and implies the exponential clustering of the squashed entanglement between arbitrary subsystems. Physically, the classical Markov property reflects the factorization of the Boltzmann weight across $B$. We show that its quantum counterpart is the factorization of the real-time evolution over the thermal time $β$, which noncommutativity can violate only through signals that cross $B$ and are hence suppressed by the Lieb-Robinson bound. We formulate this factorization as an exact decomposition of the time-evolution operator into ordered products, which strengthens the Haah-Hastings-Kothari-Low decomposition.",
+      "url": "https://arxiv.org/abs/2612.29166",
+      "pdf_url": "https://arxiv.org/pdf/2612.29166v1",
+      "published": "2026-12-17T17:11:20Z",
+      "updated": "2026-12-17T17:11:20Z",
+      "categories": [
+        "quant-ph",
+        "cond-mat.stat-mech",
+        "math-ph"
+      ],
+      "keyword_score": 3,
+      "topics": [
+        "quantum_learning"
+      ],
+      "keyword_matches": {
+        "quantum_learning": [
+          "Gibbs state"
+        ]
+      },
+      "sources": [
+        "arxiv"
+      ],
+      "first_seen_at": "2026-12-18T05:30:44Z"
+    },
+    {
+      "doi": "",
+      "id": "2612.29066",
+      "version": 1,
+      "title": "Non-Gaussianity from a Gaussian Quantum Switch",
+      "authors": [
+        "Simon Dengis",
+        "Valentina Parigi",
+        "Mattia Walschaers"
+      ],
+      "abstract": "Gaussian operations preserve the Gaussian character of quantum states when applied in a definite causal order. Here, we show how a quantum switch can coherently superpose two causal orders of Gaussian unitaries and generate non-Gaussian states with negative Wigner functions. We derive a necessary and sufficient criterion for non-Gaussianity, valid for arbitrary multimode Gaussian unitaries and pure Gaussian input states, expressed in terms of the group commutator and the stabilizer of the initial state. We further show that control-target entanglement is necessary and sufficient for Wigner negativity in both post-selected outputs, and reformulate the criterion within the symplectic phase-space representation. In the weak-operation regime, we show that the Lie bracket of the Gaussian generators induces effective single- and two-photon addition processes. Our results provide a general framework for understanding and engineering non-Gaussian quantum states through coherent superpositions of Gaussian operations.",
+      "url": "https://arxiv.org/abs/2612.29066",
+      "pdf_url": "https://arxiv.org/pdf/2612.29066v1",
+      "published": "2026-12-17T16:23:01Z",
+      "updated": "2026-12-17T16:23:01Z",
+      "categories": [
+        "quant-ph"
+      ],
+      "keyword_score": 3,
+      "topics": [
+        "magic_stabilizer"
+      ],
+      "keyword_matches": {
+        "magic_stabilizer": [
+          "stabilizer"
+        ]
+      },
+      "sources": [
+        "arxiv"
+      ],
+      "first_seen_at": "2026-12-18T05:30:44Z"
+    },
+    {
+      "doi": "",
+      "id": "2612.28959",
+      "version": 1,
+      "title": "Charge-Conserving Full Eigenstate Thermalization Hypothesis",
+      "authors": [
+        "Ning Sun"
+      ],
+      "abstract": "Understanding thermalization in isolated quantum systems is a central problem in modern physics. The eigenstate thermalization hypothesis (ETH) provides a standard prescription by describing the matrix elements of observables in energy eigenstates microscopically. Whereas the standard ETH accounts for only one- and two-point statistics, the recently developed full ETH extends the ansatz to all higher-order correlations, which are organized by non-crossing partitions and expressed through free cumulants. However, these developments have largely assumed energy to be the only conserved quantity, leaving systems with additional symmetry without a comparable description. In this Letter, we formulate the charge-conserving full ETH for chaotic systems with a global $U(1)$ symmetry. We propose an ansatz for products of charge-changing matrix elements and derive its entropy scaling and leading factorization rules within a symmetry-preserving Haar ensemble. The resulting framework organizes multitime correlation functions through charge-resolved free cumulants. Interestingly, charge conservation gives rise to an intrinsic distinction between different operator orderings, which is absent in the usual full ETH. As examples, we show how to relate real observables to the charge-resolved free cumulants. To demonstrate, we further numerically validate the theory with a nonintegrable XXZ spin model and a $U(1)$-conserving random circuit. Our results thus provides a general theoretical framework for characterizing higher-order correlations in charge-conserving systems, and pave the way for understanding thermalization in systems with more general symmetries.",
+      "url": "https://arxiv.org/abs/2612.28959",
+      "pdf_url": "https://arxiv.org/pdf/2612.28959v1",
+      "published": "2026-12-17T15:44:04Z",
+      "updated": "2026-12-17T15:44:04Z",
+      "categories": [
+        "quant-ph",
+        "cond-mat.quant-gas",
+        "cond-mat.stat-mech"
+      ],
+      "keyword_score": 4,
+      "topics": [
+        "random_designs"
+      ],
+      "keyword_matches": {
+        "random_designs": [
+          "random circuit"
+        ]
+      },
+      "sources": [
+        "arxiv"
+      ],
+      "first_seen_at": "2026-12-18T05:30:44Z"
+    },
+    {
+      "doi": "",
+      "id": "2612.28926",
+      "version": 1,
+      "title": "Quantum strong Mpemba effect across Liouvillian exceptional points in the anisotropic Rabi model with two-photon relaxation",
+      "authors": [
+        "Qing-Feng Gong",
+        "Qi-Yue Shen",
+        "Zi-Cheng Liu",
+        "Zi-Min Li"
+      ],
+      "abstract": "If a quantum state does not excite the slowest decay mode, it can relax exponentially faster than a state initially closer to stationarity. This is the quantum strong Mpemba effect. At a Liouvillian exceptional point (LEP), however, two slow eigenoperators coalesce, and suppressing a single mode no longer suffices. We develop a scheme to sustain this effect across two LEPs in the positive-parity sector of the anisotropic Rabi model with two-photon loss. Increasing loss sweeps the two lowest bare states of this sector through an effective resonance, suppressing and then restoring oscillations of the slow modes at successive LEPs. Although each coalescence leaves only one eigenoperator and introduces time-weighted decay, the two-dimensional slow subspace stays isolated and varies smoothly with loss. Setting the initial spectral projection onto this subspace to zero gives a single rule for continuously tuning the relative weight and phase of these two bare states. This preparation accelerates long-time relaxation, yet a higher asymptotic rate does not guarantee reaching a finite target trace distance first. Between the LEPs, a state that suppresses only the slowest mode can reach intermediate targets before one that suppresses both slow modes. The surviving second mode partially cancels the third and lowers the trace distance until the second mode dominates. These results establish a unified subspace criterion for fast relaxation across LEPs and guide state preparation for relaxation to a prescribed precision.",
+      "url": "https://arxiv.org/abs/2612.28926",
+      "pdf_url": "https://arxiv.org/pdf/2612.28926v1",
+      "published": "2026-12-17T15:30:35Z",
+      "updated": "2026-12-17T15:30:35Z",
+      "categories": [
+        "quant-ph"
+      ],
+      "keyword_score": 3,
+      "topics": [
+        "adaptive_resources"
+      ],
+      "keyword_matches": {
+        "adaptive_resources": [
+          "state preparation"
+        ]
+      },
+      "sources": [
+        "arxiv"
+      ],
+      "first_seen_at": "2026-12-18T05:30:44Z"
+    },
+    {
+      "doi": "",
+      "id": "2612.28873",
+      "version": 1,
+      "title": "Density-enhanced entanglement protection in the strongly anharmonic continuously monitored Bose-Hubbard model",
+      "authors": [
+        "Gonzalo Martín-Vázquez"
+      ],
+      "abstract": "Understanding how coherence and entanglement survive in continuously monitored, non-equilibrium quantum systems is central to modern statistical physics. Although high excitation densities and environmental coupling conventionally induce classicality, whether macroscopic fillings in monitored bosonic lattices accelerate decoherence or shield quantum correlations remains open. Here, we study a strongly anharmonic one-dimensional Bose-Hubbard chain at macroscopic near homogeneous occupation by applying a non-Hermitian Schrieffer-Wolff transformation to the single-copy and replicated Liouvillians. This separates fast intra-subspace transport from slow, measurement-assisted leakage, stabilizing a long-lived prethermal window governed by an interacting hard-core boson model that maps at leading order via a Jordan-Wigner transformation onto continuously monitored spinless free fermions. We identify a selective Bose-enhancement mechanism: number-conserving density monitoring couples only to local fluctuations, keeping intra-subspace dephasing independent of the uniform background, while bosonic stimulation amplifies coherent hopping proportionally to the filling. This yields a sharp dynamical dichotomy: increasing the background filling either accelerates unconditional relaxation toward the maximally mixed state or leaves global decoherence bottlenecked at a fixed timescale, yet exponentially extends the logarithmic entanglement regime along conditioned trajectories. Physically, macroscopic filling shifts transport from Zeno diffusion to ballistic propagation, while the anharmonicity blockade prevents classical mean-field collapse and quantizes local fluctuations into non-Gaussian hard-core correlations.",
+      "url": "https://arxiv.org/abs/2612.28873",
+      "pdf_url": "https://arxiv.org/pdf/2612.28873v1",
+      "published": "2026-12-17T15:05:04Z",
+      "updated": "2026-12-17T15:05:04Z",
+      "categories": [
+        "quant-ph",
+        "cond-mat.stat-mech"
+      ],
+      "keyword_score": 3,
+      "topics": [
+        "adaptive_resources"
+      ],
+      "keyword_matches": {
+        "adaptive_resources": [
+          "measurement-assisted"
+        ]
+      },
+      "sources": [
+        "arxiv"
+      ],
+      "first_seen_at": "2026-12-18T05:30:44Z"
+    },
+    {
+      "doi": "",
+      "id": "2612.28871",
+      "version": 1,
+      "title": "Finite squeezing analysis of all-Gaussian universality with the Gottesman-Kitaev-Preskill code",
+      "authors": [
+        "Eduardo Bardales España",
+        "Cameron Calcluth",
+        "Timo Hillmann",
+        "Laura García-Álvarez",
+        "Alessandro Ferraro",
+        "Giulia Ferrini"
+      ],
+      "abstract": "Gottesman-Kitaev-Preskill (GKP) states offer a promising way to encode qubits into the modes of a bosonic field and enable reliable quantum error correction. A circuit for generating magic GKP states was proposed by B.Q. Baragiola et al. [Phys. Rev. Lett. 123, 200502 (2019)], exploiting ideal, infinitely squeezed GKP auxiliary states prepared in a stabilizer state, and otherwise all-Gaussian quantum circuits with input vacuum state. While this solution is, in principle, appealing because it is well adapted to photonic circuits, it was unknown whether the proposed circuit was practically viable, because any meaningful state can only have finite energy. Here, we perform a detailed analysis of the output states of that circuit in the realistic case where the auxiliary GKP states have finite energy. We analyze the logical content of such states, as well as their quality for potential quantum error correction schemes. We provide an indication that for sufficiently high values of the input squeezing (around 13.15 dB), producing useful magic GKP states might still be possible. We further analyze the circuit output when the input vacuum state itself is replaced with a finitely squeezed GKP state, and show that in this case, only an even narrower squeezing regime might yield useful output magic states. We connect this finding to previous results on the simulatability of Gaussian circuits with squeezed GKP states.",
+      "url": "https://arxiv.org/abs/2612.28871",
+      "pdf_url": "https://arxiv.org/pdf/2612.28871v1",
+      "published": "2026-12-17T15:03:54Z",
+      "updated": "2026-12-17T15:03:54Z",
+      "categories": [
+        "quant-ph"
+      ],
+      "keyword_score": 6,
+      "topics": [
+        "logical_qec",
+        "magic_stabilizer"
+      ],
+      "keyword_matches": {
+        "logical_qec": [
+          "quantum error correction"
+        ],
+        "magic_stabilizer": [
+          "stabilizer"
+        ]
+      },
+      "sources": [
+        "arxiv"
+      ],
+      "first_seen_at": "2026-12-18T05:30:44Z"
+    },
+    {
+      "doi": "",
+      "id": "2612.28854",
+      "version": 1,
+      "title": "Physical Principles of Quantum Information --- Lecture Notes",
+      "authors": [
+        "Gianluca Passarelli"
+      ],
+      "abstract": "These lecture notes develop a physics-centered account of quantum information science, bringing together quantum information theory, open quantum systems, quantum control, and computational many-body physics within a unified framework. The central theme is the relationship between the physical mechanisms governing quantum states and their dynamics, the resources underlying quantum information processing, and the conditions enabling efficient classical simulation. Starting from the operational foundations of quantum states, measurements, and entanglement, we develop the description of unconditional and monitored quantum dynamics through quantum channels, master equations, and stochastic trajectories. Adiabatic and counterdiabatic driving, together with reservoir engineering, provide complementary perspectives on quantum-state preparation and its physical limitations. Particular emphasis is placed on the distinct roles of entanglement and nonstabilizerness in quantum computational complexity, and on the connections between monitored many-body dynamics, measurement-induced phase transitions, and classical simulability. These connections motivate the development of stabilizer methods and tensor-network representations, including the variational and dynamical algorithms DMRG, TEBD, and TDVP. Analytical derivations, physical examples, and exercises are complemented by seven interactive computational tutorials. The volume is designed to serve as a textbook for a one-semester course at the master's level and as an introduction for early-career researchers entering the field of quantum information science.",
+      "url": "https://arxiv.org/abs/2612.28854",
+      "pdf_url": "https://arxiv.org/pdf/2612.28854v1",
+      "published": "2026-12-17T14:57:02Z",
+      "updated": "2026-12-17T14:57:02Z",
+      "categories": [
+        "quant-ph"
+      ],
+      "keyword_score": 6,
+      "topics": [
+        "magic_stabilizer",
+        "adaptive_resources"
+      ],
+      "keyword_matches": {
+        "magic_stabilizer": [
+          "stabilizer"
+        ],
+        "adaptive_resources": [
+          "state preparation"
+        ]
+      },
+      "sources": [
+        "arxiv"
+      ],
+      "first_seen_at": "2026-12-18T05:30:44Z"
+    },
+    {
+      "doi": "",
+      "id": "2612.28837",
+      "version": 1,
+      "title": "Statistical mechanics of quantum resources in doped Clifford matchgate circuits",
+      "authors": [
+        "Emanuele Tirrito",
+        "Guglielmo Lami",
+        "Alessio Paviglianiti",
+        "Xhek Turkeshi"
+      ],
+      "abstract": "Quantum resources characterize the nonclassical nature of quantum many-body systems. Quantified by nonlinear functionals of the state, their out-of-equilibrium behavior has been studied mostly numerically in small systems, leaving the thermodynamic limit largely unexplored. Here, we study a class of dynamical models that admit a simple, unifying statistical-mechanical framework to keep track of multiple quantum resources at once: doped Clifford matchgate circuits. These models intersperse unitary gates that are free for both fermionic non-Gaussianity and nonstabilizerness with controlled injection (doping) of non-Gaussianity and/or magic. Their analytical tractability stems from the baseline: without doping, the evolution reduces to a diffusive model of Majorana pairs (arcs), previously used to capture diffusive entanglement growth and here extended to the participation entropy. Doping at rate $q$ with SWAP gates breaks Gaussianity while preserving the Clifford structure, driving the late-time evolution to random stabilizer states and revealing a sharp hierarchy of timescales at low doping: non-Gaussianity becomes extensive first on $t_{\\rm NG}\\sim q^{-1}$ following a parameter-free analytical growth law; the participation entropy equilibrates parametrically later, requiring times at least of order $q^{-1}\\ln N$; and entanglement, strictly bounded above by non-Gaussianity beyond the Gaussian contribution, saturates to a volume law on the timescale $t_{\\rm sat}\\sim N/\\sqrt{q}$, parametrically exceeding both $t_{\\rm NG}$ and the $q^{-1}\\ln N$ saturation scale of non-Gaussianity. Finally, when both stabilizerness and Gaussianity are broken via $ZZ$-rotated fSWAP doping, unraveling the circuit into Clifford trajectories extends this description at a rescaled doping rate, reproducing the leading non-Gaussianity growth and the subsystem purity up to trajectory-interference terms.",
+      "url": "https://arxiv.org/abs/2612.28837",
+      "pdf_url": "https://arxiv.org/pdf/2612.28837v1",
+      "published": "2026-12-17T14:49:33Z",
+      "updated": "2026-12-17T14:49:33Z",
+      "categories": [
+        "quant-ph",
+        "cond-mat.stat-mech"
+      ],
+      "keyword_score": 3,
+      "topics": [
+        "magic_stabilizer"
+      ],
+      "keyword_matches": {
+        "magic_stabilizer": [
+          "stabilizer"
+        ]
+      },
+      "sources": [
+        "arxiv"
+      ],
+      "first_seen_at": "2026-12-18T05:30:44Z"
+    },
+    {
+      "doi": "",
+      "id": "2612.28782",
+      "version": 1,
+      "title": "Perfect Quantum State Transfer from a Krylov-Space Perspective",
+      "authors": [
+        "Parsa Kafashi",
+        "Niloofar Vardian"
+      ],
+      "abstract": "We formulate quantum state transfer as a localization problem in Krylov space and use this perspective to engineer transfer Hamiltonians from auxiliary generators with saturating complexity. A reference state or operator selects a dynamically accessible subspace. When the generator on this subspace has a chain representation aligned with the relevant physical states or operators, the auxiliary Lanczos coefficients can be matched to physical couplings and onsite terms. For an endpoint-seeded, excitation-preserving XY chain, the state Krylov basis coincides with the single-excitation site basis, making perfect endpoint transfer equivalent to maximal spread complexity. A fictitious-spin generator then recovers the established square-root coupling profile. Extending the construction to driven spins yields time-dependent couplings and fields, including exact resonant pulse protocols, while more general driving is assessed numerically through a piecewise Magnus expansion. In operator space, a closed Majorana Krylov chain similarly recovers the engineered Ising interactions and transverse fields for measurement-assisted transfer through an uninitialized medium. The full operator evolution supplies the endpoint identities required for decoding, clarifying the distinction between operator localization and qubit transfer. Together, these constructions provide a common framework for coupling design and transfer certification in state and operator Krylov spaces.",
+      "url": "https://arxiv.org/abs/2612.28782",
+      "pdf_url": "https://arxiv.org/pdf/2612.28782v1",
+      "published": "2026-12-17T14:29:09Z",
+      "updated": "2026-12-17T14:29:09Z",
+      "categories": [
+        "quant-ph",
+        "cond-mat.stat-mech",
+        "hep-th",
+        "math-ph"
+      ],
+      "keyword_score": 3,
+      "topics": [
+        "adaptive_resources"
+      ],
+      "keyword_matches": {
+        "adaptive_resources": [
+          "measurement-assisted"
+        ]
+      },
+      "sources": [
+        "arxiv"
+      ],
+      "first_seen_at": "2026-12-18T05:30:44Z"
+    },
+    {
+      "doi": "",
+      "id": "2612.28715",
+      "version": 1,
+      "title": "ultsim: an ultra-fast simulator of stabilizer circuits with measurement, built on canonical ZX rewriting",
+      "authors": [
+        "Aly Nasrallah",
+        "Yaroslav Kholodov"
+      ],
+      "abstract": "ultsim is a simulator of stabilizer circuits. Its algorithm is a set of ZX-calculus rules, implemented as written. Once oriented, the rules for Clifford conjugation of Pauli strings form a canonical rewrite system. We prove this and extend the system to computational-basis measurements and classically controlled Pauli corrections. It stays canonical with the outcomes kept as symbols, so one run of ultsim covers every outcome branch and returns a complete set of independent detectors. Shots are sampled from the record of that run without simulating again. The rules act on one or two wires and change only Pauli boxes and scalars, so ultsim applies them to all rows of a stabilizer configuration at once, in a few word operations on bit-packed columns. The columns of a configuration are the normal forms of the adjoint diagrams $U^\\dagger Z_q U$ and $U^\\dagger X_q U$. Their scalars are the expectation values of the back-propagated observables, so a deterministic measurement is a single read. A random measurement updates every column on its own, so consecutive collapses are applied in one pass. On a 120-thread server ultsim measures every qubit of a $10^5$-qubit state in $21$ seconds against $2.2$ hours for the C++ simulator stim, $386$ times faster, and $150$ times on a fully scrambled state. It measures every qubit of a $10^6$-qubit state in five hours, a run that extrapolates to months for stim. On a laptop ultsim measures every qubit after a $10^4$-qubit random circuit in under a second, $15$ times faster than stim, and it is up to $31$ times faster on stim's own benchmark circuits. One core carries a Pauli string through $2\\times10^{12}$ gates on $10^{11}$ qubits in $33$ hours. ultsim is ahead of stim on every task and at every size tested, even where the margins are small. It is verified against the definitions of the rewrite system, dense state vectors, stim and Qiskit.",
+      "url": "https://arxiv.org/abs/2612.28715",
+      "pdf_url": "https://arxiv.org/pdf/2612.28715v1",
+      "published": "2026-12-17T13:58:30Z",
+      "updated": "2026-12-17T13:58:30Z",
+      "categories": [
+        "quant-ph"
+      ],
+      "keyword_score": 7,
+      "topics": [
+        "random_designs",
+        "magic_stabilizer"
+      ],
+      "keyword_matches": {
+        "random_designs": [
+          "random circuit"
+        ],
+        "magic_stabilizer": [
+          "stabilizer"
+        ]
+      },
+      "sources": [
+        "arxiv"
+      ],
+      "first_seen_at": "2026-12-18T05:30:44Z"
+    },
+    {
+      "doi": "",
+      "id": "2612.28380",
+      "version": 1,
+      "title": "Unstructured Random Circuits Form Unitary Designs Quickly",
+      "authors": [
+        "Zhi Li"
+      ],
+      "abstract": "How fast can unstructured random unitary circuits approach unitary design? We establish bounds that are jointly optimal in the number of qubits $n$, the unitary design order $k$, and the relative error $\\varepsilon$ across the entire range of $k$, for both all-to-all $2$-local and $1\\mathrm{D}$ brickwall random circuits. In particular, for $2 \\le k \\le 3.99^n$, our results establish that all-to-all circuits form $\\varepsilon$-approximate relative $k$-designs using $Θ\\bigl(n(k + \\log(n/\\varepsilon))\\bigr)$ gates, whereas $1\\mathrm{D}$ brickwall circuits achieve the same in depth $Θ\\bigl(k + \\log(n/\\varepsilon)\\bigr)$.",
+      "url": "https://arxiv.org/abs/2612.28380",
+      "pdf_url": "https://arxiv.org/pdf/2612.28380v1",
+      "published": "2026-12-17T10:49:30Z",
+      "updated": "2026-12-17T10:49:30Z",
+      "categories": [
+        "quant-ph"
+      ],
+      "keyword_score": 4,
+      "topics": [
+        "random_designs"
+      ],
+      "keyword_matches": {
+        "random_designs": [
+          "unitary design"
+        ]
+      },
+      "sources": [
+        "arxiv"
+      ],
+      "first_seen_at": "2026-12-18T05:30:44Z"
+    },
+    {
+      "doi": "",
+      "id": "2612.28246",
+      "version": 1,
+      "title": "Comp-BP: a high-accuracy belief propagation decoder for real-time decoding of quantum stabilizer codes",
+      "authors": [
+        "Zhengzhong Yi",
+        "Shijia Zhang",
+        "Le Niu",
+        "Xinpeng Yang",
+        "Fusheng Chen"
+      ],
+      "abstract": "We propose an improved belief propagation decoder named Competitive-BP (Comp-BP). Using an ensemble of independent EWAInit-BP, Comp-BP exhibits high decoding accuracy and strong potential for parallel hardware implementation. With sufficient parallel hardware and a fixed per-instance iteration budget, Comp-BP can substantially improve decoding accuracy by increasing the ensemble size while keeping the iteration-stage latency nearly constant. Compared to IBM's Relay-BP-5, Comp-BP achieves substantially lower logical error rates across the tested surface, color, gross, and two-gross codes. Estimates under a fully parallel timing model also indicate lower decoding latency and substantially smaller shot-to-shot fluctuations. On the Zuchongzhi~3.2 logical-operation dataset, Comp-BP also provides a modest but consistent improvement over Tesseract, supporting its potential for high-accuracy decoding of logical operations. These benchmark results support a shift in the principal design trade-off in real-time quantum decoding: from trading time for accuracy to trading hardware for accuracy.",
+      "url": "https://arxiv.org/abs/2612.28246",
+      "pdf_url": "https://arxiv.org/pdf/2612.28246v1",
+      "published": "2026-12-17T09:24:09Z",
+      "updated": "2026-12-17T09:24:09Z",
+      "categories": [
+        "quant-ph"
+      ],
+      "keyword_score": 6,
+      "topics": [
+        "logical_qec",
+        "magic_stabilizer"
+      ],
+      "keyword_matches": {
+        "logical_qec": [
+          "logical error"
+        ],
+        "magic_stabilizer": [
+          "stabilizer"
+        ]
+      },
+      "sources": [
+        "arxiv"
+      ],
+      "first_seen_at": "2026-12-18T05:30:44Z"
+    },
+    {
+      "doi": "",
+      "id": "2612.28202",
+      "version": 1,
+      "title": "Diversity and Multiplexing in MIMO ISAC",
+      "authors": [
+        "Yinuo Du",
+        "Ziping Lu",
+        "Xiao Shen",
+        "Hanying Zhao",
+        "Yuan Shen"
+      ],
+      "abstract": "In multiple-input and multiple-output (MIMO) integrated sensing and communication (ISAC) systems, sensing and communication (S&C) compete over shared resources, bringing the S&C tradeoff to the forefront of research. However, a joint characterization of the three-way tradeoff among sensing performance, decoding reliability and communication rate remains a major open problem. The celebrated diversity-multiplexing tradeoff (DMT) offers a promising route for studying the three-way S&C tradeoff, as it exactly characterizes the reliability-rate tradeoff in MIMO communications through high-signal-to-noise ratio (SNR) analysis. However, sensing requirements impose geometric constraints on codewords, rendering classical DMT analysis in Euclidean space inapplicable. This paper extends DMT analysis to manifold-constrained codebooks and characterizes how sensing reshapes diversity and multiplexing. Starting with the sensing-optimal setting, in which codewords are confined to a generalized Stiefel manifold, we derive converse and achievability bounds on the sensing-constrained DMT via outage analysis and Haar random coding. For sufficiently large blocklengths, these bounds coincide, quantifying the exact losses in diversity and multiplexing gains incurred by optimal sensing. Extending our analysis, we relax the sensing constraint and establish the sensing-diversity-multiplexing tradeoff (SDMT), a three-way tradeoff that reveals how diversity and multiplexing change with varying sensing requirements. We derive converse and achievability bounds on the SDMT that also coincide for sufficiently large blocklengths. Through the lens of diversity and multiplexing, we thus obtain a comprehensive high-SNR characterization of the three-way S&C tradeoff, whose practical implications are further illustrated through two case studies.",
+      "url": "https://arxiv.org/abs/2612.28202",
+      "pdf_url": "https://arxiv.org/pdf/2612.28202v1",
+      "published": "2026-12-17T08:53:46Z",
+      "updated": "2026-12-17T08:53:46Z",
+      "categories": [
+        "cs.IT"
+      ],
+      "keyword_score": 4,
+      "topics": [
+        "random_designs"
+      ],
+      "keyword_matches": {
+        "random_designs": [
+          "Haar random"
+        ]
+      },
+      "sources": [
+        "arxiv"
+      ],
+      "first_seen_at": "2026-12-18T05:30:44Z"
+    },
+    {
+      "doi": "",
+      "id": "2612.28191",
+      "version": 1,
+      "title": "Diting: Improved Correlated Matching with High Accuracy for Surface Codes",
+      "authors": [
+        "Zhengzhong Yi",
+        "Xinpeng Yang",
+        "Shijia Zhang",
+        "Yuwei Ma",
+        "Fusheng Chen"
+      ],
+      "abstract": "Correlated matching improves on minimum-weight perfect matching by using a matching in an $X$-graph to reweight the corresponding $Z$ graph, thereby exploiting correlations between $X$- and $Z$-type errors. Its accuracy is limited by two approximations: reweighting is conditioned on a single matching obtained from the source graph, and the decoder compares the probabilities of individual error configurations rather than the probabilities of logical classes. While ensemble-based matching decoders such as Harmony and Libra mitigate these limitations, they rely on stochastically perturbing the original detector error model or the corresponding original matching graph to generate diversity and require empirical tuning of multiple hyperparameters. Here we introduce Diting, a high-accuracy correlated matching decoder for surface codes that generates candidates deterministically without stochastically perturbing the original detector error model or the corresponding original matching graph. Compared with Libra, with the matching synthesis and SPC logical-class aggregation settings held fixed, Diting relies on a single hyperparameter --- the candidate depth --- whose value is straightforward to determine. Benchmarks on Zuchongzhi 3.2 and Willow experimental data show that Diting achieves substantially lower logical error rates than original correlated matching at every tested code distance, including a reduction of approximately $20\\%$ in the mean per-cycle logical error rate at $d=7$. Diting also outperforms Tesseract at all tested distances on both datasets and generally surpasses Libra in its ``degen'' mode on Zuchongzhi 3.2 ($d=5,7$) and Willow (all tested distances), with its relative advantage over both decoders tending to increase with code distance. Diting further achieves a larger noise-suppression factor $Λ$ than all three decoders on both datasets.",
+      "url": "https://arxiv.org/abs/2612.28191",
+      "pdf_url": "https://arxiv.org/pdf/2612.28191v1",
+      "published": "2026-12-17T08:43:04Z",
+      "updated": "2026-12-17T08:43:04Z",
+      "categories": [
+        "quant-ph"
+      ],
+      "keyword_score": 3,
+      "topics": [
+        "logical_qec"
+      ],
+      "keyword_matches": {
+        "logical_qec": [
+          "logical error"
+        ]
+      },
+      "sources": [
+        "arxiv"
+      ],
+      "first_seen_at": "2026-12-18T05:30:44Z"
+    },
+    {
+      "doi": "",
+      "id": "2612.28052",
+      "version": 1,
+      "title": "Device-independent PAC learning of quantum states",
+      "authors": [
+        "Maiyuren Srikumar",
+        "Angela Karanjai",
+        "Stephen D. Bartlett"
+      ],
+      "abstract": "Probably Approximately Correct (PAC) learning of quantum states provides a rigorous notion of learning an unknown quantum state from finitely many samples. Existing approaches assume knowledge of the Hilbert space structure, making them inherently device-dependent. We establish information-theoretic bounds for PAC-learning quantum states in the device-independent setting. Using the Cabello-Severini-Winter exclusivity-graph framework, we show that the sample complexity of device-independent PAC-learning is governed by graph-theoretic parameters encoding the measurement outcome structure. Specifically, quantum correlations require $O(\\vartheta(G))$ samples, where $\\vartheta(G)$ is the Lovasz number of the exclusivity graph that represents measurement outcomes as vertices and edges as outcomes that cannot occur simultaneously. Our results reveal connections between contextuality and state learnability, with implications for both quantum foundations - where we find that richer contextual correlations characterised by the exclusivity graph demand more samples to achieve the same PAC guarantee - and practical bounds where we have measurement data but devices specifications are unknown.",
+      "url": "https://arxiv.org/abs/2612.28052",
+      "pdf_url": "https://arxiv.org/pdf/2612.28052v1",
+      "published": "2026-12-17T07:01:48Z",
+      "updated": "2026-12-17T07:01:48Z",
+      "categories": [
+        "quant-ph"
+      ],
+      "keyword_score": 3,
+      "topics": [
+        "quantum_learning"
+      ],
+      "keyword_matches": {
+        "quantum_learning": [
+          "sample complexity"
+        ]
+      },
+      "sources": [
+        "arxiv"
+      ],
+      "first_seen_at": "2026-12-18T05:30:44Z"
+    },
+    {
+      "doi": "",
+      "id": "2612.28012",
+      "version": 1,
+      "title": "Many-Worlds Quantum Fault Tolerance: Noise Model and Finite-Threshold Theorem",
+      "authors": [
+        "Guo Zhang",
+        "Ying Li"
+      ],
+      "abstract": "Fault tolerance is essential for reliable large-scale quantum computation. To reduce qubit and time overheads, circuit compilers can introduce feedback that optimizes resource use during execution. Inspired by the many-worlds formulation of quantum mechanics, we represent such adaptive circuits as branching trees of measurement histories. This representation preserves the locality and timing of elementary operations even when feedback changes which qubits interact in the gate pattern. On these trees, we formulate an adversarial local stochastic noise model in which the fault support encountered during execution can depend on earlier measurement outcomes. We define gadget failures using faults on the realized branch. Our bounds on logical error probabilities account for how faults alter the probabilities of the measurement outcomes that select the branch. We then apply the analysis to quantum low-density parity-check codes, covering homological measurements and magic-state injection into surface codes. We establish positive physical fault thresholds for a range of fault-tolerant gadgets. These results allow us to assess fault tolerance even when feedback reconfigures the pattern of qubit interactions across the processor.",
+      "url": "https://arxiv.org/abs/2612.28012",
+      "pdf_url": "https://arxiv.org/pdf/2612.28012v1",
+      "published": "2026-12-17T06:28:33Z",
+      "updated": "2026-12-17T06:28:33Z",
+      "categories": [
+        "quant-ph"
+      ],
+      "keyword_score": 3,
+      "topics": [
+        "logical_qec"
+      ],
+      "keyword_matches": {
+        "logical_qec": [
+          "logical error"
+        ]
+      },
+      "sources": [
+        "arxiv"
+      ],
+      "first_seen_at": "2026-12-18T05:30:44Z"
+    },
+    {
+      "doi": "",
+      "id": "2612.27477",
+      "version": 1,
+      "title": "Quantum Finite Element Analysis of Linear Elasticity on Unstructured Meshes: Emulated Accuracy and Fault-Tolerant Resource Estimates",
+      "authors": [
+        "Tillman Philo",
+        "Abhishek Arora",
+        "Caglar Oskay"
+      ],
+      "abstract": "Quantum linear system algorithms prepare a state proportional to the solution at a cost polylogarithmic in the system size, but for finite element problems their benefit depends on access to the stiffness operator and on the growth of its condition number. This work presents RAQC-FEM, a framework that connects a finite element discretization to a randomized adiabatic quantum linear solver (RAQC), and evaluates it for two-dimensional elasticity on unstructured meshes. The PHASE algorithm represents the stiffness matrix as a linear combination of Pauli operators, from which the block encoding of the RAQC Hamiltonian and its gate cost per call are derived. The accuracy of the randomized eigenpath traversal is assessed by classical emulation with exact evaluation of each evolution step, and logical-level resources for fault-tolerant execution are estimated. The traversal reproduces the displacement field to within a few percent, with an error set by the number of interpolation steps, which must grow with mesh refinement. Both factors of the fault-tolerant cost grow with the mesh size: the number of calls with the ratio of the 1-norm of the Pauli coefficients to the smallest eigenvalue, and the cost per call with the number of Pauli terms, which grows approximately quadratically with the number of degrees of freedom. Over the meshes considered, the T-count of one solution state grows approximately as the fourth power of the number of degrees of freedom. These results indicate that the representation of the stiffness operator, rather than the condition number alone, determines the cost, and structured block encodings of finite element operators are critical to reducing the cost.",
+      "url": "https://arxiv.org/abs/2612.27477",
+      "pdf_url": "https://arxiv.org/pdf/2612.27477v1",
+      "published": "2026-12-16T20:01:40Z",
+      "updated": "2026-12-16T20:01:40Z",
+      "categories": [
+        "quant-ph"
+      ],
+      "keyword_score": 3,
+      "topics": [
+        "magic_stabilizer"
+      ],
+      "keyword_matches": {
+        "magic_stabilizer": [
+          "T-count"
+        ]
+      },
+      "sources": [
+        "arxiv"
+      ],
+      "first_seen_at": "2026-12-18T05:30:44Z"
+    },
+    {
+      "doi": "",
+      "id": "2612.27455",
+      "version": 1,
+      "title": "Graybox-Based Model Identification and Control of a Two-Qubit System",
+      "authors": [
+        "Abhiram Nallamalli",
+        "Shantanu Misra",
+        "Mayra Amezcua",
+        "Gregory Quiroz"
+      ],
+      "abstract": "Correlated noise is a significant source of error in contemporary quantum devices and remains a fundamental challenge for both characterization and control. In this work, we develop a graybox machine-learning approach for modeling and suppressing noisy dynamics in a two-qubit system. The method combines a physics-based whitebox description of controlled evolution with a neural-network blackbox that learns control-dependent noise operators directly from measurement data. Using datasets generated from dynamical decoupling sequences, the model is trained to predict expectation values for a tomographically complete set of two-qubit observables and initial states. We demonstrate that it accurately reconstructs key temporal and static noise features, including noise power spectra for spatiotemporally correlated noise, unwanted quantum crosstalk strengths, and coherent over-rotation errors due to gate imperfections. The resulting model is then employed as a surrogate for model-based quantum control, where it is coupled to a genetic algorithm to discover noise-tailored dynamical decoupling sequences. Filter-function analysis confirms that the optimized sequences reduce overlap with both temporal and static noise contributions. Together, these results demonstrate that graybox modeling provides an interpretable framework for two-qubit noise characterization and control, and suggest a path toward larger multi-qubit settings.",
+      "url": "https://arxiv.org/abs/2612.27455",
+      "pdf_url": "https://arxiv.org/pdf/2612.27455v1",
+      "published": "2026-12-16T19:34:17Z",
+      "updated": "2026-12-16T19:34:17Z",
+      "categories": [
+        "quant-ph"
+      ],
+      "keyword_score": 3,
+      "topics": [
+        "logical_qec"
+      ],
+      "keyword_matches": {
+        "logical_qec": [
+          "decoupling"
+        ]
+      },
+      "sources": [
+        "arxiv"
+      ],
+      "first_seen_at": "2026-12-18T05:30:44Z"
+    },
+    {
+      "doi": "",
+      "id": "2612.27234",
+      "version": 1,
+      "title": "Dually almost MDS and near MDS additive codes",
+      "authors": [
+        "Javier de la Cruz",
+        "Edgar Martínez-Moro",
+        "Ricardo Villanueva-Polanco",
+        "Alfred Wassermann"
+      ],
+      "abstract": "We study two extensions of almost MDS codes to additive codes over finite fields, namely dually almost MDS codes, for which both the code and its dual have Singleton defect one, and near-MDS codes, defined through generalized Singleton defects. We characterize both classes in terms of generalized Hamming weights and anticode profiles. For an $\\mathbb F_q$-linear code over $\\mathbb F_{q^m}$ of $\\mathbb F_q$-dimension $k>m$, we prove that the two notions coincide when $m\\mid k$, whereas neither implies the other in general when $m\\nmid k$. For dually almost MDS codes with fixed parameters and minimum distance $d$, the weight distribution is determined by the number of codewords of weight $d$ in integral dimension and by the numbers of codewords of weights $d$ and $d+1$ in fractional dimension. We also study the minimum-weight supports and their relation to Steiner systems, construct dually almost MDS subcodes of generalized Reed--Solomon codes and discuss applications to quantum stabilizer codes.",
+      "url": "https://arxiv.org/abs/2612.27234",
+      "pdf_url": "https://arxiv.org/pdf/2612.27234v1",
+      "published": "2026-12-15T23:49:37Z",
+      "updated": "2026-12-15T23:49:37Z",
+      "categories": [
+        "cs.IT",
+        "math.CO"
+      ],
+      "keyword_score": 3,
+      "topics": [
+        "magic_stabilizer"
+      ],
+      "keyword_matches": {
+        "magic_stabilizer": [
+          "stabilizer"
+        ]
+      },
+      "sources": [
+        "arxiv"
+      ],
+      "first_seen_at": "2026-12-18T05:30:44Z"
+    },
+    {
+      "doi": "",
+      "id": "2612.27233",
+      "version": 1,
+      "title": "On the Low-Noise Quantum Capacity of the Depolarizing Channel",
+      "authors": [
+        "Hassan Khodaiemehr",
+        "Chen Feng"
+      ],
+      "abstract": "The qubit depolarizing channel is the standard model of quantum noise. Its quantum capacity vanishes when the total error probability $q$ is at least $1/4$, but it is not known at any $q\\in(0,1/4)$. At low noise the hashing rate is the natural candidate, and degenerate codes improve on it by at most $O(q^2\\log(1/q))$. We study whether hashing is exact at low noise through an identity in which an input beats hashing precisely when the environment learns more than the receiver about a random Pauli twirl of that input. First, a sharp local theory: for $q\\le q_b=\\frac34(2-\\varrho^2)\\approx0.1838$, with $\\varrho$ the plastic number, the maximally mixed input is a strict local maximizer of the $n$-letter coherent information for every $n$, while for every $q$ between $q_b$ and the hashing threshold some finite block beats hashing. Any interval of hashing optimality therefore lies in $[0,q_b]$. Second, converses at every block length: the maximally mixed state of a stabilizer code never beats hashing when $q\\le(2-\\sqrt3)/4\\approx0.0670$, and that of a CSS code never does when $q\\le q_c=\\frac34(1-\\sqrt{2\\sqrt2-2})\\approx0.06737$. The CSS bound rests on a correlation inequality for product measures, proved at every noise level: heavier syndrome classes are, on average, more concentrated. The receiver-step inequality that adds the checks of a binary code one at a time holds for every code exactly when $q\\le q_c$. Further converses cover single stabilizers with arbitrary bias up to $q_b$, codes with a prescribed weight profile or bounded check weight, and outer codes on parity blocks. Third, the full conjecture is equivalent to a single inequality for inputs of total spin zero on the central error shell, while a sharpened receiver-step inequality for CSS codes and a strong data-processing inequality for diagonal inputs are false.",
+      "url": "https://arxiv.org/abs/2612.27233",
+      "pdf_url": "https://arxiv.org/pdf/2612.27233v1",
+      "published": "2026-12-15T20:32:55Z",
+      "updated": "2026-12-15T20:32:55Z",
+      "categories": [
+        "quant-ph",
+        "cs.IT"
+      ],
+      "keyword_score": 6,
+      "topics": [
+        "logical_qec",
+        "magic_stabilizer"
+      ],
+      "keyword_matches": {
+        "logical_qec": [
+          "syndrome"
+        ],
+        "magic_stabilizer": [
+          "stabilizer"
+        ]
+      },
+      "sources": [
+        "arxiv"
+      ],
+      "first_seen_at": "2026-12-18T05:30:44Z"
     }
   ],
   "screened": {
@@ -71007,8 +72108,8 @@
     "doi:10.1103/sbzy-wrhr": {
       "status": "keyword_rejected",
       "score": 0,
-      "at": "2026-12-18T01:01:31Z",
-      "metadata_fingerprint": "24d86674e6ee5f0e5a9d58e7c30adc4779e9272a8f6525b31b000308e6ce3206"
+      "at": "2026-12-18T05:30:44Z",
+      "metadata_fingerprint": "e2e68240e6aca505e88e242725c56fd86adf3c7ee2ded36a6cd76980d678878d"
     },
     "doi:10.1103/qhk1-8b27": {
       "status": "keyword_rejected",
@@ -84349,8 +85450,8 @@
     "doi:10.1103/76pc-tspc": {
       "status": "keyword_rejected",
       "score": 0,
-      "at": "2026-12-18T01:01:31Z",
-      "metadata_fingerprint": "9e10841ea0197492ed0097faea2b112191a3fa455b876927bf4f63b7948b383f"
+      "at": "2026-12-18T05:30:44Z",
+      "metadata_fingerprint": "bcdeb00eabf8eb7dc32786cc827f9dba75b8ff21525a119f4e9346138d5a17fd"
     },
     "doi:10.1103/73fz-pvfw": {
       "status": "keyword_rejected",
@@ -90837,8 +91938,8 @@
     "doi:10.1103/bf13-2gwv": {
       "status": "keyword_rejected",
       "score": 0,
-      "at": "2026-12-18T01:01:31Z",
-      "metadata_fingerprint": "f08fd7ec07c0f0f478621b4fb77d9845ddf843b88b0c22b68797973a10da80d6"
+      "at": "2026-12-18T05:30:44Z",
+      "metadata_fingerprint": "99e8f089d455116917097c1b05acca79596c9714b390be08afa267bfd9c4b2a3"
     },
     "doi:10.1103/9qg3-byq5": {
       "status": "keyword_rejected",
@@ -114918,8 +116019,8 @@
     "doi:10.1038/s41467-026-81253-6": {
       "status": "keyword_rejected",
       "score": 0,
-      "at": "2026-12-18T01:01:31Z",
-      "metadata_fingerprint": "2951c3e4a66d6fa9f587b99eeeed5716665660adc6b57ecdee83069296441b09"
+      "at": "2026-12-18T05:30:44Z",
+      "metadata_fingerprint": "ebf4427e56d1dd433a1997cfe73ae9f590c1cd7cf2c1e6454d278cd421c144fc"
     },
     "doi:10.1038/s41467-026-81244-7": {
       "status": "keyword_rejected",
@@ -115188,8 +116289,8 @@
     "doi:10.1038/s41467-026-79857-z": {
       "status": "keyword_rejected",
       "score": 0,
-      "at": "2026-12-18T01:01:31Z",
-      "metadata_fingerprint": "f13ba513a9288fb6e0076880be47fb8fa8de4c9da38d2bc675fd8e73c5aec5c5"
+      "at": "2026-12-18T05:30:44Z",
+      "metadata_fingerprint": "2b6bc5714a51420b7c027333a3d5a2f5cf70a95e0f70b6267c7be2ceab9a3a39"
     },
     "doi:10.1038/s41467-026-79708-x": {
       "status": "keyword_rejected",
@@ -115249,23 +116350,821 @@
       "status": "ai_rejected",
       "score": 2,
       "at": "2026-12-18T01:06:32Z"
+    },
+    "2612.29440": {
+      "status": "keyword_rejected",
+      "score": 0,
+      "at": "2026-12-18T05:30:44Z"
+    },
+    "2612.29436": {
+      "status": "keyword_rejected",
+      "score": 0,
+      "at": "2026-12-18T05:30:44Z"
+    },
+    "2612.29433": {
+      "status": "keyword_rejected",
+      "score": 0,
+      "at": "2026-12-18T05:30:44Z"
+    },
+    "2612.29426": {
+      "status": "keyword_rejected",
+      "score": 0,
+      "at": "2026-12-18T05:30:44Z"
+    },
+    "2612.29425": {
+      "status": "keyword_rejected",
+      "score": 0,
+      "at": "2026-12-18T05:30:44Z"
+    },
+    "2612.29419": {
+      "status": "keyword_rejected",
+      "score": 0,
+      "at": "2026-12-18T05:30:44Z"
+    },
+    "2612.29417": {
+      "status": "keyword_rejected",
+      "score": 0,
+      "at": "2026-12-18T05:30:44Z"
+    },
+    "2612.29407": {
+      "status": "keyword_rejected",
+      "score": 0,
+      "at": "2026-12-18T05:30:44Z"
+    },
+    "2612.29396": {
+      "status": "keyword_rejected",
+      "score": 0,
+      "at": "2026-12-18T05:30:44Z"
+    },
+    "2612.29388": {
+      "status": "keyword_rejected",
+      "score": 0,
+      "at": "2026-12-18T05:30:44Z"
+    },
+    "2612.29381": {
+      "status": "keyword_rejected",
+      "score": 0,
+      "at": "2026-12-18T05:30:44Z"
+    },
+    "2612.29371": {
+      "status": "keyword_rejected",
+      "score": 0,
+      "at": "2026-12-18T05:30:44Z"
+    },
+    "2612.29365": {
+      "status": "keyword_rejected",
+      "score": 0,
+      "at": "2026-12-18T05:30:44Z"
+    },
+    "2612.29353": {
+      "status": "keyword_rejected",
+      "score": 0,
+      "at": "2026-12-18T05:30:44Z"
+    },
+    "2612.29339": {
+      "status": "keyword_rejected",
+      "score": 0,
+      "at": "2026-12-18T05:30:44Z"
+    },
+    "2612.29332": {
+      "status": "keyword_rejected",
+      "score": 0,
+      "at": "2026-12-18T05:30:44Z"
+    },
+    "2612.29320": {
+      "status": "keyword_rejected",
+      "score": 0,
+      "at": "2026-12-18T05:30:44Z"
+    },
+    "2612.29315": {
+      "status": "keyword_rejected",
+      "score": 0,
+      "at": "2026-12-18T05:30:44Z"
+    },
+    "2612.29310": {
+      "status": "keyword_rejected",
+      "score": 0,
+      "at": "2026-12-18T05:30:44Z"
+    },
+    "2612.29299": {
+      "status": "keyword_rejected",
+      "score": 0,
+      "at": "2026-12-18T05:30:44Z"
+    },
+    "2612.29297": {
+      "status": "keyword_rejected",
+      "score": 0,
+      "at": "2026-12-18T05:30:44Z"
+    },
+    "2612.29273": {
+      "status": "keyword_rejected",
+      "score": 0,
+      "at": "2026-12-18T05:30:44Z"
+    },
+    "2612.29259": {
+      "status": "keyword_rejected",
+      "score": 0,
+      "at": "2026-12-18T05:30:44Z"
+    },
+    "2612.29236": {
+      "status": "keyword_rejected",
+      "score": 0,
+      "at": "2026-12-18T05:30:44Z"
+    },
+    "2612.29234": {
+      "status": "keyword_rejected",
+      "score": 0,
+      "at": "2026-12-18T05:30:44Z"
+    },
+    "2612.29233": {
+      "status": "keyword_rejected",
+      "score": 0,
+      "at": "2026-12-18T05:30:44Z"
+    },
+    "2612.29232": {
+      "status": "keyword_rejected",
+      "score": 0,
+      "at": "2026-12-18T05:30:44Z"
+    },
+    "2612.29228": {
+      "status": "keyword_rejected",
+      "score": 0,
+      "at": "2026-12-18T05:30:44Z"
+    },
+    "2612.29226": {
+      "status": "keyword_rejected",
+      "score": 0,
+      "at": "2026-12-18T05:30:44Z"
+    },
+    "2612.29212": {
+      "status": "keyword_rejected",
+      "score": 0,
+      "at": "2026-12-18T05:30:44Z"
+    },
+    "2612.29205": {
+      "status": "keyword_rejected",
+      "score": 0,
+      "at": "2026-12-18T05:30:44Z"
+    },
+    "2612.29201": {
+      "status": "keyword_rejected",
+      "score": 0,
+      "at": "2026-12-18T05:30:44Z"
+    },
+    "2612.29192": {
+      "status": "keyword_rejected",
+      "score": 0,
+      "at": "2026-12-18T05:30:44Z"
+    },
+    "2612.29163": {
+      "status": "keyword_rejected",
+      "score": 0,
+      "at": "2026-12-18T05:30:44Z"
+    },
+    "2612.29157": {
+      "status": "keyword_rejected",
+      "score": 0,
+      "at": "2026-12-18T05:30:44Z"
+    },
+    "2612.29145": {
+      "status": "keyword_rejected",
+      "score": 0,
+      "at": "2026-12-18T05:30:44Z"
+    },
+    "2612.29116": {
+      "status": "keyword_rejected",
+      "score": 0,
+      "at": "2026-12-18T05:30:44Z"
+    },
+    "2612.29098": {
+      "status": "keyword_rejected",
+      "score": 0,
+      "at": "2026-12-18T05:30:44Z"
+    },
+    "2612.29085": {
+      "status": "keyword_rejected",
+      "score": 0,
+      "at": "2026-12-18T05:30:44Z"
+    },
+    "2612.29061": {
+      "status": "keyword_rejected",
+      "score": 0,
+      "at": "2026-12-18T05:30:44Z"
+    },
+    "2612.29058": {
+      "status": "keyword_rejected",
+      "score": 0,
+      "at": "2026-12-18T05:30:44Z"
+    },
+    "2612.29044": {
+      "status": "keyword_rejected",
+      "score": 0,
+      "at": "2026-12-18T05:30:44Z"
+    },
+    "2612.29040": {
+      "status": "keyword_rejected",
+      "score": 0,
+      "at": "2026-12-18T05:30:44Z"
+    },
+    "2612.29018": {
+      "status": "keyword_rejected",
+      "score": 0,
+      "at": "2026-12-18T05:30:44Z"
+    },
+    "2612.28991": {
+      "status": "keyword_rejected",
+      "score": 0,
+      "at": "2026-12-18T05:30:44Z"
+    },
+    "2612.28990": {
+      "status": "keyword_rejected",
+      "score": 0,
+      "at": "2026-12-18T05:30:44Z"
+    },
+    "2612.28986": {
+      "status": "keyword_rejected",
+      "score": 0,
+      "at": "2026-12-18T05:30:44Z"
+    },
+    "2612.28880": {
+      "status": "keyword_rejected",
+      "score": 0,
+      "at": "2026-12-18T05:30:44Z"
+    },
+    "2612.28872": {
+      "status": "keyword_rejected",
+      "score": 0,
+      "at": "2026-12-18T05:30:44Z"
+    },
+    "2612.28835": {
+      "status": "keyword_rejected",
+      "score": 0,
+      "at": "2026-12-18T05:30:44Z"
+    },
+    "2612.28825": {
+      "status": "keyword_rejected",
+      "score": 0,
+      "at": "2026-12-18T05:30:44Z"
+    },
+    "2612.28823": {
+      "status": "keyword_rejected",
+      "score": 0,
+      "at": "2026-12-18T05:30:44Z"
+    },
+    "2612.28810": {
+      "status": "keyword_rejected",
+      "score": 0,
+      "at": "2026-12-18T05:30:44Z"
+    },
+    "2612.28800": {
+      "status": "keyword_rejected",
+      "score": 0,
+      "at": "2026-12-18T05:30:44Z"
+    },
+    "2612.28788": {
+      "status": "keyword_rejected",
+      "score": 0,
+      "at": "2026-12-18T05:30:44Z"
+    },
+    "2612.28761": {
+      "status": "keyword_rejected",
+      "score": 0,
+      "at": "2026-12-18T05:30:44Z"
+    },
+    "2612.28728": {
+      "status": "keyword_rejected",
+      "score": 0,
+      "at": "2026-12-18T05:30:44Z"
+    },
+    "2612.28721": {
+      "status": "keyword_rejected",
+      "score": 0,
+      "at": "2026-12-18T05:30:44Z"
+    },
+    "2612.28710": {
+      "status": "keyword_rejected",
+      "score": 0,
+      "at": "2026-12-18T05:30:44Z"
+    },
+    "2612.28702": {
+      "status": "keyword_rejected",
+      "score": 0,
+      "at": "2026-12-18T05:30:44Z"
+    },
+    "2612.28682": {
+      "status": "keyword_rejected",
+      "score": 0,
+      "at": "2026-12-18T05:30:44Z"
+    },
+    "2612.28672": {
+      "status": "keyword_rejected",
+      "score": 0,
+      "at": "2026-12-18T05:30:44Z"
+    },
+    "2612.28659": {
+      "status": "keyword_rejected",
+      "score": 0,
+      "at": "2026-12-18T05:30:44Z"
+    },
+    "2612.28634": {
+      "status": "keyword_rejected",
+      "score": 0,
+      "at": "2026-12-18T05:30:44Z"
+    },
+    "2612.28631": {
+      "status": "keyword_rejected",
+      "score": 0,
+      "at": "2026-12-18T05:30:44Z"
+    },
+    "2612.28619": {
+      "status": "keyword_rejected",
+      "score": 0,
+      "at": "2026-12-18T05:30:44Z"
+    },
+    "2612.28598": {
+      "status": "keyword_rejected",
+      "score": 0,
+      "at": "2026-12-18T05:30:44Z"
+    },
+    "2612.28592": {
+      "status": "keyword_rejected",
+      "score": 0,
+      "at": "2026-12-18T05:30:44Z"
+    },
+    "2612.28586": {
+      "status": "keyword_rejected",
+      "score": 0,
+      "at": "2026-12-18T05:30:44Z"
+    },
+    "2612.28570": {
+      "status": "keyword_rejected",
+      "score": 0,
+      "at": "2026-12-18T05:30:44Z"
+    },
+    "2612.28549": {
+      "status": "keyword_rejected",
+      "score": 0,
+      "at": "2026-12-18T05:30:44Z"
+    },
+    "2612.28529": {
+      "status": "keyword_rejected",
+      "score": 0,
+      "at": "2026-12-18T05:30:44Z"
+    },
+    "2612.28487": {
+      "status": "keyword_rejected",
+      "score": 0,
+      "at": "2026-12-18T05:30:44Z"
+    },
+    "2612.28447": {
+      "status": "keyword_rejected",
+      "score": 0,
+      "at": "2026-12-18T05:30:44Z"
+    },
+    "2612.28426": {
+      "status": "keyword_rejected",
+      "score": 0,
+      "at": "2026-12-18T05:30:44Z"
+    },
+    "2612.28418": {
+      "status": "keyword_rejected",
+      "score": 0,
+      "at": "2026-12-18T05:30:44Z"
+    },
+    "2612.28408": {
+      "status": "keyword_rejected",
+      "score": 0,
+      "at": "2026-12-18T05:30:44Z"
+    },
+    "2612.28407": {
+      "status": "keyword_rejected",
+      "score": 0,
+      "at": "2026-12-18T05:30:44Z"
+    },
+    "2612.28379": {
+      "status": "keyword_rejected",
+      "score": 0,
+      "at": "2026-12-18T05:30:44Z"
+    },
+    "2612.28337": {
+      "status": "keyword_rejected",
+      "score": 0,
+      "at": "2026-12-18T05:30:44Z"
+    },
+    "2612.28325": {
+      "status": "keyword_rejected",
+      "score": 0,
+      "at": "2026-12-18T05:30:44Z"
+    },
+    "2612.28312": {
+      "status": "keyword_rejected",
+      "score": 0,
+      "at": "2026-12-18T05:30:44Z"
+    },
+    "2612.28270": {
+      "status": "keyword_rejected",
+      "score": 0,
+      "at": "2026-12-18T05:30:44Z"
+    },
+    "2612.28247": {
+      "status": "keyword_rejected",
+      "score": 0,
+      "at": "2026-12-18T05:30:44Z"
+    },
+    "2612.28205": {
+      "status": "keyword_rejected",
+      "score": 0,
+      "at": "2026-12-18T05:30:44Z"
+    },
+    "2612.28203": {
+      "status": "keyword_rejected",
+      "score": 0,
+      "at": "2026-12-18T05:30:44Z"
+    },
+    "2612.28187": {
+      "status": "keyword_rejected",
+      "score": 0,
+      "at": "2026-12-18T05:30:44Z"
+    },
+    "2612.28173": {
+      "status": "keyword_rejected",
+      "score": 0,
+      "at": "2026-12-18T05:30:44Z"
+    },
+    "2612.28152": {
+      "status": "keyword_rejected",
+      "score": 0,
+      "at": "2026-12-18T05:30:44Z"
+    },
+    "2612.28146": {
+      "status": "keyword_rejected",
+      "score": 0,
+      "at": "2026-12-18T05:30:44Z"
+    },
+    "2612.28118": {
+      "status": "keyword_rejected",
+      "score": 0,
+      "at": "2026-12-18T05:30:44Z"
+    },
+    "2612.28090": {
+      "status": "keyword_rejected",
+      "score": 0,
+      "at": "2026-12-18T05:30:44Z"
+    },
+    "2612.28073": {
+      "status": "keyword_rejected",
+      "score": 0,
+      "at": "2026-12-18T05:30:44Z"
+    },
+    "2612.28071": {
+      "status": "keyword_rejected",
+      "score": 0,
+      "at": "2026-12-18T05:30:44Z"
+    },
+    "2612.28059": {
+      "status": "keyword_rejected",
+      "score": 0,
+      "at": "2026-12-18T05:30:44Z"
+    },
+    "2612.28057": {
+      "status": "keyword_rejected",
+      "score": 0,
+      "at": "2026-12-18T05:30:44Z"
+    },
+    "2612.28000": {
+      "status": "keyword_rejected",
+      "score": 0,
+      "at": "2026-12-18T05:30:44Z"
+    },
+    "2612.27982": {
+      "status": "keyword_rejected",
+      "score": 0,
+      "at": "2026-12-18T05:30:44Z"
+    },
+    "2612.27963": {
+      "status": "keyword_rejected",
+      "score": 0,
+      "at": "2026-12-18T05:30:44Z"
+    },
+    "2612.27936": {
+      "status": "keyword_rejected",
+      "score": 0,
+      "at": "2026-12-18T05:30:44Z"
+    },
+    "2612.27933": {
+      "status": "keyword_rejected",
+      "score": 0,
+      "at": "2026-12-18T05:30:44Z"
+    },
+    "2612.27922": {
+      "status": "keyword_rejected",
+      "score": 0,
+      "at": "2026-12-18T05:30:44Z"
+    },
+    "2612.27921": {
+      "status": "keyword_rejected",
+      "score": 0,
+      "at": "2026-12-18T05:30:44Z"
+    },
+    "2612.27917": {
+      "status": "keyword_rejected",
+      "score": 0,
+      "at": "2026-12-18T05:30:44Z"
+    },
+    "2612.27915": {
+      "status": "keyword_rejected",
+      "score": 0,
+      "at": "2026-12-18T05:30:44Z"
+    },
+    "2612.27899": {
+      "status": "keyword_rejected",
+      "score": 0,
+      "at": "2026-12-18T05:30:44Z"
+    },
+    "2612.27864": {
+      "status": "keyword_rejected",
+      "score": 0,
+      "at": "2026-12-18T05:30:44Z"
+    },
+    "2612.27862": {
+      "status": "keyword_rejected",
+      "score": 0,
+      "at": "2026-12-18T05:30:44Z"
+    },
+    "2612.27851": {
+      "status": "keyword_rejected",
+      "score": 0,
+      "at": "2026-12-18T05:30:44Z"
+    },
+    "2612.27833": {
+      "status": "keyword_rejected",
+      "score": 0,
+      "at": "2026-12-18T05:30:44Z"
+    },
+    "2612.27800": {
+      "status": "keyword_rejected",
+      "score": 0,
+      "at": "2026-12-18T05:30:44Z"
+    },
+    "2612.27781": {
+      "status": "keyword_rejected",
+      "score": 0,
+      "at": "2026-12-18T05:30:44Z"
+    },
+    "2612.27779": {
+      "status": "keyword_rejected",
+      "score": 0,
+      "at": "2026-12-18T05:30:44Z"
+    },
+    "2612.27778": {
+      "status": "keyword_rejected",
+      "score": 0,
+      "at": "2026-12-18T05:30:44Z"
+    },
+    "2612.27773": {
+      "status": "keyword_rejected",
+      "score": 0,
+      "at": "2026-12-18T05:30:44Z"
+    },
+    "2612.27721": {
+      "status": "keyword_rejected",
+      "score": 0,
+      "at": "2026-12-18T05:30:44Z"
+    },
+    "2612.27685": {
+      "status": "keyword_rejected",
+      "score": 0,
+      "at": "2026-12-18T05:30:44Z"
+    },
+    "2612.27660": {
+      "status": "keyword_rejected",
+      "score": 0,
+      "at": "2026-12-18T05:30:44Z"
+    },
+    "2612.27622": {
+      "status": "keyword_rejected",
+      "score": 0,
+      "at": "2026-12-18T05:30:44Z"
+    },
+    "2612.27588": {
+      "status": "keyword_rejected",
+      "score": 0,
+      "at": "2026-12-18T05:30:44Z"
+    },
+    "2612.27539": {
+      "status": "keyword_rejected",
+      "score": 0,
+      "at": "2026-12-18T05:30:44Z"
+    },
+    "2612.27536": {
+      "status": "keyword_rejected",
+      "score": 0,
+      "at": "2026-12-18T05:30:44Z"
+    },
+    "2612.27528": {
+      "status": "keyword_rejected",
+      "score": 0,
+      "at": "2026-12-18T05:30:44Z"
+    },
+    "2612.27522": {
+      "status": "keyword_rejected",
+      "score": 0,
+      "at": "2026-12-18T05:30:44Z"
+    },
+    "2612.27506": {
+      "status": "keyword_rejected",
+      "score": 0,
+      "at": "2026-12-18T05:30:44Z"
+    },
+    "2612.27473": {
+      "status": "keyword_rejected",
+      "score": 0,
+      "at": "2026-12-18T05:30:44Z"
+    },
+    "2612.27437": {
+      "status": "keyword_rejected",
+      "score": 0,
+      "at": "2026-12-18T05:30:44Z"
+    },
+    "2612.27428": {
+      "status": "keyword_rejected",
+      "score": 0,
+      "at": "2026-12-18T05:30:44Z"
+    },
+    "2612.27392": {
+      "status": "keyword_rejected",
+      "score": 0,
+      "at": "2026-12-18T05:30:44Z"
+    },
+    "2612.27389": {
+      "status": "keyword_rejected",
+      "score": 0,
+      "at": "2026-12-18T05:30:44Z"
+    },
+    "2612.27382": {
+      "status": "keyword_rejected",
+      "score": 0,
+      "at": "2026-12-18T05:30:44Z"
+    },
+    "2612.27376": {
+      "status": "keyword_rejected",
+      "score": 0,
+      "at": "2026-12-18T05:30:44Z"
+    },
+    "2612.27374": {
+      "status": "keyword_rejected",
+      "score": 0,
+      "at": "2026-12-18T05:30:44Z"
+    },
+    "2612.27356": {
+      "status": "keyword_rejected",
+      "score": 0,
+      "at": "2026-12-18T05:30:44Z"
+    },
+    "2612.27361": {
+      "status": "keyword_rejected",
+      "score": 0,
+      "at": "2026-12-18T05:30:44Z"
+    },
+    "2612.27338": {
+      "status": "keyword_rejected",
+      "score": 0,
+      "at": "2026-12-18T05:30:44Z"
+    },
+    "2612.27351": {
+      "status": "keyword_rejected",
+      "score": 0,
+      "at": "2026-12-18T05:30:44Z"
+    },
+    "2612.27326": {
+      "status": "keyword_rejected",
+      "score": 0,
+      "at": "2026-12-18T05:30:44Z"
+    },
+    "2612.27314": {
+      "status": "keyword_rejected",
+      "score": 0,
+      "at": "2026-12-18T05:30:44Z"
+    },
+    "2612.27312": {
+      "status": "keyword_rejected",
+      "score": 0,
+      "at": "2026-12-18T05:30:44Z"
+    },
+    "2612.27306": {
+      "status": "keyword_rejected",
+      "score": 0,
+      "at": "2026-12-18T05:30:44Z"
+    },
+    "2612.27305": {
+      "status": "keyword_rejected",
+      "score": 0,
+      "at": "2026-12-18T05:30:44Z"
+    },
+    "2612.27300": {
+      "status": "keyword_rejected",
+      "score": 0,
+      "at": "2026-12-18T05:30:44Z"
+    },
+    "2612.27299": {
+      "status": "keyword_rejected",
+      "score": 0,
+      "at": "2026-12-18T05:30:44Z"
+    },
+    "2612.29336": {
+      "status": "keyword_rejected",
+      "score": 0,
+      "at": "2026-12-18T05:30:44Z"
+    },
+    "2612.28493": {
+      "status": "keyword_rejected",
+      "score": 0,
+      "at": "2026-12-18T05:30:44Z"
+    },
+    "2612.28486": {
+      "status": "keyword_rejected",
+      "score": 0,
+      "at": "2026-12-18T05:30:44Z"
+    },
+    "2612.29334": {
+      "status": "keyword_rejected",
+      "score": 0,
+      "at": "2026-12-18T05:30:44Z"
+    },
+    "2612.28473": {
+      "status": "keyword_rejected",
+      "score": 0,
+      "at": "2026-12-18T05:30:44Z"
+    },
+    "2612.28471": {
+      "status": "keyword_rejected",
+      "score": 0,
+      "at": "2026-12-18T05:30:44Z"
+    },
+    "doi:10.1038/s41467-026-81275-0": {
+      "status": "keyword_rejected",
+      "score": 0,
+      "at": "2026-12-18T05:30:44Z",
+      "metadata_fingerprint": "3731c3ae2bfe9cb76267ec0c97318a301508cacbef01d70fc5b8569c4eb5a4ec"
+    },
+    "doi:10.1038/s41467-026-81212-1": {
+      "status": "keyword_rejected",
+      "score": 0,
+      "at": "2026-12-18T05:30:44Z",
+      "metadata_fingerprint": "dfe35eefd1d56b83487964797d32d206993c48d14aad349ed51c7ea80c024d72"
+    },
+    "doi:10.1038/s41467-026-81150-y": {
+      "status": "keyword_rejected",
+      "score": 0,
+      "at": "2026-12-18T05:30:44Z",
+      "metadata_fingerprint": "19bcb741183b338b4882daee2c9bca3db8a8afc96bfe4081f78648dc4cf798a5"
+    },
+    "doi:10.1038/s41467-026-81148-6": {
+      "status": "keyword_rejected",
+      "score": 0,
+      "at": "2026-12-18T05:30:44Z",
+      "metadata_fingerprint": "7b6dcf50a725a7e687a43911acbcc3ab959208d8309323ab94011bce5883f218"
+    },
+    "doi:10.1038/s41467-026-81133-z": {
+      "status": "keyword_rejected",
+      "score": 0,
+      "at": "2026-12-18T05:30:44Z",
+      "metadata_fingerprint": "b2e65b127dbc0b722c8c365201e68a4cd5af4324ad8d43c86b4fb5d61202895d"
+    },
+    "doi:10.1038/s41467-026-81103-5": {
+      "status": "keyword_rejected",
+      "score": 0,
+      "at": "2026-12-18T05:30:44Z",
+      "metadata_fingerprint": "ebcf9088db35972a41169814b227e2b90e58619154defe16abecd8a72bdc326f"
+    },
+    "doi:10.1038/s41467-026-80580-y": {
+      "status": "keyword_rejected",
+      "score": 0,
+      "at": "2026-12-18T05:30:44Z",
+      "metadata_fingerprint": "7e8e52b68a4b9cc45a21687f49f44cfd87b25f2d22999b05285cd1387861724e"
+    },
+    "doi:10.1038/s41467-026-80418-7": {
+      "status": "keyword_rejected",
+      "score": 0,
+      "at": "2026-12-18T05:30:44Z",
+      "metadata_fingerprint": "23d3ddfe87bc5ea2b8cf79fe2294579ba95e8345fd0c6397b1b5881f2a08557b"
     }
   },
-  "last_successful_run": "2026-12-18T01:01:31Z",
+  "last_successful_run": "2026-12-18T05:30:44Z",
   "last_run": {
-    "fetched": 713,
-    "keyword_candidates": 0,
-    "analyzed": 1,
-    "selected": 1,
-    "pending": 288,
+    "fetched": 887,
+    "keyword_candidates": 32,
+    "analyzed": 0,
+    "selected": 0,
+    "pending": 320,
     "lookback_days": 7,
     "source": "all",
     "date_basis": "initial_submission",
-    "journal_fetched": 299,
-    "journal_queued": 2
+    "journal_fetched": 307,
+    "journal_queued": 0
   },
   "is_demo": false,
-  "last_collection_run": "2026-12-18T01:01:31Z",
+  "last_collection_run": "2026-12-18T05:30:44Z",
   "last_analysis_run": "2026-12-18T01:06:32Z",
   "last_analysis_batch": {
     "analyzed": 1,
@@ -115287,7 +117186,7 @@
     "papers": 17,
     "description": "Detailed Chinese reports and original English abstracts; stable article URLs and RSS GUIDs."
   },
-  "last_arxiv_collection_run": "2026-12-18T01:01:31Z",
+  "last_arxiv_collection_run": "2026-12-18T05:30:44Z",
   "publication_reviews_pending": [],
   "journal_source_status": {
     "nature": {
@@ -115295,7 +117194,7 @@
       "status": "ok",
       "window_start": "2026-12-15",
       "window_end": "2026-12-18",
-      "checked_at": "2026-12-18T01:01:31.838109Z",
+      "checked_at": "2026-12-18T05:30:44.279320Z",
       "date_basis": "publication_date",
       "feeds": [
         {
@@ -115320,7 +117219,7 @@
       "status": "ok",
       "window_start": "2026-12-15",
       "window_end": "2026-12-18",
-      "checked_at": "2026-12-18T01:01:31.838109Z",
+      "checked_at": "2026-12-18T05:30:44.279320Z",
       "date_basis": "publication_date",
       "feeds": [
         {
@@ -115350,7 +117249,7 @@
       "status": "ok",
       "window_start": "2026-12-15",
       "window_end": "2026-12-18",
-      "checked_at": "2026-12-18T01:01:31.838109Z",
+      "checked_at": "2026-12-18T05:30:44.279320Z",
       "date_basis": "publication_date",
       "feeds": [
         {
@@ -115375,7 +117274,7 @@
       "status": "ok",
       "window_start": "2026-12-15",
       "window_end": "2026-12-18",
-      "checked_at": "2026-12-18T01:01:31.838109Z",
+      "checked_at": "2026-12-18T05:30:44.279320Z",
       "date_basis": "publication_date",
       "feeds": [
         {
@@ -115400,7 +117299,7 @@
       "status": "ok",
       "window_start": "2026-12-15",
       "window_end": "2026-12-18",
-      "checked_at": "2026-12-18T01:01:31.838109Z",
+      "checked_at": "2026-12-18T05:30:44.279320Z",
       "date_basis": "publication_date",
       "feeds": [
         {
@@ -115417,7 +117316,7 @@
         "date_basis": "published-online"
       },
       "collected": 48,
-      "abstract_enrichment_attempts": 6,
+      "abstract_enrichment_attempts": 8,
       "coverage": "Rolling publisher RSS, supplemented by publisher-deposited online publication dates; delayed deposits or feed truncation can omit articles."
     },
     "prx_quantum": {
@@ -115425,7 +117324,7 @@
       "status": "ok",
       "window_start": "2026-12-15",
       "window_end": "2026-12-18",
-      "checked_at": "2026-12-18T01:01:31.838109Z",
+      "checked_at": "2026-12-18T05:30:44.279320Z",
       "date_basis": "publication_date",
       "feeds": [
         {
@@ -115450,7 +117349,7 @@
       "status": "ok",
       "window_start": "2026-12-15",
       "window_end": "2026-12-18",
-      "checked_at": "2026-12-18T01:01:31.838109Z",
+      "checked_at": "2026-12-18T05:30:44.279320Z",
       "date_basis": "publication_date",
       "feeds": [
         {
@@ -115462,31 +117361,29 @@
       "warnings": [],
       "crossref": {
         "status": "ok",
-        "total_results": 178,
-        "returned_research_records": 170,
+        "total_results": 186,
+        "returned_research_records": 178,
         "date_basis": "published-online"
       },
-      "collected": 170,
+      "collected": 178,
       "abstract_enrichment_attempts": 1,
       "coverage": "Rolling publisher RSS, supplemented by publisher-deposited online publication dates; delayed deposits or feed truncation can omit articles."
     },
     "npj_quantum_information": {
       "journal": "npj Quantum Information",
-      "status": "partial",
+      "status": "ok",
       "window_start": "2026-12-15",
       "window_end": "2026-12-18",
-      "checked_at": "2026-12-18T01:01:31.838109Z",
+      "checked_at": "2026-12-18T05:30:44.279320Z",
       "date_basis": "publication_date",
       "feeds": [
         {
           "url": "https://www.nature.com/npjqi.rss",
-          "status": "skipped",
-          "error": "Journal endpoint redirected outside the official allowlist"
+          "status": "ok",
+          "research_records": 8
         }
       ],
-      "warnings": [
-        "Journal endpoint redirected outside the official allowlist"
-      ],
+      "warnings": [],
       "crossref": {
         "status": "ok",
         "total_results": 5,
@@ -115498,16 +117395,16 @@
       "coverage": "Rolling publisher RSS, supplemented by publisher-deposited online publication dates; delayed deposits or feed truncation can omit articles."
     }
   },
-  "last_journal_collection_run": "2026-12-18T01:01:31Z",
+  "last_journal_collection_run": "2026-12-18T05:30:44Z",
   "last_journal_run": {
-    "fetched": 299,
-    "queued": 2,
-    "merged": 3,
+    "fetched": 307,
+    "queued": 0,
+    "merged": 4,
     "publication_reviews_pending": 0,
     "successful_sources": 8
   },
   "arxiv_source_status": {
     "status": "ok",
-    "checked_at": "2026-12-18T01:01:31Z"
+    "checked_at": "2026-12-18T05:30:44Z"
   }
 }
