@@ -1,0 +1,367 @@
+{
+  "analyses": [
+    {
+      "id": "2612.29389",
+      "version": 1,
+      "analysis": {
+        "summary": "in-place escape 通过在原数据比特上测目标 stabilizers，把多个码 patch 的任意逻辑态转入同一 qLDPC block，减少资源态转移开销。",
+        "problem": "高率码的地址可控 gate teleportation 需要同一资源块中非均匀逻辑资源态，如何保留其逻辑信息和纠缠。",
+        "setting": "general stabilizer transfer；Abelian/non-Abelian two-block group-algebra codes。",
+        "main_results": [
+          "理想测量下推导 incoming data errors 的 exact escape distance 和信息保持条件。",
+          "十个 distance-5 color patches 得 [[170,10,17]]，四个 distance-7 Golay patches 得 [[92,4,13]]，escape 均保留完整 patch distance。",
+          "T、S、CZ 层用一或两层 transversal CNOT 加逻辑 Z readout；Hadamard 用三层 transversal CNOT 与 stabilizer resources。",
+          "端到端 non-Clifford 模拟在 circuit-level depolarizing p=10⁻³ 下得每逻辑 T resource state 约 10⁻¹⁰ 错误，最低约 1.89×10⁴ qubit·layers/output。"
+        ],
+        "techniques": [
+          "同数据比特稳定子测量转码；聚簇逻辑算符继承；精确非 Clifford 模拟。"
+        ],
+        "assumptions": [
+          "理想测量的 escape distance 定理与带噪声端到端模拟是不同证据；输出距离不可当作转移中距离。"
+        ],
+        "limitations": [
+          "摘要未列筛选接受率、decoder 与全部噪声/资源细节；未审阅正文证明及未明示假设。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "高度对应 code switching、logical resources 与高率 QEC。"
+        ],
+        "follow_up": [
+          "读者建议：核查各阶段距离、后选择及失败重试开销，统一每成功输出的资源预算。"
+        ],
+        "relevance_score": 97,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-19T01:02:22+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.29389v1"
+      }
+    },
+    {
+      "id": "2612.29357",
+      "version": 1,
+      "analysis": {
+        "summary": "本文扩展 code automorphism 搜索与 logical Clifford group 分析，用于找低权 detector、fold-transversal gates 和可实现逻辑门。",
+        "problem": "码字枚举限制精确自同构计算规模，如何在更大 qLDPC 码上分析逻辑操作。",
+        "setting": "小码精确 weight classes，大码启发式；给定逻辑 Clifford generators 的群计算。",
+        "main_results": [
+          "以 Brouwer–Zimmermann 生成 weight classes，较大码采用 random information-set 等启发式。",
+          "用 stabilizer-chain 算法求逻辑群阶及成员测试；从 involutive automorphisms 提取 fold-transversal gates。",
+          "对最多 9216 qubits affine-permutation codes 报告 fold-extended logical Clifford group 阶超过 10⁵⁷。"
+        ],
+        "techniques": [
+          "自同构搜索；群稳定子链；逻辑作用与 fold-transversal 提取。"
+        ],
+        "assumptions": [
+          "精确小码算法与大码启发式区分；群阶大不意味着每个门低开销。"
+        ],
+        "limitations": [
+          "摘要未列生成元物理深度、搜索完整性和噪声性能；未审阅证明与隐藏假设。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "具体关联 qLDPC logical operations 和 detector 构造，超出纯软件速度比较。"
+        ],
+        "follow_up": [
+          "读者建议：把逻辑群成员性转为实际门序列，计入置换和连接开销。"
+        ],
+        "relevance_score": 88,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-19T01:02:22+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.29357v1"
+      }
+    },
+    {
+      "id": "2612.29350",
+      "version": 1,
+      "analysis": {
+        "summary": "本文为 mirror RB 的 process polarization 给出有限电路数下不要求指数衰减的 certified confidence intervals，并据此检验指数模型。指定 v1 的 HTML 返回 404，因此报告仅依据精确版本摘要。",
+        "problem": "硬件 decay 非指数时，layer error/fidelity 的传统拟合不确定度可能失去保证。",
+        "setting": "随机电路分布可任意且预先固定；要求 circuits 独立采样；允许设备运行中 drift。",
+        "main_results": [
+          "testing-by-betting 给 process polarization 的置信区间，并同时覆盖所有 depth ranges。",
+          "设备漂移时保证对应运行期间的平均性能，不是每个时刻的瞬时参数。",
+          "据置信区间构造指数衰减检验；拒绝后量化各深度偏离。",
+          "作者在匹配仿真与 Rigetti/IBM 实验中比较 χ²、bootstrap，并在所有所报告 hardware runs 拒绝指数假设。"
+        ],
+        "techniques": [
+          "testing-by-betting；同时置信区间；模型检验。"
+        ],
+        "assumptions": [
+          "独立电路采样仍是前提；不要求指数并不等于零统计假设。"
+        ],
+        "limitations": [
+          "仅摘要，未核查 betting construction、coverage 水平、shots 或置信宽度；未审阅证明及未明示条件。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "高度契合非重复 SPAM/漂移背景下 benchmarking 的统计有效性，但不自动识别单个固定门 fidelity。"
+        ],
+        "follow_up": [
+          "读者建议：核查区间针对平均量的精确定义，并分别计算 circuits、shots 和目标调用预算。"
+        ],
+        "relevance_score": 99,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-19T01:02:22+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.29350v1"
+      }
+    },
+    {
+      "id": "2612.29331",
+      "version": 1,
+      "analysis": {
+        "summary": "本文在 Poincaré duality 条件下分类 equivariant quantum codes，把平移不变分类推广至非交换对称群和双曲空间。",
+        "problem": "哪些码的参数限制源自对称性，而不是仅由几何局域性造成。",
+        "setting": "允许 coarse-graining、ancillas 和 constant-depth Clifford 等价；包括 prime-dimensional qudits。",
+        "main_results": [
+          "码由 topological charge group 决定；所有 charges 可移动当且仅当该群有限。",
+          "D 维双曲空间的 equivariant CSS codes 在常深度 local Clifford 下等价于 homological codes 的副本。",
+          "双曲曲面 equivariant stabilizer codes 的参数至多按 homological codes 缩放；单独局域性却允许常空间开销嵌入好码。"
+        ],
+        "techniques": [
+          "对称群与 Poincaré duality；构造性 Clifford 分类；topological charges。"
+        ],
+        "assumptions": [
+          "必须满足文中 equivariance/duality 条件；结论不能推广到任意非对易局域 Hamiltonian 基态码。"
+        ],
+        "limitations": [
+          "摘要未列 circuit depth 的显式界和全部技术条件；未核查证明。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "直接连接 QEC、局域性与对称性下资源障碍。"
+        ],
+        "follow_up": [
+          "读者建议：检查目标码满足哪些 duality 与 mobility 条件，再使用参数界。"
+        ],
+        "relevance_score": 90,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-19T01:02:22+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.29331v1"
+      }
+    },
+    {
+      "id": "2612.29324",
+      "version": 1,
+      "analysis": {
+        "summary": "本文完整分类 distance-hereditary graphs 的 local complementation orbits，给相应 entanglement width≤1 stabilizer states 的纠缠分类。",
+        "problem": "如何由二分纠缠信息确定指定 graph-state 类的局域等价。",
+        "setting": "labeled DH graphs；包含 GHZ、linear cluster 和 repeater states。",
+        "main_results": [
+          "DH graphs 有相同 cut-rank function 就处于同一 local complementation orbit；该结论在一般图上不成立。",
+          "strong split tree 加每个 junction 的 invariant bit 完全决定 orbit；β 个 junctions 对应 2^β 个 orbits。",
+          "给线性时间局域等价判定、normal form 与 orbit size 计算算法。"
+        ],
+        "techniques": [
+          "split decomposition；局域互补不变量；二分纠缠 parity。"
+        ],
+        "assumptions": [
+          "限制在 DH/width≤1 类；不是所有 stabilizer states 的分类。"
+        ],
+        "limitations": [
+          "摘要未给操作序列长度或噪声鲁棒性；未审阅证明与未说明条件。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "与 stabilizer 结构、graph-state resources 和态等价具体相关。"
+        ],
+        "follow_up": [
+          "读者建议：把 normal form 变换转为本地门成本，并评估结构辨识的测量复杂度。"
+        ],
+        "relevance_score": 85,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-19T01:02:22+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.29324v1"
+      }
+    },
+    {
+      "id": "2612.29274",
+      "version": 1,
+      "analysis": {
+        "summary": "本文证明在固定各双边 marginal states 时，其乘积最小化 entanglement cost；相关性不能降低该成本，却能改变低资源区间的 strong converse exponent。",
+        "problem": "独立制备/并行模拟的代价是否能被跨端口相关性降低。",
+        "setting": "multipartite states 的给定 bipartite marginals；并行信道模拟的给定 marginal channels。",
+        "main_results": [
+          "乘积 marginal 的纠缠成本最小；信道有对应结论。",
+          "k 对之间相关可将 strong converse exponent 最多降低 k 倍，并称该界可达。",
+          "把 parallel channel entanglement cost 关联到仅知共同边缘信道、接收方有完整 environment measurement record 时的每端口通信率。"
+        ],
+        "techniques": [
+          "纠缠成本与强逆指数；边缘约束下并行模拟。"
+        ],
+        "assumptions": [
+          "渐近成本与低于成本时的 fidelity 衰减指数不同，相关性可能只改变后者。"
+        ],
+        "limitations": [
+          "摘要未列全部资源辅助与误差约定；未核查证明和未明示条件。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "关联 quantum information access、环境侧信息与资源独立性成本。"
+        ],
+        "follow_up": [
+          "读者建议：核查环境记录何时到达、双方可用辅助资源以及有限 blocklength 的偏差。"
+        ],
+        "relevance_score": 89,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-19T01:02:22+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.29274v1"
+      }
+    },
+    {
+      "id": "2612.29264",
+      "version": 1,
+      "analysis": {
+        "summary": "QMEGS 分子能量研究用量子测量数据的经典 filter signal 降低 QPE 所需深度，并检查 trial-state overlap 的影响。入选联系在具体 readout 与 depth 成本，而非分子应用本身。",
+        "problem": "如何在较浅电路下从量子数据推断分子 ground-state energy。",
+        "setting": "小分子实验式数值验证；quantum multiple eigenvalue Gaussian-filtered search。",
+        "main_results": [
+          "作者经验验证 Heisenberg-limited scaling，并以较浅 circuits 达到与 QPE 类似精度。",
+          "研究低 ground-state overlap 的策略及不知经典真值的 blind estimation protocol。"
+        ],
+        "techniques": [
+          "Gaussian-filtered search；经典 filter signal 检查；overlap 对照。"
+        ],
+        "assumptions": [
+          "所述 scaling 为小体系经验验证；不等于完整 query lower bound 或一般有限噪声保证。"
+        ],
+        "limitations": [
+          "摘要未列具体精度、shots、最大演化时间及 overlap 依赖；未审阅正文证明。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "具体涉及 measurement data、读出方法和深度权衡，相关度有限。"
+        ],
+        "follow_up": [
+          "读者建议：统一总演化时间、最大深度、shots 和输入态制备成本后比较 QPE。"
+        ],
+        "relevance_score": 73,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-19T01:02:22+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.29264v1"
+      }
+    },
+    {
+      "id": "2612.29199",
+      "version": 1,
+      "analysis": {
+        "summary": "SGA 非 CSS 码通过均衡 X/Y/Z 检查探索更低 check overhead，并同时给渐近构造与有限码电路模拟。",
+        "problem": "只用两类 Pauli 检查是否形成同 syndrome weight 下的开销障碍。",
+        "setting": "finite group algebras 上 base matrices 提升成 commuting mixed-Pauli checks。",
+        "main_results": [
+          "相同单比特 syndrome weight σ 下，balanced X/Y/Z 最多减少 25% checks/qubit。",
+          "固定 base shape 的 Abelian lifts 距离 O(1)，non-Abelian lifts 可在指定 CSS-inaccessible regime 达 k,d=Θ(n)。",
+          "作者搜索得到 weight-6 [[72,12,8]] 等有限码，相对所选 CSS baseline block length 最多降 58%。",
+          "bare-ancilla time-reversed schedule 保持 full circuit distance 至 d=12；[[124,32,12]] 在 p=10⁻³ 电路级 memory 模拟中报告 3.4×10⁻¹² logical error。"
+        ],
+        "techniques": [
+          "binary-symplectic distance certification；non-Abelian lifts；三 Pauli hook 抑制与解码。"
+        ],
+        "assumptions": [
+          "渐近 lift 定理和特定有限码模拟不同；极低错误率依赖噪声、decoder 和统计估计。"
+        ],
+        "limitations": [
+          "摘要未列 rare-event 置信区间、全部物理资源或证明细节；未独立审阅。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "高度关联 qLDPC、syndrome check 预算与逻辑 memory。"
+        ],
+        "follow_up": [
+          "读者建议：检查 distance certifier 和极稀有事件估计，并使用统一 CSS 基准与接受率。"
+        ],
+        "relevance_score": 95,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-19T01:02:22+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.29199v1"
+      }
+    },
+    {
+      "id": "2612.29166",
+      "version": 1,
+      "analysis": {
+        "summary": "作者声称任意短程 spin Gibbs states 在所有正温下满足 global approximate Markov property，无需谱隙或 mixing 假设。",
+        "problem": "能否在任意温度、维度和区域大小下控制条件互信息。",
+        "setting": "任意图、全系统 partition A/B/C；A 与 C 相距 R。",
+        "main_results": [
+          "摘要给 I(A:C",
+          "B)≤O(β min(∂A,∂C)) exp(−R/ξβ)，Markov length ξβ=O(β)。",
+          "推出任意子系统间 squashed entanglement 指数聚类。",
+          "以 thermal time β 内的实时间演化因子分解和 Lieb–Robinson 传播约束处理非对易性。"
+        ],
+        "techniques": [
+          "实时间有序乘积精确分解；Lieb–Robinson bounds；条件互信息。"
+        ],
+        "assumptions": [
+          "short-range interaction 的局域强度等条件需正文核对；表面因子和 β 依赖不能忽略。"
+        ],
+        "limitations": [
+          "仅摘要，未核查 global CMI 定理证明、图依赖常数或高温极限口径。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "与 Gibbs learning、recovery 和信息论关联直接；不把 approximate Markov 误读为普通相关性全部指数衰减。"
+        ],
+        "follow_up": [
+          "读者建议：检查恢复映射可实现性和学习/采样算法的总复杂度，区分结构存在与高效计算。"
+        ],
+        "relevance_score": 92,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-19T01:02:22+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.29166v1"
+      }
+    },
+    {
+      "id": "2612.29066",
+      "version": 1,
+      "analysis": {
+        "summary": "quantum switch 相干叠加两个 Gaussian unitaries 的顺序，可从纯 Gaussian 输入产生 Wigner-negative non-Gaussian 输出。",
+        "problem": "确定顺序 Gaussian operations 保持 Gaussianity，顺序控制能否提供新资源。",
+        "setting": "任意 multimode Gaussian unitaries、pure Gaussian inputs；control 测量后两分支。",
+        "main_results": [
+          "给基于 group commutator 与输入 stabilizer 的非 Gaussianity 充要条件。",
+          "control-target entanglement 与两 post-selected outputs 的 Wigner negativity 充要关联。",
+          "weak-operation regime 的 Lie bracket 诱导有效单/双 photon addition。"
+        ],
+        "techniques": [
+          "相空间 symplectic 表示；群交换子；相干顺序与后选择。"
+        ],
+        "assumptions": [
+          "纯输入和 Gaussian unitary 设定；postselection success 需计成本。"
+        ],
+        "limitations": [
+          "摘要未列成功概率、非 Gaussian resource yield 或噪声门开销；未核查证明。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "具体对应相干访问、非 Gaussian 资源生成和条件测量。"
+        ],
+        "follow_up": [
+          "读者建议：量化控制比特、后选择与能量成本，再比较传统非 Gaussian 态生成。"
+        ],
+        "relevance_score": 83,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-19T01:02:22+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.29066v1"
+      }
+    }
+  ]
+}
