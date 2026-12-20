@@ -1,0 +1,349 @@
+{
+  "analyses": [
+    {
+      "id": "2612.28246",
+      "version": 1,
+      "analysis": {
+        "summary": "Comp-BP 以独立 EWAInit-BP 实例组成 ensemble，将解码准确度与并行硬件预算交换，而不只增加顺序迭代时间。",
+        "problem": "实时 QEC decoder 如何兼顾准确度与延迟。",
+        "setting": "surface、color、gross、two-gross 测试码与 Zuchongzhi 3.2 logical-operation dataset。",
+        "main_results": [
+          "固定每实例 iteration budget 且有足够并行硬件时，扩大 ensemble 改善准确度，iteration-stage latency 近常数。",
+          "测试中比 Relay-BP-5 逻辑错误更低；完全并行 timing model 估算延迟和 shot-to-shot 波动更小；实验数据比 Tesseract 有小而一致改善。"
+        ],
+        "techniques": [
+          "ensemble belief propagation；EWAInit-BP；并行模型。"
+        ],
+        "assumptions": [
+          "近常延迟只针对 iteration stage，需足够硬件并行，非完整系统实测时延保证。"
+        ],
+        "limitations": [
+          "摘要未列 ensemble size、总内存和所有时间开销；未核查正文及未明示假设。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "直接关联逻辑解码与实时硬件—准确度资源权衡。"
+        ],
+        "follow_up": [
+          "读者建议：加入 syndrome 输入、结果选择和通信成本后测量端到端延迟。"
+        ],
+        "relevance_score": 88,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-20T01:05:42+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.28246v1"
+      }
+    },
+    {
+      "id": "2612.28191",
+      "version": 1,
+      "analysis": {
+        "summary": "Diting 用确定性候选生成改进 correlated matching，并考虑逻辑类聚合，避免只依赖单一 X/Z matching。",
+        "problem": "single-matching 条件重加权与物理配置比较如何限制 surface-code 恢复。",
+        "setting": "Zuchongzhi 3.2、Willow 数据；与 correlated matching、Libra、Tesseract 对照。",
+        "main_results": [
+          "不扰动原始 DEM/graph，按 candidate depth 生成确定性候选。",
+          "matching synthesis 和 SPC logical-class aggregation 固定时，相对 Libra 只需一个主要 hyperparameter。",
+          "d=7 时相对 original correlated matching 的平均每周期逻辑错误约降 20%；在所测码距中胜过 Tesseract，通常胜过 Libra degen mode。"
+        ],
+        "techniques": [
+          "确定性候选扩展；X/Z 相关重加权；逻辑类质量聚合。"
+        ],
+        "assumptions": [
+          "经验结论仅限数据集与所列比较配置；不等于通用最优逻辑解码。"
+        ],
+        "limitations": [
+          "摘要未给完整 runtime、候选规模和统计区间；未核查正文与未明示条件。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "具体针对 syndrome-conditioned recovery 与简并，不只是软件速度。"
+        ],
+        "follow_up": [
+          "读者建议：在统一候选预算与延迟约束下检查 suppression factor 和置信区间。"
+        ],
+        "relevance_score": 91,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-20T01:05:42+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.28191v1"
+      }
+    },
+    {
+      "id": "2612.28012",
+      "version": 1,
+      "analysis": {
+        "summary": "本文把 adaptive fault-tolerant circuits 表示为测量历史树，在反馈可改变相互作用图时建立 local-stochastic noise 下的阈值保证。",
+        "problem": "当故障影响分支选择概率时，如何保持局域噪声和 gadget failure 的定义一致。",
+        "setting": "realized branch 上的 elementary operations；adversarial local stochastic faults 可依赖先前 measurement outcomes。",
+        "main_results": [
+          "定义实际执行分支上的 gadget failures，逻辑误差界计入 faults 对后续测量概率的改变。",
+          "应用 qLDPC、homological measurements 和 surface-code magic injection，证明若干 gadgets 的正物理故障阈值。"
+        ],
+        "techniques": [
+          "branching history trees；branch-aware noise model；阈值分析。"
+        ],
+        "assumptions": [
+          "噪声为文中局域随机模型，不是任意无约束历史依赖或一般 coherent channel。"
+        ],
+        "limitations": [
+          "摘要未给阈值数值、资源常数及全部局域条件；未核查证明。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "直接连接 adaptive resources、反馈路由和逻辑 QEC。"
+        ],
+        "follow_up": [
+          "读者建议：核对实验反馈控制的时序与故障支持是否符合模型，再估算 gadget 成本。"
+        ],
+        "relevance_score": 91,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-20T01:05:42+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.28012v1"
+      }
+    },
+    {
+      "id": "2612.27455",
+      "version": 1,
+      "analysis": {
+        "summary": "graybox 模型把已知受控动力学与神经网络噪声算符结合，从两比特测量数据学习相关噪声并优化 dynamical decoupling。",
+        "problem": "如何同时描述时空噪声、串扰和控制失准以指导噪声抑制。",
+        "setting": "来自 DD sequences 的数据；对 tomographically complete 两比特 observables 与 initial states 预测期望。",
+        "main_results": [
+          "作者称重构时间/静态噪声特征，包括 power spectra、crosstalk strengths 与 coherent over-rotations。",
+          "用模型加 genetic algorithm 找 noise-tailored DD sequences；filter-function 分析确认与时间、静态噪声的谱重叠下降。"
+        ],
+        "techniques": [
+          "physics-based whitebox；control-dependent neural noise model；优化与 filter functions。"
+        ],
+        "assumptions": [
+          "使用层析完备输入/观测数据，不是仅无可信 SPAM 的固定门黑盒访问。"
+        ],
+        "limitations": [
+          "摘要未列样本量、物理实验或模拟数据细节、可辨识性与误差界；未审阅正文证明。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "具体连接噪声表征、串扰与控制，而非经典数据 QML。"
+        ],
+        "follow_up": [
+          "读者建议：用独立留出控制序列检查外推，并单列制备、测量与校准成本。"
+        ],
+        "relevance_score": 88,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-20T01:05:42+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.27455v1"
+      }
+    },
+    {
+      "id": "2612.25936",
+      "version": 1,
+      "analysis": {
+        "summary": "本文对切口可作一维排序的二维 finite-range Gibbs systems 证明固定正温下条件互信息指数衰减，给宏观区域从窄 strip 恢复的结构结果。",
+        "problem": "二维热态恢复需要保留多宽边界，以及 belief-propagation 截断是否稳定。",
+        "setting": "L×L square；切口有一维排序；fixed positive temperature。",
+        "main_results": [
+          "宽 O(log L) strip 足以恢复，即使在 criticality。",
+          "Gaussian gauge 下截断 QBP 的归一态与自由能差误差，随 restored bonds 总强度至多线性，随 strip radius 指数小。",
+          "三维 planar cut 的 lattice-tree 例表明单点 insertion response 可指数增长，即使 truncation error 为零。"
+        ],
+        "techniques": [
+          "cut 上一维 complex-time evolution；quantum belief propagation；恢复与自由能控制。"
+        ],
+        "assumptions": [
+          "切口条件和固定温度重要；三维反例限制特定方法/响应，不直接推翻所有三维 Markov 定理。"
+        ],
+        "limitations": [
+          "摘要未列温度常数、恢复信道构造效率和 norm 细节；未核查全文证明。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "直接关联 Gibbs recovery、信息访问局域性和学习模型假设。"
+        ],
+        "follow_up": [
+          "读者建议：比较不同全局 Markov 结论的边界条件、误差和可计算成本。"
+        ],
+        "relevance_score": 92,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-20T01:05:42+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.25936v1"
+      }
+    },
+    {
+      "id": "2612.27233",
+      "version": 1,
+      "analysis": {
+        "summary": "本文分析低噪声 depolarizing channel 的 hashing optimality，给局域极大性及特定编码输入的全 blocklength converse，但没有声称完整量子容量猜想已解决。",
+        "problem": "低噪声下有无输入能比 hashing coherent information 更高。",
+        "setting": "q 为总 Pauli 非恒等错误概率；n-letter coherent information。",
+        "main_results": [
+          "q≤qb≈0.1838 时，最大混合输入对每 n 为严格局域极大；qb 与 hashing threshold 之间某有限 block 可胜 hashing。",
+          "stabilizer-code 最大混合输入在 q≤(2−√3)/4≈0.0670 不胜 hashing；CSS 相应区间至 qc≈0.06737。",
+          "完整猜想被归约为 central error shell 上 total-spin-zero inputs 的单个不等式；若干更强 receiver-step/diagonal SDPI 猜测被证明为假。"
+        ],
+        "techniques": [
+          "receiver/environment 对随机 Pauli twirl 的信息比较；syndrome classes 相关不等式；有限块 converse。"
+        ],
+        "assumptions": [
+          "局域极大不等于全局最优；特定码输入不能覆盖所有量子编码。"
+        ],
+        "limitations": [
+          "摘要未给全部归约条件、plastic-number 精确定义及证明；未核查正文与未明示假设。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "直接关联 QEC capacity、degeneracy 和 hashing 基准。"
+        ],
+        "follow_up": [
+          "读者建议：按统一 depolarizing 参数口径对照其他码类容量界，逐项检查归约范围。"
+        ],
+        "relevance_score": 96,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-20T01:05:42+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.27233v1"
+      }
+    },
+    {
+      "id": "2612.25322",
+      "version": 1,
+      "analysis": {
+        "summary": "本文在接近最大混沌的一维系统研究 finite-N butterfly-front broadening，给可通过 OTOC 比值检验的机制。",
+        "problem": "leading-order 固定形状的前沿在 finite N 下如何展宽。",
+        "setting": "一维 chain、大局域自由度 N；SYK chain 与 CFT₂ 比较。",
+        "main_results": [
+          "集体 scrambling modes 的 pair interactions 导致 diffusive front，Df∝(ln N)/N，edge term 为 O(1/N)。",
+          "large-q SYK 给 pair coupling Γ 的闭式及 heavy-operator 边缘项；CFT₂ vacuum sector 在 1/c 各阶不展宽，T Tbar deformation 后改变。",
+          "C/(1−F)² 的前沿比值表征展宽率与 Γ。"
+        ],
+        "techniques": [
+          "OTOC collective modes；前沿平移叠加；finite-N corrections。"
+        ],
+        "assumptions": [
+          "N 是局域自由度，不是链长；不同模型展宽公式不能互换。"
+        ],
+        "limitations": [
+          "摘要未列实验样本量和 finite-time 误差；未核查证明。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "有具体 scrambling 观测比值与量子模拟检验联系，相关度有限。"
+        ],
+        "follow_up": [
+          "读者建议：检查噪声与时间窗口对该 OTOC 比值的偏置及 shots 需求。"
+        ],
+        "relevance_score": 76,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-20T01:05:42+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.25322v1"
+      }
+    },
+    {
+      "id": "2612.25317",
+      "version": 1,
+      "analysis": {
+        "summary": "本文面向 QCCD 架构保留动态程序的嵌套分支与循环，避免把所有 measurement histories 静态展开的指数编译开销。",
+        "problem": "中途测量改变离子运输路径时，如何保持一般动态控制流。",
+        "setting": "QCCD localized processing zones；adaptive QEC 与 repeat-until-success state preparation。",
+        "main_results": [
+          "静态解析控制流的基础办法可能造成指数编译或额外 transport；bounded conditional loops 也可能破坏可扩展可靠性。",
+          "ahead-of-time shuttling compiler 保留 nested control flow，在所测容错协议避免这些开销和障碍。"
+        ],
+        "techniques": [
+          "控制流保留；动态离子运输编译；条件循环处理。"
+        ],
+        "assumptions": [
+          "避免编译枚举不等于执行所有分支零成本；硬件测量/反馈延迟仍需计入。"
+        ],
+        "limitations": [
+          "摘要未给全部渐近定理与硬件时间常数；未核查正文。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "具体关联 adaptive QEC、RUS 资源和物理运输，不是静态模拟器比较。"
+        ],
+        "follow_up": [
+          "读者建议：按成功概率与最坏分支时间计算实际 RUS 和容错调度开销。"
+        ],
+        "relevance_score": 86,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-20T01:05:42+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.25317v1"
+      }
+    },
+    {
+      "id": "2612.25298",
+      "version": 1,
+      "analysis": {
+        "summary": "ATHENA 用两种测量通道分离分子 excitation energies 与 transition dipole moments，以抵消未知 trial-state expansion coefficients。",
+        "problem": "能否用短电路同时提取吸收谱所需能量与跃迁偶极信息。",
+        "setting": "time-evolved trial states；autocorrelation 与 evolved dipole Hadamard tests。",
+        "main_results": [
+          "先由自相关测 excitation energies 和 expansion coefficients，再测演化 dipole components；组合两通道 amplitudes 抵消未知系数。",
+          "作者称相对 phase estimation 深度最多降两数量级；经典模拟重建 azulene spectra，active space 至 20 qubits。"
+        ],
+        "techniques": [
+          "dual-measurement readout；自相关谱信号；系数消去。"
+        ],
+        "assumptions": [
+          "深度节省不自动意味着总 shots、最大演化时间或 conditioning 都更低。"
+        ],
+        "limitations": [
+          "摘要未列小 overlap 时方差、全部统计误差及逻辑门预算；未审阅证明。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "明确连接量子化学的 measurement strategy 和读出，而非仅能量计算。"
+        ],
+        "follow_up": [
+          "读者建议：核查系数抵消在低信噪比时的统计稳定性，并统一总测量预算。"
+        ],
+        "relevance_score": 81,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-20T01:05:42+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.25298v1"
+      }
+    },
+    {
+      "id": "2612.28782",
+      "version": 1,
+      "analysis": {
+        "summary": "未达当前专题筛选阈值，不生成公开长报告。",
+        "problem": "依据官方摘要筛选研究任务。",
+        "setting": "Perfect Quantum State Transfer from a Krylov-Space Perspective",
+        "main_results": [],
+        "techniques": [],
+        "assumptions": [],
+        "limitations": [
+          "Krylov transfer 构造主要重获已知 coupling profiles；摘要没有明确本专题门/SPAM、QEC、design 或量子数据学习保证。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "Krylov transfer 构造主要重获已知 coupling profiles；摘要没有明确本专题门/SPAM、QEC、design 或量子数据学习保证。"
+        ],
+        "follow_up": [],
+        "relevance_score": 55,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-20T01:05:42+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.28782v1"
+      }
+    }
+  ]
+}
