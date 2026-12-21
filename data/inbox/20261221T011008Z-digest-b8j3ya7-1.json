@@ -1,0 +1,368 @@
+{
+  "analyses": [
+    {
+      "id": "2612.25091",
+      "version": 1,
+      "analysis": {
+        "summary": "摘要研究热浴中单量子比特的瞬态温度灵敏度，比较随机泵浦、频率调制和能量测量。未显示与既定门认证、逻辑纠错或量子数据学习任务的具体联系，本轮低相关性排除。",
+        "problem": "如何在达到平衡前增强温度信息。",
+        "setting": "热库耦合量子比特与经典随机驱动。",
+        "main_results": [
+          "作者称能量本征态初态下，能量测量在整个演化中达到温度 quantum Fisher information。"
+        ],
+        "techniques": [
+          "时间局域主方程；Fisher information。"
+        ],
+        "assumptions": [
+          "依赖所研究热库与控制模型。"
+        ],
+        "limitations": [
+          "不据此推断门保真度或SPAM鲁棒性。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "主题是量子测温，未满足本配置的具体任务要求。"
+        ],
+        "follow_up": [],
+        "relevance_score": 42,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-21T01:09:38+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.25091v1"
+      }
+    },
+    {
+      "id": "2612.25068",
+      "version": 1,
+      "analysis": {
+        "summary": "作者用 reduced quantum register 方法经典模拟三类OTOC实验，以剪枝及剩余量子比特的经典近似缩小有效寄存器。虽涉及scrambling，摘要证据主要是经典模拟器数值基准，未给出设计阶数、认证样本复杂度或信息访问保证，按配置排除。",
+        "problem": "既有OTOC实验的经典模拟成本是否被高估。",
+        "setting": "Google、IBM与Algorithmiq、BlueQubit的既有实验数值复现。",
+        "main_results": [
+          "作者估计三组模拟的数值误差均不大于或可比于实验不确定性。"
+        ],
+        "techniques": [
+          "有效寄存器缩减；剪枝与经典近似。"
+        ],
+        "assumptions": [
+          "结果依赖选定实验与误差估计。"
+        ],
+        "limitations": [
+          "摘要没有给出普适模拟误差界或可验证的复杂度分离。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "与scrambling有关，但当前证据落在配置排除的经典模拟器启发式基准范围。"
+        ],
+        "follow_up": [],
+        "relevance_score": 61,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-21T01:09:38+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.25068v1"
+      }
+    },
+    {
+      "id": "2612.25012",
+      "version": 1,
+      "analysis": {
+        "summary": "QNDB是完全运行于经典state-vector模拟器的量子数据库原型，组合Grover查询、数据编码和表面码存储。摘要明确没有展示量子优势；未提供包含数据加载、oracle实现及容错开销的严格端到端资源保证，本轮按软件原型低相关性排除。",
+        "problem": "量子子程序组合成数据库后能否保留理论加速。",
+        "setting": "Cirq模拟、关系数据和可配置表面码原型。",
+        "main_results": [
+          "作者报告模拟中搜索拟合指数0.63±0.04，并以Python线性扫描作比较；不能将此当作量子设备运行时间加速。"
+        ],
+        "techniques": [
+          "predicate AST到Grover oracle编译；多策略编码。"
+        ],
+        "assumptions": [
+          "理想子程序复杂度与模拟实现具有不同成本口径。"
+        ],
+        "limitations": [
+          "未核验QRAM、数据加载、magic distillation等完整资源。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "涉及信息访问术语，但证据不足以满足本配置的量子数据或容错资源研究重点。"
+        ],
+        "follow_up": [],
+        "relevance_score": 54,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-21T01:09:38+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.25012v1"
+      }
+    },
+    {
+      "id": "2612.24816",
+      "version": 1,
+      "analysis": {
+        "summary": "有限连接上的qubit routing需要以真实可并行的SWAP层计深度。本文指出既有constraint programming（CP）模型会把三比特以上的循环移动错误计为一层，进而低估返回电路的深度；作者用耦合图matching约束修复，并给出独立整数规划对照。其价值是使“深度最优”具有物理可执行的层定义。",
+        "problem": "精确routing求解器的最优性证书若建立在允许非法并行移动的模型上，会产生虚假的深度基线。目标是最小化新增SWAP层，同时正确处理共享量子比特冲突。",
+        "setting": "有限耦合图；每个SWAP层只能由互不相交的边组成。测试覆盖线阵、方格及distance-3 heavy-hexagon code布局。",
+        "main_results": [
+          "作者构造两种matching-consistent CP模型，增加SWAP数平局判据和提前排除不可能赋值的约束。",
+          "500个square-circuit实例中，规模至12比特、72个CNOT、12层输入；选定CP配置在73%实例快于整数规划，成对求解时间比中位数0.83。",
+          "另对1227个CP已经证明最优的随机实例比较SABRE，范围8—19比特、输入深度5—30层；SABRE实际深度中位数比CP电路高48%。"
+        ],
+        "techniques": [
+          "将单层可行转移刻画为coupling graph的matching。",
+          "以独立binary integer program验证最少新增SWAP层，并与SABRE启发式比较。"
+        ],
+        "assumptions": [
+          "精确最优性只针对给定routing模型、耦合图和输入约束；共享比特的SWAP不可同时执行。",
+          "求解时间统计依赖选定实例集和CP配置。"
+        ],
+        "limitations": [
+          "48%是已获最优性证明的样本子集统计，不能外推所有量子电路。",
+          "新增SWAP层与最终总深度是相关但不同的比较量；摘要未列完整门时长和噪声模型。",
+          "未据此给出大规模精确求解时间上界；局部重路由是作者提出的后续用途。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "直接对应locality下电路深度资源以及正确的benchmark基线。",
+          "heavy-hex布局是测试结构，结果本身不是逻辑QEC保真度认证。"
+        ],
+        "follow_up": [
+          "读者建议：将同样的matching检查用于目标逻辑gadget编译结果，并分别报告新增SWAP层、总深度和目标门调用数。"
+        ],
+        "relevance_score": 83,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-21T01:09:38+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.24816v1"
+      }
+    },
+    {
+      "id": "2612.24440",
+      "version": 1,
+      "analysis": {
+        "summary": "本文用8及12比特无噪声模拟比较醌还原的活性空间、电路层数和有限采样子空间对角化。虽报告采样与CNOT成本，核心仍是具体量子化学能量计算和误差抵消，未形成shadows、费米子信息论或量子数据访问的研究连接，本轮排除。",
+        "problem": "不同电荷态活性空间是否均衡，以及增加变分深度是否必要。",
+        "setting": "醌分子、对齐活性空间、50000总samples的数值测试。",
+        "main_results": [
+          "作者称单相关层可满足所设直接能量标准并将编译CNOT数减半；分态误差揭示误差抵消。"
+        ],
+        "techniques": [
+          "活性轨道对齐；变分电路；有限采样子空间对角化。"
+        ],
+        "assumptions": [
+          "结论限于测试分子与活性空间。"
+        ],
+        "limitations": [
+          "未从案例推断一般测量样本复杂度。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "按配置的化学计算排除条款给出低相关分数。"
+        ],
+        "follow_up": [],
+        "relevance_score": 55,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-21T01:09:38+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.24440v1"
+      }
+    },
+    {
+      "id": "2612.24278",
+      "version": 1,
+      "analysis": {
+        "summary": "本文的直接相关点是quantum readout障碍：Schrödingerization把非幺正输运嵌入幺正演化后，恢复窗口的移动同时影响离散误差及理想量子投影概率。作者在质子剂量计算中展示这一权衡，数值精度不能单独构成端到端量子加速证据。",
+        "problem": "嵌入后的波函数如何恢复原输运系统的剂量，以及提高恢复精度会否牺牲可读取性。",
+        "setting": "主质子输运采用continuous slowing-down及small-angle Fokker–Planck近似；CT几何上的经典求解和GPU Schrödingerization模拟。",
+        "main_results": [
+          "8640条beamlets、8名患者几何中，经典稳态模型相对Geant4在高剂量区的平均绝对误差从Hong模型3.13%降至1.81%；此项是经典模型比较。",
+          "GPU测试25条裁剪beamlets，能量45.6—180.5 MeV，原输运系统至3.13×10^7个未知量。20条45.6—72.3 MeV束的剂量相对L2误差中位数，对经典稳态为4.47×10^-5，对相同演化时刻解为3.72×10^-7。",
+          "4条高能束延长演化后有限时间误差低于10^-4，但向较大辅助坐标移动恢复窗口会放大辅助网格误差，并指数抑制理想量子投影概率中的几何因子。"
+        ],
+        "techniques": [
+          "非幺正输运的Schrödingerization；恢复窗口和辅助网格误差分解。",
+          "分别对照经典稳态与同时间解，并分析投影readout的几何因子。"
+        ],
+        "assumptions": [
+          "剂量模型依赖所列输运近似、裁剪几何和离散化。",
+          "理想量子投影概率分析与GPU模拟属于不同证据层次。"
+        ],
+        "limitations": [
+          "摘要未给出完整量子态制备、硬件执行和shots成本。",
+          "不将未知量数视作可直接获得的输出数据规模，也不将GPU结果当作量子实验。",
+          "摘要列出的25条测试与20条低能、4条高能分组没有完整交代剩余一条，不能擅自补齐统计。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "具体连接量子信息访问：输出恢复精度与成功读取概率存在操作性权衡，符合readout资源问题。",
+          "医学应用本身不是入选理由；本条只分析量子输出瓶颈，不提供临床建议。"
+        ],
+        "follow_up": [
+          "读者建议：在相同目标剂量误差下，把恢复窗口选择转换为投影成功率、重复次数与总运行成本的联合曲线。"
+        ],
+        "relevance_score": 75,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-21T01:09:38+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.24278v1"
+      }
+    },
+    {
+      "id": "2612.24008",
+      "version": 1,
+      "analysis": {
+        "summary": "作者将Multi-Angle QAOA与Rodeo Algorithm结合：先用较浅MA-QAOA提高目标本征态重叠，再以Rodeo过滤放大。摘要还提出增加控制比特和干涉的本征值读取扩展。与配置相关的是深度、辅助比特、shots和精度之间的资源安排；摘要中的指数改善是作者主张，尚不能据此判定普适优势。",
+        "problem": "Rodeo过滤需要准确目标本征值与足够初始重叠，而增加QAOA层数会增加噪声暴露；如何联合处理这些成本。",
+        "setting": "组合优化cost Hamiltonian和模拟噪声；包含非加权3-regular Max-Cut这类不同本征值较少的例子。",
+        "main_results": [
+          "作者提出MA-QAOA预增强与Rodeo过滤的混合流程，意图在较少MA-QAOA层下得到较高目标保真度。",
+          "本征值估计扩展使用额外control qubits与干涉，摘要声称在可便捷计算大角度的cost Hamiltonian上，线性增加量子资源可指数提高本征值精度。",
+          "两种Rodeo版本被提出用于减少本征值信息所需shots，并逐比特纠正解的readout错误；少量候选本征值时可逐一尝试传统过滤。"
+        ],
+        "techniques": [
+          "多角度变分预处理；基于目标本征值的Rodeo谱过滤。",
+          "用额外控制寄存器干涉降低cost function涨落。"
+        ],
+        "assumptions": [
+          "依赖目标能谱、初态重叠、可实现的受控演化及作者使用的模拟噪声。",
+          "大角度易于经典计算不自动等于对应量子演化可低成本实现。"
+        ],
+        "limitations": [
+          "摘要没有给出统一的门数、最大演化时间、成功概率与shots的联合界，也没有列出可直接核查的噪声阈值。",
+          "不能把对某类cost Hamiltonian的精度主张扩展为任意谱估计的指数加速。",
+          "“容忍较高逻辑错误率”仅为摘要推论，未核验逻辑码、recovery或容错gadget。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "对深度—控制比特—measurement shots权衡具有具体方法连接，但证据强度有限。",
+          "本条不宣称组合优化复杂度被普遍降低。"
+        ],
+        "follow_up": [
+          "读者建议：固定目标解成功率，统一核算变分训练shots、过滤重启、最长受控演化和读出纠错成本，再与单独MA-QAOA及Rodeo比较。"
+        ],
+        "relevance_score": 73,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-21T01:09:38+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.24008v1"
+      }
+    },
+    {
+      "id": "2612.23715",
+      "version": 1,
+      "analysis": {
+        "summary": "本文在单个40Ca+离子的高维能级中编码Z-basis spin-cat logical qubit，研究能否同时获得erasure、erasure来源状态及Pauli相位翻转三重偏置。它将平台细节直接连接到偏置噪声QEC，并实验展示重复自主幅度纠正；最大纠缠门中的高erasure比例则是预测，需与实验结果区分。",
+        "problem": "高维qudit编码可减少纠错资源，但必须知道门操作和散射产生哪些错误、偏置在长电路中能否保持。",
+        "setting": "40Ca+亚稳D5/2流形中的spin-cat编码，以及bias-preserving maximally-entangling gate；包含自发散射和单比特门诱导幅度错误。",
+        "main_results": [
+          "作者预测最大纠缠门期间最高erasure fraction超过96%，这些erasure来自较低qubit状态的bias约1000，同时Pauli错误强烈偏向phase flips。",
+          "摘要称简单能级结构使leakage可忽略，选择定则抑制bit flips。",
+          "作者实验展示对散射和单比特门幅度错误的重复autonomous correction，以抑制长序列中的bit flips。"
+        ],
+        "techniques": [
+          "高维离子能级spin-cat编码；保持偏置的门设计。",
+          "自主幅度纠正与错误结构分析。"
+        ],
+        "assumptions": [
+          "预测依赖离子能级结构、选择定则与指定门；自主纠正效果依赖实现。",
+          "96%是错误组成中的erasure比例，不是门保真度，也不是无条件成功率。"
+        ],
+        "limitations": [
+          "摘要未提供完整门误差预算、编码开销、纠正轮数或逻辑错误率随码距下降数据。",
+          "“三偏置组合可能进一步获益”属于展望，未据此给出QEC阈值或资源节省倍数。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "具体连接偏置噪声模型、logical encoding与纠错原语，符合硬件论文所需的QEC任务联系。",
+          "不等同于无可信SPAM下的逻辑保真度认证。"
+        ],
+        "follow_up": [
+          "读者建议：固定码、decoder及纠正调度，分别测试erasure误判、偏置破坏与门间相关性对逻辑失败率的影响。"
+        ],
+        "relevance_score": 89,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-21T01:09:38+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.23715v1"
+      }
+    },
+    {
+      "id": "2612.23626",
+      "version": 2,
+      "analysis": {
+        "summary": "本条依据精确v2摘要。作者声称七维复空间中的任意完整8组mutually unbiased bases（MUBs），都等价于计算基与7组quadratic bases；因此完整集合的56个向量在共同酉变换和相位等价下都是七能级系统的stabilizer states。结果是完整结构的唯一性主张，不能推广为任意MUB子集唯一。",
+        "problem": "维数2至5的既有唯一性证明依赖complex Hadamard矩阵分类，而七维没有相应完整分类，且Petrescu连续族已产生不等价基对。",
+        "setting": "C^7中完整8基集合；允许共同酉变换和相位等价。",
+        "main_results": [
+          "作者称证明了七维完整MUB集合的唯一性，并排除非标准完整集合。",
+          "方法考察28个transition matrices的cross-ratios之7-adic valuations与residues；非单位cross-ratio对应Petrescu矩阵，非标准集合将要求4组基两两由此相关，作者将该配置排除。",
+          "附带结果给出任意素数p的cyclic p-roots数目至多binom(2p-2,p-1)的证明，摘要称主定理已用Lean 4和Mathlib形式化。"
+        ],
+        "techniques": [
+          "7-adic算术不变量与基间transition matrices结构。",
+          "以线性代数、Chebotarev定理处理cyclic roots；Lean形式化主定理。"
+        ],
+        "assumptions": [
+          "结论针对完整8组基，等价关系必须保持清楚。",
+          "形式化主张需要核验实际形式化定义与数学命题的一致性。"
+        ],
+        "limitations": [
+          "未阅读v2全文、Lean代码和形式化依赖，不能独立确认覆盖范围及证明正确性。",
+          "28个基间转移矩阵是结构计数，不是measurement shots或电路深度。",
+          "摘要没有给出构造电路的资源优化或噪声鲁棒性。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "连接stabilizer结构与测量基设计，为完整测量结构的分类提供明确问题。",
+          "七维qudit结论不是n-qubit MUB电路的直接复杂度界。"
+        ],
+        "follow_up": [
+          "读者建议：核对v2的等价定义与Lean形式化假设，再研究完整性被打破时是否仍保留可认证的结构约束。"
+        ],
+        "relevance_score": 86,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-21T01:09:38+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.23626v2"
+      }
+    },
+    {
+      "id": "2612.23440",
+      "version": 1,
+      "analysis": {
+        "summary": "摘要研究集体自旋的热弛豫、初态准备和慢模抵消。虽有精确低温人口约束与控制精度讨论，未给出门认证、QEC、designs或量子数据访问任务的具体连接，本轮排除。",
+        "problem": "有限温度吸收如何限制初态准备对弛豫的加速。",
+        "setting": "可逆birth–death ladder及集体自旋。",
+        "main_results": [
+          "作者称在指定正能隙及有限正向下跃迁率条件下，得到慢模抵消允许的精确最大激发态人口。"
+        ],
+        "techniques": [
+          "谱抵消；热弛豫与准备几何。"
+        ],
+        "assumptions": [
+          "低温及指定动力学条件。"
+        ],
+        "limitations": [
+          "不将热化加速直接等同于量子算法深度或样本复杂度改善。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "与本配置核心任务的联系不足。"
+        ],
+        "follow_up": [],
+        "relevance_score": 44,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-21T01:09:38+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.23440v1"
+      }
+    }
+  ]
+}
