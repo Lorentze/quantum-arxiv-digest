@@ -1,0 +1,50 @@
+{
+  "analyses": [
+    {
+      "id": "2612.30553",
+      "version": 1,
+      "analysis": {
+        "summary": "本文给出隐藏一个经典bit的多方量子data-hiding构造及其安全性最优界。m方共同作global measurement可完全恢复，而只允许某个非平凡partition的块间LOCC时，猜测优势随每方local dimension D增大而趋零。两种网络构造在各自可实现的D上达到相同最优隐藏度；最优性限于两个正交量子态所定义的(m,m)-threshold任务。",
+        "problem": "两方隐藏已有最优结构，多方中需要同时控制所有非global联盟划分。若只证明每个单方读不出bit，不能保证允许大联盟局部联合处理后仍具有阈值隐藏性质；目标是对最有利的非global划分给统一安全性保证。",
+        "setting": "m方各持C^D系统，以两个正交密度算符编码bit。non-global measurement定义为某个至少两块partition上的LOCC：每块内部可联合处理，块间只有LOCC。它不是任意不能访问全部比特的测量，也不是只允许m个单方各自读出。作者将所有非平凡partition化约到bipartitions的并集。",
+        "main_results": [
+          "作者给出non-global最优成功概率的一般界；正交态任务中，任何该类方案的最优non-global成功概率不低于1/2+1/(2D)。因此固定有限D不能令所有允许的猜测优势严格为零。",
+          "ring network每方持两个d维systems，D=d²，构造达到p_global=1、p_non-global=1/2+1/(2d²)。",
+          "all-to-all network每方持m-1个d维systems，D=d^(m-1)，达到p_non-global=1/2+1/[2d^(m-1)]。两者均在对应local dimension达到一般界。",
+          "m≥4时，相同D可出现网络与ensemble均不同的最优构造，说明最优方案不唯一。作者还用低维Werner ensemble的独立序列按parity分组，实现高维构造所需ensemble。"
+        ],
+        "techniques": [
+          "构造使用二体Werner ensembles在网络边上分发，并把边标签parity组织成二元正交ensemble；共同读出可恢复标签parity。",
+          "安全性证明将各partition的LOCC读出受限性统一到partial-transpose trace-norm上界，并与一般dimension依赖界匹配。",
+          "对比ring与all-to-all时以每方总dimension D计资源，而不把单条边的d当作同一个量。"
+        ],
+        "assumptions": [
+          "最优性范围是基于两个正交m方态的(m,m)-threshold scheme及指定non-global measurement class。",
+          "趋于随机猜测需要D增长，不能理解成固定本地存储、只增加玩家数即可任意隐藏。",
+          "low-dimensional资源分组仍增加本地持有systems总数；不能将避免直接制备高维态说成零存储开销。"
+        ],
+        "limitations": [
+          "节选未独立审核全部appendix及ensemble等价构造；报告的是作者提出的安全性界和匹配证明。",
+          "没有给出实验噪声、loss或不完美制备后的robust security定量界，不能把理想正交性自动外推至设备实现。",
+          "本文的空间LOCC限制不同于自适应stabilizer operations或magic受限测量，不能直接移植最优指数。",
+          "边ensemble的priors非必须均匀，应该使用文中整体ensemble和公开经典消息的条件模型，而不能擅自改成另一编码问题。",
+          "本报告阅读指定 v1 的 HTML 正文节选，提取文本至多 60000 字符；未逐项核查全部证明、附录和图表，公式宏与图中文字可能提取不完整。作者结论不等于独立证明核验。"
+        ],
+        "relevance": [
+          "直接连接受限测量、local dimension与量子数据访问的操作性分离，提供data-hiding构造的安全性基线。",
+          "结果是信息论存储与读出限制下的构造分析，不提供计算困难性或magic gate成本结论。"
+        ],
+        "follow_up": [
+          "读者建议：在固定每方总存储下比较两种网络的纠缠分发和准备噪声，研究安全性保证的稳定性。",
+          "读者建议：比较stabilizer受限读出时先重建measurement class及资源模型，不能直接使用LOCC界。"
+        ],
+        "relevance_score": 97,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-22T01:06:03+00:00",
+        "evidence_level": "full_text_excerpt",
+        "source_url": "https://arxiv.org/html/2612.30553v1"
+      }
+    }
+  ]
+}
