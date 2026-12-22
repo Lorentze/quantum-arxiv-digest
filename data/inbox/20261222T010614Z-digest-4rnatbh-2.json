@@ -1,0 +1,392 @@
+{
+  "analyses": [
+    {
+      "id": "2612.31034",
+      "version": 1,
+      "analysis": {
+        "summary": "本文把网络分发目标量子态转为固定已知输入上的distributed circuit，再用MBQC将Clifford和non-Clifford子电路映射到纠缠资源消耗。作者认为graph states足以支持任意态分发，并给节点存储的标度；这不是只靠Clifford测量免费产生任意magic态的结论。",
+        "problem": "量子网络如何超越仅分发graph states的目标，并明确任意态请求的分布式实现资源。",
+        "setting": "已知固定输入、Clifford/non-Clifford电路分解、MBQC与网络纠缠消耗。",
+        "main_results": [
+          "作者提出分发任意量子态的协议，将态制备视为分布式MBQC执行。",
+          "graph-state网络每节点最大存储随节点数线性增长。",
+          "DQC应用中全网存储随节点数平方增长，并随Clifford operations的nesting-depth线性增长。"
+        ],
+        "techniques": [
+          "电路切分；MBQC资源态关联及网络纠缠消耗。"
+        ],
+        "assumptions": [
+          "需实施对应子电路所要求的测量和控制；graph-state资源充分不取消non-Clifford操作需求。"
+        ],
+        "limitations": [
+          "摘要未列具体常数、通信轮数、概率成功率、噪声及magic成本。",
+          "nesting-depth不能不加说明替换为全部物理门深度。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "具体连接measurement-based资源与分布式存储复杂度。"
+        ],
+        "follow_up": [
+          "读者建议：在同一目标态和网络图下分别计存储、纠缠链路、经典feedforward轮数和non-Clifford测量资源。"
+        ],
+        "relevance_score": 82,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-22T01:06:03+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.31034v1"
+      }
+    },
+    {
+      "id": "2612.30843",
+      "version": 1,
+      "analysis": {
+        "summary": "BLT将belief propagation和Transformer结合，针对中性原子loss相关性与实时sliding-window decoding的最坏延迟要求。其量子任务很明确：把heralded loss位置的不确定性编码进factor graph，并让神经decoder在窗口边界接管，避免算法性decoder的不确定长尾时延。",
+        "problem": "atom loss引入难建模的相关错误，而每窗口解码必须跟上约O(1 ms)syndrome cycle。",
+        "setting": "loss-aware circuit-level noise；[[144,12,12]] gross-code memories和长时间sliding-window模拟。",
+        "main_results": [
+          "loss-aware BP factor graph将同一次heralded loss的可能位置视为mutually exclusive，避免当作独立事件重复计数。",
+          "recurrence-free训练使神经decoder与BP可在任意窗口双向交接。",
+          "作者称p=0.1%含atom loss噪声下，10^6轮模拟中logical error per round低于10^-9。"
+        ],
+        "techniques": [
+          "互斥loss位置factor graph；算法/神经混合decoder；无recurrence的窗口交接训练。"
+        ],
+        "assumptions": [
+          "依赖loss heralding、指定噪声模型和训练分布；p的物理组成与时延硬件需正文确认。"
+        ],
+        "limitations": [
+          "低于10^-9是摘要中的模拟结果，不能等同于实验实测或仅由百万轮零失败推得的统计上界。",
+          "摘要提出用神经decoder界定延迟，但未给可核验的具体硬件最坏执行时间。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "直接对应loss-aware QEC、syndrome相关结构与实时recovery资源。"
+        ],
+        "follow_up": [
+          "读者建议：核查稀有逻辑失败的估计方法，并在目标硬件上报告窗口交接延迟分布及最坏上界。"
+        ],
+        "relevance_score": 94,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-22T01:06:03+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.30843v1"
+      }
+    },
+    {
+      "id": "2612.30645",
+      "version": 1,
+      "analysis": {
+        "summary": "本文定义量子rank-metric错误：把n层、每层m个q维qudits的Pauli标签写成n×2m矩阵，以F_q上的rank衡量错误。作者给出Singleton型维数上界及达到它的stabilizer构造；这一distance不是通常Hamming weight，资源解释必须先固定rank噪声模型。",
+        "problem": "在指定层状布局和rank度量下，量子码最大维数、stabilizer与CSS结构能达到何种距离。",
+        "setting": "q为素数幂，物理系统共mn个q维qudits，编码空间维数为K，distance d。",
+        "main_results": [
+          "摘要称存在K>1、最小rank distance d的码当且仅当max(n,2m)(d-1)<mn，最大K=q^[mn-max(n,2m)(d-1)]。",
+          "d≥2时stabilizer达到此维数当且仅当check space为additive MRD code；作者用自正交Gabidulin检查给可行布局的最优F_q-linear构造。",
+          "固定2≤K≤q^(mn)，最大距离为1+floor[(mn-log_q K)/max(n,2m)]。",
+          "additive CSS sectors满足log_q K≤mn-max(m,n)(d_X+d_Z-2)；摘要另给CSS达到一般界及non-split checks的分类条件。"
+        ],
+        "techniques": [
+          "Hermitian或symplectic自正交检查展开；统一scaled-trace坐标规则；MRD结构与量子Singleton约束。"
+        ],
+        "assumptions": [
+          "rank distance和Hamming distance是不同指标；K是编码空间维数，不是logical qudit数。",
+          "各构造及等号条件有d≥2、布局和线性域前提。"
+        ],
+        "limitations": [
+          "未核查正文证明、错误集合纠正半径、局域检查权重和实际电路。",
+          "达到rank维数界不表示几何局域、低深度编码或有噪声syndrome阈值。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "具体连接stabilizer构造与结构化Pauli噪声模型。"
+        ],
+        "follow_up": [
+          "读者建议：为目标相关噪声建立rank到实际故障过程的映射，再比较Hamming与rank指标的recovery能力。"
+        ],
+        "relevance_score": 87,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-22T01:06:03+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.30645v1"
+      }
+    },
+    {
+      "id": "2612.30554",
+      "version": 1,
+      "analysis": {
+        "summary": "本文将RB衰减的振荡频率与阻尼用于环境记忆维数分析，同时给出关键no-go：Clifford averaging使任意gate-independent noise process经典化，因此不能无条件认证环境记忆的量子性。其分离针对time-independent classical model所需状态数，不是所有经典模型。",
+        "problem": "观察到非单指数或振荡衰减时，如何区分memoryless控制误差、leakage及有记忆环境，并给出明确模型下的资源见证。",
+        "setting": "Clifford randomized benchmarking、单环境qubit及time-independent finite classical memory模型；含spectator-spin模拟。",
+        "main_results": [
+          "作者证明gate-independent过程经Clifford averaging可经典化，排除无条件量子记忆认证。",
+          "单个环境qubit产生的衰减，若用time-independent classical model复现，可要求任意多个classical states。",
+          "有限经典记忆允许的decay modes给频率—阻尼对应的sharp memory lower bound，而不需指定微观噪声模型。",
+          "spectator-spin模拟中，blind fitting对1.4%振荡在有限采样、SPAM及gate-dependent误差下恢复接近30个classical states的下界。"
+        ],
+        "techniques": [
+          "刻画有限classical memory的衰减模态；从振荡频率与阻尼反推资源下界。",
+          "比较memoryless control errors与multi-level leakage作诊断对照。"
+        ],
+        "assumptions": [
+          "资源下界限定time-independent classical模型及对应可观测模式。",
+          "Clifford经典化定理的gate-independent前提和带gate-dependent误差的数值鲁棒性测试属于不同证据层。"
+        ],
+        "limitations": [
+          "指定v1 HTML返回404，本条仅读精确版本摘要，未见证明和拟合参数细节。",
+          "接近30是模拟恢复的模型资源下界，不能说实验观测了30维环境或证明环境必为量子。",
+          "未给shots、最大sequence length及总target calls的明确数字，也不自动证明任意漂移SPAM鲁棒。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "直接匹配RB、SPAM及噪声memory假设，并清楚划出无条件认证与条件资源见证的边界。"
+        ],
+        "follow_up": [
+          "读者建议：在固定target gate实验中分别报告shots、sequence length、target calls，并用时间漂移与leakage对照检验time-independent假设。"
+        ],
+        "relevance_score": 98,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-22T01:06:03+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.30554v1"
+      }
+    },
+    {
+      "id": "2612.30517",
+      "version": 1,
+      "analysis": {
+        "summary": "本文用reinforcement learning依测量历史自适应选择何时、何处测stabilizers，并以STGNN-D同时服务policy与decoder。它不是在经典数据集上泛泛应用QML，而是直接优化有噪声QEC measurement schedule。",
+        "problem": "频繁检查增加gate/readout错误，等待太久又累积idle错误，固定周期策略可能不能利用近期局部事件。",
+        "setting": "rotated surface-code memories的circuit-level模拟；稀疏、不规则syndrome记录。",
+        "main_results": [
+          "STGNN-D用dual temporal attention分别处理背景timeline和实际测量。",
+          "作者称只测17%的stabilizers，相对optimized periodic extraction及最佳heuristic baseline，storage-averaged logical error probability低约30%。",
+          "学到两种模式：安静检查区域稀疏巡检、近期局部事件后密集follow-up。"
+        ],
+        "techniques": [
+          "自适应RL测量选择；spatiotemporal graph neural decoder；双时间注意机制。"
+        ],
+        "assumptions": [
+          "17%是所研究调度的测量比例，需正文确认计数基准；30%是storage-averaged概率而非任意单轮错误率。"
+        ],
+        "limitations": [
+          "摘要未列码距、噪声强度、训练成本、实时推断延迟或泛化范围。",
+          "没有由模拟给出任意自适应协议阈值或可辨识性定理。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "直接连接adaptive resources、syndrome信息和逻辑保护。"
+        ],
+        "follow_up": [
+          "读者建议：固定码、存储时长和实际控制延迟，以完整gate/readout/idle错误模型比较调度，并核对异常噪声下泛化。"
+        ],
+        "relevance_score": 96,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-22T01:06:03+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.30517v1"
+      }
+    },
+    {
+      "id": "2612.30513",
+      "version": 1,
+      "analysis": {
+        "summary": "训练fully visible QBM需要每步Gibbs期望值；本文将有限分辨率windowed QPE sampler的accepted state写成能量依赖distortion重加权的Gibbs态，用logarithmic spread控制trace distance及梯度bias。重点是量子sampler质量与学习成本的明确连接，而非仅报告训练loss。",
+        "problem": "有限QPE分辨率会使梯度估计有系统偏差，如何同时控制sampler bias、shot noise和优化误差。",
+        "setting": "Hamiltonian对参数线性的fully visible QBM；windowed QPE、throughput及far-leakage约束。",
+        "main_results": [
+          "作者得到分离optimization、sampler-bias和shot-noise项的projected-gradient保证。",
+          "autocorrelation表述支持凸window设计，dual bounds和interval arithmetic在连续谱区间验证18个windows，其中14个距受约束最小log spread不超过25%。",
+          "特定kernel条件下standard decoding存在边界distortion floor，extended decoding减弱该障碍。",
+          "小Ising及transverse-field Ising模拟中测试smooth windows配extended decoding达到所报精度的exact-Gibbs loss；4比特例子的expected ideal evolution-cost界距trajectory-evaluated cost不超过5%，但loss保证仍保守。"
+        ],
+        "techniques": [
+          "Gibbs重加权与log spread；凸window优化、对偶及区间验证。"
+        ],
+        "assumptions": [
+          "kernel、谱区间和throughput约束必须满足；accepted-state性质与接受概率分别影响质量和总成本。"
+        ],
+        "limitations": [
+          "18/14项验证不代表所有window或所有Hamiltonians；小系统loss匹配不是通用量子学习优势。",
+          "ideal evolution cost不等于完整容错门数或硬件时间。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "连接量子Gibbs sampling、有限测量精度及学习资源。"
+        ],
+        "follow_up": [
+          "读者建议：在固定训练精度下统一计QPE最长演化、接受率、梯度shots及多步累计偏差。"
+        ],
+        "relevance_score": 89,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-22T01:06:03+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.30513v1"
+      }
+    },
+    {
+      "id": "2612.30469",
+      "version": 1,
+      "analysis": {
+        "summary": "本文把Quantum Zeno dragging从经典约束满足扩展到可有entangled solutions的一般frustration-free ground-state preparation，并以ancilla-assisted gap amplification加速。核心前提是沿完整准备路径的measurement operators维持frustration-free，而不是只在终点放大gap。",
+        "problem": "如何在逐渐锐化测量的QZD过程中保留谱隙放大，使ground-state preparation减少time-to-solution。",
+        "setting": "一般frustration-free Hamiltonians及measurement路径；含随机3-SAT数值例子。",
+        "main_results": [
+          "作者声称ancilla-assisted加速相对canonical QZD获得平方根改善。",
+          "端到端runtime为soft-O(1/√Δ)，Δ是路径最小谱隙；与标准transverse-field annealing的soft-O(1/Δ_QA)作比较。",
+          "随机3-SAT最难采样实例上模拟time-to-solution更短，只支持所测试实例。"
+        ],
+        "techniques": [
+          "Quantum Zeno dragging；ancilla-assisted spectral-gap amplification；全路径保持frustration-free。"
+        ],
+        "assumptions": [
+          "Δ和Δ_QA对应不同路径，不可默认相等。",
+          "soft-O隐藏因子、精度和实现模型需正文核查。"
+        ],
+        "limitations": [
+          "摘要未列ancilla数、measurement count、成功概率和oracle实现，不能仅从gap缩放断言全资源最优。",
+          "未核查证明或所有frustration-free模型的初始化条件。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "具体连接测量辅助state preparation、ancilla和谱隙资源。"
+        ],
+        "follow_up": [
+          "读者建议：在同一目标态及相同访问模型下比较初始化、ancilla、测量、最大演化时间与成功率。"
+        ],
+        "relevance_score": 91,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-22T01:06:03+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.30469v1"
+      }
+    },
+    {
+      "id": "2612.30440",
+      "version": 1,
+      "analysis": {
+        "summary": "本文研究parallel quantum differential privacy是否保留经典“最大component”规则，关键变量是允许的output measurements。对qubit邻接变化，product、LOCC、separable和PPT测量下完整privacy profile满足最大规则，global measurements则有反例；这给出信息访问限制的操作性差异。",
+        "problem": "独立channel收到纠缠输入时，合并输出会否因collective measurement暴露超出各分量保证的信息。",
+        "setting": "local-operation邻接定义；changed input register为qubit；full privacy profile同时包含pure及approximate QDP。",
+        "main_results": [
+          "作者用unchanged registers二维子空间上的SDP精确刻画profile，并给dual certificates。",
+          "限制到product/LOCC/separable/PPT读出时，对任意纠缠输入、无需额外privacy假设，profile obeys maximum rule。",
+          "global读出时两份parameter 1/5 depolarizing channel已可违反规则；未改变channel参数约定前不能混用其他文献参数。",
+          "作者给unchanged channels pure-privacy factors决定的loss因子，并在这些因子至多2时恢复规则；对其depolarizing convention对应p≥2/3的entanglement-breaking regime。"
+        ],
+        "techniques": [
+          "局部邻接profile的SDP及对偶；受限测量class比较；quantum transport norm及qubit channel收缩。"
+        ],
+        "assumptions": [
+          "精确刻画的qubit条件与邻接定义不可删除；global和受限读出的隐私保证应分开。"
+        ],
+        "limitations": [
+          "摘要没有给完整SDP、具体transport contraction公式及证明，不能补写常数。",
+          "不能将该邻接下的结论扩展至任意量子隐私定义或任意输入维数。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "直接匹配measurement restrictions、entangled inputs及信息访问的操作性分离。"
+        ],
+        "follow_up": [
+          "读者建议：对固定噪声channel核对参数约定与读出class，再以对偶证书比较可访问profile。"
+        ],
+        "relevance_score": 95,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-22T01:06:03+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.30440v1"
+      }
+    },
+    {
+      "id": "2612.30100",
+      "version": 1,
+      "analysis": {
+        "summary": "本文用少量目标化moments认证bosonic superposition states：PSD算符C的零期望把态限制在其低维kernel，再由另一个operator的期望解析目标superposition。不完美准备时转为convex optimization下的fidelity与symmetry界，避免完整tomography。",
+        "problem": "无限维bosonic态，尤其高非经典性superpositions，能否用可实验访问的少数期望值可靠认证。",
+        "setting": "coherent cats、oppositely squeezed vacua及Fock-state superpositions；量子光学可测operators。",
+        "main_results": [
+          "C≥0且Tr(ρC)=0时，support受限至ker C；附加operator选择kernel内的目标叠加。",
+          "作者为三类态给出构造，并对不完美准备通过凸优化求fidelity及symmetry observables bounds。",
+          "摘要称无限stellar rank的高非经典态也可用少量目标moments刻画。"
+        ],
+        "techniques": [
+          "PSD kernel约束；目标化moment构造；不完美数据的凸优化证书。"
+        ],
+        "assumptions": [
+          "零期望是理想条件；有限误差时需相应优化界，不能直接宣称支撑严格落在kernel。"
+        ],
+        "limitations": [
+          "摘要未列operator阶数、能量截断、有限shots误差及SPAM处理，少量operator种类不等于常数samples。",
+          "未阅读正文证明或完整实验可访问性论证。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "直接对应state certification、bosonic资源和目标化测量。"
+        ],
+        "follow_up": [
+          "读者建议：将各moment置信区间、探测校准误差及高能尾控制纳入优化，报告fidelity的统计下界。"
+        ],
+        "relevance_score": 96,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-22T01:06:03+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.30100v1"
+      }
+    },
+    {
+      "id": "2612.31101",
+      "version": 1,
+      "analysis": {
+        "summary": "本文把“syndrome提取几轮足够”定义为可释放编码block继续使用的物理残余错误保证，而非只看最终logical readout。结论显示测量顺序、完整history可见的sign和噪声相关性会改变所需轮数：同一组三维intertwined toric code checks，全部Z后全部X可单轮恢复，移动一个边界测量却可使单比特错误长期不可见。detector rank不变并不足以保证同样的纠错能力。",
+        "problem": "memory decoder可把长时间记录与最终读出合并，但待复用block必须在Pauli frame更新后留下足够弱的物理噪声。作者固定incoming error rate，让fresh circuit noise趋零，要求残余local stochastic strength也趋零，失败事件不超过exp[-Ω(τ)]。这比仅用最终逻辑错误率定义恢复成功更严格。",
+        "setting": "n个数据qubits、dressed distance d、κlog n≤τ≤d；有界weight、每站点participation及每round batch数。每个check用fresh ancilla直接耦合其support，量子extraction每轮有界深度，经典记录存储与处理可靠。量子round成本不包含经典解码延迟，后者可因精确优化而指数大。",
+        "main_results": [
+          "对直接测stabilizer generating list，r轮的判据是存在常数η>0、0<c<1/2，使r·∣s∣≥η μ(s)，适用于1≤μ(s)≤cτ；μ(s)是产生syndrome s的最小数据Pauli weight，∣s∣为违反checks数。",
+          "一般gauge测量需用完整记录中隐藏最终syndrome差异的最小fresh fault成本D_W(s)替代r∣s∣。独立fault给必要性；具bounded row/column weight的sparse history equations时，该线性成本界也足以支持local stochastic和local coherent faults下恢复。",
+          "三维ITC原checks按Pauli类型分组可一轮；某边界X提前可使重复该schedule任意多轮仍失败。加入局部pair checks恢复缺失sign，固定check list及detector rank、沿边界聚集ℓ个early measurements时，最优轮数Θ(min{1+ℓ,τ})。",
+          "指定局部stabilizer测量模型下，二维需Θ(τ)，四维toric code需Θ(√τ)。positive-rate、linear-distance tree readout例中，独立fault可单轮，特定树内相关flips可使任何重复时长失效；保证root sign估计O(q)误差所需marginal order为Θ(1+q log n)。"
+        ],
+        "techniques": [
+          "固定decoder随机种子，比较给出不可区分records的两条history；同一correction必须同时解释其不同末端syndromes，形成必要cost约束。",
+          "上界以带权history最优化区分incoming和fresh错误，使残余小连通成分由fresh faults支撑；sparse equations控制局部传播及计数。",
+          "measurement order分析追踪哪些gauge signs会持久保存，而不只统计checks或detectors数量。"
+        ],
+        "assumptions": [
+          "固定incoming噪声、fresh噪声趋零是恢复定义的重要顺序；不能把二者一并趋零后宣称同一定理。",
+          "二维与四维下界依赖有界站点密度、局部check diameter及participation，且只讨论相应测量模型。",
+          "相关readout反例针对所定义相关分布及重复schedule，不宣称任何增加资源或改变访问方式均不可能。"
+        ],
+        "limitations": [
+          "本文round结论不是所有code与decoder的运行时间界；可用support访问、fresh ancillas和可靠经典处理都属于资源假设。",
+          "local coherent容忍性的详细展开在附录，本报告未逐项复核证明或常数。",
+          "“单轮恢复”保证物理残余强度，不是完美无误的block，也不代表不需要final Pauli frame。",
+          "有限marginal统计匹配独立噪声不足以排除高阶相关；需要与实际memory假设及测量历史一起解释。",
+          "本报告阅读指定 v1 的 HTML 正文节选，提取文本至多 60000 字符；未逐项核查全部证明、附录和图表，公式宏与图中文字可能提取不完整。作者结论不等于独立证明核验。"
+        ],
+        "relevance": [
+          "直接回答syndrome可识别性、measurement order、fresh噪声及block复用所需逻辑原语条件。",
+          "揭示相同detector rank可有不同操作性纠错资源，适合作为调度和认证的理论参照。"
+        ],
+        "follow_up": [
+          "读者建议：为固定code/recovery/gadget写出完整history方程，检查隐藏sign差异的fresh cost，再决定单轮或多轮protocol。",
+          "读者建议：实验上同时核查高阶readout相关性、ancilla访问与经典解码延迟，避免仅按rank推断可复用性。"
+        ],
+        "relevance_score": 99,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-22T01:06:03+00:00",
+        "evidence_level": "full_text_excerpt",
+        "source_url": "https://arxiv.org/html/2612.31101v1"
+      }
+    }
+  ]
+}
