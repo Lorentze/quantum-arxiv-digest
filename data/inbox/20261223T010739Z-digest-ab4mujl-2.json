@@ -1,0 +1,374 @@
+{
+  "analyses": [
+    {
+      "id": "2612.34861",
+      "version": 1,
+      "analysis": {
+        "summary": "本文在cryogenic optical tweezer array中隔离87Sr十维核自旋流形内的qubit，并以randomized benchmarking表征控制。具体RB证据符合硬件论文所需characterization联系，但不是任意多比特门SPAM认证。",
+        "problem": "等间距核自旋能级难以隔离qubit，强磁场控制能否与低温屏蔽环境兼容。",
+        "setting": "87Sr、十个ground-state nuclear-spin levels、large-inductance superconducting coils。",
+        "main_results": [
+          "作者以strong magnetic fields隔离子空间，RB报告permille级infidelity。",
+          "coherence为数百毫秒，single spin echo延至multi-second scale。"
+        ],
+        "techniques": [
+          "磁场能级隔离；RB及spin-echo coherence测量。"
+        ],
+        "assumptions": [
+          "RB infidelity依赖具体benchmark protocol和噪声假设，摘要没有完整定义。"
+        ],
+        "limitations": [
+          "未给多比特gate、leakage预算、shots或RB sequence lengths，不外推logical threshold。",
+          "不能把coherence time直接换成logical memory lifetime。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "具体连接device characterization与gate fidelity，区别于仅材料/谱学论文。"
+        ],
+        "follow_up": [
+          "读者建议：核查RB gate set、SPAM、leakage及drift模型，分开报告shots、最大sequence length与gate calls。"
+        ],
+        "relevance_score": 83,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-23T01:07:09+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.34861v1"
+      }
+    },
+    {
+      "id": "2612.34826",
+      "version": 1,
+      "analysis": {
+        "summary": "本文以target-independent robustness landscape统一生成参数门族。RIPV沿满足低阶Magnus误差约束的level set连续移动，而不是每个angle重新优化独立pulse；robustness order与实际fidelity数值验证必须分开。",
+        "problem": "同一门族的邻近控制存在连续结构，如何保持noise cancellation同时改变目标gate。",
+        "setting": "p个控制参数、r个独立Magnus约束，局部regular情形level set维数p-r；quasistatic detuning及dual-control three-axis noise例。",
+        "main_results": [
+          "predictor-corrector continuation将无量纲低阶Magnus项维持在10^-10以内。",
+          "Rx(θ)族从单一seed遍历，分别实现first-order及first-plus-second-order鲁棒。",
+          "exact propagation计算的average gate fidelity均>0.999，detuning范围分别至peak control amplitude的4.7%、10.5%。"
+        ],
+        "techniques": [
+          "toggling-frame Magnus expansion；smooth-submanifold约束与predictor-corrector traversal。"
+        ],
+        "assumptions": [
+          "p-r维数需独立constraints和局部smoothness；不表示所有门或全局level set均连通。"
+        ],
+        "limitations": [
+          "10^-10是numerical constraint residual，不是gate infidelity。",
+          "只摘要未给pulse duration、bandwidth、noise spectrum及higher-order余项界；exact propagation是数值验证不是实验。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "直接连接coherent-error calibration与robust gate-family synthesis。"
+        ],
+        "follow_up": [
+          "读者建议：把coherent与T1/Tphi及leakage模型共同纳入验证，检查保持Magnus约束后的总gate time与实验鲁棒范围。"
+        ],
+        "relevance_score": 91,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-23T01:07:09+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.34826v1"
+      }
+    },
+    {
+      "id": "2612.34769",
+      "version": 1,
+      "analysis": {
+        "summary": "本文将noisy stabilizer formalism推广至CV及不同local dimensions的混合系统，以ideal stabilizer state加Weyl-diagonal channels表示noise。它是结构化noise propagation规则，而不是任意非Gaussian、任意噪声量子过程都可高效模拟的结论。",
+        "problem": "如何跨CV和异构finite-dimensional平台，统一追踪stabilizer操作与noise。",
+        "setting": "ideal CV graph states、Gaussian Clifford gates、quadrature measurement；有限Abelian groups描述混合维数。",
+        "main_results": [
+          "作者给Gaussian Clifford和quadrature读出下explicit graphical noise update rules。",
+          "两CV graph states local-Clifford等价，当且仅当能用有限次generalized local complementation及local multiplication连接。",
+          "讨论non-Weyl-diagonal channels、finite-squeezing corrections，并示范noisy graph-state network协议。"
+        ],
+        "techniques": [
+          "ideal state与Weyl-diagonal noise分开更新；CV graphical calculus；finite Abelian-group stabilizer representation。"
+        ],
+        "assumptions": [
+          "理想CV图态与finite-squeezing实际资源不同；主噪声表示的Weyl-diagonal前提须保留。"
+        ],
+        "limitations": [
+          "摘要未给任意non-Weyl噪声的统一efficient simulation保证或approximation error。",
+          "未核查graph规则和measurement更新完整证明。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "直接对应stabilizer structure、noise tailoring及混合平台QEC建模。"
+        ],
+        "follow_up": [
+          "读者建议：对目标有限squeezing和非对角noise明确近似误差，再计算其对logical outputs的影响。"
+        ],
+        "relevance_score": 94,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-23T01:07:09+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.34769v1"
+      }
+    },
+    {
+      "id": "2612.34674",
+      "version": 1,
+      "analysis": {
+        "summary": "本文以primitive Pauli orbits解释Clifford scrambling中的quantum geometry。虽然Clifford可经典追踪，某些susceptibility统计仍有random-matrix-like leading scaling；这种匹配不表示Clifford具有全部Haar randomness或同样magic资源。",
+        "problem": "generic chaos的几何响应哪些已存在于Clifford dynamics，哪些依赖不同的谱/轨道结构。",
+        "setting": "Haar-uniform Clifford ensemble及random scrambling Clifford circuits；单个unsigned、signed及多Pauli-orbit perturbations。",
+        "main_results": [
+          "固定非平凡Pauli的primitive orbit典型长度随Hilbert-space dimension缩放，给与random-matrix chaos相同leading susceptibility scaling。",
+          "仅支持单unsigned orbit的随机perturbation，fidelity-susceptibility distribution经一个scale调整后接近GUE。",
+          "rare responses的exponential而非algebraic suppression，以及signed/multiple orbits显露差异；random-circuit数值支持相同leading scaling。"
+        ],
+        "techniques": [
+          "Pauli orbit组织的Clifford几何分析与GUE比较。"
+        ],
+        "assumptions": [
+          "Haar-random Clifford不是Haar-random unitary；perturbation support条件影响distribution。"
+        ],
+        "limitations": [
+          "摘要未列指数、误差界或finite-depth convergence定理，不补写混合时间。",
+          "numerics支持不等于证明任意local circuit达到同一统计。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "具体连接Clifford结构、scrambling及随机几何响应。"
+        ],
+        "follow_up": [
+          "读者建议：对固定orbit support比较leading scaling、tails和finite-depth corrections，而非仅看均值。"
+        ],
+        "relevance_score": 82,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-23T01:07:09+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.34674v1"
+      }
+    },
+    {
+      "id": "2612.34629",
+      "version": 1,
+      "analysis": {
+        "summary": "本文以subfield度量构造optimal asymmetric quantum stabilizer codes，特别在同一flip纠错能力下增强phase-shift容忍。最优性针对λ-distance与指定参数，不是任意噪声模型下的logical error最优。",
+        "problem": "如何用classical maximum λ-subfield-distance结构得到更强asymmetric quantum MDS families。",
+        "setting": "λ≥1、field extension及GRS、multiplicity、Gabidulin构造；转至量子stabilizer codes。",
+        "main_results": [
+          "作者刻画多类MλD和MmD codes的参数条件，并给更长构造。",
+          "even redundancy的optimal asymmetric quantum codes为quantum MDS。",
+          "从linear GRS M2D及additive multiplicity M2D得互补参数范围的quantum MDS families，phase-shift错误可纠正数至少翻倍，同时不减少flip保证，相对其他quantum MDS的Hamming guarantee比较。"
+        ],
+        "techniques": [
+          "subfield distance；GRS与additive multiplicity结构；asymmetric stabilizer构造。"
+        ],
+        "assumptions": [
+          "必须保持λ度量、even redundancy及构造参数前提；phase/flip错误计量不同。"
+        ],
+        "limitations": [
+          "摘要无完整参数表、local checks、decoder或circuit-level threshold。",
+          "代数纠错数倍增不能直接解释为实际biased-noise logical error倍增改善。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "连接偏置Pauli噪声与stabilizer code资源。"
+        ],
+        "follow_up": [
+          "读者建议：对相同physical qudit数和噪声bias比较syndrome电路、decoder与space-time成本。"
+        ],
+        "relevance_score": 86,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-23T01:07:09+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.34629v1"
+      }
+    },
+    {
+      "id": "doi:10.1038/s41534-026-01441-6",
+      "version": 1,
+      "analysis": {
+        "summary": "本文提出fixed-parameter LR-QAOA benchmark，以随电路深度增长coherent signal何时变得与random sampling统计不可区分，比较异构QPU。它提供algorithm-level深度压力测试，不是单门fidelity、量子优势或logical QEC性能的直接证书。",
+        "problem": "gate-level或constant-depth benchmark不能充分表征hardware在宽深电路上的算法行为，如何建立可重复跨平台协议。",
+        "setting": "npj Quantum Information正式发表摘要（精确DOI Crossref）；31 QPUs、7 vendors，1D/native/fully-connected目标topologies。",
+        "main_results": [
+          "linear-ramp QAOA为固定参数、deterministic QAOA variant。",
+          "作者报告测试至156 qubits、p=100000 layers和约1200万two-qubit gates。",
+          "指标识别coherent signal与random sampling统计不可区分的深度。"
+        ],
+        "techniques": [
+          "deterministic algorithmic circuits；depth-dependent signal检验；跨拓扑与设备比较。"
+        ],
+        "assumptions": [
+          "不同hardware编译和noise模型影响可比性；p是QAOA layer数而非noise概率。"
+        ],
+        "limitations": [
+          "publisher页返回303，本条依据精确DOI Crossref摘要，未读全文证明、benchmark统计定义或shot预算。",
+          "未给统一SPAM消除、noise-memory假设、sequence length和target-call细节，不称无模型认证。",
+          "最大宽度、深度与gate count是覆盖范围，不能默认同一实验同时达到全部极值。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "直接对应QPU benchmarking、depth及可比较的性能指标。"
+        ],
+        "follow_up": [
+          "读者建议：核对各拓扑编译、shots、signal null model和置信区间，分别报告算法层数、physical depth与two-qubit gate calls。"
+        ],
+        "relevance_score": 86,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-23T01:07:09+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://api.crossref.org/works/10.1038/s41534-026-01441-6",
+        "publication_significance": [
+          "读者推断（非编辑或审稿理由）：新意在固定参数LR-QAOA深度扫描和跨硬件统一指标，而非新QAOA优化器。",
+          "读者推断：面对异构编译、拓扑和噪声使gate-level分数难比较的障碍，以algorithmic coherent signal作为操作性评价对象。",
+          "读者推断：31设备、7厂商及大宽深范围提供广度证据；仅摘要无法审核统计显著性、baseline公平性或prior-art完整比较。",
+          "读者推断：物理意义是表征有噪声深电路保留信号的能力，不能等同于已实现实用量子优势或logical fidelity。",
+          "读者推断：跨平台范围可能对实验benchmark和系统评估有用，但可复用程度依赖具体shot和编译规范。",
+          "读者推断：benchmarking与quantum information hardware主题符合npj Quantum Information范围；这只是基于摘要的主题契合判断，不是实际接收原因或证明质量评价。"
+        ]
+      }
+    },
+    {
+      "id": "2612.34759",
+      "version": 1,
+      "analysis": {
+        "summary": "本文声称标准1D brickwork random circuits以O(log(n/ε))深度形成relative-error approximate unitary 2-design。区别于已有特殊block构造或state-design/anticoncentration结果，它处理每层独立nearest-neighbor Haar gates的通常brickwork动态，使用cumulative parities basis追踪第二矩对输入信息的遗忘。这里的t固定为2，不能据此宣称任意t都有同一深度。",
+        "problem": "log-depth的特殊设计构造不自动推出标准brickwork也快速收敛，因为恢复被删去的random gates不总能单调改善mixing。additive error、固定初态state design或spectral gap也不足以直接给所需relative unitary-design保证。目标是直接控制第二moment channel相对Haar channel的CP-order误差。",
+        "setting": "偶数n个local dimension q的qudits。电路先一层odd pairs，再L对even/odd layers，所有two-qudit gates独立Haar采样，故physical layer depth为2L+1。正文区分open与closed chain；下面显式界针对open chain。relative error定义为(1-ε)Φ_Haar≼Φ_circuit≼(1+ε)Φ_Haar，差的顺序为completely positive。",
+        "main_results": [
+          "Theorem 1给open-chain relative 2-design error≤(1+c r^L)^(n/2)-1，r=2q/(q²+1)，c=(q+1)²/(q-1)²。固定q≥2时r<1，因此L取log(n/ε)量级足够。",
+          "对ε≤1，作者给充分条件L≥[ln(n/ε)+ln(c/(2ln2))]/ln(1/r)。这属于保守upper bound，不是每个n,ε的精确最小层数。",
+          "qubits时正文报告depth 27 ln(n/ε)+54充分，并在指定nearest-neighbor构造比较下列此前40 ln(n/ε)+48；不是所有local gate sets下的最优常数。",
+          "relative-error保证支持同一sampled U至多两次forward使用的实验事件平均概率乘法近似，允许中间quantum memory和feedback；不是U及U†任意混合调用的无限查询保证。"
+        ],
+        "techniques": [
+          "在两copy空间以local identity/SWAP构成scaled projectors，将relative error写成第二矩作用在orthogonal basis上的比值优化。",
+          "作者利用所选brickwork channel差的结构将优化限制到对角项，再转到cumulative parities基，将动态对应为追踪输入信息损失的Markov过程。",
+          "文中称用lean-haar完成Lean 4形式化；本报告未读取该代码或独立验证形式化范围。"
+        ],
+        "assumptions": [
+          "Haar two-qudit gates、独立采样、固定local dimension及所述边界是定理模型。",
+          "L为even/odd layer pairs，不是单层数；使用显式指数式时必须保留2L+1换算。",
+          "relative CP-order比单纯diamond additive error和固定state的second moment更强，不能因名词相似而互换。"
+        ],
+        "limitations": [
+          "报告阅读前部定理及证明框架，未逐项核查完整Markov链估计、附录常数和形式化依赖。",
+          "没有给native finite gate set编译后的T-count、ancilla、control精度或hardware noise鲁棒性。",
+          "same sampled unitary至多两次的平均概率解释，不意味着每条sampled circuit对每项任务分别接近Haar，也不表示可线性时间global scrambling。",
+          "只证明t=2；更高阶、不同local dimensions随n增长、非独立noise和adaptive circuit的结论不能补出。",
+          "本报告阅读指定 v1 的 HTML 正文节选，提取文本至多 60000 字符；未逐项核查全部证明、附录和图表，公式宏与图中文字可能提取不完整。作者结论不等于独立证明核验。"
+        ],
+        "relevance": [
+          "直接匹配1D random circuits、relative designs、second moments及其在benchmarking/learning/decoupling中的访问条件。",
+          "对应用需核对确实只依赖二阶矩，不能将设计阶数省略。"
+        ],
+        "follow_up": [
+          "读者建议：在相同relative-error定义、边界和gate model下比较depth常数，另计Haar local gates的容错编译与magic成本。",
+          "读者建议：对目标decoupling或认证任务列出U调用次数及forward/inverse访问，再判断该设计保证是否足够。"
+        ],
+        "relevance_score": 99,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-23T01:07:09+00:00",
+        "evidence_level": "full_text_excerpt",
+        "source_url": "https://arxiv.org/html/2612.34759v1"
+      }
+    },
+    {
+      "id": "2612.35183",
+      "version": 1,
+      "analysis": {
+        "summary": "Envelope-BP把delayed erasure的完整候选response分布纳入qLDPC factor graph，而不把同一loss window内互斥的缺门解释拆成独立故障。读出只告知哪颗atom丢失、未告知丢失时刻；这类不确定性与普通已定位erasure不同。作者在bivariate bicycle circuit模拟中显示保留互斥性优于独立reweighting，但仍受有限BP收敛和候选表示影响。",
+        "problem": "lost atom会跳过之后作用于它的gates，因而改变电路，而非只在一点插入Pauli错误。匹配类surface decoder已有envelope处理，general high-rate qLDPC则通常靠BP/OSD，需要把loss-window mixture及逻辑响应正确编码到稀疏图中。",
+        "setting": "BB half-gross与gross memories，SWAP/Mid-SWAP syndrome schedules，loss在readout发现并以零态atom补充。Pauli envelope为每个可能loss location给joint detector/logical responses；同时考虑ordinary Pauli noise、independent和correlated two-atom loss。",
+        "main_results": [
+          "union-envelope把同一window的共享responses先合并概率；candidate-envelope保留候选变量并加exactly-one constraint。二者表达相同局部mixture却不保证有限BP迭代性能相同。",
+          "所测loss-rate范围中union-envelope的block logical failure优于独立LP/RS reweighting，candidate-envelope也优于独立模型；gross Mid-SWAP在一处条件下约为已知真实loss location的Oracle失败率1.4倍。",
+          "pure-loss用响应的affine equations与binary elimination探测intrinsic loss tolerance，低噪声power-law拟合指数为6.86、13.82，与distance 6、12可比；不是有限预算Envelope-BP对所有输入的严格distance证明。",
+          "mixed noise在half-gross上拟合p_eff=p+2κq，κ=0.121，即同等rate口径的loss贡献约为Pauli的1/8.3；这里2q是loss强度约定，并非直接逻辑错误率低8.3倍。",
+          "joint loss records通过pair-consistency约束处理共享gate上的双atom loss，给相关loss恢复改进。"
+        ],
+        "techniques": [
+          "缺门作用以Pauli response集合替代，联合追踪He=s及Le逻辑标签；同window竞争候选的互斥性显式保留。",
+          "union先对location label求和，candidate representation的exactly-one和共用detectors可产生短loops，使近似marginals不同。",
+          "对BP未找到legal candidate的trials增加搜索/restarts预算，分开观察nonconvergence和legal candidate后的逻辑错误。"
+        ],
+        "assumptions": [
+          "模型依赖loss window与envelope概率的正确性；Oracle使用真实loss时刻，实际decoder不能默认访问该信息。",
+          "p与q、2q的约定要保留，pure-loss与mixed-noise结果不同。",
+          "低噪声指数拟合和跨参数scaling collapse属于数值证据，不等于最优decoder定理。"
+        ],
+        "limitations": [
+          "union与candidate在理想概率描述上等价，不代表迭代图算法等效；不可据一种表示的收益宣称任意BP更新都会同样改善。",
+          "混合噪声极低错误率点使用至3×10^7 trials和accelerated variant，完整实现及对照在附录，本报告未逐项审计。",
+          "pure-loss affine判据不计有限BP收敛成本；摘要“full distance”应与正文的effective-exponent证据一起读。",
+          "未给硬件实时latency、memory overhead或任意loss相关模式的统一保证。",
+          "本报告阅读指定 v1 的 HTML 正文节选，提取文本至多 60000 字符；未逐项核查全部证明、附录和图表，公式宏与图中文字可能提取不完整。作者结论不等于独立证明核验。"
+        ],
+        "relevance": [
+          "直接匹配syndrome information、delayed loss、qLDPC logical recovery及噪声相关性模型。",
+          "为区分“位置信息已经知道”与“缺失gate history仍未知”提供具体操作例子。"
+        ],
+        "follow_up": [
+          "读者建议：固定code与schedule，分别验证window概率、legal-candidate率、conditional failure及整体block failure。",
+          "读者建议：在相同compute预算和loss/Pauli强度下比较union、candidate与独立模型，再加入实际loss-detection误判。"
+        ],
+        "relevance_score": 98,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-23T01:07:09+00:00",
+        "evidence_level": "full_text_excerpt",
+        "source_url": "https://arxiv.org/html/2612.35183v1"
+      }
+    },
+    {
+      "id": "2612.35472",
+      "version": 1,
+      "analysis": {
+        "summary": "本文为极端模块化量子网络的probabilistic syndrome extraction设计多层调度：先把checks分成可并行子集，再并行尝试heralded Bell pairs并融合为GHZ ancillas，最后决定何时切换子集。重点不是普遍证明adaptive优于固定cutoff，而是展示本地operation duration会改变重复检查和长等待各自的错误代价。",
+        "problem": "每个module仅约2—5个physical qubits时，远程纠错检查依赖随机成功的photonic entanglement generation。等待全部checks会延长idle，过早cutoff则丢弃未完成资源和缺syndrome；成功较早的checks继续重复也可能引入额外noise。",
+        "setting": "maximally-modular trapped-ion网络的circuit-level模型；bare entangled resources、不做entanglement distillation。测试rotated surface [[121,1,11]]、hyperbolic surface [[360,38,8]]及BB [[144,12,12]]。Bell-pair成功概率p_trial测试0.1和0.05，Bell-pair error p与本地故障按模型关联。",
+        "main_results": [
+          "parallel subset partition写成strong hypergraph-colouring问题；每子集按硬件限制并行HEG，成功Bell pairs用LOCC融合为Shor式syndrome GHZ资源。",
+          "FA用预先计算subset cutoff，使期望成功检查数达到γ乘subset checks数；平均一次不保证每个check都成功。",
+          "YT按上一轮总yield调节baseline allocation；GR对上一轮零成功的priority checks等待至各自成功，其余checks同时继续；CS对每个subset等至所有checks至少成功一次。",
+          "CS确保每轮check覆盖但无确定round duration上界；GR和CS的停时允许其他checks重复成功，故“更多syndrome”未必免费。",
+          "作者发现local操作快时，重复同一check与更高logical error关联最强；慢时，长round更关键。结论是hardware/code/scheduler协同设计，而非统一最优策略。"
+        ],
+        "techniques": [
+          "强hypergraph着色消除并行硬件冲突，分离circuit、entanglement trial及cutoff三个层次。",
+          "用real-time aggregate yield或missing-check信息调整后续subset停时，分别处理平均产出不足与个别检查饥饿。",
+          "显式计Bell-pair、fusion、readout及idle dephasing，使schedule改变完整noisy circuit。"
+        ],
+        "assumptions": [
+          "每参数生成1000个stochastic schedules，多数每schedule取1000shots，BB在p=4×10^-3用100shots。",
+          "停止于首次完成一轮且平均每check累计成功数≥3d；不同策略真实round数与时间不同。",
+          "作者logical-error metric为min(1,P_X+P_Z)/(3d)，P_X/P_Z是整个block failures；分母是统一检查预算，不是实际round数。"
+        ],
+        "limitations": [
+          "上述metric不能不加说明称为per-physical-round logical error，亦不能将检查预算相同视为墙钟时间相同。",
+          "四种是heuristic策略，hypergraph formulation不代表全部调度及量子性能全局最优。",
+          "bare GHZ、matter-photon模型、可靠控制接口和具体idle noise决定结论，未实验演示。",
+          "CS无确定停时上界，mean表现优良不能证明适合固定deadline反馈；附录中的设备参数和decoder实现未逐项核验。",
+          "本报告阅读指定 v1 的 HTML 正文节选，提取文本至多 60000 字符；未逐项核查全部证明、附录和图表，公式宏与图中文字可能提取不完整。作者结论不等于独立证明核验。"
+        ],
+        "relevance": [
+          "直接连接adaptive syndrome scheduling、memory noise、非局域qLDPC访问与真实操作时间资源。",
+          "说明仅以code distance或每轮check数量评价网络QEC可能漏掉随机等待成本。"
+        ],
+        "follow_up": [
+          "读者建议：在目标硬件同时报告每成功check预算、实际rounds、墙钟time及tail latency，再比较logical memory失败。",
+          "读者建议：把loss、Bell-pair fidelity、feedforward和蒸馏成本作为独立变量检查策略排序是否改变。"
+        ],
+        "relevance_score": 97,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-23T01:07:09+00:00",
+        "evidence_level": "full_text_excerpt",
+        "source_url": "https://arxiv.org/html/2612.35472v1"
+      }
+    }
+  ]
+}
