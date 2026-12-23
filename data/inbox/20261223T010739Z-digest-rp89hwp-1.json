@@ -1,0 +1,370 @@
+{
+  "analyses": [
+    {
+      "id": "2612.35363",
+      "version": 1,
+      "analysis": {
+        "summary": "本文研究QBM减少连接对经典bitstring分布拟合和路由成本的影响，使用monitored circuits生成基准。除parity目标需要全连接外，大多数收益来自n≤12的训练实验；没有量子数据学习保证，按配置排除。",
+        "problem": "何种目标分布允许减少QBM connectivity。",
+        "setting": "semi-quantum RBM、经典目标分布、measurement-induced transition生成器。",
+        "main_results": [
+          "作者观察measurement rate增大时所需connectivity由接近n降至1，属测试尺寸经验结果。"
+        ],
+        "techniques": [
+          "摘要所述数值建模或优化。"
+        ],
+        "assumptions": [
+          "仅限测试任务与模型。"
+        ],
+        "limitations": [
+          "未据关键词推断量子数据或逻辑纠错保证。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "与当前research questions具体联系不足，低相关性排除。"
+        ],
+        "follow_up": [],
+        "relevance_score": 58,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-23T01:07:09+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.35363v1"
+      }
+    },
+    {
+      "id": "2612.34632",
+      "version": 1,
+      "analysis": {
+        "summary": "本文是蛋白lattice model上的两阶段量子优化heuristic，先提高self-avoiding概率再优化energy。没有benchmarking/SPAM、QEC、designs或量子数据任务的具体联系，排除。",
+        "problem": "减少无效conformations占据概率。",
+        "setting": "5—13残基tetrahedral lattice模拟。",
+        "main_results": [
+          "11残基平均ground-state概率从0.02%升至17.5%，不构成普适复杂度或量子优势证明。"
+        ],
+        "techniques": [
+          "摘要所述数值建模或优化。"
+        ],
+        "assumptions": [
+          "仅限测试任务与模型。"
+        ],
+        "limitations": [
+          "未据关键词推断量子数据或逻辑纠错保证。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "与当前research questions具体联系不足，低相关性排除。"
+        ],
+        "follow_up": [],
+        "relevance_score": 28,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-23T01:07:09+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.34632v1"
+      }
+    },
+    {
+      "id": "2612.35474",
+      "version": 1,
+      "analysis": {
+        "summary": "本文通过qubit channel多次使用的symmetric input subspace极限得到Gaussian channel，再用state-discrimination编码证明非antidegradable Gaussian channel的正coherent information，形成qubit capacity正性的新下界。数字是positive-capacity区间的噪声参数边界，不是实验QEC阈值。",
+        "problem": "哪些qubit channels仍能传输量子信息，正capacity已知区间与antidegradable区间之间的gap如何缩小。",
+        "setting": "渐近多次qubit channel使用、对称输入子空间及single-mode Gaussian limit；优化出现的Gaussian channel。",
+        "main_results": [
+          "作者称对任意qubit channel刻画可能出现的Gaussian limits，并控制收敛以组合capacity lower bounds。",
+          "depoloarizing参数的已知正capacity下界边界由0.2029161提高至0.2196699；two-Pauli由0.1180673至0.1464466。",
+          "independent XZ由0.1183711至0.1464466，generalized amplitude damping由此前0.4040—0.4534范围到0.5；后两类positive region达到antidegradable边界。",
+          "另推广到qubit channel后接erasure，改进dephrasure rates。"
+        ],
+        "techniques": [
+          "symmetric-subspace到Gaussian的极限映射；基于state discrimination的新编码；coherent information优化。"
+        ],
+        "assumptions": [
+          "噪声参数采用本文约定；摘要未给channel公式，不能与其他约定直接比较数值。",
+          "capacity为渐近信息论量，不等于有限block code/recovery的实现性能。"
+        ],
+        "limitations": [
+          "未读全文及收敛证明，未核验finite-block资源、能量或decoder成本。",
+          "正capacity范围扩大不代表给出了精确capacity函数。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "直接连接噪声下量子信息保护、编码与state discrimination。"
+        ],
+        "follow_up": [
+          "读者建议：先核对各channel参数约定，再比较capacity正性、具体achievable rates及finite-block开销。"
+        ],
+        "relevance_score": 96,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-23T01:07:09+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.35474v1"
+      }
+    },
+    {
+      "id": "2612.35432",
+      "version": 1,
+      "analysis": {
+        "summary": "作者用adaptive teleportation、较小QFT Choi states与纠错回收，声称把n-qubit approximate QFT降至线性总量子操作数。核心资源是允许measurement/feedforward与资源态处理，不能直接理解为同门集的无自适应固定unitary circuit也线性。",
+        "problem": "以diamond-norm inverse-polynomial accuracy近似QFT时，是否可同时降低总量子门数及经典处理时间。",
+        "setting": "n-qubit QFT，任意固定inverse-polynomial精度；自适应电路及Clifford+T编译。",
+        "main_results": [
+          "摘要声称Θ(n) elementary quantum operations，渐近最优；可编译为linear total gate count的adaptive Clifford+T。",
+          "经典runtime near-linear。",
+          "通过每个O(log n) qubits的小QFT Choi state注入teleport transform，结合较便宜的imperfect resource copies、error correction、classical decoding及recycling，以线性quantum cost制备。"
+        ],
+        "techniques": [
+          "小资源态注入与transform teleportation；纠错、解码和recycling分摊制备成本。"
+        ],
+        "assumptions": [
+          "精度是diamond norm，且“任意固定inverse-polynomial”未给任意ε的统一显式系数。",
+          "measurement、classical feedback和资源制备属于算法模型。"
+        ],
+        "limitations": [
+          "摘要未给depth、ancilla峰值、T-count常数及经典控制latency。",
+          "linear total Clifford+T gates不表示每项资源分别最优或noiseless hardware可直接实现。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "直接匹配adaptive resources、ancilla与magic成本问题。"
+        ],
+        "follow_up": [
+          "读者建议：核对并分别计总门数、T gates、live ancillas、制备重复率与feedforward时延。"
+        ],
+        "relevance_score": 95,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-23T01:07:09+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.35432v1"
+      }
+    },
+    {
+      "id": "2612.35166",
+      "version": 1,
+      "analysis": {
+        "summary": "本文以local sparse matching处理多数surface-code records，仅将难例和matcher中间状态交给小神经网络，目标是mid-circuit feedback所需低latency。比较显示网络输入结构可比单纯扩大参数量更有效。",
+        "problem": "如何在FPGA上兼顾解码accuracy与低latency，而不让所有syndromes都经过大网络。",
+        "setting": "surface codes d=3、5、7；p=0.001，FPGA实现。",
+        "main_results": [
+          "d=7时80万参数网络利用matcher中间状态，准确性优于只看detectors、至2.51亿参数的网络。",
+          "mean latency为9—59 ns，逻辑错误概率接近MWPM。",
+          "相同设备上比SpinalHelios低1.7—4.5倍；相对Micro Blossom的4.7—18倍是估计比较。"
+        ],
+        "techniques": [
+          "local sparse matcher；hard-record fallback；提供中间结构的compact neural decoder。"
+        ],
+        "assumptions": [
+          "latency是均值，不是worst-case guarantee；物理噪声和code distances限定比较。"
+        ],
+        "limitations": [
+          "摘要未列完整IO、batching及反馈闭环成本。",
+          "“接近MWPM”未给统一误差比，不能宣称达到最优decoder。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "直接连接logical QEC decoder、实时反馈及资源权衡。"
+        ],
+        "follow_up": [
+          "读者建议：报告fallback比例、tail latency和包含IO的反馈时延，再比较等逻辑错误率下的资源。"
+        ],
+        "relevance_score": 95,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-23T01:07:09+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.35166v1"
+      }
+    },
+    {
+      "id": "2612.35136",
+      "version": 1,
+      "analysis": {
+        "summary": "Sieving-GRAND利用稀疏parity-check结构按列评分逐步扩大候选错误搜索集合，并扩展到qLDPC circuit-level模型。贡献是具体纠错decoder的速度—accuracy权衡，不能将所有测试中的速度上限表述为普遍加速。",
+        "problem": "BP受short cycles和结构影响，search-based decoder能否通过GPU实现较低latency。",
+        "setting": "IBM bivariate bicycle codes，72—784 physical qubits、5个check matrices；code-capacity与circuit-level噪声。",
+        "main_results": [
+          "code-capacity下LER与BP类方法竞争，部分实例更低；decoding time最多低约两个数量级。",
+          "circuit-level下保持速度优势，但LER较高；offset correction和likelihood-ratio列判据缩小准确性gap。"
+        ],
+        "techniques": [
+          "稀疏列scoring；候选搜索集合渐进扩大；irregular LDPC的offset和likelihood ratio修正。"
+        ],
+        "assumptions": [
+          "noise model、矩阵、decoder基线及搜索预算决定性能。"
+        ],
+        "limitations": [
+          "摘要未给统一最坏延迟或全部LER/time数值。",
+          "不得混合code-capacity的accuracy与circuit-level的速度后声称同时占优。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "直接对应qLDPC syndrome decoding和logical error资源。"
+        ],
+        "follow_up": [
+          "读者建议：在相同noise与目标LER下比较延迟分布、GPU利用率及搜索终止预算。"
+        ],
+        "relevance_score": 89,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-23T01:07:09+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.35136v1"
+      }
+    },
+    {
+      "id": "2612.35095",
+      "version": 1,
+      "analysis": {
+        "summary": "本文为approximate encrypted quantum cloning给出正向操作性保证：选定接收方可用消耗性quantum key恢复，individual signals保持concealment。它区分recovery与concealment对物理imperfections的不同敏感性，并提出GKP光学实现；不是复制未知态而违反no-cloning的无条件操作。",
+        "problem": "如何在有限能量及leakage下同时定义恢复质量与单信号隐藏保证，并明确非Gaussian资源来自何处。",
+        "setting": "任意receiver数的approximate encrypted cloning；finite-energy GKP及measurement-based光学路线。",
+        "main_results": [
+          "作者用Choi描述worst-case recovery fidelity和diamond-norm concealment error，显式计logical code space外leakage。",
+          "给intrinsic concealment error与recovery infidelity的square-root upper bound及recovery-based coherent-information lower bound；摘要未列常数。",
+          "direct光学实现需non-Gaussian gates，measurement-based执行只需Gaussian operations、homodyne与feedforward，但前提是预制non-Gaussian resources。",
+          "ideal preparation及private measurement records下，有限能量individual-signal concealment完美，lossless recovery仅在相应极限渐近完美。"
+        ],
+        "techniques": [
+          "Choi-based performance guarantees；GKP资源注入与Gaussian measurement/feedforward。"
+        ],
+        "assumptions": [
+          "key可消耗、记录私有、资源理想等前提不可省略；individual-signal concealment不等于任意联合信号的同一保证。"
+        ],
+        "limitations": [
+          "只读摘要，未核验security proof或attenuation比较区间；不填写未给数值。",
+          "deterministic执行不等于non-Gaussian资源制备免费或损耗下完美恢复。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "直接连接quantum-data access、finite-energy资源与受控recovery。"
+        ],
+        "follow_up": [
+          "读者建议：固定资源能量、loss和目标recovery fidelity，分别记resource preparation、key消耗及feedforward开销。"
+        ],
+        "relevance_score": 90,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-23T01:07:09+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.35095v1"
+      }
+    },
+    {
+      "id": "2612.35082",
+      "version": 1,
+      "analysis": {
+        "summary": "本文将quantum neuron定义为state-dependent Bayesian retrodiction：固定Petz recovery与由输入决定的Uhlmann unitary组合产生非线性。其信息访问约束很关键：pure evidence可single-copy heralded实现，特定mixed-qubit族没有bounded-copy的精确实现。",
+        "problem": "如何从量子推断规则得到activation，而不是假设对未知态免费施加nonlinear map。",
+        "setting": "quantum evidence、self-consistent reference；bosonic Gaussian covariance及homodyne/feedforward实现。",
+        "main_results": [
+          "commuting evidence上neuron为linear；pure evidence有单copy heralded实现，但给定mixed族不存在有界copies exact protocol。",
+          "Gaussian states下在covariance space闭合，symplectic control可从输入covariance求得。",
+          "finite precision用homodyne估计与feedforward，无success postselection或non-Gaussian gates；control/readout copies计入。",
+          "fixed Gaussian network加affine second-moment readout只能生成covariance-affine decision function，neuron可non-affine；two-neuron层在squeezing/XOR测试超过learned affine baseline。"
+        ],
+        "techniques": [
+          "Petz recovery、Uhlmann alignment；covariance估计与state-dependent control。"
+        ],
+        "assumptions": [
+          "有限精度、估计copies和feedforward是非线性实现的实际代价；纯态heralding与Gaussian有限精度路线不同。"
+        ],
+        "limitations": [
+          "摘要未给copies对精度的显式缩放及误差累积。",
+          "不能将特定affine baseline分离表述成对所有经典ML的优势，也不能声称未知mixed态精确单copy非线性。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "具体连接quantum-data learning、measurement access及反馈资源，超出经典数据泛QML。"
+        ],
+        "follow_up": [
+          "读者建议：比较相同总copy预算和估计精度，分别报告control copies、readout copies与成功概率。"
+        ],
+        "relevance_score": 90,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-23T01:07:09+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.35082v1"
+      }
+    },
+    {
+      "id": "2612.35071",
+      "version": 1,
+      "analysis": {
+        "summary": "Theseus把neutral-atom logical memory的QEC、loss检测和atom refresh编译为完整运行周期，指出transport和queueing而非单门性能可主导容量与寿命。所有规模和lifetime数字来自具体物理模型，而非长时间硬件演示。",
+        "problem": "连续维护logical memory时，interaction/readout/reload共享区如何服务多个patches，并避免loss累积。",
+        "setting": "171Yb物理实现模型、rotated surface codes d=3—11；包括transport、gates、imaging、reload、sorting、reset和teleportation替换。",
+        "main_results": [
+          "service time约5—8 ms，随d近似线性、主要受transport限制。",
+          "loss-aware decoding得X/Z memory suppression factors Λ_X=4.0、Λ_Z=6.5。",
+          "所研究配置中single core可容9个d=11 patches，per-logical lifetime 1.8×10^4秒、peak trapping power 11.4 W。",
+          "增加patches产生queueing idle，d=11测试在超过40 patches后性能退化。"
+        ],
+        "techniques": [
+          "完整原子refresh周期编译；low-level atomic simulations与实验启发参数；loss-aware decoder及service queue模型。"
+        ],
+        "assumptions": [
+          "lifetime、power和容量依赖给定配置、noise/timing及定义；9 patches配置与40以上queueing扫描不应混成同一最优点。"
+        ],
+        "limitations": [
+          "摘要未给所有误差预算和lifetime估计定义；没有由模型宣称实测连续运行1.8×10^4秒。",
+          "Λ是作者报告suppression factor，不等于threshold或单轮成功率。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "直接连接logical memory、loss、recovery与完整时空资源。"
+        ],
+        "follow_up": [
+          "读者建议：固定目标logical lifetime比较service/idle时长、峰值功率和patch容量，再用实测transport噪声校准模型。"
+        ],
+        "relevance_score": 96,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-23T01:07:09+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.35071v1"
+      }
+    },
+    {
+      "id": "2612.35012",
+      "version": 1,
+      "analysis": {
+        "summary": "FEED将logical-class决策从单个最低weight configuration扩展到free energy近似：在class内部下降到低能谷底，再计低能涨落entropy。它利用QEC解码中的degeneracy信息，而不是只比较最可能的单条错误。",
+        "problem": "optimal decoder需要对每个logical class的指数多个fault configurations求和，如何在低物理错误率下高效近似。",
+        "setting": "circuit-level qLDPC decoding，few-tenths-percent p，对数effective temperature T_eff=1/ln[(1-p)/p]。",
+        "main_results": [
+          "greedy descent保持logical class，寻找低能saddle/dominant configuration，再求低能涨落的entropy。",
+          "将perturbed-prior restarts的BP-OSD候选送入FEED得perturbed BP-FEED。",
+          "[[144,12,12]]与[[288,12,18]] bicycle codes上，相对BP-OSD、Relay-BP、Tesseract中最佳者LER低1.4至超过10倍，且比三者更快。",
+          "[[144,12,12]]上比Cascade neural decoder低4.3—9.2倍。"
+        ],
+        "techniques": [
+          "统计力学free-energy近似；class-preserving local moves；低能配置求和。"
+        ],
+        "assumptions": [
+          "低T近似与候选搜索覆盖质量决定误差；“saddle point”是作者对低能主导配置的描述，不是完整partition function精确求和。"
+        ],
+        "limitations": [
+          "摘要未给uniform approximation bound、runtime constants或最坏延迟。",
+          "不同p、码和baseline下改善范围不可合并成普遍10倍优势。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "直接关联logical-class inference、syndrome及decoder资源。"
+        ],
+        "follow_up": [
+          "读者建议：在相同compute预算下比较energy-only与entropy correction，检查高p和遗漏低能谷时的失配。"
+        ],
+        "relevance_score": 96,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-23T01:07:09+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.35012v1"
+      }
+    }
+  ]
+}
