@@ -1,0 +1,369 @@
+{
+  "analyses": [
+    {
+      "id": "2612.37395",
+      "version": 1,
+      "analysis": {
+        "summary": "本文实验实现all-microwave cavity CZ，single fixed-frequency transmon作nonlinear bus，目标是dual-rail erasure-biased logical encoding。实测process fidelity为0.73，10^-4级undetected error是更好硬件上的模型预测，两类证据必须区分。",
+        "problem": "如何不用flux loop、仅microwave激活cavity间纠缠，并保留大部分错误可标记为erasure。",
+        "setting": "continuous Rabi-dressed transmon、cavity displacement与switchable excitation exchange；dual-rail cavity qubits。",
+        "main_results": [
+          "composite exchanges积累conditional phase并将states返回。",
+          "现有25微秒transmon器件上gate约占其寿命四分之一，测conditional phase 0.96π、process fidelity 0.73，模型预测0.78。",
+          "150微秒transmon和2 ms cavities的模型给sub-microsecond gate，总error0.36%、88%为detected erasures，残余undetected约4×10^-4。"
+        ],
+        "techniques": [
+          "Rabi dressing；displacement-activated exchange；composite phase gate及validated noise model。"
+        ],
+        "assumptions": [
+          "process fidelity口径不等于average gate fidelity；erasure fraction以错误组成计。",
+          "模型预测依赖coherence、couplings和检测假设。"
+        ],
+        "limitations": [
+          "摘要未列完整SPAM、leakage检测效率、shots及多gate累积。",
+          "没有实测展示0.036%或任意未给数值，4×10^-4为模型量。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "直接连接encoded gate、erasure conversion及coherent/incoherent建模。"
+        ],
+        "follow_up": [
+          "读者建议：把bus decay、cavity loss、coherent phase和未探测leakage分别列入参数化模型，并核验erasure false positives。"
+        ],
+        "relevance_score": 97,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-24T01:15:35+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.37395v1"
+      }
+    },
+    {
+      "id": "2612.37364",
+      "version": 1,
+      "analysis": {
+        "summary": "NACA把atom transport编译为完整可执行world-line schedule，以hardware-informed fidelity模型评价目的地及并发移动。Shor-code preparation给出具体QEC资源连接，但收益仍属模型预测，而非新硬件实测。",
+        "problem": "仅最小化gate depth不能计入transport errors、decoherence及全schedule costs，如何联合选择物理运动。",
+        "setting": "reconfigurable neutral atoms、heuristic warm start的RL compiler、native two-/three-qubit操作。",
+        "main_results": [
+          "81-qubit Shor-code preparation相对routing-aware heuristic modeled fidelity提升23%。",
+          "118-qubit ripple-carry案例native three-qubit编译报告四数量级model优势。",
+          "frozen checkpoints从Shor任务迁移到larger registers、其他circuits和three-qubit gates，不再训练；另比较64-qubit GHZ不同准备路径。"
+        ],
+        "techniques": [
+          "physically admissible action space；full transport strokes的RL调度；hardware-parameterized fidelity function。"
+        ],
+        "assumptions": [
+          "fidelity model、allowed concurrent moves和baseline决定比较；23%与四数量级属于不同任务。"
+        ],
+        "limitations": [
+          "摘要未说明各ratio详细定义、noise-model不确定性或实际wall-clock calibration。",
+          "不将model收益当成实验logical failure改善，也不推所有compile任务通用优势。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "具体关联QEC state-preparation circuits与physical resource co-design。"
+        ],
+        "follow_up": [
+          "读者建议：用同一transport/coherence校准比较完整schedules，并做noise-model敏感性与实测回放。"
+        ],
+        "relevance_score": 84,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-24T01:15:35+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.37364v1"
+      }
+    },
+    {
+      "id": "2612.36851",
+      "version": 1,
+      "analysis": {
+        "summary": "本文利用known preparation U的inverse把Rényi moments变为return probabilities，以计数单一outcome获得多个entropy orders。量子访问包括U†和可能多copy/复位，shot改善不是任意未知态single-copy spectroscopy的免费结果。",
+        "problem": "entanglement entropy非线性且测量昂贵，能否在相同circuit中提取多个Rényi orders并降低统计成本。",
+        "setting": "已知unitary U准备的N-qubit states；moment Trρ_A^n、inverse U†及return-event计数。",
+        "main_results": [
+          "odd n shots按exp[(n-1)S_n]缩放，不显含N，并比所比较swap-test protocol平方改善；低odd orders无额外cost。",
+          "even n同run给与best swap test相近shots的S_n，并额外给至2n-1的odd orders。",
+          "qubit-efficient variant任意odd order固定2N qubits，reset到measurement间effective depth≤4倍U。",
+          "superconducting实验测30-qubit GHZ的S2/S3及dual-unitary/XXZ brickwork的non-flatness，后者可见证non-local magic。"
+        ],
+        "techniques": [
+          "inverse-preparation return probability；多阶moment共享统计；reset-assisted空间复用。"
+        ],
+        "assumptions": [
+          "shots仍可随entropy和order指数增长；“独立N”不表示大系统均constant shots。",
+          "已知U和可实现U†不可删除。"
+        ],
+        "limitations": [
+          "摘要未给finite-error常数、inverse gate noise、SPAM与reset成本。",
+          "magic witness的有效性需相应state/measurement假设，不等于定量T-count估计。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "直接匹配量子测量资源、信息访问和non-local magic。"
+        ],
+        "follow_up": [
+          "读者建议：固定目标entropy误差，联合计U/U†调用、shots、live qubits、reset和gate noise bias。"
+        ],
+        "relevance_score": 97,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-24T01:15:35+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.36851v1"
+      }
+    },
+    {
+      "id": "2612.36532",
+      "version": 1,
+      "analysis": {
+        "summary": "本文在保留重复parity interactions时省去中途measurement/reset，针对近端QEC演示减少慢测量导致的idle。它保留指定local Pauli模型下的terminal data-error distribution与spatial correction radius，但不等价于可随时复用block的完整多轮fault tolerance。",
+        "problem": "superconducting慢measurement可能引入比syndrome信息收益更大的idle error，terminal decoding能否在明确条件下更好。",
+        "setting": "matched local Pauli noise、repetition codes及CSS单Pauli sectors；Rigetti Cepheus-1-108Q实验。",
+        "main_results": [
+          "作者证明简化电路在所述噪声对应下保留terminal data-error distribution和spatial fault-correction radius。",
+          "repetition code给exact logical probabilities，measurement-induced idle较大时terminal decoding可胜有中途records的optimal decoder。",
+          "d=9、17 physical qubits、144 CZ的实验terminal logical bit-flip error约10^-5。"
+        ],
+        "techniques": [
+          "移除measurement/reset的电路对应；terminal decoding；QPU-HPC执行与calibration-aware layout。"
+        ],
+        "assumptions": [
+          "匹配local Pauli噪声和terminal task是结论前提；CSS推广逐sector，非任意联合noise全逻辑操作。"
+        ],
+        "limitations": [
+          "约10^-5不是任意state fidelity或active memory threshold。",
+          "摘要未列置信区间、shots及输入准备处理，不作额外统计主张。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "直接关联syndrome轮数、measurement overhead与logical输出。"
+        ],
+        "follow_up": [
+          "读者建议：分别测试terminal演示和需中途feedforward的gadget，完整计measurement idle与丢失的可见信息。"
+        ],
+        "relevance_score": 98,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-24T01:15:35+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.36532v1"
+      }
+    },
+    {
+      "id": "2612.36463",
+      "version": 1,
+      "analysis": {
+        "summary": "本文把real-time nonlinear feedforward集成进time-multiplexed optical MBQC，演示cubic-phase gate circuit及discrimination相关非线性unitary的一步。作者明确没有non-Gaussian ancilla，因此仍限classical non-Gaussian regime，不能称已实现通用量子non-Gaussian gate资源。",
+        "problem": "如何在MBQC光学平台中实现依measurement结果的非线性实时控制。",
+        "setting": "time-multiplexed CV optics；不同gate parameters和input amplitudes。",
+        "main_results": [
+          "演示cubic-phase电路并扫描性能；串联演示用于binary coherent-state discrimination的分解nonlinear unitary的一步。",
+          "无non-Gaussian ancilla限制了operation regime，虽具non-Gaussian features仍非通用CV量子计算完整实现。"
+        ],
+        "techniques": [
+          "nonlinear measurement feedforward；time-multiplexing与cubic-phase circuits。"
+        ],
+        "assumptions": [
+          "classical non-Gaussian与quantum non-Gaussian resources须区分；one decomposition step不是完成全部discrimination protocol。"
+        ],
+        "limitations": [
+          "摘要未给latency、added noise、gate fidelity或最终discrimination success rate，不能补造。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "具体连接adaptive resources、measurement-based computation与信息访问。"
+        ],
+        "follow_up": [
+          "读者建议：加入non-Gaussian ancilla时分别验证资源非经典性、feedback noise及全protocol discrimination概率。"
+        ],
+        "relevance_score": 85,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-24T01:15:35+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.36463v1"
+      }
+    },
+    {
+      "id": "2612.36363",
+      "version": 1,
+      "analysis": {
+        "summary": "本文区分full adder的total circuit depth与carry到来后的online T-depth。增加一个clean work qubit可把4个T/T†全部移到carry到来前，再以parity measurement和conditional Clifford完成；总T-count不降，CNOT及总depth反而上升。",
+        "problem": "当carry晚于operands到达时，哪些操作可提前做，减少online非Clifford等待需要多少width。",
+        "setting": "保持两operands的full adder、同一binary input/output interface；clean ancilla、Pauli measurements与feedback。",
+        "main_results": [
+          "5-wire exact circuit用1个clean work qubit，所有4个T/T†预执行，末端parity readout不泄露carry。",
+          "相同interface的4-wire circuit不能只用online Clifford及Pauli measurements结束；作者另给只需1层online T的4-wire方案。",
+          "相对serial direct schedule，5-wire mean CNOT从8增11、total depth从14增15或16。",
+          "作者导出readout/feedback多快时才净节时的threshold；cascade每bit需1个feedback stage。"
+        ],
+        "techniques": [
+          "预执行非Clifford与parity correction；width区分及late-input scheduling。"
+        ],
+        "assumptions": [
+          "online latency以carry到达为界；preprocessing资源不能删除。",
+          "interface保持operands、clean work初始化和测量反馈属于结论条件。"
+        ],
+        "limitations": [
+          "摘要未列feedback threshold具体式，不填写数值。",
+          "无online T不等于无magic cost或无control latency；total depth更深也可在late-carry setting更快。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "直接匹配ancilla width、adaptive measurement与magic/online depth权衡。"
+        ],
+        "follow_up": [
+          "读者建议：按实际carry到达时间与readout latency比较online completion time，并同时列总T、CNOT和ancilla。"
+        ],
+        "relevance_score": 99,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-24T01:15:35+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.36363v1"
+      }
+    },
+    {
+      "id": "doi:10.1103/bw5v-kqkl",
+      "version": 1,
+      "analysis": {
+        "summary": "本文研究Gaussian measurements是否足以达到两个Gaussian states的max-relative entropy可区分度。指定covariance序关系下给出最优Gaussian读出存在的完整条件，并展示Gaussian受限与全measurement的严格gap；这是D_max任务，不自动等同于minimum-error或Chernoff测试。",
+        "problem": "Gaussian states通常易制备，但Gaussian读出限制可能丢失哪些操作性区分信息。",
+        "setting": "PRL正式论文、精确DOI Crossref摘要；multimode Gaussian ρ、σ及V_σ>V_ρ。",
+        "main_results": [
+          "作者给决定是否存在达到unconstrained max-relative entropy的Gaussian measurement的充要条件，并在成立时显式给measurement。",
+          "条件不成立时，Gaussian可达量与all-measurement D_max有strict gap。",
+          "single-mode examples的gap可任意大，形成Gaussian data hiding实例。"
+        ],
+        "techniques": [
+          "covariance条件下的Gaussian测量优化；max-relative-entropy操作性表述。"
+        ],
+        "assumptions": [
+          "V_σ>V_ρ为严格矩阵序条件；摘要未列其他适用域。",
+          "D_max不是trace distance、fidelity或单copy平均猜测成功率。"
+        ],
+        "limitations": [
+          "publisher页403，仅阅读精确DOI Crossref摘要；未核查公式、证明、能量约束或prior-art完整比较。",
+          "“任意大gap”可能需要资源极限，不能断言固定energy也同样成立。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "直接匹配restricted measurements、bosonic information access及data hiding。"
+        ],
+        "follow_up": [
+          "读者建议：固定energy与covariances，再比较D_max任务所需Gaussian/non-Gaussian读出资源。"
+        ],
+        "relevance_score": 97,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-24T01:15:35+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://api.crossref.org/works/10.1103/bw5v-kqkl",
+        "publication_significance": [
+          "读者推断（非编辑/审稿原因）：新意在给定covariance序条件下完整判定Gaussian测量是否达到D_max，并显式构造最优读出。",
+          "读者推断：核心障碍是Gaussian states的简单描述不保证Gaussian measurements信息完备，作者用严格可达性gap量化这一点。",
+          "读者推断：multimode条件及single-mode无界gap是摘要中的理论证据；仅摘要无法评价证明质量、完整假设或与既有工作比较是否充分。",
+          "读者推断：物理意义是限制可实现measurement class会改变可访问区分信息，而非仅改变数据处理算法。",
+          "读者推断：bosonic sensing、CV readout及data hiding可能受益，但摘要未给energy-constrained实验性能。",
+          "读者推断：清晰的一般判别条件和强measurement separation可能符合Physical Review Letters的概念简洁性与广泛物理兴趣；这是有限证据下的期刊契合推断，不是接收原因。"
+        ]
+      }
+    },
+    {
+      "id": "2612.37065",
+      "version": 1,
+      "analysis": {
+        "summary": "本文用结构化diagonal phase sampler把Clifford k-design转换为relative-error unitary k-design，使T-count在k可线性增长时仍为O(n)。它绕开的是随机t-doped Clifford架构的近nk成本限制，并非否定已有该特定架构的下界。结合local gluing后，作者给1D无ancilla构造，同时优化depth对n、k、ε的标度及T-count。",
+        "problem": "Clifford群已精确匹配前三阶Haar moments，但k≥4需非Clifford资源。少量随机doping足够additive approximation，relative CP-order却须压低罕见近Clifford分支对小概率events的相对影响。问题是能否通过组织相位相关性，而非增加每阶的随机T gates，消去T成本的k因子。",
+        "setting": "qubits、Clifford+T、relative error用(1-ε)Φ_Haar≼Φ_E≼(1+ε)Φ_Haar定义。构造无ancillas且1D nearest-neighbor。最终定理条件k≥4、0<ε≤1、k+log(n/ε)≤cn，其中c为常数；不是任意高阶或任意极小误差均同一资源。",
+        "main_results": [
+          "局部转换定理：ξ≥C0 k，blocks长度在[Lk,2Lk]时，精确Clifford k-design经flanking blocks后relative error≤2^(k-ξ+4)，新增O(ξ) T、O(ξk) elementary gates及O(k) 1D depth。",
+          "central Clifford若为η-relative approximation，误差至多(1+η)(1+2^(k-ξ+4))-1，不能把central approximation免费忽略。",
+          "gluing后n-qubit depth O(k+log(n/ε))、elementary gates O(n[k+log(n/ε)])、T-count O(n)、zero ancillas。",
+          "作者以fourth moments和stabilizer nullity给k≥4下expected T-count Ω(n)，允许adaptive Clifford+T、无限stabilizer ancillas和mid-circuit Pauli measurements；这是matched resource下界，不是总gate count也已最优。"
+        ],
+        "techniques": [
+          "central Clifford k-design两侧放独立local blocks，每块为两种互补basis的diagonal samplers再做local Clifford averaging。",
+          "sampler使用random invertible linear basis changes、parallel controlled-S/Toffoli以及random CZ phases，uncompute后恢复basis labels。controlled-S检测二次phase结构，Toffoli加CZ补上单独受控相位未消除的高阶结构。",
+          "在Clifford commutant中保留permutation sector，压制其余元素；两basis phase抑制后再以local Clifford averaging控制operator norm，最后gluing局部relative guarantees。"
+        ],
+        "assumptions": [
+          "Clifford k-design意为匹配uniform Clifford ensemble的k阶moments，而非称Clifford本身对k≥4已是Haar k-design。",
+          "“四重最优”指depth的n/k/ε三个参数与T成本，不意味着所有classical sampling、memory或elementary gate常数均最优。",
+          "relative design解释针对至多k次forward调用的平均event概率，不直接包含任意inverse query访问。"
+        ],
+        "limitations": [
+          "正文节选支持构造及定理陈述，未独立审核全部commutant估计、coding-rigidity引理和adaptive T下界证明。",
+          "k+log(n/ε)≤cn是实质范围；k≫n或超小ε需其他构造。",
+          "无ancilla上界与允许ancilla/adaptivity下界是在不同能力范围上作强度比较，不可据此称任意hardware无额外成本。",
+          "T gates是容错magic代理，实际distillation成功率、factory布局及噪声后relative error未计。",
+          "未给native硬件实现或测量样本复杂度的新普遍结论。",
+          "本报告阅读指定 v1 的 HTML 正文节选，提取文本至多 60000 字符；未逐项核查全部证明、附录和图表，公式宏与图中文字可能提取不完整。作者结论不等于独立证明核验。"
+        ],
+        "relevance": [
+          "直接匹配high-order designs、magic/stabilizer、1D locality及联合resource最优性。",
+          "它改善design实现成本，不自动证明更高design order降低single-copy fermionic total samples；应用还须另外给操作性任务。"
+        ],
+        "follow_up": [
+          "读者建议：在同一relative-error和forward-access定义下核对gluing前提，再比较depth、T-count及elementary gates三个账本。",
+          "读者建议：对具体benchmark或shadow任务分别评估design实现收益与总shots收益，避免将两者混同。"
+        ],
+        "relevance_score": 99,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-24T01:15:35+00:00",
+        "evidence_level": "full_text_excerpt",
+        "source_url": "https://arxiv.org/html/2612.37065v1"
+      }
+    },
+    {
+      "id": "2612.37503",
+      "version": 1,
+      "analysis": {
+        "summary": "SPELL论文呈现完整的diagnosis–model–repair–validation闭环：compressive GST发现DD entangling gate角度不足和parasitic XX/YY，finite pulse-time模型解释两者，再以timing correction及virtual-Z sign patterns分别修复。它明确表明单个input product state的maximal-entanglement gate-time校准不足以校正所有输入。",
+        "problem": "static-gradient microwave ions的目标ZZ coupling较弱，需DD延长coherence。instantaneous π-pulses理想上保留ZZ，但真实脉冲期间interaction被改变：effective ZZ积累变慢，且生成transverse exchange。只延长gate time可补角度，却不能消除state-dependent parasitic terms。",
+        "setting": "171Yb+ static-gradient register，H_ZZ=(1/2)Σ_(i>j)J_ij Z_i Z_j，DD使用UR blocks；实验示例14次UR(8)。mGST重建two-qubit gate set，RPE测试至four-ion；模型依time-stationary、context-independent CPT operations及固定preparation/POVM。",
+        "main_results": [
+          "初始mGST条件相位h_ZZπ=-0.390(4)π，相对目标-π/2不足超过20%，所报95%区间支持该差异。",
+          "finite pulse模型给renormalized coupling与XX+YY误差，分别预测gate-time延长及parasitic exchange；正文示例exchange phase约-0.0288π。",
+          "SPELL以Hadamard sign matrix在UR blocks间安排local virtual Z conjugations，保留ZZ、抵消transverse terms；virtual drive-phase changes不增加pulses或gate duration。",
+          "比较未校时有SPELL、已校时无SPELL、两者同时开启的mGST，验证角度由timing修复、exchange由SPELL抑制。",
+          "RPE在two/four-ion寄存器验证选定二维eigensector的leakage降低，提高usable shots和contrast；不能把该leakage直接当作离开physical qubit levels。"
+        ],
+        "techniques": [
+          "mGST以低Kraus-rank gate-set重建诊断operator内容，高rank成分反映incoherent errors。",
+          "由实际驱动/interaction Hamiltonian推finite pulse平均作用，再用sign-pattern selective recoupling区分目标ZZ与寄生exchange。",
+          "GST检查full reconstructed PTM；RPE独立检验eigenphase及选定subspace的statistical efficiency。"
+        ],
+        "assumptions": [
+          "GST概率对共同similarity gauge变换不变，论文用加权target距离作unitary gauge optimization，以local gates为frame。h_P与diamond distance在该frame报告，unitarity则为gauge-invariant指标。",
+          "self-consistent SPAM建模不代表允许任意漂移或context-dependent errors；其stationary gate-set假设必须保留。",
+          "“不加gate time”指SPELL virtual-Z层，相应gate-time calibration修正本身仍需延长原不正确时长。"
+        ],
+        "limitations": [
+          "压缩Kraus-rank、初始化与gauge选择可能影响diagnostic frame；不能把frame-fixed参数认作任意gauge下唯一可识别。",
+          "所示error suppression到noise floor不是所有incoherent噪声被消除，也没有完整逻辑QEC阈值。",
+          "RPE后的conditional normalization和postselection改变usable-shot数，必须同时计总shots及sequence repetitions。",
+          "未逐项审核全部bootstrap、长序列拟合和附录；parameter-free模型仍依赖已测couplings、pulse duration等输入。",
+          "本报告阅读指定 v1 的 HTML 正文节选，提取文本至多 60000 字符；未逐项核查全部证明、附录和图表，公式宏与图中文字可能提取不完整。作者结论不等于独立证明核验。"
+        ],
+        "relevance": [
+          "直接连接coherent gate模型、SPAM-aware characterization、finite-pulse DD和可验证calibration，适合作为自动化噪声建模闭环的具体范例。",
+          "与固定target-only identity-word认证不同，它使用gate-set重建、frame fixing和模型修正，不能省略这些差别。"
+        ],
+        "follow_up": [
+          "读者建议：为目标平台分别列ZZ角度、XX/YY、T1/Tphi与leakage项，并标记哪些由gauge-fixed GST、独立phase实验或先验Hamiltonian确定。",
+          "读者建议：校准后用未参与拟合的input states及序列验证，分别报告shots、最长sequence和target calls。"
+        ],
+        "relevance_score": 99,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-24T01:15:35+00:00",
+        "evidence_level": "full_text_excerpt",
+        "source_url": "https://arxiv.org/html/2612.37503v1"
+      }
+    }
+  ]
+}
