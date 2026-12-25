@@ -1,0 +1,396 @@
+{
+  "analyses": [
+    {
+      "id": "doi:10.1103/xxq6-d82l",
+      "version": 1,
+      "analysis": {
+        "summary": "作者以 weak measurement 重构 quantum Metropolis sampling，目标是给量子 Hamiltonian 的 Gibbs 态一个可证明正确的采样机制。摘要声称 Gibbs 态是近似唯一不动点；这不是已给出高效混合时间的声明。",
+        "problem": "经典 Metropolis 的 Gibbs 唯一不动点性质如何移植到量子系统？摘要指出既有 Metropolis 式分析依赖可能不存在的 boosted、shift-invariant QPE，而 Davies-generator 路线采用不同机制。",
+        "setting": "量子 Hamiltonian 的 Gibbs sampling；本文证据为该 DOI 的 Crossref 正式摘要，出版社页面返回403，未取得正文。",
+        "main_results": [
+          "作者声称新算法可证明正确，以 Gibbs 态为 approximate unique fixed point。",
+          "用多次 QPE 输出的中位数进行 boosting，明确不要求 shift invariance。",
+          "弱测量使方案不再使用 Marriott–Watrous rewinding，作者据此称算法在概念上更简单。"
+        ],
+        "techniques": [
+          "将弱测量引入 Metropolis 风格更新。",
+          "通过重复 QPE 及中位数构造 boosted QPE；将不动点正确性与旧分析所需的平移不变性区分。"
+        ],
+        "assumptions": [
+          "需要实现文中所需 QPE 和弱测量操作；摘要未给 Hamiltonian 访问模型、温度范围或精度参数。",
+          "“近似唯一不动点”的误差约定须查正文，不能替换成精确 Gibbs 不动点。"
+        ],
+        "limitations": [
+          "摘要没有混合时间、谱隙、QPE 重复次数、Hamiltonian 演化调用数或总门数，不能推断多项式时间采样或相对 Davies 路线的数值加速。",
+          "未审核正确性证明及与既有 Gibbs sampler 的完整比较。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "直接涉及 Gibbs 态制备与量子信息访问，方法上明确改变测量及资源组织，符合量子数据和自适应资源主题。"
+        ],
+        "follow_up": [
+          "读者建议：阅读正文时先核对不动点距离、温度及 Hamiltonian 访问假设，再分别记录单步 QPE 代价和达到目标精度的混合步数。"
+        ],
+        "relevance_score": 95,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-25T01:08:11+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://api.crossref.org/works/10.1103/xxq6-d82l",
+        "publication_significance": [
+          "读者推断（非编辑或审稿人的实际理由）：摘要支持的新意是把弱测量加入 Metropolis 式 Gibbs sampler，同时避开 shift-invariant QPE 与 Marriott–Watrous rewinding。",
+          "读者推断：所针对的障碍是旧 Metropolis 分析对一种可能不存在的 boosted QPE 性质的依赖，而非证明所有 Hamiltonian 都能快速热化。",
+          "读者推断：证据仅为作者在正式摘要中的正确性与近似唯一不动点声明；未审正文证明，无法判断误差控制、证明质量或完整 prior-art 比较。",
+          "读者推断：物理意义在于为量子热态采样提供不同于 Davies-generator 模拟的操作机制；摘要未提供实验实现或性能数据。",
+          "读者推断：潜在覆盖热态算法和量子信息任务，但适用 Hamiltonian、温度及资源规模仍需正文界定。",
+          "读者推断：可证明的量子采样机制与 PRX Quantum 的量子信息方法议题相契合；仅凭摘要不能确认相对已有工作的完整优势，也不能代表期刊实际录用理由。"
+        ]
+      }
+    },
+    {
+      "id": "2612.39759",
+      "version": 1,
+      "analysis": {
+        "summary": "FOQCS-LCU 通过直接编码 Pauli 算符而非项索引，把 Fermi–Hubbard block encoding 的 SELECT 压到两层 Clifford 结构。摘要给出的改进是每次查询的空间—时间资源，不能直接等同于完整模拟或基态制备的加速。",
+        "problem": "常规 unary-iteration SELECT 的线性时序与线性工作空间相乘，可导致每 query 的二次空间—时间代价。如何同时保持较低深度和合理的归一化因子？",
+        "setting": "开放边界 Fermi–Hubbard 链及矩形格点；使用 LCU block encoding，允许 all-to-all 相互作用及互不相交门并行。",
+        "main_results": [
+          "作者声称 N 个格点的电路深度 O(log N)，qubit、CNOT 与 T 资源均 O(N)。",
+          "SELECT 用两层 Clifford，辅态制备也被纳入高效构造。",
+          "在归一化可比条件下，每 query 空间—时间代价由常规 unary iteration 的 Θ(N²) 降至 O(N log N)。",
+          "摘要提出可延伸到非均匀参数、长程 hopping 和密度相互作用。"
+        ],
+        "techniques": [
+          "以 Pauli 算符标签直接组织选择操作。",
+          "LCU 系数进入 ancilla state preparation，利用并行门层压缩 SELECT。"
+        ],
+        "assumptions": [
+          "资源结论依赖全连接及并行假设，不是最近邻几何上的相同深度保证。",
+          "所报计数排除8个任意单 qubit 旋转的综合成本；该数量不随 N 增长。"
+        ],
+        "limitations": [
+          "未从摘要取得各项非渐近门数及归一化表达式。",
+          "每 query 成本之外，模拟精度、总查询数和旋转综合误差仍需另算，未审核构造证明。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "虽以 Hubbard 模型为例，核心是明确的 block-encoding 查询原语及深度、ancilla、magic 资源组织，符合量子算法资源主题。"
+        ],
+        "follow_up": [
+          "读者建议：把8个旋转的目标精度和综合 T 成本补入总账，再比较相同归一化、相同模拟误差下的完整调用数。"
+        ],
+        "relevance_score": 94,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-25T01:08:11+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.39759v1"
+      }
+    },
+    {
+      "id": "2612.39675",
+      "version": 1,
+      "analysis": {
+        "summary": "本文研究 conservation law 对 encrypted quantum cloning 编码的可恢复性与保密性约束，重点是正向编码构造及资源界。摘要把电荷承载位置、丢弃 reservoir 的必要性和恢复保真度联系起来。",
+        "problem": "当编码必须满足 U(1) covariance 时，哪些恢复与保密要求可同时实现，所需 charge reservoir 如何进入资源账？",
+        "setting": "横向电荷作用的 U(1)-covariant encoder、多个 clone/share 与 key；以 entanglement fidelity F_e 衡量恢复。",
+        "main_results": [
+          "作者称完美恢复时，依赖输入的电荷被限制于 authorized sets 的交集即 key，因此该模型下 covariance、完美恢复和秘密 key 不能同时满足。",
+          "单个 share 完美保密要求丢弃 reservoir，不能仅用 isometric encoder；摘要给界 F_e≤[1+√(1−(ΔT_L/ΔT_R)²)]/2，电荷跨度定义须以正文为准。",
+          "给出两个 clone、两 qubit key 的显式编码，分别实现不同保密范围；三 clone 较大 key 的改进证据来自凹松弛数值计算。",
+          "以 coherent control field 实现时，作者给出平均量子数 N̄ 下 1−F_e≳1/(16N̄) 的渐近资源关系，并称构造匹配其首项系数。"
+        ],
+        "techniques": [
+          "用电荷守恒约束编码及恢复条件。",
+          "显式小规模编码与数值松弛比较保真度—保密范围；将控制场涨落纳入恢复误差。"
+        ],
+        "assumptions": [
+          "界依赖本文的 covariance、授权结构与 reservoir 模型，不能推广为任意加密编码的无条件限制。",
+          "渐近式的 N̄ 与电荷跨度不是 qubit 数、shots 或 T-count。"
+        ],
+        "limitations": [
+          "未审安全性及恢复界证明，未获得松弛紧性和有限 N̄ 余项。",
+          "摘要中的数值提升与显式两 clone 解析构造证据层级不同。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "属于量子信息访问、可恢复性与守恒资源的正向构造和安全性证明研究，与自适应资源和信息访问主题相关。"
+        ],
+        "follow_up": [
+          "读者建议：核对电荷跨度的归一化及恢复误差约定，比较同一保密要求下控制场能量与 key 大小的成本。"
+        ],
+        "relevance_score": 90,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-25T01:08:11+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.39675v1"
+      }
+    },
+    {
+      "id": "2612.39635",
+      "version": 1,
+      "analysis": {
+        "summary": "作者给出给定任务率下“最大”的 permutation-closed source 类及通用协议。其最优性针对随机置换后统一表现的要求，不能理解为逐个未知非 i.i.d. 源都存在无条件最优压缩器。",
+        "problem": "量子信息任务常先在 i.i.d. 假设下确定率；如何把可实现性扩展到非 i.i.d. 源，并精确描述同一个 universal protocol 的最大适用源类？",
+        "setting": "对量子源随机置换，用 de Finetti measure 的渐近支撑刻画源类；任务率预先给定。",
+        "main_results": [
+          "摘要称最大源类由随机置换后的 de Finetti measure 渐近支撑于该率下任务可实现的 i.i.d. 态所确定。",
+          "若要求所有置换上具有同等表现，针对源精调的协议也不能超过该通用性结论。",
+          "应用包括压缩、purity distillation、满足闭合条件的 state merging、带量子 side information 的经典压缩以及含 composite 情形的 hypothesis testing。",
+          "还讨论 variable-rate 版本，但存在性或不可能性依任务而定。"
+        ],
+        "techniques": [
+          "以 weak Schur sampling 的尾部与 de Finetti 支撑建立单侧典型性。",
+          "将任务的 i.i.d. 可实现区域与置换封闭的源类联系起来。"
+        ],
+        "assumptions": [
+          "最大性依赖 permutation-closed 类及对置换统一表现的要求。",
+          "资源理论应用还需摘要指出的 measure-and-prepare 条件，不能任意套用。"
+        ],
+        "limitations": [
+          "未获得有限块长误差、尾界及各任务的具体率公式。",
+          "摘要未支持所有 variable-rate 任务都可实现，也未核查证明。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "直接涉及 quantum-data learning、量子源信息访问与协议通用性，可帮助区分学习任务中的 i.i.d. 假设和对称化假设。"
+        ],
+        "follow_up": [
+          "读者建议：选一个带量子 side information 的任务，明确随机置换的实现成本及有限样本偏离最大源类时的鲁棒性问题。"
+        ],
+        "relevance_score": 95,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-25T01:08:11+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.39635v1"
+      }
+    },
+    {
+      "id": "2612.39619",
+      "version": 1,
+      "analysis": {
+        "summary": "作者声称构造 asymptotically good quantum LDPC 及 quantum locally testable codes，使线性多个逻辑相位门可并行且独立寻址。摘要的重点是把一个基本复形上的逻辑门放大为线性规模的可寻址门族。",
+        "problem": "在保持良好渐近编码参数的同时，如何获得可寻址 transversal 非 Clifford 操作，而不只得到一次作用于所有逻辑自由度的整体门？",
+        "setting": "任意固定 Clifford hierarchy 层级 ℓ≥2 的 R_ℓ phase gate；以非 Archimedean abelian Chern–Simons 及 Kaluza–Klein compactification 组织码构造。",
+        "main_results": [
+          "作者声称 qLDPC 与 qLTC 均支持线性多个 parallelizable、addressable transversal R_ℓ 门。",
+          "内部空间取带奇自交的 compact Bott tower，纤维化于 Ramanujan cubical complex，并张量 SL₂ spin representation 的 sheaf。",
+          "iterated Pontryagin squaring 将自交转为模2^ℓ 相位，在固定基复形先得到单个逻辑 R_ℓ。",
+          "增加 congruence cover 次数，利用覆盖对称性给出 global sections，再解耦诱导相位以得到线性多个独立逻辑门。"
+        ],
+        "techniques": [
+          "将拓扑自交数据移入 code complex。",
+          "通过算术覆盖及相位解耦放大逻辑门的可寻址性。"
+        ],
+        "assumptions": [
+          "ℓ 为固定层级；摘要未提供参数随 ℓ 的常数，不能宣称层级增长时仍有同样资源。",
+          "“good”“locally testable”“transversal”需正文的精确定义和模型条件支持。"
+        ],
+        "limitations": [
+          "本次指定 v1 的 HTML 未返回可用 article 正文，报告仅用已读取的正式 arXiv 摘要。",
+          "未审码率、距离、检查权重、soundness 及构造证明；也未取得物理布局、decoder、阈值、magic-state 替代成本或完整 fault-tolerant 实施方案。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "直接对应 logical QEC、transversal gate 与可寻址 magic 资源，是高相关理论候选；高相关分数不代表已独立核验证明。"
+        ],
+        "follow_up": [
+          "读者建议：先核对逻辑门作用基底、覆盖下编码参数和相位解耦条件，再记录测量、纠错与逻辑门调度的额外开销。"
+        ],
+        "relevance_score": 99,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-25T01:08:11+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.39619v1"
+      }
+    },
+    {
+      "id": "2612.39505",
+      "version": 1,
+      "analysis": {
+        "summary": "二维 square-lattice brickwork 以独立 Haar 双 qubit 门生成 relative 2-design，作者声称最优深度 Θ(log(n/ε_des))。本文还强调层与层之间的相关性会改变混合速度，仅有相同单层边缘分布不足以确定全电路性质。",
+        "problem": "低维局域随机电路在 relative-error 约定下多快接近 Haar 二阶矩？如何区分局域门随机性与层序列相关性的作用？",
+        "setting": "n-qubit 方格 brickwork，以及固定维度 D 的 polynomial-growth graphs；误差参数为 design 相对误差 ε_des。",
+        "main_results": [
+          "作者给出方格上 relative 2-design 深度 Θ(log(n/ε_des))，anti-concentration 深度 Θ(log n)。",
+          "上界推广到任意固定 D 的 polynomial-growth 图；下界也讨论任意连边与配对分布的 expected depth。",
+          "把四个 brickwork 层在每个 block 内均匀随机排列可得对数深度，而独立抽层的版本至少需要线性深度。"
+        ],
+        "techniques": [
+          "分析二维局域随机电路的二阶混合，并比较跨层相关结构。"
+        ],
+        "assumptions": [
+          "两种层序列的比较指特定构造，不是所有独立门或独立层模型都线性慢。",
+          "expected depth 下界与确定性电路层数应分别解读。"
+        ],
+        "limitations": [
+          "摘要未提供误差范数的完整定义、常数、边界条件和证明。",
+          "2-design 和 anti-concentration 不是任意高阶设计，也不等价于所有远距离算符都已传播。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "直接对应 random circuits/designs 与随机化协议资源，尤其适合研究采样器中层间相关性是否被忽略。"
+        ],
+        "follow_up": [
+          "读者建议：比较相同 ε_des 和硬件几何下的门数与层数，单独检查跨层相关抽样的经典控制成本。"
+        ],
+        "relevance_score": 99,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-25T01:08:11+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.39505v1"
+      }
+    },
+    {
+      "id": "2612.39324",
+      "version": 1,
+      "analysis": {
+        "summary": "监测 Gaussian 系统中，沿测量记录出现的 conditional entanglement 可能在忽略记录后消失。作者用驱动与测量反馈的联合优化，研究可无条件获得的 entanglement。",
+        "problem": "如何把依赖测量记录的量子资源变成实验者不必后选择记录就能使用的 unconditional entanglement？",
+        "setting": "Gaussian dynamics；以 symplectic eigenvalue 的变分问题求解 deterministic optimal control，示例为 Coulomb 耦合的 levitated nanoparticles。",
+        "main_results": [
+          "作者称适度牺牲 conditional entanglement 可提升反馈后 unconditional entanglement。",
+          "在所研究纳米粒子模型中，单个共同 feedback field、35% detection efficiency 即可实现无条件纠缠。",
+          "框架还扩展到多模 star network。"
+        ],
+        "techniques": [
+          "联合优化 parametric drive 与 measurement feedback。",
+          "用 symplectic 本征值刻画反馈目标，将随机条件态与确定控制问题联系。"
+        ],
+        "assumptions": [
+          "35% 是具体模型下的结果，不是所有平台的普适探测阈值。",
+          "需要该模型允许的 Gaussian 操作及反馈通道。"
+        ],
+        "limitations": [
+          "未取得控制强度、带宽、噪声谱和有限延迟的定量要求。",
+          "摘要提供理论优化与模型应用，不能称为已完成的实验演示或任意非 Gaussian 资源保证。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "测量记录访问与自适应反馈直接决定资源可用性，与 adaptive resources 和信息访问主题相关。"
+        ],
+        "follow_up": [
+          "读者建议：核对35%结果所需反馈延迟及检测噪声，分别报告条件态资源、反馈后资源和控制能量。"
+        ],
+        "relevance_score": 85,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-25T01:08:11+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.39324v1"
+      }
+    },
+    {
+      "id": "2612.39191",
+      "version": 1,
+      "analysis": {
+        "summary": "作者给出 decoupling 与 catalytic decoupling 的 exact strong converse exponents，并将初始 regularized Rényi 信息量化为 single-letter 的 club-sandwiched mutual information。其重点是超出可行率区域时的失败行为，而不只是阈值率。",
+        "problem": "解耦任务越过可实现边界后，性能恶化的精确指数如何表述？催化资源和信息量正则化是否改变可计算的刻画？",
+        "setting": "量子 decoupling、catalytic decoupling 及相关 state merging；摘要只陈述指数的结构，未给具体参数公式。",
+        "main_results": [
+          "作者声称两类解耦任务均获得 exact strong converse exponent。",
+          "初始 regularized Rényi mutual information 可用 club-sandwiched mutual information single-letter 化；摘要注明相关结论亦有独立同期工作。",
+          "引入 club Log-Euclidean Rényi mutual information，并应用于 partially smoothed mutual max-information 与 state merging。"
+        ],
+        "techniques": [
+          "以新 Rényi 信息量组织强逆定理。",
+          "在正则化表达与 single-letter 表达之间建立联系。"
+        ],
+        "assumptions": [
+          "必须按正文区分任务的资源率、误差与 fidelity 约定；摘要未给 Rényi 参数范围。"
+        ],
+        "limitations": [
+          "未核对指数公式、极限次序及催化系统约束。",
+          "strong converse 指数的确定不自动给出更低的 achievability 成本或可实施电路。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "直接对应 decoupling 和量子信息访问，能帮助比较不同解耦模型的强逆行为。"
+        ],
+        "follow_up": [
+          "读者建议：将催化与非催化版本放在同一误差约定下，对照指数表达以及 partially smoothed 信息量的边缘约束。"
+        ],
+        "relevance_score": 98,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-25T01:08:11+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.39191v1"
+      }
+    },
+    {
+      "id": "2612.39095",
+      "version": 1,
+      "analysis": {
+        "summary": "本文将 phase coexistence 与 quasi-local dissipative Gibbs sampler 的慢混合联系起来。作者分别讨论普遍的线性时间障碍，以及额外自由能屏障条件下更强的 stretched-exponential 障碍。",
+        "problem": "当有限体积 Gibbs 态趋于多相混合时，局域耗散动力学能否仍快速制备目标热态？哪些相结构足以迫使慢混合？",
+        "setting": "周期或开放边界、quasi-local Lindbladian Gibbs samplers；利用空间平均局域 order parameter 的涨落刻画相共存。",
+        "main_results": [
+          "若无限体积极限非 pure phase，相关空间平均量的方差在各尺寸上有正下界，作者据此证明关联 Lindbladian gap 闭合并给线性 mixing-time 下界。",
+          "若 extremal components 适当断开或有 discrete symmetry breaking，可由 free-energy barrier 得 stretched-exponential mixing 下界。",
+          "较弱共存条件仍给 ballistic 下界，从而排除 rapid mixing；例子含量子 Pirogov–Sinai 可控的经典模型有界量子扰动及 Heisenberg XXZ。"
+        ],
+        "techniques": [
+          "以序参量方差和自由能屏障连接平衡相结构与动力学瓶颈。"
+        ],
+        "assumptions": [
+          "耗散生成元需满足文中的准局域及目标态条件。",
+          "更强时间下界需要额外的相分量分离条件，不能由任何共存现象直接推出。"
+        ],
+        "limitations": [
+          "摘要未给精确距离、系统尺寸变量与 stretched-exponential 指数。",
+          "结论不是对任意全局量子算法、任意 bath 或所有热态制备模型的统一下界。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "为量子 Gibbs 态访问和制备算法提供物理限制，与 quantum-data/information access 主题相关；不以一般凝聚态相图本身作为入选理由。"
+        ],
+        "follow_up": [
+          "读者建议：核对准局域尾部与边界条件对混合下界的影响，并把单步模拟成本和总混合时间分开。"
+        ],
+        "relevance_score": 88,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-25T01:08:11+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.39095v1"
+      }
+    },
+    {
+      "id": "2612.39094",
+      "version": 1,
+      "analysis": {
+        "summary": "相关性筛查：本文研究经典 Z_(p^s)-linear propelinear Hadamard codes 与 permutation decoding，摘要没有建立量子 stabilizer 或逻辑 QEC 的具体连接。",
+        "problem": "构造并解码特定经典 Hadamard 码。",
+        "setting": "经典码、Gray image 与置换解码。",
+        "main_results": [
+          "摘要描述经典代数码结构与解码方法。"
+        ],
+        "techniques": [
+          "Gray 映射及 propelinear 结构。"
+        ],
+        "assumptions": [
+          "按摘要的经典码设置解读。"
+        ],
+        "limitations": [
+          "未见量子噪声模型、逻辑纠错或可测量认证任务。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "不满足本轮量子信息方法的具体任务连接要求。"
+        ],
+        "follow_up": [],
+        "relevance_score": 25,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-25T01:08:11+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.39094v1"
+      }
+    }
+  ]
+}
