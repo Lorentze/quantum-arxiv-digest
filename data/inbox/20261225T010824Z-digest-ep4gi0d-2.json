@@ -1,0 +1,376 @@
+{
+  "analyses": [
+    {
+      "id": "2612.39042",
+      "version": 1,
+      "analysis": {
+        "summary": "相关性筛查：本文针对经典数据的 qutrit kernel classification 做 channel-aware 优化，未建立量子数据学习或信息访问任务。",
+        "problem": "噪声下经典样本核分类的性能优化。",
+        "setting": "含各向异性噪声的 density-matrix simulation。",
+        "main_results": [
+          "摘要报告平均提升约0.24个百分点，同时 RBF baseline 更准确；QFI 保持不保证分类相关性。"
+        ],
+        "techniques": [
+          "噪声感知参数优化与核分类比较。"
+        ],
+        "assumptions": [
+          "性能来自文中模拟与数据设置。"
+        ],
+        "limitations": [
+          "未见 SPAM certification、量子样本复杂度或 quantum-data learning 的具体保证。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "属于 profile 排除的通用经典数据 QML，低相关拒绝。"
+        ],
+        "follow_up": [],
+        "relevance_score": 35,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-25T01:08:11+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.39042v1"
+      }
+    },
+    {
+      "id": "2612.38951",
+      "version": 1,
+      "analysis": {
+        "summary": "相关性筛查：本文讨论经典分布的 identity testing 及 instance-optimal 样本复杂度，摘要没有量子样本或量子访问模型。",
+        "problem": "在 total variation 意义下检验未知经典分布是否等于给定参考分布。",
+        "setting": "经典离散分布、精度与置信参数。",
+        "main_results": [
+          "作者研究依赖实例、精度和失败概率的检验复杂度。"
+        ],
+        "techniques": [
+          "经典统计检验及实例敏感分析。"
+        ],
+        "assumptions": [
+          "按经典采样模型理解。"
+        ],
+        "limitations": [
+          "不能把经典样本界直接当作 quantum copies 或量子态认证的界。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "缺少与 profile 量子任务的具体方法连接，低相关拒绝。"
+        ],
+        "follow_up": [],
+        "relevance_score": 30,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-25T01:08:11+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.38951v1"
+      }
+    },
+    {
+      "id": "2612.38944",
+      "version": 1,
+      "analysis": {
+        "summary": "相关性筛查：四 qubit 有限记忆碰撞冷却模型优化固定操作预算内的 relaxation allocation；摘要没有逻辑 QEC、SPAM 认证或量子数据访问保证。",
+        "problem": "固定预算下如何分配冷却循环中的弛豫时间。",
+        "setting": "小规模 collision-model cooling，5个循环。",
+        "main_results": [
+          "摘要给 polarization 从0.901741增至0.908467，绝对增加约0.00673；两区间策略取得所报增益的99.77%。"
+        ],
+        "techniques": [
+          "有限记忆动力学与时间分配优化。"
+        ],
+        "assumptions": [
+          "数字依赖具体模型和预算。"
+        ],
+        "limitations": [
+          "不能当作新的普适 HBAC bound，或相对 partner-pairing 的一般优势。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "虽涉及量子资源调度，但当前摘要没有与目标任务的足够具体连接，低于70分。"
+        ],
+        "follow_up": [],
+        "relevance_score": 58,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-25T01:08:11+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.38944v1"
+      }
+    },
+    {
+      "id": "2612.38882",
+      "version": 1,
+      "analysis": {
+        "summary": "本文以 convex split 的 purified-distance 强逆行为为中心，借助与 entanglement-assisted state splitting 的双向联系给出精确指数刻画。相关 one-shot 等价还必须保留参考边缘固定的约束。",
+        "problem": "Convex split 已是多种量子信息协议的工具，但超出可行率区域时，误差趋于失败的精确速度及其与操作任务的关系仍需匹配上下界。",
+        "setting": "convex split、EA state splitting，以及通信受限 state merging 和 catalytic decoupling；采用 purified distance。",
+        "main_results": [
+          "Achievability 从 convex split 转为 EA state splitting，作者强调不增加误差。",
+          "Converse 将 state splitting 归约回经辅助态优化的 convex split，匹配出 club-sandwiched mutual information 表示的精确指数。",
+          "给出与通信受限 merging、参考系统保持源边缘的 catalytic decoupling 及 partially smoothed mutual max-information 的 one-shot 等价。"
+        ],
+        "techniques": [
+          "通过操作归约对齐正向与逆向界。",
+          "对辅助态优化，并在 smoothing 中保留可行的边缘约束。"
+        ],
+        "assumptions": [
+          "参考 marginal 固定是任务约束的一部分，不可替换成完全自由的 smoothing。",
+          "具体误差参数与 Rényi 范围需查正文。"
+        ],
+        "limitations": [
+          "摘要未给指数公式或有限块长常数，未审核等价映射证明。",
+          "不能仅因名称相近就把本结果与无边缘约束的任意 decoupling 任务等同。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "直接对应 decoupling、信息访问及资源消耗的 one-shot/渐近连接，高度符合主题。"
+        ],
+        "follow_up": [
+          "读者建议：逐项对照 splitting、merging 与 catalytic decoupling 的误差、通信和参考边缘约束，再比较可操作的有限样本代价。"
+        ],
+        "relevance_score": 98,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-25T01:08:11+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.38882v1"
+      }
+    },
+    {
+      "id": "2612.38802",
+      "version": 1,
+      "analysis": {
+        "summary": "相关性筛查：本文以 Hubbard 模型的掺杂态制备与凝聚态条纹现象为目标，虽给 fault-tolerant 资源估算，摘要未连接到目标测量、认证或逻辑 QEC 方法。",
+        "problem": "用 digital adiabatic doping 制备 Hubbard 目标态。",
+        "setting": "局域势调节、Derby–Klassen encoding 与 MPS 模拟。",
+        "main_results": [
+          "摘要讨论196-site ring 与24×4模型中的状态制备和条纹。"
+        ],
+        "techniques": [
+          "绝热路径、数字电路及经典 MPS 验证。"
+        ],
+        "assumptions": [
+          "结果依赖具体模型、路径和模拟条件。"
+        ],
+        "limitations": [
+          "没有与目标 benchmarking、SPAM、设计、decoupling 或量子数据学习任务的具体保证；未审核完整资源估算。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "按 profile 的无目标测量连接的化学/凝聚态制备排除项处理，低于70分。"
+        ],
+        "follow_up": [],
+        "relevance_score": 55,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-25T01:08:11+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.38802v1"
+      }
+    },
+    {
+      "id": "2612.38797",
+      "version": 1,
+      "analysis": {
+        "summary": "作者用堆叠 neutral-atom 平面将 loading、readout 与 processing 分离，并为逻辑操作给出同步 ISA。入选依据是明确的 fault-tolerant 调度和逻辑资源估算，不是硬件平台本身。",
+        "problem": "如何避免阵列扩大后 ancilla 运输路径和选择性读出成为纠错循环瓶颈，并把逻辑算法编译到一致时序？",
+        "setting": "stacked atom planes、strip-selective illumination；具体实例为100个 distance-7 surface-code patches 的 megaquop ISA。",
+        "main_results": [
+          "每个 ancilla 使用不随阵列尺寸增长的相同短距离 hop，读出与装载平面独立。",
+          "架构描述保持 code-independent，但定量 ISA 例子采用 surface code。",
+          "编译 adders 和 factories 至同步 ISA；模型中的22-bit adder 运行3.6秒、失败概率≤0.01。"
+        ],
+        "techniques": [
+          "用空间分层组织原子装载、处理及读出。",
+          "将纠错、逻辑门和 factory 调度映射至同步指令集。"
+        ],
+        "assumptions": [
+          "3.6秒与失败率属于论文的模型估算，依赖物理操作和噪声假设。",
+          "code-independent 架构潜力不代表已对所有 high-rate code 给出同样性能。"
+        ],
+        "limitations": [
+          "摘要没有完整噪声预算、cycle time、ancilla 数或 factory 吞吐参数。",
+          "不是已运行100个逻辑patch的硬件演示；未审核估算及调度的正确性。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "明确连接 logical QEC、ancilla transport 和 magic factory 调度，符合逻辑容错资源主题。"
+        ],
+        "follow_up": [
+          "读者建议：核对失败概率如何在纠错、运输、读出和 magic consumption 间分配，并记录算法每次 logical target call 的资源。"
+        ],
+        "relevance_score": 94,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-25T01:08:11+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.38797v1"
+      }
+    },
+    {
+      "id": "2612.38655",
+      "version": 1,
+      "analysis": {
+        "summary": "本文利用 complete k-uniform weighted hypergraph 的结构计算 stabilizer Rényi entropy，并由 Choi 态的 magic 得到部分单元算符的 T-count 下界。该精确结构计算不应推广到任意 hypergraph 的高效模拟。",
+        "problem": "如何在带连续权重的结构化多体态中计算 magic，并把态的指标转成门综合的资源限制？",
+        "setting": "complete k-uniform weighted hypergraph states、相关 unitary 的 Choi states，以及单 weighted hyperedge 生成态。",
+        "main_results": [
+          "作者给出所研究 complete k-uniform 家族的 SRE 计算 O(n^7)。",
+          "证明相关 unitary 的 Choi 态与关联 hypergraph 态 Clifford-equivalent，并由 SRE 导出 T-count 下界。",
+          "研究 QFT Choi magic，并给单 weighted hyperedge 态的 stabilizer-fidelity 上界。"
+        ],
+        "techniques": [
+          "利用 complete uniform 结构聚合求和。",
+          "以 Choi–state 对应及 Clifford 不变性连接 state magic 与 gate resource。"
+        ],
+        "assumptions": [
+          "T-count 解释限于可精确 Clifford+T 综合的 unitary；不能把连续权重任意取值都当作有限 T 精确电路。",
+          "复杂度适用指定家族，不是任意超图。"
+        ],
+        "limitations": [
+          "摘要未给各上界和下界的显式公式，不能据标题补写。",
+          "未审核 SRE 计算、Clifford 等价或资源单调性证明；近似综合需另行处理误差。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "直接涉及 magic/stabilizers、Choi 信息及 T 资源，符合主题。"
+        ],
+        "follow_up": [
+          "读者建议：对可精确综合的小规模权重逐一比较下界与构造 T-count，并把近似误差作为独立扩展问题。"
+        ],
+        "relevance_score": 92,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-25T01:08:11+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.38655v1"
+      }
+    },
+    {
+      "id": "2612.38568",
+      "version": 1,
+      "analysis": {
+        "summary": "作者研究 ETH chaos 下 OTOT 关联衰减与 process memory，强调单频尾部不能控制联合频率尾部。更强衰减率必须额外假设，不能仅从 ETH 或等时四阶 cumulant 推出。",
+        "problem": "如何从多时量子关联得到可验证的记忆衰减信息，而不把不同解析性和频率尾部条件混为一谈？",
+        "setting": "OTOT correlators、conditional mutual information 及 full-process non-Markovian memory；例子包括 Haar circuits、kicked rotor 和 Ising simulations。",
+        "main_results": [
+          "摘要比较 conformal 基线3π/β与朴素2π/β，并说明额外 uniform joint-tail 条件下可得更强的2π/β及4π/(3β)型界。",
+          "引入 OTOT CMI 的 entropic connected-kernel witness；Rényi-2 情况在线性系数非零时给线性行为，von Neumann 版本在 positive-semidefinite plateaus 附近具有局部双侧展开。",
+          "作者给出独立于 preparation 和 measurement 的 full-process memory-loss rate 界，并用解析或模拟例子检验。"
+        ],
+        "techniques": [
+          "区分单频与联合频率尾部，使用 analytic strip 和 operator-diagonal second moments。",
+          "连接多时核与信息论记忆指标。"
+        ],
+        "assumptions": [
+          "更强 joint-tail 条件并非 ETH 或有限等时四阶 free cumulant 自动保证。",
+          "β、速率和信息量的具体定义须按正文，不能跨公式替换。"
+        ],
+        "limitations": [
+          "未审解析条件、常数及证明，摘要未支持一般 SPAM certification 协议。",
+          "这些速率不是 unitary-design mixing depth，也不是硬件实验噪声参数。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "与量子过程的信息访问、非 Markovian memory 的 preparation/measurement 独立刻画有具体联系，区别于仅研究一般混沌谱。"
+        ],
+        "follow_up": [
+          "读者建议：先核对每条速率对应的尾部假设和信息量，再考察实际数据中如何检验这些假设；该检验方案是读者后续提议。"
+        ],
+        "relevance_score": 86,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-25T01:08:11+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.38568v1"
+      }
+    },
+    {
+      "id": "2612.39560",
+      "version": 1,
+      "analysis": {
+        "summary": "本文给 linear nearest-neighbor（LNN）上的 Clifford synthesis 与 stabilizer-state preparation 构造更浅电路。关键不在单独优化 CNOT 子电路，而在安排可吸收 CZ 层的 CNOT 骨架，从整个 Clifford 正规形降低双 qubit 深度。作者的最坏情形界与随机实例数值结果应分别解读。",
+        "problem": "Clifford 原语用于纠错编码、randomized benchmarking 和 classical shadows；LNN 连接下，任意连通电路加 SWAP 的通用做法会付出额外深度。本文直接为线形拓扑合成，比较文中既有 Clifford 深度7n−4与 stabilizer 制备2n−2的构造。这里深度是并行双 qubit/CNOT 层数，不是所有单 qubit 门也收费的总时钟周期。",
+        "setting": "n 个 qubit 排成路径，仅相邻双 qubit 门；Clifford 用 H、S、CNOT 描述，允许借单 qubit 共轭把 native CZ 转成 CNOT。算法输入为 Clifford tableau 或目标 stabilizer 状态，合成采用经典多项式时间。",
+        "main_results": [
+          "作者证明任意 Clifford 的 CNOT-depth 至多6n；若允许最终 qubit permutation，至多5n。后一个界允许逻辑输出重标记，不能无条件算作固定输出顺序的物理电路。",
+          "任意 stabilizer 态制备深度至多 n+⌈n/2⌉+3；允许 qubit permutation 时至多 n+3。它们是构造上界，正文没有在这里声称所有任务都达到全局最优。",
+          "CNOT 电路拆成三个 brickwork 骨架：前两部分的盒子深度均 n，分别对应最多3n和2n的 CNOT-depth，残余 CNOT 部分最多 n。单看6n的 CNOT 合成本来不如已有5n，但它能吸收相邻 CZ 层，因而完整 Clifford 更浅。",
+          "随机 Clifford 的数值评估用3至50 qubit、每个规模100个均匀随机实例；残余深度增长很慢，整体接近5n。该证据是有限规模数值观察，不能替代最坏情形6n保证。"
+        ],
+        "techniques": [
+          "利用 Bruhat decomposition 和 triangularization，把线性可逆变换改写为 SWAP-type brickwork 及残余 CNOT；通过 staircase 重写把 CZ 的支撑逐步移除，代价为插入单 qubit S。",
+          "Stabilizer 态先转为 local-Clifford 等价 graph state；利用二分邻接矩阵的秩结构，将图拆成两部分并在三角骨架上吸收相位。残余电路把二分矩阵调到所需 lower-triangular 分解形式。"
+        ],
+        "assumptions": [
+          "门深度计数把单 qubit Clifford 操作视作不增加 CNOT-depth；真实单 qubit 延迟、并行控制限制与误差仍需器件映射。",
+          "所有双 qubit 门必须满足 LNN，允许置换与固定物理输出排列是不同规格。",
+          "构造只用 Clifford 操作，不需要 T/magic 资源；本文的主要量不是 shot 数、目标黑盒调用数或容错综合后的时空体积。"
+        ],
+        "limitations": [
+          "没有硬件噪声实测，较小深度不自动等于较低实际失败概率；同时门的串扰和 single-qubit 插入代价未由本次阅读量化。",
+          "正文许多证明使用图形重写。HTML 对图中文字和部分矩阵宏提取不完整，本报告核对了定理陈述、资源口径和重写机制，没有逐图独立验证等式。",
+          "本次实际阅读 v1 正文开头约47000字符范围内的相关章节；其余细节、所有图形证明及参考文献未完整审阅。",
+          "本报告阅读指定 v1 的 HTML 正文节选，提取文本至多 60000 字符；未逐项核查全部证明、附录和图表，公式宏与图中文字可能提取不完整。作者结论不等于独立证明核验。"
+        ],
+        "relevance": [
+          "直接改善 benchmarking/shadow 的 Clifford 随机化原语和 stabilizer 制备，并以明确拓扑及资源度量连接 logical QEC。",
+          "读者需要区分“基础原语变浅”与“完整 SPAM-robust 认证协议更省样本”：本文没有给出后者的新样本界。"
+        ],
+        "follow_up": [
+          "读者建议：按实际输出排列要求分别编译允许重标记和固定排列两版，记录双 qubit 深度、单 qubit 层、运输及总门数。",
+          "读者建议：将改写应用到具体 stabilizer-code 编码或 benchmarking 电路，比较相同噪声模型下的失败率；这是读者提出的验证任务。"
+        ],
+        "relevance_score": 97,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-25T01:08:11+00:00",
+        "evidence_level": "full_text_excerpt",
+        "source_url": "https://arxiv.org/html/2612.39560v1"
+      }
+    },
+    {
+      "id": "2612.39543",
+      "version": 1,
+      "analysis": {
+        "summary": "作者构造不使用 ancilla 的高阶 approximate unitary designs，在连续单、双 qudit 门模型中同时达到门数与深度的渐近最优量级。核心是相关的多 qudit block 分布与依赖 Casimir 的逐表示收缩；这与把每个双 qudit 门独立 Haar 抽样不同。",
+        "problem": "高阶设计需要控制巨大 moment space。若所有非平凡 irreducible representations 都套同一个最坏 spectral gap，维数损失会带来额外资源；独立 Haar 局部门还允许弱纠缠的稀有实现主导高阶矩。本文试图同时移除这两种障碍，而非只提高一个统一谱隙常数。",
+        "setting": "固定 local dimension d≥2、固定 γ>0及固定0<ε<1；t≥⌈n^γ⌉。误差为 moment superoperator 相对 Haar twirl 的 CP-order 比较：(1−ε)E_t≤CP M_μ,t≤CP(1+ε)E_t，对外加 reference 也有效。电路只作用于原 n 个 qudit，无 measurement、postselection 或 ancilla；深度按不相交门层计。",
+        "main_results": [
+          "令 H_d(n,t)=log binom(d^(2n)+t−1,t)，作者定理给最优门数 Θ(H_d/log[2n(t+1)])、深度 Θ(H_d/{n log[2n(t+1)]})，常数依赖 d、γ、ε。",
+          "固定 c>0的 polynomial order t=⌊n^c⌋ 下，门数 Θ(nt/log n)、深度 Θ(t/log n)；固定0<α<2的 t=⌊d^(αn)⌋ 下，分别 Θ(t)、Θ(t/n)。不能把后者直接延伸到饱和后的所有指数区间。",
+          "当 ε 也变化时，指数阶构造给 O(t+n t^(5/16)log(2/ε)) 门、O(t/n+t^(5/16)log(2/ε)) 深度；因此固定误差的 Θ 结论并不隐藏任意精度免费。",
+          "作者还给极高阶 t≥d^(4n) 时的饱和量级 Θ(d^(2n)) 门及 Θ(d^(2n)/n) 深度。本报告不据此补写中间过渡区间的简化公式。"
+        ],
+        "techniques": [
+          "Clustered star circuit 由中心 block 依次与伙伴 block 相互作用；每次耦合交替使用两块上的 diagonal subcircuit 与各自块内子电路，块内门采样来自相关、经条件化的分布，排除算符扩散差及相位抵消的尾部。低阶区间再用小块电路的 gluing。",
+          "先建立双块 partial trace 的 inverse-moment estimate，再转为 subsystem quadratic Casimir 的算符不等式，让较高 Casimir eigenvalue 的表示更快衰减，以控制按维数加权的全部表示，而不统一取最慢速率。",
+          "把多块操作精确综合为连续单、双 qudit 门；下界通过 Haar moment Choi rank 与电路可产生的多项式空间维数比较建立。"
+        ],
+        "assumptions": [
+          "固定 d、γ、ε 的量级结论不包括它们随 n 增长时的常数控制。",
+          "block 内的 brickwork 综合不意味着全 n-qudit 电路满足固定二维或一维硬件几何；整体 block 交互及路由要另计。",
+          "连续门数不是有限离散 gate set 的 T-count；抽取条件化分布的经典计算和有限精度实现成本也不能仅由量子门层数得出。"
+        ],
+        "limitations": [
+          "未独立审核长篇 inverse-moment、Casimir 不等式及下界证明；本次提取上限60000字符，实际重点阅读前约32000字符的主定理、架构与证明概览，后续技术推导未完整检查。",
+          "结果是特定 ensemble 的构造及理论资源界，不能套到任意 independent-Haar brickwork，更不等于实验 shots 或 benchmarking sequence length 的直接改进。",
+          "本报告阅读指定 v1 的 HTML 正文节选，提取文本至多 60000 字符；未逐项核查全部证明、附录和图表，公式宏与图中文字可能提取不完整。作者结论不等于独立证明核验。"
+        ],
+        "relevance": [
+          "直接对应 random circuits/designs 与 decoupling 原语，同时要求清楚区分连续门、深度、ancilla 和有限精度 magic 成本。",
+          "CP-order 相对误差适合比较设计作为高阶信息处理原语的保证，但具体任务仍需自己的误差与调用数分析。"
+        ],
+        "follow_up": [
+          "读者建议：先在固定 t、ε 的可计算小系统检验相关 block 采样的 moment operator，并单列经典抽样成本。",
+          "读者建议：给指定硬件增加路由和离散门综合后，重新比较门数、深度与 ancilla；这些是读者后续方案，并非本文已证明的硬件优势。"
+        ],
+        "relevance_score": 99,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-25T01:08:11+00:00",
+        "evidence_level": "full_text_excerpt",
+        "source_url": "https://arxiv.org/html/2612.39543v1"
+      }
+    }
+  ]
+}
