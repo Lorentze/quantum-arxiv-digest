@@ -1,0 +1,274 @@
+{
+  "analyses": [
+    {
+      "id": "2612.40447",
+      "version": 1,
+      "analysis": {
+        "summary": "作者构造plain-model的non-interactive classical verification：预先公布验证key后，量子prover对选定电路只发一条经典answer与proof，验证者离线检查。本文依赖既定计算安全假设，不是无条件设备认证。",
+        "problem": "能否把交互式classical verification改为plain model中非交互、并保持adaptive soundness？",
+        "setting": "预处理key后选择circuit/input，secret-key verifier；假设多项式模数LWE对量子算法具有文中所需的次指数安全性。",
+        "main_results": [
+          "作者称completeness和adaptive soundness errors均negligible。",
+          "用hidden Pauli measurements估计history-state energy。",
+          "单trial decoded outcomes与共同pseudo-state一致至negligible误差，pseudo-state只需在stabilizer states上非负；history test的energy gap在该放松下保持。"
+        ],
+        "techniques": [
+          "隐藏Pauli测量和针对pseudo-state放松设计的circuit-history test。"
+        ],
+        "assumptions": [
+          "是基于计算假设的协议及安全性证明；不评价或推进LWE的求解算法或硬度。"
+        ],
+        "limitations": [
+          "摘要未给prover/verifier规模、有限安全参数或noise robustness，未审核安全性及能隙证明。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "与量子计算结果的信息访问与验证直接相关；不等同SPAM鲁棒gate-fidelity估计。"
+        ],
+        "follow_up": [
+          "读者建议：核对verification overhead及容错prover需求，明确计算soundness与物理噪声误差如何分开处理。"
+        ],
+        "relevance_score": 85,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-26T01:09:45+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.40447v1"
+      }
+    },
+    {
+      "id": "2612.40386",
+      "version": 1,
+      "analysis": {
+        "summary": "BMPE把每个flagged atom的loss exclusivity加入BP，再以后验belief给matching graph加权，连接精确但昂贵的Envelope-MLE和较快但近似的Envelope-Matching。",
+        "problem": "延迟loss检测使候选丢失时刻互斥，如何利用该结构而避免mixed-integer解码的高代价？",
+        "setting": "rotated surface memory及重复transversal-CNOT；Pauli envelopes、BP与matching。",
+        "main_results": [
+          "每个flagged atom加入一个exclusivity factor及高效更新；acyclic factor graph上作者证明恢复exact posterior marginals。",
+          "纯loss、d=13时，相对Envelope-Matching的per-round logical-error降低最高18.7倍（memory）、78.1倍（重复CNOT）。",
+          "d=5时logical error在MLE两倍以内，约快100倍。",
+          "单核平均每syndrome轮少于0.41 ms（memory至d=11）、0.79 ms（CNOT至d=9）。"
+        ],
+        "techniques": [
+          "保留候选loss时刻互斥，用BP posterior调整matching权重。"
+        ],
+        "assumptions": [
+          "exact posterior结论限acyclic图；带环实际码的准确度是另一个问题。",
+          "速度与失败率数据对应不同d和任务，不应混配。"
+        ],
+        "limitations": [
+          "平均吞吐不保证tail latency或feedforward deadline；摘要未给混合噪声全部结果，未审证明。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "直接对应atom-loss logical QEC及实时decoder资源。"
+        ],
+        "follow_up": [
+          "读者建议：比较相同loss模型的逻辑误差、平均吞吐和P99 latency，特别检验带环图上的posterior校准。"
+        ],
+        "relevance_score": 98,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-26T01:09:45+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.40386v1"
+      }
+    },
+    {
+      "id": "2612.40289",
+      "version": 1,
+      "analysis": {
+        "summary": "本文分离lattice geometry与stabilizer patterns，在semi-hyperbolic格上设计更高率tile codes。数据支持有限实例上的rate-distance改善，不能直接解释为更好的circuit-level逻辑表现。",
+        "problem": "在给定连接几何下，是否必须沿用对应surface code的stabilizer pattern？",
+        "setting": "fine-grained hyperbolic tessellations；保留对应surface-code的数据qubit及stabilizer位置。",
+        "main_results": [
+          "给出stabilizer supports的polynomial表示，用局域旋转区分高degree顶点边及格对称定位。",
+          "weight≤8检查在研究的14个有限格上均比对应surface code同时有更高rate与distance。",
+          "更高weight检查得到[[900,654,4]]及[[300,56,18]]，分别展示rate提高81.75倍及kd²/n提高45.36倍。"
+        ],
+        "techniques": [
+          "半双曲格上的tile pattern代数表示与实例构造。"
+        ],
+        "assumptions": [
+          "两个改善因子对应不同实例及指标，不是一个码的同时倍数；高rate与大distance不自动含更低measurement开销。"
+        ],
+        "limitations": [
+          "摘要未给decoder、syndrome schedule、阈值或等物理资源逻辑错误比较。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "直接对应logical QEC及connectivity、check weight资源选择。"
+        ],
+        "follow_up": [
+          "读者建议：对相同噪声与可实现测量schedule评估逻辑错误，并把高weight检查引入的ancilla和相关错误算入。"
+        ],
+        "relevance_score": 95,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-26T01:09:45+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.40289v1"
+      }
+    },
+    {
+      "id": "2612.40272",
+      "version": 1,
+      "analysis": {
+        "summary": "作者用hidden-basis quantum bandits规约设计gap-agnostic ground-state preparation，无需预先给gap下界或保证初态overlap。所报资源为Hamiltonian-evolution queries，不是总gate数。",
+        "problem": "既有near-optimal制备常依赖已知gap界和guiding态；缺少两者时，能否依据实际激发谱自适应制备？",
+        "setting": "n维Hamiltonian，范数≤α，以Hamiltonian evolution访问；n是Hilbert维数而非qubit数。",
+        "main_results": [
+          "unique ground state情形query上界Õ(α√d_eff/Δ)，d_eff≤n−1按激发能距平方反比加权；对一类Hamiltonian给匹配至polylog的下界。",
+          "cold-start baseline为Õ(α√n/Δ)；新界可有二次改进。",
+          "无unique promise时，制备能量距基态≤ε的态用Õ(α√n/ε) queries，作者称至polylog最优。",
+          "有γ>0 overlap guiding态时可用Õ((α/γ)√L_H)，依赖全部激发层级。"
+        ],
+        "techniques": [
+          "把制备归约为hidden-basis best-arm identification，arms是未知正交态；也应用于reversible Markov stationary态。"
+        ],
+        "assumptions": [
+          "gap未知不表示成本与Δ无关；guiding overlap γ的幅度/概率约定需正文核对。"
+        ],
+        "limitations": [
+          "摘要未给演化时间精度、失败概率及L_H完整定义；不把energy accuracy等同ground-state fidelity。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "明确涉及量子态访问及query资源tradeoff，符合任务导向筛选。"
+        ],
+        "follow_up": [
+          "读者建议：核对query定义中的演化时长与控制成本，把n维写成q-qubit维数后重算实际资源。"
+        ],
+        "relevance_score": 91,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-26T01:09:45+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.40272v1"
+      }
+    },
+    {
+      "id": "2612.40270",
+      "version": 1,
+      "analysis": {
+        "summary": "CASCO将跨层gate重写与zoned neutral-atom movement合并优化，具体连接到surface-code syndrome rounds，而不只是通用软件工程。",
+        "problem": "仅在既有two-qubit依赖层内优化放置会遗漏哪些可恢复并行性？",
+        "setting": "14种ZX-calculus重写，扩展native basis；lexicographic目标优先two-qubit depth D₂q，再lower到分区backend。",
+        "main_results": [
+          "71个QASMBench电路改善15个且无回退，D₂q几何平均降低11.0%。",
+          "部分算术电路消除全部Rydberg stages，repetition-code syndrome depth减半；surface-code跨轮atom transfers保持34，而input-order成本76至304。",
+          "相同movement cost model下相对ZAC式single-step reuse最高减少95.7%移动。"
+        ],
+        "techniques": [
+          "跨single-qubit操作移动two-qubit门，结合multistep atom reuse、interaction-aware placement及QEC frontend。"
+        ],
+        "assumptions": [
+          "约42倍movement/pulse时长比属于本文硬件cost model；D₂q不是整个执行wall time。"
+        ],
+        "limitations": [
+          "摘要未给等噪声下logical fidelity或阈值，不把compiler指标直接当容错性能。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "有明确QEC syndrome及通信资源连接，相关但需保留软件cost-model局限。"
+        ],
+        "follow_up": [
+          "读者建议：将相同syndrome电路的运输、readout、串扰和idle噪声同时计入，再比较logical error而非只看D₂q。"
+        ],
+        "relevance_score": 86,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-26T01:09:45+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.40270v1"
+      }
+    },
+    {
+      "id": "2612.41425",
+      "version": 1,
+      "analysis": {
+        "summary": "本文把“测哪些短probe”和“据测量如何补偿目标电路”联合学习，用device-specific但跨目标电路共享的策略代替手工诊断规则。重点是经新鲜hardware measurements条件化的coherent-error compensation；它既不输出完整noise channel，也不是任意SPAM下的保真度认证定理。",
+        "problem": "固定噪声模型或过期backend calibration可能遗漏带符号的coherent偏差及circuit context。作者希望让模型直接从corrected circuit的质量反馈学习测量和动作，而不提供noise parameters或oracle correction labels。目标是执行前的unitary补偿，不能逆转一般relaxation或随机dephasing。",
+        "setting": "输入为已映射到QPU的目标电路；selector按qubit、gate、层及timing选probe，GNN融合测量与circuit-action graph。策略按backend训练，推理时权重固定、重新测probe，无需每个新目标重训。允许backend可综合的单qubit及双qubit Pauli rotations，而非仅无噪声单qubit门加某个固定target gate。",
+        "main_results": [
+          "三台IBM Heron r2设备、每台32个held-out 11-qubit电路上，作者报告平均residual state infidelity相对无修正降低1.7–3.0倍，优于测试的DD及CA-EC实现。这里比较的是该benchmark的均值，不是每种电路、每次硬件状态或所有现有方法的统一优势。",
+          "主实验使用hardware-derived response profiles配置的local simulator训练，再对较晚硬件状态固定权重部署；另一个reduced-budget实验才展示从随机初始化用live QPU measurements训练，32个held-out电路均优于无修正。两组证据不能混写成全规模纯在线训练。",
+          "实验候选pool为120个probe settings，选择K_C=min(K,候选数)个不同setting，各用S_p shots，部署probe额外shots为K_C S_p。多qubit局域records可复用同一setting的shots，不能把每条record都重复收费。",
+          "修正位置为每个layer gap的单qubit或合法connected pair；动作Off、Insert或Fuse。Insert实施exp(−iαR/2)，Fuse在相同轴及support兼容时更新前层门角度，理想等价不意味着硬件时长和错误相同。"
+        ],
+        "techniques": [
+          "selector MLP给候选分数和有界连续角度；两层message passing的GNN按同support跨gap和单/双qubit关联边输出合法动作与角度，确定性rewrite产生可执行电路。",
+          "训练用classically computable ideal outputs评分，包含MPS、near-Clifford、anchor及可模拟Trotter families；离散选择用reward，连续输出用parameter-shift测量训练。其训练成本与部署probe成本应分账。"
+        ],
+        "assumptions": [
+          "模型依赖backend、模板库、可执行动作及training distribution；无需显式noise parameters不等于不用任何硬件知识。",
+          "Fresh probe只能提供其测量时间窗的证据，不能保证probe到target期间任意漂移或不可重复SPAM都消除。",
+          "可加双qubit修正和多种probe，故并不满足仅单qubit可信控制及固定noisy target的受限模型。"
+        ],
+        "limitations": [
+          "本次阅读指定v1开头约32000字符的动机、架构与训练描述；60000字符截取后部、完整实验表、附录与图形未全部审阅。未独立复算实验误差条或统计显著性。",
+          "1.7–3.0倍指residual state infidelity的比值，不是gate infidelity或diamond distance；摘要与本次节选未给可通用于所有电路的shot-optimal保证。",
+          "未从已读范围核实实验具体K、S_p、最长probe sequence及total target-gate calls，不能用“bounded probe”替代这些成本。",
+          "本报告阅读指定 v1 的 HTML 正文节选，提取文本至多 60000 字符；未逐项核查全部证明、附录和图表，公式宏与图中文字可能提取不完整。作者结论不等于独立证明核验。"
+        ],
+        "relevance": [
+          "与coherent calibration、probe选择和hardware drift下的benchmarking有直接连接。论文把测量用途与最终补偿质量联合优化，是可借鉴的设计机制；但对受限SPAM认证问题仍缺noise-model可辨识性及可靠误差保证。"
+        ],
+        "follow_up": [
+          "读者建议：构造等shot预算对照，分别记训练shots、部署shots、最长sequence及target calls，检验fresh probes带来的增益能否覆盖开销。",
+          "读者建议：在漂移与SPAM变化下比较估计参数稳定性、held-out observable和实际补偿后的质量；这是读者验证方案，不是本文已证明结论。"
+        ],
+        "relevance_score": 98,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-26T01:09:45+00:00",
+        "evidence_level": "full_text_excerpt",
+        "source_url": "https://arxiv.org/html/2612.41425v1"
+      }
+    },
+    {
+      "id": "2612.41411",
+      "version": 1,
+      "analysis": {
+        "summary": "本文以cohomology operation和topology组织qLDPC constant-depth diagonal logical gates，利用logical membrane的self-intersection走出只计不同膜交点的cup-product构造。重要限制是diagonal hierarchy、指定addressed sector及层级相关码参数，不能据标题视为完整低开销universal gate set。",
+        "problem": "好的qLDPC memory参数不自动带来低成本logical computation。作者先在projective-space primitive上读出相位门，再把保交结构映射到expander-based code complex，尝试将拓扑逻辑门与较好编码参数合并。",
+        "setting": "令n=2^k，N为physical qudit数。Higher Pontryagin power计单个logical membrane的n-fold self-intersection并给模2^(k+1)相位；primitive为CP^n=Sym^n(S²)。用两classical expander codes的product代替sphere，构造symmetric product codes；再通过balanced covering改善参数。",
+        "main_results": [
+          "固定k的symmetric product family在g=Θ(N^(1/2^k))个addressed逻辑qubit上实现level k+1的全部diagonal gates。k=2时T可作用于任意单点集合，CS于任意pairs，CCZ于任意triples；同一integration-cycle框架可同时安排。",
+          "该family的addressed sector有d_X=Θ(N^(1−1/n))，d_Z=Θ(N^(1/n))，后者要求expander第二奇异值小于local code的relative dual distance。其余logical qudits需置于∣0⟩，这些距离不是不加限制的整个code distance。",
+          "对balanced第四对称幂，任意固定ε>0可得至少N^(1−ε)个individually addressable T，以及同量级disjoint pairs上的CS，d_Z=Θ(N/log³N)、d_X=Ω(N/log³N)。该版本距离属于完整码；经restriction of scalars可为constant-weight stabilizer的qubit CSS。不能把这里CS的disjoint-pair结果替换成任意pair全连接结论。",
+          "作者明确几乎线性参数只在第三层证明，更高层会降低addressed-qubit exponent；平衡构造渐近常数远离实用范围。"
+        ],
+        "techniques": [
+          "以morphism保存cohomology operation与intersection，将primitive的integration cycle搬到码复形；local code的multiplication property负责保证门在code上良定义。",
+          "sheaf-code版本借Galois ring提升相位；Reed–Solomon local codes把条件转为degree budget n(k₀−1)+1<Δ/2，边标签还需条件，在充分大field与有余量预算下作者对random labelings证明。",
+          "balanced product通过covering的sheets标记logical degrees of freedom，规避未平衡symmetric power的N^(1/n)计数限制。"
+        ],
+        "assumptions": [
+          "常数depth是固定层级下码连接结构上的门层数，不是固定二维nearest-neighbor hardware中的相同深度。",
+          "需multiplication、spectral及labeling条件；field size、检查weight与常数依赖不能忽略。",
+          "结果仅覆盖diagonal门，补足universal set所需的non-diagonal Clifford、decoder及完整fault-tolerant schedule不在该构造结论内。"
+        ],
+        "limitations": [
+          "本次重点阅读v1前约23000字符的主定理概览和scope，后续长篇代数证明、附录、figure与具体synthesis未完整核查；提取总上限60000字符。",
+          "未审距离证明、random-labeling概率和所有morphism兼容性，作者定理不等于独立验证。",
+          "不把addressable non-Clifford直接换算成已证明的T-factory时空优势；需要物理gate实现、syndrome及logical error预算。",
+          "本报告阅读指定 v1 的 HTML 正文节选，提取文本至多 60000 字符；未逐项核查全部证明、附录和图表，公式宏与图中文字可能提取不完整。作者结论不等于独立证明核验。"
+        ],
+        "relevance": [
+          "直接连接logical QEC、非Clifford可寻址性和magic开销。区分完整diagonal hierarchy、sector restriction与balanced-family的门集范围，对比较理论编码资源尤为关键。"
+        ],
+        "follow_up": [
+          "读者建议：逐项列出k、field、local code、检查weight与addressed sector，再对照同一physical connectivity的完整gadget。",
+          "读者建议：将disjoint CS的调度成本和任意pair逻辑需求分开，比较加入non-diagonal门后是否仍保留预期优势。"
+        ],
+        "relevance_score": 99,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-26T01:09:45+00:00",
+        "evidence_level": "full_text_excerpt",
+        "source_url": "https://arxiv.org/html/2612.41411v1"
+      }
+    }
+  ]
+}
