@@ -1,0 +1,356 @@
+{
+  "analyses": [
+    {
+      "id": "2612.41267",
+      "version": 1,
+      "analysis": {
+        "summary": "相关性筛查：本文提出无需独立控制线的可调耦合器，主要证据是无退相干条件下的器件仿真；摘要未给具体 benchmarking、SPAM 认证或逻辑纠错方法。",
+        "problem": "通过 qubit 频率调节有效耦合以减少布线。",
+        "setting": "互感耦合模型及 CZ 工作点优化。",
+        "main_results": [
+          "作者称无退相干模拟中47.5 ns门保真度超过99.99%；解耦点 XY 与残余 ZZ 同时消失。"
+        ],
+        "techniques": [
+          "频率调节和分步工作点优化。"
+        ],
+        "assumptions": [
+          "保真度明确排除退相干，不是器件实测。"
+        ],
+        "limitations": [
+          "未见估计精度、shot预算、SPAM鲁棒性或逻辑误差数据。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "与本轮研究问题的连接不足，按一般硬件方案低相关拒绝。"
+        ],
+        "follow_up": [],
+        "relevance_score": 55,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-26T01:09:45+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.41267v1"
+      }
+    },
+    {
+      "id": "2612.41253",
+      "version": 1,
+      "analysis": {
+        "summary": "相关性筛查：本文比较经典医学图像分布漂移下的 quantum feature-map bandwidth，属于经典数据 QML，未给量子数据学习保证。",
+        "problem": "源分布选择的 bandwidth 是否适用于目标分布。",
+        "setting": "无噪声模拟，医学图像及经典 RBF 对照。",
+        "main_results": [
+          "源分布选出的 bandwidth 在三种漂移中均超过测试网格内目标最优值；经典 logistic regression 优于两类源选 quantum kernels。"
+        ],
+        "techniques": [
+          "核矩阵有效秩及目标 AUC 比较。"
+        ],
+        "assumptions": [
+          "预处理和调参使用源数据；回顾性 probe 使用目标标签。"
+        ],
+        "limitations": [
+          "结果依赖数据与网格，不是 quantum-data sample complexity 或认证界。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "符合 profile 中通用经典数据 QML 排除项。"
+        ],
+        "follow_up": [],
+        "relevance_score": 25,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-26T01:09:45+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.41253v1"
+      }
+    },
+    {
+      "id": "2612.41205",
+      "version": 1,
+      "analysis": {
+        "summary": "作者利用干涉解释局域谱何时隐藏空间 bath correlations，并提出 ancilla-free Ramsey 读出。相关性在于从受限的局域测量访问环境相关信息，而非一般振动光谱。",
+        "problem": "一个局域电子添加谱何时看不见不同路径间的振动相关，又如何通过可控干涉恢复信息？",
+        "setting": "实 hopping 网络、Aharonov–Bohm cage；实线性耦合到固定温度 thermal harmonic modes，已知局域 force spectra。",
+        "main_results": [
+          "作者给出对相关性完全盲视与所有时刻 bare interarm transfer 被干涉抵消之间的充要关系。",
+          "固定磁通下加静态 gate 可恢复 transfer；pure dephasing 模型中一个 gated spectrum 决定 cross spectrum，预测完整两路径 visibility，含 revival。",
+          "弹簧链例子中，即使等时 force covariance 为零也可显现速度相关；据此提出单超导 qubit 对 storage modes 的 Ramsey 读出。"
+        ],
+        "techniques": [
+          "用干涉开关把不可见相关性转入局域可测谱。"
+        ],
+        "assumptions": [
+          "反演结论依赖指定热谐振子、实耦合、已知局域谱及 pure-dephasing 条件。"
+        ],
+        "limitations": [
+          "未审反演证明、误差稳定性、有限 shots 与硬件实现；Ramsey 方案是提议，不能称实验演示。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "与 measurement access 和具体环境相关性表征任务相关。"
+        ],
+        "follow_up": [
+          "读者建议：核对 cross-spectrum 反演的可辨识条件，并单独研究有限带宽和 SPAM 对估计稳定性的影响。"
+        ],
+        "relevance_score": 82,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-26T01:09:45+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.41205v1"
+      }
+    },
+    {
+      "id": "2612.41187",
+      "version": 1,
+      "analysis": {
+        "summary": "TimeLeap 为延迟发现的 atom loss 设计可撤回最近一次提交的 streaming BP decoder。论文把逻辑失败率、edge-update工作量、syndrome吞吐与端到端延迟分别报告。",
+        "problem": "丢失只在读出时被发现且时刻未知，传统固定滑动窗口如何避免过早确定错误历史？",
+        "setting": "固定 decoding graph；256轮 BB144 memory circuit，另测 BB72/BB144 的 GPU执行。",
+        "main_results": [
+          "四轮窗口在 depolarizing noise 下相对最佳常规 sliding window 将失败减少34–52%、edge updates减少95–98%。",
+          "通过共享候选 loss-location error variables 并强制互斥，BB144 相对 raw hyperedges 的失败减少68%。",
+          "RTX 5090 上支持3 ms syndrome period，中位端到端延迟低于18 ms；BB144 在1.25 ms period下，一次最多提交四个排队轮次使 P99延迟相对单轮提交降低52%。"
+        ],
+        "techniques": [
+          "复用窗口间消息，commit region一致即停止，允许修订最近已提交轮；用互斥约束编码单个原子只能丢失一次。"
+        ],
+        "assumptions": [
+          "改善百分比对应不同噪声、基线和实验，不可相乘；吞吐周期不等于单个样本的端到端 latency。"
+        ],
+        "limitations": [
+          "摘要未给完整物理噪声率、训练或参数选择条件；未审循环图上 BP 的失效情形与所有尾延迟。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "直接对应 logical QEC 的动态信息与 decoder资源。"
+        ],
+        "follow_up": [
+          "读者建议：在相同 loss/读出延迟模型下比较失败率、P99 latency及内存；检验允许撤回一轮时的实际feedforward约束。"
+        ],
+        "relevance_score": 97,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-26T01:09:45+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.41187v1"
+      }
+    },
+    {
+      "id": "2612.41114",
+      "version": 1,
+      "analysis": {
+        "summary": "本文显示 energy bias 的改善可能来自 observable-dependent cancellation，不能代表同一电路所有 observable 都更准确。作者用 folding susceptibility 区分弱噪声展开与有限噪声的偏好。",
+        "problem": "Zero-noise extrapolation 应以何种可观测量评价，global与local folding 的差异是否只是更多噪声？",
+        "setting": "12-qubit kicked Ising和spinless t–V电路；post-gate biased Pauli噪声，p=10⁻³。",
+        "main_results": [
+          "global folding相对local可使能量偏差约改善十倍或两倍，却把交错序参量误差恶化超过20倍，且Ising两个能量分量各自都变差。",
+          "stationary independent Pauli噪声下完整odd-fold Richardson展开共享post-gate一阶残差，二阶差异由gate-pair folding susceptibility给出，对k≥2不依赖阶数。",
+          "等价CNOT→CZ重编译可保持一阶残差而翻转能量susceptibility及有限噪声偏好；对称门噪声去除一阶残差，连续抵消窗口按O(p^(k−1))缩小。"
+        ],
+        "techniques": [
+          "弱噪声展开与三倍folding backward causal cone；比较可观测量局域性及fermionic parity-string长度。"
+        ],
+        "assumptions": [
+          "解析结论要求stationary independent噪声；有限p的高阶项可反转二阶趋势。"
+        ],
+        "limitations": [
+          "没有一般噪声下统一优势；摘要未给shots方差成本，低bias不等于低均方误差。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "直接涉及error mitigation与benchmark指标选择，对认证中区分bias、variance和资源有用。"
+        ],
+        "follow_up": [
+          "读者建议：对相同shot预算报告多个observable的MSE，避免只依据总能量选择folding方案。"
+        ],
+        "relevance_score": 91,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-26T01:09:45+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.41114v1"
+      }
+    },
+    {
+      "id": "2612.40885",
+      "version": 1,
+      "analysis": {
+        "summary": "作者证明对角AME拼接码的距离受gate range而非叠加深度控制：指定框架中d≤2R+1。这个结论针对可交换对角拼接，不能推广到任意深电路编码。",
+        "problem": "小AME码达到Singleton界，拼接后能否仅靠增加电路深度得到随总长度增长的距离？",
+        "setting": "周期边界一维controlled-phase拼接；codeword-stabilized框架，R为相互作用qudit的最大循环间距。",
+        "main_results": [
+          "作者给出独立于depth的d≤2R+1。",
+          "四层qutrit例子基于AME(4,3)，块数增长时distance恰为4。",
+          "对所研究固定周期couplings，最终距离等于logical free distance，即有限线算符中非平凡逻辑作用的最小weight。"
+        ],
+        "techniques": [
+          "在CWS框架追踪有限支撑逻辑算符，以logical free distance分析周期拼接。"
+        ],
+        "assumptions": [
+          "需要指定diagonal gates、周期结构及gate-range定义；任意非对角或非周期拼接不自动受同一界约束。"
+        ],
+        "limitations": [
+          "未审距离界和exact-distance证明；摘要未提供decoder、阈值或有限尺寸收敛尺度。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "直接对应logical QEC、locality和编码资源限制。"
+        ],
+        "follow_up": [
+          "读者建议：比较相同R下增depth与增range的效果，并检验脱离对角门限制能否改变距离瓶颈。"
+        ],
+        "relevance_score": 96,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-26T01:09:45+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.40885v1"
+      }
+    },
+    {
+      "id": "2612.40740",
+      "version": 1,
+      "analysis": {
+        "summary": "TRAQ针对logical feedforward使后续电路本身改变的动态解码问题，同时更新DEM与选择decoder experts。结果包含FPGA上的on-chip反馈，区别于只针对已知固定memory电路的离线decoder。",
+        "problem": "快速transversal架构每逻辑门只用常数轮syndrome，但引入跨逻辑qubit相关性；如何在测量结果到来后即时改变解码模型？",
+        "setting": "transversal surface-code动态电路；operation-specific DEM components及mixture-of-experts神经decoder。",
+        "main_results": [
+          "作者构造可随已执行gate变化的DEM compiler，复用预计算局部组件。",
+          "TRAQ按实际操作选择gate-specific专家，跟踪动态电路。",
+          "FPGA实现展示microsecond-level动态解码延迟，含decoded outcome在芯片内feedforward。"
+        ],
+        "techniques": [
+          "利用解码局域性拼装DEM，并将相同操作分解用于神经专家选择。"
+        ],
+        "assumptions": [
+          "常数轮syndrome的架构条件是前提；microsecond量级不提供摘要未列出的精确时钟或所有规模保证。"
+        ],
+        "limitations": [
+          "摘要未给逻辑失败率、code distance、吞吐分布及完整硬件资源；未审与固定decoder的等精度比较。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "直接对应logical QEC、mid-circuit measurement与实时自适应资源。"
+        ],
+        "follow_up": [
+          "读者建议：同时记录DEM更新、推理、feedforward及队列尾延迟，并在等逻辑失败率下比较开销。"
+        ],
+        "relevance_score": 98,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-26T01:09:45+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.40740v1"
+      }
+    },
+    {
+      "id": "2612.40655",
+      "version": 1,
+      "analysis": {
+        "summary": "作者用randomized-measurement的partial-transpose moments训练神经网络预测concurrence，声称所测设置中shots可随子系统大小线性。摘要未提供足以把该经验结论提升为任意未知混态的统一样本复杂度定理的证据。",
+        "problem": "如何不重建完整量子态而从可测低阶统计预测bipartite及genuine multipartite entanglement？",
+        "setting": "随机测量PT moments到concurrence-based measure的非线性学习映射。",
+        "main_results": [
+          "作者报告PT moments可预测二体及真正多体concurrence，包括部分moment-detection criterion未检测到纠缠的区域。",
+          "摘要声称无需先验state/spectrum、shots线性，但未列明精度、置信度、训练分布及最坏情形保证。"
+        ],
+        "techniques": [
+          "PT moments作为实验可访问特征，由neural network拟合entanglement指标。"
+        ],
+        "assumptions": [
+          "训练数据及测试分布的可推广性需要单独验证；有限moments一般不能仅凭名称被当作所有态的完整信息。"
+        ],
+        "limitations": [
+          "未审实验细节和误差定理；预测不等于certified lower bound，不把经验shot趋势当作固定误差下无条件界。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "是实际quantum-data测量学习任务而非经典数据QML，但证据局限较大。"
+        ],
+        "follow_up": [
+          "读者建议：核对moment阶数、单moment估计成本及out-of-distribution误差，并测试相同moments而entanglement不同的输入。"
+        ],
+        "relevance_score": 80,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-26T01:09:45+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.40655v1"
+      }
+    },
+    {
+      "id": "2612.40645",
+      "version": 1,
+      "analysis": {
+        "summary": "作者给semi-self-dual tile codes构造logical Hadamard，补足已有memory、纯X/Z Pauli乘积测量及logical CNOT之外的门原语。",
+        "problem": "X/Z tile结构不完全self-dual时，如何低开销地实现fault-tolerant H？",
+        "setting": "2D开放边界tile qLDPC；semi-self-dual指X、Z tiles相差平移。",
+        "main_results": [
+          "给任何semi-self-dual tile code的low-overhead fault-tolerant Hadamard protocol。",
+          "所有directional tile codes和一个barbell实例满足该结构。",
+          "circuit-level simulation中，低于break-even物理错误率时，即使低码距协议也优于physical H。"
+        ],
+        "techniques": [
+          "利用X/Z tiles平移对应设计逻辑H变换及纠错协议。"
+        ],
+        "assumptions": [
+          "优势需低于文中的break-even噪声率；不是全部tile family或全部噪声条件下的统一保证。"
+        ],
+        "limitations": [
+          "摘要未给确切break-even值、轮数、ancilla和错误相关模型；未审容错证明与模拟。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "直接对应固定码、gadget、recovery下的逻辑门表现。"
+        ],
+        "follow_up": [
+          "读者建议：核对完整gadget的syndrome轮数及idle成本，在同一failure definition下比较physical H和logical H。"
+        ],
+        "relevance_score": 97,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-26T01:09:45+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.40645v1"
+      }
+    },
+    {
+      "id": "2612.40595",
+      "version": 1,
+      "analysis": {
+        "summary": "本文以相位校准的ancilla interference去掉已知reference态分量，保留其余分量间coherence。需要把相位校准的测量成本与postselection概率同时计入。",
+        "problem": "如何从输入态中去除沿已知参考态的分量，用于subspace construction等任务？",
+        "setting": "固定input/reference preparation circuits、coherent branches和ancilla postselection。",
+        "main_results": [
+          "相对权重与相位校准后，destructive interference抵消reference分量。",
+          "两种相位校准都先用inverse reference preparation和data measurement估计overlap magnitude。",
+          "第一种继续在postselection后反向制备并测data；第二种校准时只用projection-ancilla概率推断残余，必要时测试候选相位。",
+          "作者比较compute-mark-uncompute的ideal postselection概率及统计/电路tradeoff。"
+        ],
+        "techniques": [
+          "相干分支干涉与基于测量的相位辨识。"
+        ],
+        "assumptions": [
+          "不是免inverse-preparation协议；仍需已知reference制备及反向访问，后选择成功率依赖输入。"
+        ],
+        "limitations": [
+          "摘要未给各概率公式和有限shot误差；不能把减少data测量直接等同总资源减少。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "直接关联measurement access、ancilla与adaptive calibration资源。"
+        ],
+        "follow_up": [
+          "读者建议：对接近reference态的输入记录成功概率、校准shots、最长sequence和每次成功输出的总preparation调用数。"
+        ],
+        "relevance_score": 87,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-26T01:09:45+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.40595v1"
+      }
+    }
+  ]
+}
