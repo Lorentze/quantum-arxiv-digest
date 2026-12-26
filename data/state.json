@@ -3,6 +3,1033 @@
   "profile_title": "Quantum Paper Digest",
   "papers": [
     {
+      "doi": "",
+      "id": "2612.41425",
+      "version": 1,
+      "title": "Automating Coherent-Error Compensation with a Learned Quantum Compiler",
+      "authors": [
+        "Zian Wang",
+        "Himanshu Gupta"
+      ],
+      "abstract": "Coherent errors can accumulate rapidly in quantum circuits; effective compensation requires deciding what hardware behavior to measure and how those measurements should modify a target circuit. Existing context-aware compilers rely on manually chosen diagnostics and hand-derived correction rules that may require redesign when hardware changes. We present a learning-based quantum compiler that jointly learns what to measure on the hardware and how to use those measurements to correct a target circuit. For a given circuit, a learned selector chooses a bounded set of short probes, and a graph neural network combines their measured responses with circuit structure to select legal correction actions and angles. The model supports end-to-end training from measured circuit-quality feedback, without requiring noise-model parameters or oracle probe/correction labels. Its learned policy is device-specific but shared across target circuits, amortizing training across workloads and enabling correction of unseen circuits without per-circuit retraining. We evaluate the full method using hardware-derived local training followed by fixed-weight deployment on three IBM Heron r2 QPUs under later hardware states. On 32 held-out 11-qubit circuits per device, the method reduces mean residual state infidelity by factors of $1.7\\times$ to $3.0\\times$ relative to no correction and achieves higher mean fidelity than dynamical decoupling and the tested CA-EC implementation. Separately, a reduced-budget experiment demonstrates that live QPU measurements can train the model from random initialization, improving fidelity over no correction on all 32 held-out circuits.",
+      "url": "https://arxiv.org/abs/2612.41425",
+      "pdf_url": "https://arxiv.org/pdf/2612.41425v1",
+      "published": "2026-12-24T18:54:45Z",
+      "updated": "2026-12-24T18:54:45Z",
+      "categories": [
+        "quant-ph"
+      ],
+      "keyword_score": 3,
+      "topics": [
+        "logical_qec"
+      ],
+      "keyword_matches": {
+        "logical_qec": [
+          "decoupling"
+        ]
+      },
+      "sources": [
+        "arxiv"
+      ],
+      "first_seen_at": "2026-12-25T06:15:30Z",
+      "analysis": {
+        "summary": "本文把“测哪些短probe”和“据测量如何补偿目标电路”联合学习，用device-specific但跨目标电路共享的策略代替手工诊断规则。重点是经新鲜hardware measurements条件化的coherent-error compensation；它既不输出完整noise channel，也不是任意SPAM下的保真度认证定理。",
+        "problem": "固定噪声模型或过期backend calibration可能遗漏带符号的coherent偏差及circuit context。作者希望让模型直接从corrected circuit的质量反馈学习测量和动作，而不提供noise parameters或oracle correction labels。目标是执行前的unitary补偿，不能逆转一般relaxation或随机dephasing。",
+        "setting": "输入为已映射到QPU的目标电路；selector按qubit、gate、层及timing选probe，GNN融合测量与circuit-action graph。策略按backend训练，推理时权重固定、重新测probe，无需每个新目标重训。允许backend可综合的单qubit及双qubit Pauli rotations，而非仅无噪声单qubit门加某个固定target gate。",
+        "main_results": [
+          "三台IBM Heron r2设备、每台32个held-out 11-qubit电路上，作者报告平均residual state infidelity相对无修正降低1.7–3.0倍，优于测试的DD及CA-EC实现。这里比较的是该benchmark的均值，不是每种电路、每次硬件状态或所有现有方法的统一优势。",
+          "主实验使用hardware-derived response profiles配置的local simulator训练，再对较晚硬件状态固定权重部署；另一个reduced-budget实验才展示从随机初始化用live QPU measurements训练，32个held-out电路均优于无修正。两组证据不能混写成全规模纯在线训练。",
+          "实验候选pool为120个probe settings，选择K_C=min(K,候选数)个不同setting，各用S_p shots，部署probe额外shots为K_C S_p。多qubit局域records可复用同一setting的shots，不能把每条record都重复收费。",
+          "修正位置为每个layer gap的单qubit或合法connected pair；动作Off、Insert或Fuse。Insert实施exp(−iαR/2)，Fuse在相同轴及support兼容时更新前层门角度，理想等价不意味着硬件时长和错误相同。"
+        ],
+        "techniques": [
+          "selector MLP给候选分数和有界连续角度；两层message passing的GNN按同support跨gap和单/双qubit关联边输出合法动作与角度，确定性rewrite产生可执行电路。",
+          "训练用classically computable ideal outputs评分，包含MPS、near-Clifford、anchor及可模拟Trotter families；离散选择用reward，连续输出用parameter-shift测量训练。其训练成本与部署probe成本应分账。"
+        ],
+        "assumptions": [
+          "模型依赖backend、模板库、可执行动作及training distribution；无需显式noise parameters不等于不用任何硬件知识。",
+          "Fresh probe只能提供其测量时间窗的证据，不能保证probe到target期间任意漂移或不可重复SPAM都消除。",
+          "可加双qubit修正和多种probe，故并不满足仅单qubit可信控制及固定noisy target的受限模型。"
+        ],
+        "limitations": [
+          "本次阅读指定v1开头约32000字符的动机、架构与训练描述；60000字符截取后部、完整实验表、附录与图形未全部审阅。未独立复算实验误差条或统计显著性。",
+          "1.7–3.0倍指residual state infidelity的比值，不是gate infidelity或diamond distance；摘要与本次节选未给可通用于所有电路的shot-optimal保证。",
+          "未从已读范围核实实验具体K、S_p、最长probe sequence及total target-gate calls，不能用“bounded probe”替代这些成本。",
+          "本报告阅读指定 v1 的 HTML 正文节选，提取文本至多 60000 字符；未逐项核查全部证明、附录和图表，公式宏与图中文字可能提取不完整。作者结论不等于独立证明核验。"
+        ],
+        "relevance": [
+          "与coherent calibration、probe选择和hardware drift下的benchmarking有直接连接。论文把测量用途与最终补偿质量联合优化，是可借鉴的设计机制；但对受限SPAM认证问题仍缺noise-model可辨识性及可靠误差保证。"
+        ],
+        "follow_up": [
+          "读者建议：构造等shot预算对照，分别记训练shots、部署shots、最长sequence及target calls，检验fresh probes带来的增益能否覆盖开销。",
+          "读者建议：在漂移与SPAM变化下比较估计参数稳定性、held-out observable和实际补偿后的质量；这是读者验证方案，不是本文已证明结论。"
+        ],
+        "relevance_score": 98,
+        "status": "analyzed",
+        "evidence_level": "full_text_excerpt",
+        "source_url": "https://arxiv.org/html/2612.41425v1",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-26T01:09:45+00:00"
+      },
+      "selected_at": "2026-12-26T01:10:41Z"
+    },
+    {
+      "doi": "",
+      "id": "2612.41411",
+      "version": 1,
+      "title": "Classifying transversal non-Clifford gates on quantum LDPC codes via cohomology operation and topology: generating the full diagonal Clifford hierarchies",
+      "authors": [
+        "Po-Shen Hsin",
+        "Ryohei Kobayashi",
+        "Guanyu Zhu"
+      ],
+      "abstract": "We develop a classification of the constant-depth logical gates of quantum low-density parity-check (qLDPC) codes that arise from cohomology operations and topology. Its guiding principle is that a gate is determined by two pieces of data: the cohomology operation, which fixes the operator and the type of intersection of logical membranes that it counts, and the underlying topology. The topology enters through a topological primitive, a simple manifold on which the gate is read off, and a \\emph{morphism}, an intersection-preserving map that carries the primitive into a code complex including a sheaf complex originated from category theory. We carry out the program for the higher Pontryagin powers discovered in arXiv:2411.15848, which count the self-intersection of a single logical membrane and whose primitive is the projective space $CP^n=Sym^n(S^2)$, equivalent to the symmetric product of $n$ spheres. Replacing the sphere by a product of two classical expander codes gives symmetric product codes: qLDPC codes of length $N$ in which constant-depth circuits on a single code block implement every diagonal gate of level $k+1$ of the Clifford hierarchy on the set of encoded logical qubits and hence generate the full diagonal Clifford hierarchy. For $k=2$, this gives rise to individually addressable $T$, $CS$, and $CCZ$ gates on all $Θ(N^{1/4})$ logical qubits, arbitrary pairs, and arbitrary triples with $X$-distance $d_X=Θ(N^{3/4})$ and $Z$-distance $d_Z=Θ(N^{1/4})$ which generates the full 3rd level of diagonal Clifford hierarchy. When generalizing to a balanced symmetric product construction, for every $ε>0$, almost-good qLDPC codes with $N^{1-ε}$ individually addressable logical $T$ and $CS$ gates and distances $d=Ω(N/\\log^3N)$. A similar generalization to asymptotically good codes is presented in a companion paper.",
+      "url": "https://arxiv.org/abs/2612.41411",
+      "pdf_url": "https://arxiv.org/pdf/2612.41411v1",
+      "published": "2026-12-24T18:45:31Z",
+      "updated": "2026-12-24T18:45:31Z",
+      "categories": [
+        "quant-ph",
+        "cond-mat.str-el",
+        "cs.IT",
+        "hep-th",
+        "math-ph"
+      ],
+      "keyword_score": 8,
+      "topics": [
+        "logical_qec",
+        "magic_stabilizer"
+      ],
+      "keyword_matches": {
+        "logical_qec": [
+          "qLDPC",
+          "quantum LDPC",
+          "transversal"
+        ],
+        "magic_stabilizer": [
+          "non-Clifford"
+        ]
+      },
+      "sources": [
+        "arxiv"
+      ],
+      "first_seen_at": "2026-12-25T06:15:30Z",
+      "analysis": {
+        "summary": "本文以cohomology operation和topology组织qLDPC constant-depth diagonal logical gates，利用logical membrane的self-intersection走出只计不同膜交点的cup-product构造。重要限制是diagonal hierarchy、指定addressed sector及层级相关码参数，不能据标题视为完整低开销universal gate set。",
+        "problem": "好的qLDPC memory参数不自动带来低成本logical computation。作者先在projective-space primitive上读出相位门，再把保交结构映射到expander-based code complex，尝试将拓扑逻辑门与较好编码参数合并。",
+        "setting": "令n=2^k，N为physical qudit数。Higher Pontryagin power计单个logical membrane的n-fold self-intersection并给模2^(k+1)相位；primitive为CP^n=Sym^n(S²)。用两classical expander codes的product代替sphere，构造symmetric product codes；再通过balanced covering改善参数。",
+        "main_results": [
+          "固定k的symmetric product family在g=Θ(N^(1/2^k))个addressed逻辑qubit上实现level k+1的全部diagonal gates。k=2时T可作用于任意单点集合，CS于任意pairs，CCZ于任意triples；同一integration-cycle框架可同时安排。",
+          "该family的addressed sector有d_X=Θ(N^(1−1/n))，d_Z=Θ(N^(1/n))，后者要求expander第二奇异值小于local code的relative dual distance。其余logical qudits需置于∣0⟩，这些距离不是不加限制的整个code distance。",
+          "对balanced第四对称幂，任意固定ε>0可得至少N^(1−ε)个individually addressable T，以及同量级disjoint pairs上的CS，d_Z=Θ(N/log³N)、d_X=Ω(N/log³N)。该版本距离属于完整码；经restriction of scalars可为constant-weight stabilizer的qubit CSS。不能把这里CS的disjoint-pair结果替换成任意pair全连接结论。",
+          "作者明确几乎线性参数只在第三层证明，更高层会降低addressed-qubit exponent；平衡构造渐近常数远离实用范围。"
+        ],
+        "techniques": [
+          "以morphism保存cohomology operation与intersection，将primitive的integration cycle搬到码复形；local code的multiplication property负责保证门在code上良定义。",
+          "sheaf-code版本借Galois ring提升相位；Reed–Solomon local codes把条件转为degree budget n(k₀−1)+1<Δ/2，边标签还需条件，在充分大field与有余量预算下作者对random labelings证明。",
+          "balanced product通过covering的sheets标记logical degrees of freedom，规避未平衡symmetric power的N^(1/n)计数限制。"
+        ],
+        "assumptions": [
+          "常数depth是固定层级下码连接结构上的门层数，不是固定二维nearest-neighbor hardware中的相同深度。",
+          "需multiplication、spectral及labeling条件；field size、检查weight与常数依赖不能忽略。",
+          "结果仅覆盖diagonal门，补足universal set所需的non-diagonal Clifford、decoder及完整fault-tolerant schedule不在该构造结论内。"
+        ],
+        "limitations": [
+          "本次重点阅读v1前约23000字符的主定理概览和scope，后续长篇代数证明、附录、figure与具体synthesis未完整核查；提取总上限60000字符。",
+          "未审距离证明、random-labeling概率和所有morphism兼容性，作者定理不等于独立验证。",
+          "不把addressable non-Clifford直接换算成已证明的T-factory时空优势；需要物理gate实现、syndrome及logical error预算。",
+          "本报告阅读指定 v1 的 HTML 正文节选，提取文本至多 60000 字符；未逐项核查全部证明、附录和图表，公式宏与图中文字可能提取不完整。作者结论不等于独立证明核验。"
+        ],
+        "relevance": [
+          "直接连接logical QEC、非Clifford可寻址性和magic开销。区分完整diagonal hierarchy、sector restriction与balanced-family的门集范围，对比较理论编码资源尤为关键。"
+        ],
+        "follow_up": [
+          "读者建议：逐项列出k、field、local code、检查weight与addressed sector，再对照同一physical connectivity的完整gadget。",
+          "读者建议：将disjoint CS的调度成本和任意pair逻辑需求分开，比较加入non-diagonal门后是否仍保留预期优势。"
+        ],
+        "relevance_score": 99,
+        "status": "analyzed",
+        "evidence_level": "full_text_excerpt",
+        "source_url": "https://arxiv.org/html/2612.41411v1",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-26T01:09:45+00:00"
+      },
+      "selected_at": "2026-12-26T01:10:41Z"
+    },
+    {
+      "doi": "",
+      "id": "2612.41205",
+      "version": 1,
+      "title": "Hiding and Revealing Spatial Bath Correlations in Local Spectra via Quantum Interference",
+      "authors": [
+        "Luofei Wang",
+        "Ziheng Zhang",
+        "Zhang-Qi Yin"
+      ],
+      "abstract": "Spatial bath correlations govern path coherence and are often probed at two sites. In networks with real hopping, a local electron-addition spectrum is blind to all vibrational correlations between accessible arms if and only if interference cancels bare interarm transfer at all times. In an Aharonov-Bohm cage a static gate restores transfer at fixed flux. For real linear coupling to thermal harmonic modes at fixed temperature and local force spectra, one gated spectrum determines the cross spectrum and predicts the full two-arm visibility curve, including revivals, under pure dephasing. In a spring chain it reveals velocity correlations even when the equal-time force covariance vanishes. Building on this principle, we propose ancilla-free Ramsey readout of a single superconducting qubit to probe correlations between storage modes without remote detectors.",
+      "url": "https://arxiv.org/abs/2612.41205",
+      "pdf_url": "https://arxiv.org/pdf/2612.41205v1",
+      "published": "2026-12-24T16:23:15Z",
+      "updated": "2026-12-24T16:23:15Z",
+      "categories": [
+        "quant-ph"
+      ],
+      "keyword_score": 3,
+      "topics": [
+        "adaptive_resources"
+      ],
+      "keyword_matches": {
+        "adaptive_resources": [
+          "ancilla-free"
+        ]
+      },
+      "sources": [
+        "arxiv"
+      ],
+      "first_seen_at": "2026-12-25T06:15:30Z",
+      "analysis": {
+        "summary": "作者利用干涉解释局域谱何时隐藏空间 bath correlations，并提出 ancilla-free Ramsey 读出。相关性在于从受限的局域测量访问环境相关信息，而非一般振动光谱。",
+        "problem": "一个局域电子添加谱何时看不见不同路径间的振动相关，又如何通过可控干涉恢复信息？",
+        "setting": "实 hopping 网络、Aharonov–Bohm cage；实线性耦合到固定温度 thermal harmonic modes，已知局域 force spectra。",
+        "main_results": [
+          "作者给出对相关性完全盲视与所有时刻 bare interarm transfer 被干涉抵消之间的充要关系。",
+          "固定磁通下加静态 gate 可恢复 transfer；pure dephasing 模型中一个 gated spectrum 决定 cross spectrum，预测完整两路径 visibility，含 revival。",
+          "弹簧链例子中，即使等时 force covariance 为零也可显现速度相关；据此提出单超导 qubit 对 storage modes 的 Ramsey 读出。"
+        ],
+        "techniques": [
+          "用干涉开关把不可见相关性转入局域可测谱。"
+        ],
+        "assumptions": [
+          "反演结论依赖指定热谐振子、实耦合、已知局域谱及 pure-dephasing 条件。"
+        ],
+        "limitations": [
+          "未审反演证明、误差稳定性、有限 shots 与硬件实现；Ramsey 方案是提议，不能称实验演示。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "与 measurement access 和具体环境相关性表征任务相关。"
+        ],
+        "follow_up": [
+          "读者建议：核对 cross-spectrum 反演的可辨识条件，并单独研究有限带宽和 SPAM 对估计稳定性的影响。"
+        ],
+        "relevance_score": 82,
+        "status": "analyzed",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.41205v1",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-26T01:09:45+00:00"
+      },
+      "selected_at": "2026-12-26T01:10:41Z"
+    },
+    {
+      "doi": "",
+      "id": "2612.41187",
+      "version": 1,
+      "title": "TimeLeap: Towards Real-Time Decoding of Atom Loss Using Revocable Belief Propagation",
+      "authors": [
+        "Ming Wang",
+        "Frank Mueller"
+      ],
+      "abstract": "Atom loss in neutral-atom quantum computers introduces correlated errors. Loss is detected only at readout, potentially after a significant delay and without revealing when it occurred, complicating real-time quantum error correction. We present TimeLeap, a streaming belief-propagation (BP) decoder that handles atom loss on a fixed decoding graph. TimeLeap reuses messages across windows, stops when the commit region is consistent, and can revise the most recently committed round. On a 256-round bivariate bicycle (BB144) memory circuit under depolarizing noise, TimeLeap with a four-round window reduces failures by 34-52% and edge updates by 95-98% relative to the best conventional sliding window. To handle atom loss, TimeLeap shares error variables across candidate loss locations and enforces their mutual exclusivity, reducing failures by 68% on BB144 compared with raw hyperedges. On an NVIDIA RTX 5090, TimeLeap sustains a 3 ms syndrome period on both BB72 and BB144, with median end-to-end latencies below 18 ms. At a 1.25 ms period on BB144, committing up to four queued rounds at once reduces P99 latency by 52% relative to single-round commits.",
+      "url": "https://arxiv.org/abs/2612.41187",
+      "pdf_url": "https://arxiv.org/pdf/2612.41187v1",
+      "published": "2026-12-24T16:05:05Z",
+      "updated": "2026-12-24T16:05:05Z",
+      "categories": [
+        "quant-ph"
+      ],
+      "keyword_score": 4,
+      "topics": [
+        "logical_qec"
+      ],
+      "keyword_matches": {
+        "logical_qec": [
+          "quantum error correction",
+          "syndrome"
+        ]
+      },
+      "sources": [
+        "arxiv"
+      ],
+      "first_seen_at": "2026-12-25T06:15:30Z",
+      "analysis": {
+        "summary": "TimeLeap 为延迟发现的 atom loss 设计可撤回最近一次提交的 streaming BP decoder。论文把逻辑失败率、edge-update工作量、syndrome吞吐与端到端延迟分别报告。",
+        "problem": "丢失只在读出时被发现且时刻未知，传统固定滑动窗口如何避免过早确定错误历史？",
+        "setting": "固定 decoding graph；256轮 BB144 memory circuit，另测 BB72/BB144 的 GPU执行。",
+        "main_results": [
+          "四轮窗口在 depolarizing noise 下相对最佳常规 sliding window 将失败减少34–52%、edge updates减少95–98%。",
+          "通过共享候选 loss-location error variables 并强制互斥，BB144 相对 raw hyperedges 的失败减少68%。",
+          "RTX 5090 上支持3 ms syndrome period，中位端到端延迟低于18 ms；BB144 在1.25 ms period下，一次最多提交四个排队轮次使 P99延迟相对单轮提交降低52%。"
+        ],
+        "techniques": [
+          "复用窗口间消息，commit region一致即停止，允许修订最近已提交轮；用互斥约束编码单个原子只能丢失一次。"
+        ],
+        "assumptions": [
+          "改善百分比对应不同噪声、基线和实验，不可相乘；吞吐周期不等于单个样本的端到端 latency。"
+        ],
+        "limitations": [
+          "摘要未给完整物理噪声率、训练或参数选择条件；未审循环图上 BP 的失效情形与所有尾延迟。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "直接对应 logical QEC 的动态信息与 decoder资源。"
+        ],
+        "follow_up": [
+          "读者建议：在相同 loss/读出延迟模型下比较失败率、P99 latency及内存；检验允许撤回一轮时的实际feedforward约束。"
+        ],
+        "relevance_score": 97,
+        "status": "analyzed",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.41187v1",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-26T01:09:45+00:00"
+      },
+      "selected_at": "2026-12-26T01:10:41Z"
+    },
+    {
+      "doi": "",
+      "id": "2612.41114",
+      "version": 1,
+      "title": "Spatial Locality and Observable-Dependent Error Cancellation in Zero-Noise Extrapolation",
+      "authors": [
+        "Longhui Shen",
+        "Pan Zhao"
+      ],
+      "abstract": "Total energy is widely used to benchmark error mitigation in digital quantum simulations, yet lower energy bias does not ensure improved accuracy for other observables on the same compiled circuit. In twelve-qubit kicked Ising and spinless $t$--$V$ circuits under post-gate biased Pauli noise at fault probability $p=10^{-3}$, global folding reduces the absolute energy bias nearly tenfold and twofold relative to local folding while degrading staggered order parameters over twentyfold, even though both Ising energy components worsen individually. For complete odd-fold Richardson extrapolation under stationary, independent Pauli noise, both protocols share a post-gate first-order residual and differ at second order through a gate-pair folding susceptibility independent of order $k\\ge 2$; their relative sign sets the weak-noise preference, which higher-order terms can reverse at finite noise. Recompiling controlled-NOT into equivalent controlled-$Z$ gates preserves this residual identically while flipping the energy susceptibility and reversing both finite-noise preferences; symmetric gate noise instead removes the first-order residual and shrinks the continuous cancellation window as $O(p^{k-1})$. Although the three-fold backward causal cone bounds the susceptibility independently of system size for fixed-depth local circuits, shorter parity strings on finite fermionic ladders damp the folding displacement, weakening energy cancellation under global folding while improving density-imbalance accuracy.",
+      "url": "https://arxiv.org/abs/2612.41114",
+      "pdf_url": "https://arxiv.org/pdf/2612.41114v1",
+      "published": "2026-12-24T15:24:37Z",
+      "updated": "2026-12-24T15:24:37Z",
+      "categories": [
+        "quant-ph"
+      ],
+      "keyword_score": 4,
+      "topics": [
+        "benchmarking"
+      ],
+      "keyword_matches": {
+        "benchmarking": [
+          "error mitigation"
+        ]
+      },
+      "sources": [
+        "arxiv"
+      ],
+      "first_seen_at": "2026-12-25T06:15:30Z",
+      "analysis": {
+        "summary": "本文显示 energy bias 的改善可能来自 observable-dependent cancellation，不能代表同一电路所有 observable 都更准确。作者用 folding susceptibility 区分弱噪声展开与有限噪声的偏好。",
+        "problem": "Zero-noise extrapolation 应以何种可观测量评价，global与local folding 的差异是否只是更多噪声？",
+        "setting": "12-qubit kicked Ising和spinless t–V电路；post-gate biased Pauli噪声，p=10⁻³。",
+        "main_results": [
+          "global folding相对local可使能量偏差约改善十倍或两倍，却把交错序参量误差恶化超过20倍，且Ising两个能量分量各自都变差。",
+          "stationary independent Pauli噪声下完整odd-fold Richardson展开共享post-gate一阶残差，二阶差异由gate-pair folding susceptibility给出，对k≥2不依赖阶数。",
+          "等价CNOT→CZ重编译可保持一阶残差而翻转能量susceptibility及有限噪声偏好；对称门噪声去除一阶残差，连续抵消窗口按O(p^(k−1))缩小。"
+        ],
+        "techniques": [
+          "弱噪声展开与三倍folding backward causal cone；比较可观测量局域性及fermionic parity-string长度。"
+        ],
+        "assumptions": [
+          "解析结论要求stationary independent噪声；有限p的高阶项可反转二阶趋势。"
+        ],
+        "limitations": [
+          "没有一般噪声下统一优势；摘要未给shots方差成本，低bias不等于低均方误差。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "直接涉及error mitigation与benchmark指标选择，对认证中区分bias、variance和资源有用。"
+        ],
+        "follow_up": [
+          "读者建议：对相同shot预算报告多个observable的MSE，避免只依据总能量选择folding方案。"
+        ],
+        "relevance_score": 91,
+        "status": "analyzed",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.41114v1",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-26T01:09:45+00:00"
+      },
+      "selected_at": "2026-12-26T01:10:41Z"
+    },
+    {
+      "doi": "",
+      "id": "2612.40885",
+      "version": 1,
+      "title": "Gate range controls code distance in diagonal AME stitching",
+      "authors": [
+        "Yinzi Xiao",
+        "Johannes Blömer",
+        "Zahra Raissi",
+        "Stanisław Sołtan"
+      ],
+      "abstract": "Absolutely maximally entangled (AME) states can yield quantum codes that saturate the quantum Singleton bound. We study whether small codes derived from these states can be stitched into larger codes whose distance grows with the number of qudits $n$. We couple these small code blocks through a one-dimensional circuit of diagonal controlled-phase gates with periodic boundary conditions, using the codeword-stabilized (CWS) framework. We show that the resulting stitched codes satisfy $d\\le2R+1$ independently of circuit depth, where $R$, the gate range, is the largest cyclic separation of interacting qudits. A four-layer qutrit example based on AME$(4,3)$ has distance exactly four as the number of blocks grows. More generally, for the fixed periodic couplings we study, we prove that the eventual distance is the logical free distance, the minimum weight of a finite line operator with nonzero logical action.",
+      "url": "https://arxiv.org/abs/2612.40885",
+      "pdf_url": "https://arxiv.org/pdf/2612.40885v1",
+      "published": "2026-12-24T12:21:45Z",
+      "updated": "2026-12-24T12:21:45Z",
+      "categories": [
+        "quant-ph"
+      ],
+      "keyword_score": 3,
+      "topics": [
+        "adaptive_resources"
+      ],
+      "keyword_matches": {
+        "adaptive_resources": [
+          "circuit depth"
+        ]
+      },
+      "sources": [
+        "arxiv"
+      ],
+      "first_seen_at": "2026-12-25T06:15:30Z",
+      "analysis": {
+        "summary": "作者证明对角AME拼接码的距离受gate range而非叠加深度控制：指定框架中d≤2R+1。这个结论针对可交换对角拼接，不能推广到任意深电路编码。",
+        "problem": "小AME码达到Singleton界，拼接后能否仅靠增加电路深度得到随总长度增长的距离？",
+        "setting": "周期边界一维controlled-phase拼接；codeword-stabilized框架，R为相互作用qudit的最大循环间距。",
+        "main_results": [
+          "作者给出独立于depth的d≤2R+1。",
+          "四层qutrit例子基于AME(4,3)，块数增长时distance恰为4。",
+          "对所研究固定周期couplings，最终距离等于logical free distance，即有限线算符中非平凡逻辑作用的最小weight。"
+        ],
+        "techniques": [
+          "在CWS框架追踪有限支撑逻辑算符，以logical free distance分析周期拼接。"
+        ],
+        "assumptions": [
+          "需要指定diagonal gates、周期结构及gate-range定义；任意非对角或非周期拼接不自动受同一界约束。"
+        ],
+        "limitations": [
+          "未审距离界和exact-distance证明；摘要未提供decoder、阈值或有限尺寸收敛尺度。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "直接对应logical QEC、locality和编码资源限制。"
+        ],
+        "follow_up": [
+          "读者建议：比较相同R下增depth与增range的效果，并检验脱离对角门限制能否改变距离瓶颈。"
+        ],
+        "relevance_score": 96,
+        "status": "analyzed",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.40885v1",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-26T01:09:45+00:00"
+      },
+      "selected_at": "2026-12-26T01:10:41Z"
+    },
+    {
+      "doi": "",
+      "id": "2612.40740",
+      "version": 1,
+      "title": "Real-Time Dynamic Decoding for Fast Transversal Architectures",
+      "authors": [
+        "Marco Venere",
+        "M. Subhi Abo Rdan",
+        "Adrian Liu",
+        "Andi Gu",
+        "Juan Pablo Bonilla Ataides",
+        "Ipek Eryilmaz",
+        "Marco D. Santambrogio",
+        "Soonwon Choi",
+        "Mikhail Lukin",
+        "Susanne F. Yelin",
+        "Jason Cong",
+        "Hengyun Zhou"
+      ],
+      "abstract": "Large-scale fault-tolerant quantum computing relies on quantum error correction, which requires fast and accurate decoders to infer errors from syndrome measurements. Universal quantum circuits impose an additional requirement: decoded mid-circuit measurement outcomes determine subsequent logical operations, so the decoding problem itself must adapt in real time as the circuit executes. While literature mostly focused on memory experiments and fixed circuits, whose sequence of instructions is static and known in advance, decoding dynamic circuits in real time introduces novel challenges. Here, we develop methods for this dynamic decoding problem, focusing on fast transversal architectures. These architectures require only a constant number of syndrome extraction rounds per logical gate, significantly improving the logical clock speed, but introduce correlations across logical qubits that make dynamic decoding more challenging. To address these challenges, we first exploit the locality of the decoding problem to develop a detector error model (DEM) compiler that assembles precomputed components and updates them on the fly as measurement outcomes determine which gates are executed. This reuse of operation-specific components also guides the design of TRAQ (Transversal, Real-time, Adaptive Quantum decoder), a mixture-of-experts neural decoder in which gate-specific experts are selected dynamically to follow the executed circuit. We implement TRAQ on an FPGA, demonstrating real-time dynamic decoding of transversal surface code circuits, including feed-forward of decoded outcomes on chip, with a microsecond-level latency. Our work paves the way for integrating real-time dynamic decoding into large-scale fault-tolerant quantum computation.",
+      "url": "https://arxiv.org/abs/2612.40740",
+      "pdf_url": "https://arxiv.org/pdf/2612.40740v1",
+      "published": "2026-12-24T10:42:24Z",
+      "updated": "2026-12-24T10:42:24Z",
+      "categories": [
+        "quant-ph"
+      ],
+      "keyword_score": 9,
+      "topics": [
+        "logical_qec",
+        "adaptive_resources"
+      ],
+      "keyword_matches": {
+        "logical_qec": [
+          "quantum error correction",
+          "syndrome",
+          "transversal"
+        ],
+        "adaptive_resources": [
+          "mid-circuit measurement",
+          "feed-forward"
+        ]
+      },
+      "sources": [
+        "arxiv"
+      ],
+      "first_seen_at": "2026-12-25T06:15:30Z",
+      "analysis": {
+        "summary": "TRAQ针对logical feedforward使后续电路本身改变的动态解码问题，同时更新DEM与选择decoder experts。结果包含FPGA上的on-chip反馈，区别于只针对已知固定memory电路的离线decoder。",
+        "problem": "快速transversal架构每逻辑门只用常数轮syndrome，但引入跨逻辑qubit相关性；如何在测量结果到来后即时改变解码模型？",
+        "setting": "transversal surface-code动态电路；operation-specific DEM components及mixture-of-experts神经decoder。",
+        "main_results": [
+          "作者构造可随已执行gate变化的DEM compiler，复用预计算局部组件。",
+          "TRAQ按实际操作选择gate-specific专家，跟踪动态电路。",
+          "FPGA实现展示microsecond-level动态解码延迟，含decoded outcome在芯片内feedforward。"
+        ],
+        "techniques": [
+          "利用解码局域性拼装DEM，并将相同操作分解用于神经专家选择。"
+        ],
+        "assumptions": [
+          "常数轮syndrome的架构条件是前提；microsecond量级不提供摘要未列出的精确时钟或所有规模保证。"
+        ],
+        "limitations": [
+          "摘要未给逻辑失败率、code distance、吞吐分布及完整硬件资源；未审与固定decoder的等精度比较。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "直接对应logical QEC、mid-circuit measurement与实时自适应资源。"
+        ],
+        "follow_up": [
+          "读者建议：同时记录DEM更新、推理、feedforward及队列尾延迟，并在等逻辑失败率下比较开销。"
+        ],
+        "relevance_score": 98,
+        "status": "analyzed",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.40740v1",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-26T01:09:45+00:00"
+      },
+      "selected_at": "2026-12-26T01:10:41Z"
+    },
+    {
+      "doi": "",
+      "id": "2612.40655",
+      "version": 1,
+      "title": "Neural Network Prediction of Quantum Entanglement from Randomized Measurement Statistics",
+      "authors": [
+        "Shruti Aggarwal",
+        "R. K. Agrawal",
+        "S. Indu"
+      ],
+      "abstract": "Entanglement sits at the heart of quantum information science, unlocking applications across modern physics. However, robust methods for its detection and quantification remain elusive. Measuring entanglement in a generic mixed state experimentally requires reconstructive quantum tomography, which demands an exponentially large number of measurements. We propose a machine learning assisted protocol that circumvents this bottleneck, quantifying entanglement between arbitrary subsystems using only a number of shots linear in subsystem size, and with no prior knowledge of the state or its spectrum. Randomized measurements characterize large quantum systems by analyzing the statistics of random operations, enabling access to quantities such as partial transpose (PT) moments, which we use to estimate entanglement. In this work, we employ a neural network that learns the nonlinear mapping between experimentally accessible PT moments and the concurrence based entanglement measure, bypassing the need for full state reconstruction. Our experiments demonstrate that PT moments carry sufficient information to predict bipartite as well as genuine multipartite concurrence measure of quantum entanglement. Interestingly, our results show that PT moments can be used to quantify entanglement in the regime where it goes undetected by the well known moment based detection criteria. Hence, the resulting framework makes entanglement quantification practical for a broad class of quantum systems, including those on near-term quantum devices.",
+      "url": "https://arxiv.org/abs/2612.40655",
+      "pdf_url": "https://arxiv.org/pdf/2612.40655v1",
+      "published": "2026-12-24T09:22:14Z",
+      "updated": "2026-12-24T09:22:14Z",
+      "categories": [
+        "quant-ph"
+      ],
+      "keyword_score": 3,
+      "topics": [
+        "quantum_learning"
+      ],
+      "keyword_matches": {
+        "quantum_learning": [
+          "quantum tomography"
+        ]
+      },
+      "sources": [
+        "arxiv"
+      ],
+      "first_seen_at": "2026-12-25T06:15:30Z",
+      "analysis": {
+        "summary": "作者用randomized-measurement的partial-transpose moments训练神经网络预测concurrence，声称所测设置中shots可随子系统大小线性。摘要未提供足以把该经验结论提升为任意未知混态的统一样本复杂度定理的证据。",
+        "problem": "如何不重建完整量子态而从可测低阶统计预测bipartite及genuine multipartite entanglement？",
+        "setting": "随机测量PT moments到concurrence-based measure的非线性学习映射。",
+        "main_results": [
+          "作者报告PT moments可预测二体及真正多体concurrence，包括部分moment-detection criterion未检测到纠缠的区域。",
+          "摘要声称无需先验state/spectrum、shots线性，但未列明精度、置信度、训练分布及最坏情形保证。"
+        ],
+        "techniques": [
+          "PT moments作为实验可访问特征，由neural network拟合entanglement指标。"
+        ],
+        "assumptions": [
+          "训练数据及测试分布的可推广性需要单独验证；有限moments一般不能仅凭名称被当作所有态的完整信息。"
+        ],
+        "limitations": [
+          "未审实验细节和误差定理；预测不等于certified lower bound，不把经验shot趋势当作固定误差下无条件界。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "是实际quantum-data测量学习任务而非经典数据QML，但证据局限较大。"
+        ],
+        "follow_up": [
+          "读者建议：核对moment阶数、单moment估计成本及out-of-distribution误差，并测试相同moments而entanglement不同的输入。"
+        ],
+        "relevance_score": 80,
+        "status": "analyzed",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.40655v1",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-26T01:09:45+00:00"
+      },
+      "selected_at": "2026-12-26T01:10:41Z"
+    },
+    {
+      "doi": "",
+      "id": "2612.40645",
+      "version": 1,
+      "title": "A logical Hadamard gate for semi-self-dual tile codes",
+      "authors": [
+        "Vincent Steffan",
+        "Shin Ho Choe",
+        "Jens Niklas Eberhardt"
+      ],
+      "abstract": "Tile codes are quantum low-density parity-check (qLDPC) codes that are local on a 2D lattice with open boundary conditions. Several families of tile codes, like barbell codes, directional tile codes, and vine codes, can be implemented on realistic near-term hardware; directional tile codes and vine codes can even be realized on a 2D nearest-neighbor architecture. These families of tile codes have been shown to work well as memories in circuit-level noise simulations, and protocols exist for measuring products of purely $X$- or purely $Z$-type Pauli operators and for performing logical CNOT gates. Other logical gates for tile codes, however, remain unclear to date. In this letter, we introduce semi-self-dual tile codes, in which the $X$- and $Z$-tiles are identical up to a shift, and present a general protocol for implementing a low-overhead, fault-tolerant Hadamard gate on any semi-self-dual tile code. Since all directional tile codes and an instance of the barbell codes are semi-self-dual, this solves the problem of introducing a logical Hadamard gate for tile codes for realistic hardware. We confirm in circuit-level simulations that, below a break-even physical error rate, our protocol outperforms a physical Hadamard gate even at low code distances.",
+      "url": "https://arxiv.org/abs/2612.40645",
+      "pdf_url": "https://arxiv.org/pdf/2612.40645v1",
+      "published": "2026-12-24T09:15:01Z",
+      "updated": "2026-12-24T09:15:01Z",
+      "categories": [
+        "quant-ph"
+      ],
+      "keyword_score": 3,
+      "topics": [
+        "logical_qec"
+      ],
+      "keyword_matches": {
+        "logical_qec": [
+          "qLDPC"
+        ]
+      },
+      "sources": [
+        "arxiv"
+      ],
+      "first_seen_at": "2026-12-25T06:15:30Z",
+      "analysis": {
+        "summary": "作者给semi-self-dual tile codes构造logical Hadamard，补足已有memory、纯X/Z Pauli乘积测量及logical CNOT之外的门原语。",
+        "problem": "X/Z tile结构不完全self-dual时，如何低开销地实现fault-tolerant H？",
+        "setting": "2D开放边界tile qLDPC；semi-self-dual指X、Z tiles相差平移。",
+        "main_results": [
+          "给任何semi-self-dual tile code的low-overhead fault-tolerant Hadamard protocol。",
+          "所有directional tile codes和一个barbell实例满足该结构。",
+          "circuit-level simulation中，低于break-even物理错误率时，即使低码距协议也优于physical H。"
+        ],
+        "techniques": [
+          "利用X/Z tiles平移对应设计逻辑H变换及纠错协议。"
+        ],
+        "assumptions": [
+          "优势需低于文中的break-even噪声率；不是全部tile family或全部噪声条件下的统一保证。"
+        ],
+        "limitations": [
+          "摘要未给确切break-even值、轮数、ancilla和错误相关模型；未审容错证明与模拟。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "直接对应固定码、gadget、recovery下的逻辑门表现。"
+        ],
+        "follow_up": [
+          "读者建议：核对完整gadget的syndrome轮数及idle成本，在同一failure definition下比较physical H和logical H。"
+        ],
+        "relevance_score": 97,
+        "status": "analyzed",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.40645v1",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-26T01:09:45+00:00"
+      },
+      "selected_at": "2026-12-26T01:10:41Z"
+    },
+    {
+      "doi": "",
+      "id": "2612.40595",
+      "version": 1,
+      "title": "Phase-Calibrated Ancilla Interference for Quantum State Projection",
+      "authors": [
+        "Sachin Vaidya"
+      ],
+      "abstract": "In tasks such as excited-state estimation and subspace construction, an input quantum state may contain an unwanted component along a known reference state. We propose an ancilla-assisted interference construction that removes this component while preserving coherence among the remaining components. Fixed preparation circuits place the input and reference states in coherent branches. Once their relative weight and phase are calibrated, destructive interference cancels the reference-state component, and ancilla postselection yields the desired orthogonal state. We analyze two ways to calibrate the phase. Both begin with an overlap-magnitude estimate obtained through inverse reference-state preparation and data-register measurement. The first measures the residual reference-state overlap after ancilla postselection, requiring further inverse preparation and data-register measurements. The second infers that residual from the projection-ancilla outcome probability alone during calibration. Each uses its measurement results to infer the magnitude of the relative phase and, when needed, tests candidate phases to find the setting that cancels the unwanted component. We then compare the interference construction with the established compute-mark-uncompute protocol, deriving ideal postselection probabilities and examining circuit-resource and statistical trade-offs.",
+      "url": "https://arxiv.org/abs/2612.40595",
+      "pdf_url": "https://arxiv.org/pdf/2612.40595v1",
+      "published": "2026-12-24T08:45:11Z",
+      "updated": "2026-12-24T08:45:11Z",
+      "categories": [
+        "quant-ph"
+      ],
+      "keyword_score": 3,
+      "topics": [
+        "adaptive_resources"
+      ],
+      "keyword_matches": {
+        "adaptive_resources": [
+          "state preparation"
+        ]
+      },
+      "sources": [
+        "arxiv"
+      ],
+      "first_seen_at": "2026-12-25T06:15:30Z",
+      "analysis": {
+        "summary": "本文以相位校准的ancilla interference去掉已知reference态分量，保留其余分量间coherence。需要把相位校准的测量成本与postselection概率同时计入。",
+        "problem": "如何从输入态中去除沿已知参考态的分量，用于subspace construction等任务？",
+        "setting": "固定input/reference preparation circuits、coherent branches和ancilla postselection。",
+        "main_results": [
+          "相对权重与相位校准后，destructive interference抵消reference分量。",
+          "两种相位校准都先用inverse reference preparation和data measurement估计overlap magnitude。",
+          "第一种继续在postselection后反向制备并测data；第二种校准时只用projection-ancilla概率推断残余，必要时测试候选相位。",
+          "作者比较compute-mark-uncompute的ideal postselection概率及统计/电路tradeoff。"
+        ],
+        "techniques": [
+          "相干分支干涉与基于测量的相位辨识。"
+        ],
+        "assumptions": [
+          "不是免inverse-preparation协议；仍需已知reference制备及反向访问，后选择成功率依赖输入。"
+        ],
+        "limitations": [
+          "摘要未给各概率公式和有限shot误差；不能把减少data测量直接等同总资源减少。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "直接关联measurement access、ancilla与adaptive calibration资源。"
+        ],
+        "follow_up": [
+          "读者建议：对接近reference态的输入记录成功概率、校准shots、最长sequence和每次成功输出的总preparation调用数。"
+        ],
+        "relevance_score": 87,
+        "status": "analyzed",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.40595v1",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-26T01:09:45+00:00"
+      },
+      "selected_at": "2026-12-26T01:10:41Z"
+    },
+    {
+      "doi": "",
+      "id": "2612.40447",
+      "version": 1,
+      "title": "Non-Interactive Classical Verification of Quantum Computation in the Plain Model",
+      "authors": [
+        "Zhili Chen",
+        "Bin Cheng",
+        "Zhan Yu"
+      ],
+      "abstract": "Quantum computers can predict the behavior of nature in regimes where classical simulation appears intractable. The challenge is to verify the underlying computation using a classical proof supplied by the quantum computer itself. Mahadev (SIAM J. Comput. 2022) established that a classical verifier can verify any BQP computation by exchanging four classical messages with a single quantum prover. Whether such verification can be made non-interactive in the plain model under standard cryptographic assumptions has remained open. We answer this question affirmatively. We assume only that the learning with errors (LWE) problem for a polynomial modulus is subexponentially hard for quantum computers. The verifier publishes a key before the circuit and input are chosen. The prover sends its answer and proof in one classical message, which the verifier checks with its secret key. Both the completeness error and the adaptive soundness error are negligible. Our construction uses hidden Pauli measurements to estimate the energy of a history state. We show that the expected decoded outcomes of any efficient prover in a single trial are consistent up to negligible error with a common pseudo-state, which need only be nonnegative on stabilizer states. We design a circuit-history test whose energy gap persists under this relaxation. A quantum computer can thus supply a prediction together with a proof that a classical observer can check offline, without a trusted third party or a random oracle.",
+      "url": "https://arxiv.org/abs/2612.40447",
+      "pdf_url": "https://arxiv.org/pdf/2612.40447v1",
+      "published": "2026-12-24T06:57:56Z",
+      "updated": "2026-12-24T06:57:56Z",
+      "categories": [
+        "quant-ph"
+      ],
+      "keyword_score": 3,
+      "topics": [
+        "magic_stabilizer"
+      ],
+      "keyword_matches": {
+        "magic_stabilizer": [
+          "stabilizer"
+        ]
+      },
+      "sources": [
+        "arxiv"
+      ],
+      "first_seen_at": "2026-12-25T06:15:30Z",
+      "analysis": {
+        "summary": "作者构造plain-model的non-interactive classical verification：预先公布验证key后，量子prover对选定电路只发一条经典answer与proof，验证者离线检查。本文依赖既定计算安全假设，不是无条件设备认证。",
+        "problem": "能否把交互式classical verification改为plain model中非交互、并保持adaptive soundness？",
+        "setting": "预处理key后选择circuit/input，secret-key verifier；假设多项式模数LWE对量子算法具有文中所需的次指数安全性。",
+        "main_results": [
+          "作者称completeness和adaptive soundness errors均negligible。",
+          "用hidden Pauli measurements估计history-state energy。",
+          "单trial decoded outcomes与共同pseudo-state一致至negligible误差，pseudo-state只需在stabilizer states上非负；history test的energy gap在该放松下保持。"
+        ],
+        "techniques": [
+          "隐藏Pauli测量和针对pseudo-state放松设计的circuit-history test。"
+        ],
+        "assumptions": [
+          "是基于计算假设的协议及安全性证明；不评价或推进LWE的求解算法或硬度。"
+        ],
+        "limitations": [
+          "摘要未给prover/verifier规模、有限安全参数或noise robustness，未审核安全性及能隙证明。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "与量子计算结果的信息访问与验证直接相关；不等同SPAM鲁棒gate-fidelity估计。"
+        ],
+        "follow_up": [
+          "读者建议：核对verification overhead及容错prover需求，明确计算soundness与物理噪声误差如何分开处理。"
+        ],
+        "relevance_score": 85,
+        "status": "analyzed",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.40447v1",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-26T01:09:45+00:00"
+      },
+      "selected_at": "2026-12-26T01:10:41Z"
+    },
+    {
+      "doi": "",
+      "id": "2612.40386",
+      "version": 1,
+      "title": "Belief-Matching with Pauli Envelopes for Atom-Loss Decoding on Surface Codes",
+      "authors": [
+        "Pengyu Liu",
+        "Steve Yueran Cao",
+        "Yunong Shi",
+        "Umut A. Acar"
+      ],
+      "abstract": "Atom loss is a common error source in neutral-atom computing. With delayed loss detection, a missing atom is flagged only at readout, leaving the time of loss unknown. Since an atom can be lost at most once, its candidate loss times are mutually exclusive (loss exclusivity). Recent work has shown that exploiting loss exclusivity improves error correction but comes at the cost of efficiency. Specifically, the Envelope-MLE algorithm of Liu et al. (arXiv:2603.04156) can achieve asymptotically optimal loss distance by enforcing loss exclusivity exactly, but requires mixed-integer linear programming, which is NP-hard. By approximating loss exclusivity, Liu et al.'s minimum-weight perfect matching algorithm, Envelope-Matching, improves efficiency at the cost of decoding accuracy. This paper introduces Belief-Matching with Pauli Envelopes (BMPE) to bridge the accuracy-efficiency gap. The algorithm incorporates loss exclusivity into belief propagation and uses the posterior beliefs to weight the matching graph. We attach one exclusivity factor to each flagged atom, derive efficient update rules for it, and show that belief propagation with these updates recovers the exact posterior marginals on acyclic factor graphs. Compared to Envelope-Matching, BMPE lowers the per-round logical error rate, with reductions reaching $18.7\\times$ on rotated surface-code memory and $78.1\\times$ on repeated transversal-CNOT circuits under pure loss at $d=13$. At code distance $d=5$, BMPE comes within a factor of two of the Envelope-MLE algorithm in logical error rate while running roughly 100 times faster. Single-core decoding averages less than $0.41$ ms per syndrome round on memory circuits up to $d=11$ and less than $0.79$ ms on transversal CNOTs up to $d=9$, meeting the per-round throughput required for real-time decoding on neutral-atom hardware.",
+      "url": "https://arxiv.org/abs/2612.40386",
+      "pdf_url": "https://arxiv.org/pdf/2612.40386v1",
+      "published": "2026-12-24T05:57:48Z",
+      "updated": "2026-12-24T05:57:48Z",
+      "categories": [
+        "quant-ph",
+        "cs.IT"
+      ],
+      "keyword_score": 5,
+      "topics": [
+        "logical_qec"
+      ],
+      "keyword_matches": {
+        "logical_qec": [
+          "logical error",
+          "syndrome",
+          "transversal"
+        ]
+      },
+      "sources": [
+        "arxiv"
+      ],
+      "first_seen_at": "2026-12-25T06:15:30Z",
+      "analysis": {
+        "summary": "BMPE把每个flagged atom的loss exclusivity加入BP，再以后验belief给matching graph加权，连接精确但昂贵的Envelope-MLE和较快但近似的Envelope-Matching。",
+        "problem": "延迟loss检测使候选丢失时刻互斥，如何利用该结构而避免mixed-integer解码的高代价？",
+        "setting": "rotated surface memory及重复transversal-CNOT；Pauli envelopes、BP与matching。",
+        "main_results": [
+          "每个flagged atom加入一个exclusivity factor及高效更新；acyclic factor graph上作者证明恢复exact posterior marginals。",
+          "纯loss、d=13时，相对Envelope-Matching的per-round logical-error降低最高18.7倍（memory）、78.1倍（重复CNOT）。",
+          "d=5时logical error在MLE两倍以内，约快100倍。",
+          "单核平均每syndrome轮少于0.41 ms（memory至d=11）、0.79 ms（CNOT至d=9）。"
+        ],
+        "techniques": [
+          "保留候选loss时刻互斥，用BP posterior调整matching权重。"
+        ],
+        "assumptions": [
+          "exact posterior结论限acyclic图；带环实际码的准确度是另一个问题。",
+          "速度与失败率数据对应不同d和任务，不应混配。"
+        ],
+        "limitations": [
+          "平均吞吐不保证tail latency或feedforward deadline；摘要未给混合噪声全部结果，未审证明。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "直接对应atom-loss logical QEC及实时decoder资源。"
+        ],
+        "follow_up": [
+          "读者建议：比较相同loss模型的逻辑误差、平均吞吐和P99 latency，特别检验带环图上的posterior校准。"
+        ],
+        "relevance_score": 98,
+        "status": "analyzed",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.40386v1",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-26T01:09:45+00:00"
+      },
+      "selected_at": "2026-12-26T01:10:41Z"
+    },
+    {
+      "doi": "",
+      "id": "2612.40289",
+      "version": 1,
+      "title": "Tile Codes on Semi-Hyperbolic Tiles: High-Rate Quantum Codes on Fine-Grained Hyperbolic Lattices",
+      "authors": [
+        "Keming He",
+        "Xin Wang"
+      ],
+      "abstract": "A central challenge in quantum error correction is to achieve both high encoding rates and large code distances under the connectivity constraints of quantum hardware. We introduce semi-hyperbolic tile codes by placing repeated stabilizer patterns on fine-grained hyperbolic tessellations while retaining the data qubits and stabilizer positions of the corresponding surface codes. We develop a polynomial representation for stabilizer supports on semi-hyperbolic lattices. This representation uses local rotations to distinguish the edges incident on higher-degree vertices and the symmetries of the tessellation to locate data qubits in different quadrilaterals. Using stabilizer generators of weight at most eight, we obtain both a higher encoding rate and a greater distance than the corresponding surface code on each of the 14 finite lattices studied. With higher-weight stabilizer generators, we obtain a $[[900,654,4]]$ code and a $[[300,56,18]]$ code, achieving improvements by factors of $81.75$ in encoding rate and $45.36$ in $kd^2/n$, respectively, over the corresponding semi-hyperbolic surface codes. By treating lattice geometry and stabilizer patterns as separate design choices, our construction provides a common framework for studying encoding rate and connectivity requirements. This framework could also guide the co-design of high-rate quantum codes and modular hardware.",
+      "url": "https://arxiv.org/abs/2612.40289",
+      "pdf_url": "https://arxiv.org/pdf/2612.40289v1",
+      "published": "2026-12-24T04:21:15Z",
+      "updated": "2026-12-24T04:21:15Z",
+      "categories": [
+        "quant-ph"
+      ],
+      "keyword_score": 6,
+      "topics": [
+        "logical_qec",
+        "magic_stabilizer"
+      ],
+      "keyword_matches": {
+        "logical_qec": [
+          "quantum error correction"
+        ],
+        "magic_stabilizer": [
+          "stabilizer"
+        ]
+      },
+      "sources": [
+        "arxiv"
+      ],
+      "first_seen_at": "2026-12-25T06:15:30Z",
+      "analysis": {
+        "summary": "本文分离lattice geometry与stabilizer patterns，在semi-hyperbolic格上设计更高率tile codes。数据支持有限实例上的rate-distance改善，不能直接解释为更好的circuit-level逻辑表现。",
+        "problem": "在给定连接几何下，是否必须沿用对应surface code的stabilizer pattern？",
+        "setting": "fine-grained hyperbolic tessellations；保留对应surface-code的数据qubit及stabilizer位置。",
+        "main_results": [
+          "给出stabilizer supports的polynomial表示，用局域旋转区分高degree顶点边及格对称定位。",
+          "weight≤8检查在研究的14个有限格上均比对应surface code同时有更高rate与distance。",
+          "更高weight检查得到[[900,654,4]]及[[300,56,18]]，分别展示rate提高81.75倍及kd²/n提高45.36倍。"
+        ],
+        "techniques": [
+          "半双曲格上的tile pattern代数表示与实例构造。"
+        ],
+        "assumptions": [
+          "两个改善因子对应不同实例及指标，不是一个码的同时倍数；高rate与大distance不自动含更低measurement开销。"
+        ],
+        "limitations": [
+          "摘要未给decoder、syndrome schedule、阈值或等物理资源逻辑错误比较。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "直接对应logical QEC及connectivity、check weight资源选择。"
+        ],
+        "follow_up": [
+          "读者建议：对相同噪声与可实现测量schedule评估逻辑错误，并把高weight检查引入的ancilla和相关错误算入。"
+        ],
+        "relevance_score": 95,
+        "status": "analyzed",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.40289v1",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-26T01:09:45+00:00"
+      },
+      "selected_at": "2026-12-26T01:10:41Z"
+    },
+    {
+      "doi": "",
+      "id": "2612.40272",
+      "version": 1,
+      "title": "Gap-Agnostic Ground-State Preparation via Quantum Bandits",
+      "authors": [
+        "Mohsen Heidari",
+        "Mehrdad Moharrami",
+        "Alireza Tavakoli",
+        "Qin Zhang"
+      ],
+      "abstract": "Preparing the ground state of a Hamiltonian is a central task in quantum computation. Existing near-optimal algorithms assume both a known lower bound on the spectral gap and access to an initial state with guaranteed ground-state overlap. We give ground-state preparation algorithms that require neither. For an $n$-dimensional Hamiltonian $H$ with $\\|H\\|\\leα$, accessed through Hamiltonian evolution, our algorithm prepares a unique ground state using $\\tilde{O}(α\\sqrt{d_{\\rm eff}}/Δ)$ queries, where $Δ$ is the unknown spectral gap and $d_{\\rm eff}\\le n-1$ is an effective excitation dimension that weights each excited level by its inverse squared distance from the ground energy. For a class of Hamiltonians, we prove lower bound $Ω(α\\sqrt{d_{\\rm eff}}/Δ)$ matching this dependence up to polylogarithmic factors. This upper bound is never worse than the cold-start baseline $\\tilde{O}(α\\sqrt{n}/Δ)$ and can be quadratically better. Without any uniqueness promise, we prepare a state whose energy is at most $\\varepsilon$ above the ground energy using $\\tilde{O}(α\\sqrt{n}/\\varepsilon)$ queries, which is optimal up to polylogarithmic factors. When a guiding state with $γ>0$ overlap with the ground state is available, our methods exploit it while still requiring no gap bound, achieving an instance-dependent upper bound $\\tilde{O}((α/γ)\\sqrt{\\mathcal{L}_H})$, where $\\mathcal{L}_H$ depends on all excitation levels of $H$. The leading term in this bound never exceeds that of prior gap-free algorithms. Our starting point is a reduction from ground-state preparation to best-arm identification in a new model of hidden-basis quantum multi-armed bandits, in which the arms are unknown orthonormal states rather than named basis states. The same approach also gives improved bounds for preparing the stationary state of reversible Markov chains.",
+      "url": "https://arxiv.org/abs/2612.40272",
+      "pdf_url": "https://arxiv.org/pdf/2612.40272v1",
+      "published": "2026-12-24T04:01:55Z",
+      "updated": "2026-12-24T04:01:55Z",
+      "categories": [
+        "quant-ph",
+        "cs.LG"
+      ],
+      "keyword_score": 3,
+      "topics": [
+        "adaptive_resources"
+      ],
+      "keyword_matches": {
+        "adaptive_resources": [
+          "state preparation"
+        ]
+      },
+      "sources": [
+        "arxiv"
+      ],
+      "first_seen_at": "2026-12-25T06:15:30Z",
+      "analysis": {
+        "summary": "作者用hidden-basis quantum bandits规约设计gap-agnostic ground-state preparation，无需预先给gap下界或保证初态overlap。所报资源为Hamiltonian-evolution queries，不是总gate数。",
+        "problem": "既有near-optimal制备常依赖已知gap界和guiding态；缺少两者时，能否依据实际激发谱自适应制备？",
+        "setting": "n维Hamiltonian，范数≤α，以Hamiltonian evolution访问；n是Hilbert维数而非qubit数。",
+        "main_results": [
+          "unique ground state情形query上界Õ(α√d_eff/Δ)，d_eff≤n−1按激发能距平方反比加权；对一类Hamiltonian给匹配至polylog的下界。",
+          "cold-start baseline为Õ(α√n/Δ)；新界可有二次改进。",
+          "无unique promise时，制备能量距基态≤ε的态用Õ(α√n/ε) queries，作者称至polylog最优。",
+          "有γ>0 overlap guiding态时可用Õ((α/γ)√L_H)，依赖全部激发层级。"
+        ],
+        "techniques": [
+          "把制备归约为hidden-basis best-arm identification，arms是未知正交态；也应用于reversible Markov stationary态。"
+        ],
+        "assumptions": [
+          "gap未知不表示成本与Δ无关；guiding overlap γ的幅度/概率约定需正文核对。"
+        ],
+        "limitations": [
+          "摘要未给演化时间精度、失败概率及L_H完整定义；不把energy accuracy等同ground-state fidelity。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "明确涉及量子态访问及query资源tradeoff，符合任务导向筛选。"
+        ],
+        "follow_up": [
+          "读者建议：核对query定义中的演化时长与控制成本，把n维写成q-qubit维数后重算实际资源。"
+        ],
+        "relevance_score": 91,
+        "status": "analyzed",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.40272v1",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-26T01:09:45+00:00"
+      },
+      "selected_at": "2026-12-26T01:10:41Z"
+    },
+    {
+      "doi": "",
+      "id": "2612.40270",
+      "version": 1,
+      "title": "CASCO: Communication-Aware Circuit Co-Design Compiler for Zoned Neutral-Atom Architectures",
+      "authors": [
+        "Zefan Du",
+        "Panayiotis Christou",
+        "Zhiding Liang",
+        "Ying Mao"
+      ],
+      "abstract": "Neutral-atom quantum computers (NAQCs) partition the atom array into long-lived storage zones and Rydberg-active entanglement zones. On such zoned hardware, atom transfer between zones takes ~42x longer than a Rydberg pulse, making movement the dominant compilation cost. Existing zoned compilers optimize placement and movement within the two-qubit dependency layering of the input circuit, but never move a two-qubit gate past a single-qubit operation or rewrite the circuit to expose new parallelism. This leaves cross-layer parallelism unrecoverable downstream. We present CASCO (Communication-Aware Circuit CO-design Compiler), the first NAQC compiler that treats two-qubit gates as logical communication events movable across layers of the gate dependency graph. CASCO couples a closed library of fourteen ZX-calculus rewrites over an extended native basis with a single global objective lex-prioritized on two-qubit depth $D_{2q}$, the Rydberg-stage count. The optimized circuit is then lowered through a zoned backend with multistep atom reuse and interaction-aware placement, together with a QEC frontend for surface-code syndrome rounds. Across all 71 QASMBench circuits, CASCO improves 15 with no regressions, an 11.0% geometric-mean $D_{2q}$ reduction over the in-layer floor that prior zoned compilers match. The gains concentrate on the circuit classes zoned NAQCs are built to run: CASCO eliminates every Rydberg stage on some arithmetic circuits, halves repetition-code syndrome depth, and holds surface-code atom transfers constant at 34 across rounds while input-order cost grows from 76 to 304. Head-to-head, it removes 4x more Rydberg stages than qiskit.transpile L3 (539 versus 132), and against a ZAC-style single-step-reuse baseline it cuts atom movement by up to 95.7% under a shared cost model. Cross-layer gate movement is a new optimization axis that composes with existing zoned compilers.",
+      "url": "https://arxiv.org/abs/2612.40270",
+      "pdf_url": "https://arxiv.org/pdf/2612.40270v1",
+      "published": "2026-12-24T03:58:31Z",
+      "updated": "2026-12-24T03:58:31Z",
+      "categories": [
+        "quant-ph",
+        "cs.AR"
+      ],
+      "keyword_score": 3,
+      "topics": [
+        "logical_qec"
+      ],
+      "keyword_matches": {
+        "logical_qec": [
+          "syndrome"
+        ]
+      },
+      "sources": [
+        "arxiv"
+      ],
+      "first_seen_at": "2026-12-25T06:15:30Z",
+      "analysis": {
+        "summary": "CASCO将跨层gate重写与zoned neutral-atom movement合并优化，具体连接到surface-code syndrome rounds，而不只是通用软件工程。",
+        "problem": "仅在既有two-qubit依赖层内优化放置会遗漏哪些可恢复并行性？",
+        "setting": "14种ZX-calculus重写，扩展native basis；lexicographic目标优先two-qubit depth D₂q，再lower到分区backend。",
+        "main_results": [
+          "71个QASMBench电路改善15个且无回退，D₂q几何平均降低11.0%。",
+          "部分算术电路消除全部Rydberg stages，repetition-code syndrome depth减半；surface-code跨轮atom transfers保持34，而input-order成本76至304。",
+          "相同movement cost model下相对ZAC式single-step reuse最高减少95.7%移动。"
+        ],
+        "techniques": [
+          "跨single-qubit操作移动two-qubit门，结合multistep atom reuse、interaction-aware placement及QEC frontend。"
+        ],
+        "assumptions": [
+          "约42倍movement/pulse时长比属于本文硬件cost model；D₂q不是整个执行wall time。"
+        ],
+        "limitations": [
+          "摘要未给等噪声下logical fidelity或阈值，不把compiler指标直接当容错性能。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "有明确QEC syndrome及通信资源连接，相关但需保留软件cost-model局限。"
+        ],
+        "follow_up": [
+          "读者建议：将相同syndrome电路的运输、readout、串扰和idle噪声同时计入，再比较logical error而非只看D₂q。"
+        ],
+        "relevance_score": 86,
+        "status": "analyzed",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.40270v1",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-26T01:09:45+00:00"
+      },
+      "selected_at": "2026-12-26T01:10:41Z"
+    },
+    {
       "id": "doi:10.1103/xxq6-d82l",
       "version": 1,
       "title": "Quantum Metropolis Sampling via Weak Measurement",
@@ -71434,37 +72461,6 @@
     },
     {
       "doi": "",
-      "id": "2612.41425",
-      "version": 1,
-      "title": "Automating Coherent-Error Compensation with a Learned Quantum Compiler",
-      "authors": [
-        "Zian Wang",
-        "Himanshu Gupta"
-      ],
-      "abstract": "Coherent errors can accumulate rapidly in quantum circuits; effective compensation requires deciding what hardware behavior to measure and how those measurements should modify a target circuit. Existing context-aware compilers rely on manually chosen diagnostics and hand-derived correction rules that may require redesign when hardware changes. We present a learning-based quantum compiler that jointly learns what to measure on the hardware and how to use those measurements to correct a target circuit. For a given circuit, a learned selector chooses a bounded set of short probes, and a graph neural network combines their measured responses with circuit structure to select legal correction actions and angles. The model supports end-to-end training from measured circuit-quality feedback, without requiring noise-model parameters or oracle probe/correction labels. Its learned policy is device-specific but shared across target circuits, amortizing training across workloads and enabling correction of unseen circuits without per-circuit retraining. We evaluate the full method using hardware-derived local training followed by fixed-weight deployment on three IBM Heron r2 QPUs under later hardware states. On 32 held-out 11-qubit circuits per device, the method reduces mean residual state infidelity by factors of $1.7\\times$ to $3.0\\times$ relative to no correction and achieves higher mean fidelity than dynamical decoupling and the tested CA-EC implementation. Separately, a reduced-budget experiment demonstrates that live QPU measurements can train the model from random initialization, improving fidelity over no correction on all 32 held-out circuits.",
-      "url": "https://arxiv.org/abs/2612.41425",
-      "pdf_url": "https://arxiv.org/pdf/2612.41425v1",
-      "published": "2026-12-24T18:54:45Z",
-      "updated": "2026-12-24T18:54:45Z",
-      "categories": [
-        "quant-ph"
-      ],
-      "keyword_score": 3,
-      "topics": [
-        "logical_qec"
-      ],
-      "keyword_matches": {
-        "logical_qec": [
-          "decoupling"
-        ]
-      },
-      "sources": [
-        "arxiv"
-      ],
-      "first_seen_at": "2026-12-25T06:15:30Z"
-    },
-    {
-      "doi": "",
       "id": "2612.41419",
       "version": 1,
       "title": "Classical Obfuscation of Quantum Channels",
@@ -71487,208 +72483,6 @@
       "keyword_matches": {
         "magic_stabilizer": [
           "non-Clifford"
-        ]
-      },
-      "sources": [
-        "arxiv"
-      ],
-      "first_seen_at": "2026-12-25T06:15:30Z"
-    },
-    {
-      "doi": "",
-      "id": "2612.41411",
-      "version": 1,
-      "title": "Classifying transversal non-Clifford gates on quantum LDPC codes via cohomology operation and topology: generating the full diagonal Clifford hierarchies",
-      "authors": [
-        "Po-Shen Hsin",
-        "Ryohei Kobayashi",
-        "Guanyu Zhu"
-      ],
-      "abstract": "We develop a classification of the constant-depth logical gates of quantum low-density parity-check (qLDPC) codes that arise from cohomology operations and topology. Its guiding principle is that a gate is determined by two pieces of data: the cohomology operation, which fixes the operator and the type of intersection of logical membranes that it counts, and the underlying topology. The topology enters through a topological primitive, a simple manifold on which the gate is read off, and a \\emph{morphism}, an intersection-preserving map that carries the primitive into a code complex including a sheaf complex originated from category theory. We carry out the program for the higher Pontryagin powers discovered in arXiv:2411.15848, which count the self-intersection of a single logical membrane and whose primitive is the projective space $CP^n=Sym^n(S^2)$, equivalent to the symmetric product of $n$ spheres. Replacing the sphere by a product of two classical expander codes gives symmetric product codes: qLDPC codes of length $N$ in which constant-depth circuits on a single code block implement every diagonal gate of level $k+1$ of the Clifford hierarchy on the set of encoded logical qubits and hence generate the full diagonal Clifford hierarchy. For $k=2$, this gives rise to individually addressable $T$, $CS$, and $CCZ$ gates on all $Θ(N^{1/4})$ logical qubits, arbitrary pairs, and arbitrary triples with $X$-distance $d_X=Θ(N^{3/4})$ and $Z$-distance $d_Z=Θ(N^{1/4})$ which generates the full 3rd level of diagonal Clifford hierarchy. When generalizing to a balanced symmetric product construction, for every $ε>0$, almost-good qLDPC codes with $N^{1-ε}$ individually addressable logical $T$ and $CS$ gates and distances $d=Ω(N/\\log^3N)$. A similar generalization to asymptotically good codes is presented in a companion paper.",
-      "url": "https://arxiv.org/abs/2612.41411",
-      "pdf_url": "https://arxiv.org/pdf/2612.41411v1",
-      "published": "2026-12-24T18:45:31Z",
-      "updated": "2026-12-24T18:45:31Z",
-      "categories": [
-        "quant-ph",
-        "cond-mat.str-el",
-        "cs.IT",
-        "hep-th",
-        "math-ph"
-      ],
-      "keyword_score": 8,
-      "topics": [
-        "logical_qec",
-        "magic_stabilizer"
-      ],
-      "keyword_matches": {
-        "logical_qec": [
-          "qLDPC",
-          "quantum LDPC",
-          "transversal"
-        ],
-        "magic_stabilizer": [
-          "non-Clifford"
-        ]
-      },
-      "sources": [
-        "arxiv"
-      ],
-      "first_seen_at": "2026-12-25T06:15:30Z"
-    },
-    {
-      "doi": "",
-      "id": "2612.41267",
-      "version": 1,
-      "title": "Tunable Coupling Scheme with Control-Free Coupler for Two-Qubit Gates",
-      "authors": [
-        "Luojia Xu",
-        "Haifeng Yu",
-        "Xuegang Li"
-      ],
-      "abstract": "The superconducting platform is a leading candidate for fault-tolerant quantum computing (FTQC), where tunable couplers are key to fast, high-fidelity two-qubit gates. Conventional tunable couplers require a dedicated control line, adding crosstalk, wiring and packaging complexity, and calibration overhead. Here we propose a mutual-inductance coupling model whose effective coupling is tuned by the qubit frequency rather than the coupler frequency, eliminating the coupler's control line. A simple stepwise optimization suffices to identify the controlled-Z operating point, and the simulated gate reaches a fidelity exceeding 99.99\\% within 47.5 ns in the absence of decoherence. Moreover, at the decoupling point the XY coupling and the residual ZZ interaction vanish simultaneously, as required for high-fidelity single-qubit operations. The same principle further yields an XYZ line scheme whose drive coupling is also tuned by the qubit frequency. Because FTQC requires scaling to large qubit arrays under tight wiring and crosstalk budgets, this scheme provides a direct scalability advantage for large-scale superconducting processors.",
-      "url": "https://arxiv.org/abs/2612.41267",
-      "pdf_url": "https://arxiv.org/pdf/2612.41267v1",
-      "published": "2026-12-24T17:07:56Z",
-      "updated": "2026-12-24T17:07:56Z",
-      "categories": [
-        "quant-ph"
-      ],
-      "keyword_score": 3,
-      "topics": [
-        "logical_qec"
-      ],
-      "keyword_matches": {
-        "logical_qec": [
-          "decoupling"
-        ]
-      },
-      "sources": [
-        "arxiv"
-      ],
-      "first_seen_at": "2026-12-25T06:15:30Z"
-    },
-    {
-      "doi": "",
-      "id": "2612.41253",
-      "version": 1,
-      "title": "Bandwidth Overshoot in Quantum Feature Maps Under Distribution Shift",
-      "authors": [
-        "Akshay Bhagwan Sonawane",
-        "Sophie Choe",
-        "Lakshman Tamil"
-      ],
-      "abstract": "Quantum feature-map bandwidth controls the geometry and sensitivity of quantum representations, yet it is typically selected using validation data from the source distribution. Whether this bandwidth remains suitable under distribution shift is less understood. We investigate this question using periodic ($R_Y$) and Gaussian radial basis function (RBF) fidelity kernels across three medical imaging distribution shifts and four same-source controls. All experiments used noiseless simulations, with preprocessing fitted exclusively on source data and hyperparameters selected through source validation. Across all three shifts, both kernel families exhibited bandwidth overshoot. The source-selected bandwidth exceeded the best-performing target bandwidth within the tested grid. The resulting loss in area under the receiver operating characteristic curve (AUC) ranged from 0.004 to 0.010 for the Organ view shifts and from 0.080 to 0.111 for the external oral-lesion cohort. At source-selected bandwidths, Gram matrices exhibited substantially higher effective ranks than at target-optimal bandwidths, consistent with a preference for smoother representations under shift. Trained four-qubit $R_Y$ and instantaneous quantum polynomial-time (IQP) circuits exhibited the same overshoot direction across five random seeds on the oral task. A retrospective $R_Y$-kernel probe closely tracked the trained circuit's target AUC across bandwidths (Spearman correlation = 0.964), although it required target labels. Logistic regression on the same frozen features outperformed both source-selected quantum kernels across all three shifts. These findings reveal a limitation of source validation for quantum encoding-scale selection. Bandwidths that perform well in distribution can produce overly sharp representations under distribution shift.",
-      "url": "https://arxiv.org/abs/2612.41253",
-      "pdf_url": "https://arxiv.org/pdf/2612.41253v1",
-      "published": "2026-12-24T16:54:43Z",
-      "updated": "2026-12-24T16:54:43Z",
-      "categories": [
-        "quant-ph",
-        "cs.LG"
-      ],
-      "keyword_score": 3,
-      "topics": [
-        "logical_qec"
-      ],
-      "keyword_matches": {
-        "logical_qec": [
-          "quantum encoding"
-        ]
-      },
-      "sources": [
-        "arxiv"
-      ],
-      "first_seen_at": "2026-12-25T06:15:30Z"
-    },
-    {
-      "doi": "",
-      "id": "2612.41205",
-      "version": 1,
-      "title": "Hiding and Revealing Spatial Bath Correlations in Local Spectra via Quantum Interference",
-      "authors": [
-        "Luofei Wang",
-        "Ziheng Zhang",
-        "Zhang-Qi Yin"
-      ],
-      "abstract": "Spatial bath correlations govern path coherence and are often probed at two sites. In networks with real hopping, a local electron-addition spectrum is blind to all vibrational correlations between accessible arms if and only if interference cancels bare interarm transfer at all times. In an Aharonov-Bohm cage a static gate restores transfer at fixed flux. For real linear coupling to thermal harmonic modes at fixed temperature and local force spectra, one gated spectrum determines the cross spectrum and predicts the full two-arm visibility curve, including revivals, under pure dephasing. In a spring chain it reveals velocity correlations even when the equal-time force covariance vanishes. Building on this principle, we propose ancilla-free Ramsey readout of a single superconducting qubit to probe correlations between storage modes without remote detectors.",
-      "url": "https://arxiv.org/abs/2612.41205",
-      "pdf_url": "https://arxiv.org/pdf/2612.41205v1",
-      "published": "2026-12-24T16:23:15Z",
-      "updated": "2026-12-24T16:23:15Z",
-      "categories": [
-        "quant-ph"
-      ],
-      "keyword_score": 3,
-      "topics": [
-        "adaptive_resources"
-      ],
-      "keyword_matches": {
-        "adaptive_resources": [
-          "ancilla-free"
-        ]
-      },
-      "sources": [
-        "arxiv"
-      ],
-      "first_seen_at": "2026-12-25T06:15:30Z"
-    },
-    {
-      "doi": "",
-      "id": "2612.41187",
-      "version": 1,
-      "title": "TimeLeap: Towards Real-Time Decoding of Atom Loss Using Revocable Belief Propagation",
-      "authors": [
-        "Ming Wang",
-        "Frank Mueller"
-      ],
-      "abstract": "Atom loss in neutral-atom quantum computers introduces correlated errors. Loss is detected only at readout, potentially after a significant delay and without revealing when it occurred, complicating real-time quantum error correction. We present TimeLeap, a streaming belief-propagation (BP) decoder that handles atom loss on a fixed decoding graph. TimeLeap reuses messages across windows, stops when the commit region is consistent, and can revise the most recently committed round. On a 256-round bivariate bicycle (BB144) memory circuit under depolarizing noise, TimeLeap with a four-round window reduces failures by 34-52% and edge updates by 95-98% relative to the best conventional sliding window. To handle atom loss, TimeLeap shares error variables across candidate loss locations and enforces their mutual exclusivity, reducing failures by 68% on BB144 compared with raw hyperedges. On an NVIDIA RTX 5090, TimeLeap sustains a 3 ms syndrome period on both BB72 and BB144, with median end-to-end latencies below 18 ms. At a 1.25 ms period on BB144, committing up to four queued rounds at once reduces P99 latency by 52% relative to single-round commits.",
-      "url": "https://arxiv.org/abs/2612.41187",
-      "pdf_url": "https://arxiv.org/pdf/2612.41187v1",
-      "published": "2026-12-24T16:05:05Z",
-      "updated": "2026-12-24T16:05:05Z",
-      "categories": [
-        "quant-ph"
-      ],
-      "keyword_score": 4,
-      "topics": [
-        "logical_qec"
-      ],
-      "keyword_matches": {
-        "logical_qec": [
-          "quantum error correction",
-          "syndrome"
-        ]
-      },
-      "sources": [
-        "arxiv"
-      ],
-      "first_seen_at": "2026-12-25T06:15:30Z"
-    },
-    {
-      "doi": "",
-      "id": "2612.41114",
-      "version": 1,
-      "title": "Spatial Locality and Observable-Dependent Error Cancellation in Zero-Noise Extrapolation",
-      "authors": [
-        "Longhui Shen",
-        "Pan Zhao"
-      ],
-      "abstract": "Total energy is widely used to benchmark error mitigation in digital quantum simulations, yet lower energy bias does not ensure improved accuracy for other observables on the same compiled circuit. In twelve-qubit kicked Ising and spinless $t$--$V$ circuits under post-gate biased Pauli noise at fault probability $p=10^{-3}$, global folding reduces the absolute energy bias nearly tenfold and twofold relative to local folding while degrading staggered order parameters over twentyfold, even though both Ising energy components worsen individually. For complete odd-fold Richardson extrapolation under stationary, independent Pauli noise, both protocols share a post-gate first-order residual and differ at second order through a gate-pair folding susceptibility independent of order $k\\ge 2$; their relative sign sets the weak-noise preference, which higher-order terms can reverse at finite noise. Recompiling controlled-NOT into equivalent controlled-$Z$ gates preserves this residual identically while flipping the energy susceptibility and reversing both finite-noise preferences; symmetric gate noise instead removes the first-order residual and shrinks the continuous cancellation window as $O(p^{k-1})$. Although the three-fold backward causal cone bounds the susceptibility independently of system size for fixed-depth local circuits, shorter parity strings on finite fermionic ladders damp the folding displacement, weakening energy cancellation under global folding while improving density-imbalance accuracy.",
-      "url": "https://arxiv.org/abs/2612.41114",
-      "pdf_url": "https://arxiv.org/pdf/2612.41114v1",
-      "published": "2026-12-24T15:24:37Z",
-      "updated": "2026-12-24T15:24:37Z",
-      "categories": [
-        "quant-ph"
-      ],
-      "keyword_score": 4,
-      "topics": [
-        "benchmarking"
-      ],
-      "keyword_matches": {
-        "benchmarking": [
-          "error mitigation"
         ]
       },
       "sources": [
@@ -71729,181 +72523,6 @@
     },
     {
       "doi": "",
-      "id": "2612.40885",
-      "version": 1,
-      "title": "Gate range controls code distance in diagonal AME stitching",
-      "authors": [
-        "Yinzi Xiao",
-        "Johannes Blömer",
-        "Zahra Raissi",
-        "Stanisław Sołtan"
-      ],
-      "abstract": "Absolutely maximally entangled (AME) states can yield quantum codes that saturate the quantum Singleton bound. We study whether small codes derived from these states can be stitched into larger codes whose distance grows with the number of qudits $n$. We couple these small code blocks through a one-dimensional circuit of diagonal controlled-phase gates with periodic boundary conditions, using the codeword-stabilized (CWS) framework. We show that the resulting stitched codes satisfy $d\\le2R+1$ independently of circuit depth, where $R$, the gate range, is the largest cyclic separation of interacting qudits. A four-layer qutrit example based on AME$(4,3)$ has distance exactly four as the number of blocks grows. More generally, for the fixed periodic couplings we study, we prove that the eventual distance is the logical free distance, the minimum weight of a finite line operator with nonzero logical action.",
-      "url": "https://arxiv.org/abs/2612.40885",
-      "pdf_url": "https://arxiv.org/pdf/2612.40885v1",
-      "published": "2026-12-24T12:21:45Z",
-      "updated": "2026-12-24T12:21:45Z",
-      "categories": [
-        "quant-ph"
-      ],
-      "keyword_score": 3,
-      "topics": [
-        "adaptive_resources"
-      ],
-      "keyword_matches": {
-        "adaptive_resources": [
-          "circuit depth"
-        ]
-      },
-      "sources": [
-        "arxiv"
-      ],
-      "first_seen_at": "2026-12-25T06:15:30Z"
-    },
-    {
-      "doi": "",
-      "id": "2612.40740",
-      "version": 1,
-      "title": "Real-Time Dynamic Decoding for Fast Transversal Architectures",
-      "authors": [
-        "Marco Venere",
-        "M. Subhi Abo Rdan",
-        "Adrian Liu",
-        "Andi Gu",
-        "Juan Pablo Bonilla Ataides",
-        "Ipek Eryilmaz",
-        "Marco D. Santambrogio",
-        "Soonwon Choi",
-        "Mikhail Lukin",
-        "Susanne F. Yelin",
-        "Jason Cong",
-        "Hengyun Zhou"
-      ],
-      "abstract": "Large-scale fault-tolerant quantum computing relies on quantum error correction, which requires fast and accurate decoders to infer errors from syndrome measurements. Universal quantum circuits impose an additional requirement: decoded mid-circuit measurement outcomes determine subsequent logical operations, so the decoding problem itself must adapt in real time as the circuit executes. While literature mostly focused on memory experiments and fixed circuits, whose sequence of instructions is static and known in advance, decoding dynamic circuits in real time introduces novel challenges. Here, we develop methods for this dynamic decoding problem, focusing on fast transversal architectures. These architectures require only a constant number of syndrome extraction rounds per logical gate, significantly improving the logical clock speed, but introduce correlations across logical qubits that make dynamic decoding more challenging. To address these challenges, we first exploit the locality of the decoding problem to develop a detector error model (DEM) compiler that assembles precomputed components and updates them on the fly as measurement outcomes determine which gates are executed. This reuse of operation-specific components also guides the design of TRAQ (Transversal, Real-time, Adaptive Quantum decoder), a mixture-of-experts neural decoder in which gate-specific experts are selected dynamically to follow the executed circuit. We implement TRAQ on an FPGA, demonstrating real-time dynamic decoding of transversal surface code circuits, including feed-forward of decoded outcomes on chip, with a microsecond-level latency. Our work paves the way for integrating real-time dynamic decoding into large-scale fault-tolerant quantum computation.",
-      "url": "https://arxiv.org/abs/2612.40740",
-      "pdf_url": "https://arxiv.org/pdf/2612.40740v1",
-      "published": "2026-12-24T10:42:24Z",
-      "updated": "2026-12-24T10:42:24Z",
-      "categories": [
-        "quant-ph"
-      ],
-      "keyword_score": 9,
-      "topics": [
-        "logical_qec",
-        "adaptive_resources"
-      ],
-      "keyword_matches": {
-        "logical_qec": [
-          "quantum error correction",
-          "syndrome",
-          "transversal"
-        ],
-        "adaptive_resources": [
-          "mid-circuit measurement",
-          "feed-forward"
-        ]
-      },
-      "sources": [
-        "arxiv"
-      ],
-      "first_seen_at": "2026-12-25T06:15:30Z"
-    },
-    {
-      "doi": "",
-      "id": "2612.40655",
-      "version": 1,
-      "title": "Neural Network Prediction of Quantum Entanglement from Randomized Measurement Statistics",
-      "authors": [
-        "Shruti Aggarwal",
-        "R. K. Agrawal",
-        "S. Indu"
-      ],
-      "abstract": "Entanglement sits at the heart of quantum information science, unlocking applications across modern physics. However, robust methods for its detection and quantification remain elusive. Measuring entanglement in a generic mixed state experimentally requires reconstructive quantum tomography, which demands an exponentially large number of measurements. We propose a machine learning assisted protocol that circumvents this bottleneck, quantifying entanglement between arbitrary subsystems using only a number of shots linear in subsystem size, and with no prior knowledge of the state or its spectrum. Randomized measurements characterize large quantum systems by analyzing the statistics of random operations, enabling access to quantities such as partial transpose (PT) moments, which we use to estimate entanglement. In this work, we employ a neural network that learns the nonlinear mapping between experimentally accessible PT moments and the concurrence based entanglement measure, bypassing the need for full state reconstruction. Our experiments demonstrate that PT moments carry sufficient information to predict bipartite as well as genuine multipartite concurrence measure of quantum entanglement. Interestingly, our results show that PT moments can be used to quantify entanglement in the regime where it goes undetected by the well known moment based detection criteria. Hence, the resulting framework makes entanglement quantification practical for a broad class of quantum systems, including those on near-term quantum devices.",
-      "url": "https://arxiv.org/abs/2612.40655",
-      "pdf_url": "https://arxiv.org/pdf/2612.40655v1",
-      "published": "2026-12-24T09:22:14Z",
-      "updated": "2026-12-24T09:22:14Z",
-      "categories": [
-        "quant-ph"
-      ],
-      "keyword_score": 3,
-      "topics": [
-        "quantum_learning"
-      ],
-      "keyword_matches": {
-        "quantum_learning": [
-          "quantum tomography"
-        ]
-      },
-      "sources": [
-        "arxiv"
-      ],
-      "first_seen_at": "2026-12-25T06:15:30Z"
-    },
-    {
-      "doi": "",
-      "id": "2612.40645",
-      "version": 1,
-      "title": "A logical Hadamard gate for semi-self-dual tile codes",
-      "authors": [
-        "Vincent Steffan",
-        "Shin Ho Choe",
-        "Jens Niklas Eberhardt"
-      ],
-      "abstract": "Tile codes are quantum low-density parity-check (qLDPC) codes that are local on a 2D lattice with open boundary conditions. Several families of tile codes, like barbell codes, directional tile codes, and vine codes, can be implemented on realistic near-term hardware; directional tile codes and vine codes can even be realized on a 2D nearest-neighbor architecture. These families of tile codes have been shown to work well as memories in circuit-level noise simulations, and protocols exist for measuring products of purely $X$- or purely $Z$-type Pauli operators and for performing logical CNOT gates. Other logical gates for tile codes, however, remain unclear to date. In this letter, we introduce semi-self-dual tile codes, in which the $X$- and $Z$-tiles are identical up to a shift, and present a general protocol for implementing a low-overhead, fault-tolerant Hadamard gate on any semi-self-dual tile code. Since all directional tile codes and an instance of the barbell codes are semi-self-dual, this solves the problem of introducing a logical Hadamard gate for tile codes for realistic hardware. We confirm in circuit-level simulations that, below a break-even physical error rate, our protocol outperforms a physical Hadamard gate even at low code distances.",
-      "url": "https://arxiv.org/abs/2612.40645",
-      "pdf_url": "https://arxiv.org/pdf/2612.40645v1",
-      "published": "2026-12-24T09:15:01Z",
-      "updated": "2026-12-24T09:15:01Z",
-      "categories": [
-        "quant-ph"
-      ],
-      "keyword_score": 3,
-      "topics": [
-        "logical_qec"
-      ],
-      "keyword_matches": {
-        "logical_qec": [
-          "qLDPC"
-        ]
-      },
-      "sources": [
-        "arxiv"
-      ],
-      "first_seen_at": "2026-12-25T06:15:30Z"
-    },
-    {
-      "doi": "",
-      "id": "2612.40595",
-      "version": 1,
-      "title": "Phase-Calibrated Ancilla Interference for Quantum State Projection",
-      "authors": [
-        "Sachin Vaidya"
-      ],
-      "abstract": "In tasks such as excited-state estimation and subspace construction, an input quantum state may contain an unwanted component along a known reference state. We propose an ancilla-assisted interference construction that removes this component while preserving coherence among the remaining components. Fixed preparation circuits place the input and reference states in coherent branches. Once their relative weight and phase are calibrated, destructive interference cancels the reference-state component, and ancilla postselection yields the desired orthogonal state. We analyze two ways to calibrate the phase. Both begin with an overlap-magnitude estimate obtained through inverse reference-state preparation and data-register measurement. The first measures the residual reference-state overlap after ancilla postselection, requiring further inverse preparation and data-register measurements. The second infers that residual from the projection-ancilla outcome probability alone during calibration. Each uses its measurement results to infer the magnitude of the relative phase and, when needed, tests candidate phases to find the setting that cancels the unwanted component. We then compare the interference construction with the established compute-mark-uncompute protocol, deriving ideal postselection probabilities and examining circuit-resource and statistical trade-offs.",
-      "url": "https://arxiv.org/abs/2612.40595",
-      "pdf_url": "https://arxiv.org/pdf/2612.40595v1",
-      "published": "2026-12-24T08:45:11Z",
-      "updated": "2026-12-24T08:45:11Z",
-      "categories": [
-        "quant-ph"
-      ],
-      "keyword_score": 3,
-      "topics": [
-        "adaptive_resources"
-      ],
-      "keyword_matches": {
-        "adaptive_resources": [
-          "state preparation"
-        ]
-      },
-      "sources": [
-        "arxiv"
-      ],
-      "first_seen_at": "2026-12-25T06:15:30Z"
-    },
-    {
-      "doi": "",
       "id": "2612.40562",
       "version": 1,
       "title": "Synthesizing Low-Depth Quantum Circuits of Linear Layers",
@@ -71930,177 +72549,6 @@
         "adaptive_resources": [
           "ancilla-free",
           "circuit depth"
-        ]
-      },
-      "sources": [
-        "arxiv"
-      ],
-      "first_seen_at": "2026-12-25T06:15:30Z"
-    },
-    {
-      "doi": "",
-      "id": "2612.40447",
-      "version": 1,
-      "title": "Non-Interactive Classical Verification of Quantum Computation in the Plain Model",
-      "authors": [
-        "Zhili Chen",
-        "Bin Cheng",
-        "Zhan Yu"
-      ],
-      "abstract": "Quantum computers can predict the behavior of nature in regimes where classical simulation appears intractable. The challenge is to verify the underlying computation using a classical proof supplied by the quantum computer itself. Mahadev (SIAM J. Comput. 2022) established that a classical verifier can verify any BQP computation by exchanging four classical messages with a single quantum prover. Whether such verification can be made non-interactive in the plain model under standard cryptographic assumptions has remained open. We answer this question affirmatively. We assume only that the learning with errors (LWE) problem for a polynomial modulus is subexponentially hard for quantum computers. The verifier publishes a key before the circuit and input are chosen. The prover sends its answer and proof in one classical message, which the verifier checks with its secret key. Both the completeness error and the adaptive soundness error are negligible. Our construction uses hidden Pauli measurements to estimate the energy of a history state. We show that the expected decoded outcomes of any efficient prover in a single trial are consistent up to negligible error with a common pseudo-state, which need only be nonnegative on stabilizer states. We design a circuit-history test whose energy gap persists under this relaxation. A quantum computer can thus supply a prediction together with a proof that a classical observer can check offline, without a trusted third party or a random oracle.",
-      "url": "https://arxiv.org/abs/2612.40447",
-      "pdf_url": "https://arxiv.org/pdf/2612.40447v1",
-      "published": "2026-12-24T06:57:56Z",
-      "updated": "2026-12-24T06:57:56Z",
-      "categories": [
-        "quant-ph"
-      ],
-      "keyword_score": 3,
-      "topics": [
-        "magic_stabilizer"
-      ],
-      "keyword_matches": {
-        "magic_stabilizer": [
-          "stabilizer"
-        ]
-      },
-      "sources": [
-        "arxiv"
-      ],
-      "first_seen_at": "2026-12-25T06:15:30Z"
-    },
-    {
-      "doi": "",
-      "id": "2612.40386",
-      "version": 1,
-      "title": "Belief-Matching with Pauli Envelopes for Atom-Loss Decoding on Surface Codes",
-      "authors": [
-        "Pengyu Liu",
-        "Steve Yueran Cao",
-        "Yunong Shi",
-        "Umut A. Acar"
-      ],
-      "abstract": "Atom loss is a common error source in neutral-atom computing. With delayed loss detection, a missing atom is flagged only at readout, leaving the time of loss unknown. Since an atom can be lost at most once, its candidate loss times are mutually exclusive (loss exclusivity). Recent work has shown that exploiting loss exclusivity improves error correction but comes at the cost of efficiency. Specifically, the Envelope-MLE algorithm of Liu et al. (arXiv:2603.04156) can achieve asymptotically optimal loss distance by enforcing loss exclusivity exactly, but requires mixed-integer linear programming, which is NP-hard. By approximating loss exclusivity, Liu et al.'s minimum-weight perfect matching algorithm, Envelope-Matching, improves efficiency at the cost of decoding accuracy. This paper introduces Belief-Matching with Pauli Envelopes (BMPE) to bridge the accuracy-efficiency gap. The algorithm incorporates loss exclusivity into belief propagation and uses the posterior beliefs to weight the matching graph. We attach one exclusivity factor to each flagged atom, derive efficient update rules for it, and show that belief propagation with these updates recovers the exact posterior marginals on acyclic factor graphs. Compared to Envelope-Matching, BMPE lowers the per-round logical error rate, with reductions reaching $18.7\\times$ on rotated surface-code memory and $78.1\\times$ on repeated transversal-CNOT circuits under pure loss at $d=13$. At code distance $d=5$, BMPE comes within a factor of two of the Envelope-MLE algorithm in logical error rate while running roughly 100 times faster. Single-core decoding averages less than $0.41$ ms per syndrome round on memory circuits up to $d=11$ and less than $0.79$ ms on transversal CNOTs up to $d=9$, meeting the per-round throughput required for real-time decoding on neutral-atom hardware.",
-      "url": "https://arxiv.org/abs/2612.40386",
-      "pdf_url": "https://arxiv.org/pdf/2612.40386v1",
-      "published": "2026-12-24T05:57:48Z",
-      "updated": "2026-12-24T05:57:48Z",
-      "categories": [
-        "quant-ph",
-        "cs.IT"
-      ],
-      "keyword_score": 5,
-      "topics": [
-        "logical_qec"
-      ],
-      "keyword_matches": {
-        "logical_qec": [
-          "logical error",
-          "syndrome",
-          "transversal"
-        ]
-      },
-      "sources": [
-        "arxiv"
-      ],
-      "first_seen_at": "2026-12-25T06:15:30Z"
-    },
-    {
-      "doi": "",
-      "id": "2612.40289",
-      "version": 1,
-      "title": "Tile Codes on Semi-Hyperbolic Tiles: High-Rate Quantum Codes on Fine-Grained Hyperbolic Lattices",
-      "authors": [
-        "Keming He",
-        "Xin Wang"
-      ],
-      "abstract": "A central challenge in quantum error correction is to achieve both high encoding rates and large code distances under the connectivity constraints of quantum hardware. We introduce semi-hyperbolic tile codes by placing repeated stabilizer patterns on fine-grained hyperbolic tessellations while retaining the data qubits and stabilizer positions of the corresponding surface codes. We develop a polynomial representation for stabilizer supports on semi-hyperbolic lattices. This representation uses local rotations to distinguish the edges incident on higher-degree vertices and the symmetries of the tessellation to locate data qubits in different quadrilaterals. Using stabilizer generators of weight at most eight, we obtain both a higher encoding rate and a greater distance than the corresponding surface code on each of the 14 finite lattices studied. With higher-weight stabilizer generators, we obtain a $[[900,654,4]]$ code and a $[[300,56,18]]$ code, achieving improvements by factors of $81.75$ in encoding rate and $45.36$ in $kd^2/n$, respectively, over the corresponding semi-hyperbolic surface codes. By treating lattice geometry and stabilizer patterns as separate design choices, our construction provides a common framework for studying encoding rate and connectivity requirements. This framework could also guide the co-design of high-rate quantum codes and modular hardware.",
-      "url": "https://arxiv.org/abs/2612.40289",
-      "pdf_url": "https://arxiv.org/pdf/2612.40289v1",
-      "published": "2026-12-24T04:21:15Z",
-      "updated": "2026-12-24T04:21:15Z",
-      "categories": [
-        "quant-ph"
-      ],
-      "keyword_score": 6,
-      "topics": [
-        "logical_qec",
-        "magic_stabilizer"
-      ],
-      "keyword_matches": {
-        "logical_qec": [
-          "quantum error correction"
-        ],
-        "magic_stabilizer": [
-          "stabilizer"
-        ]
-      },
-      "sources": [
-        "arxiv"
-      ],
-      "first_seen_at": "2026-12-25T06:15:30Z"
-    },
-    {
-      "doi": "",
-      "id": "2612.40272",
-      "version": 1,
-      "title": "Gap-Agnostic Ground-State Preparation via Quantum Bandits",
-      "authors": [
-        "Mohsen Heidari",
-        "Mehrdad Moharrami",
-        "Alireza Tavakoli",
-        "Qin Zhang"
-      ],
-      "abstract": "Preparing the ground state of a Hamiltonian is a central task in quantum computation. Existing near-optimal algorithms assume both a known lower bound on the spectral gap and access to an initial state with guaranteed ground-state overlap. We give ground-state preparation algorithms that require neither. For an $n$-dimensional Hamiltonian $H$ with $\\|H\\|\\leα$, accessed through Hamiltonian evolution, our algorithm prepares a unique ground state using $\\tilde{O}(α\\sqrt{d_{\\rm eff}}/Δ)$ queries, where $Δ$ is the unknown spectral gap and $d_{\\rm eff}\\le n-1$ is an effective excitation dimension that weights each excited level by its inverse squared distance from the ground energy. For a class of Hamiltonians, we prove lower bound $Ω(α\\sqrt{d_{\\rm eff}}/Δ)$ matching this dependence up to polylogarithmic factors. This upper bound is never worse than the cold-start baseline $\\tilde{O}(α\\sqrt{n}/Δ)$ and can be quadratically better. Without any uniqueness promise, we prepare a state whose energy is at most $\\varepsilon$ above the ground energy using $\\tilde{O}(α\\sqrt{n}/\\varepsilon)$ queries, which is optimal up to polylogarithmic factors. When a guiding state with $γ>0$ overlap with the ground state is available, our methods exploit it while still requiring no gap bound, achieving an instance-dependent upper bound $\\tilde{O}((α/γ)\\sqrt{\\mathcal{L}_H})$, where $\\mathcal{L}_H$ depends on all excitation levels of $H$. The leading term in this bound never exceeds that of prior gap-free algorithms. Our starting point is a reduction from ground-state preparation to best-arm identification in a new model of hidden-basis quantum multi-armed bandits, in which the arms are unknown orthonormal states rather than named basis states. The same approach also gives improved bounds for preparing the stationary state of reversible Markov chains.",
-      "url": "https://arxiv.org/abs/2612.40272",
-      "pdf_url": "https://arxiv.org/pdf/2612.40272v1",
-      "published": "2026-12-24T04:01:55Z",
-      "updated": "2026-12-24T04:01:55Z",
-      "categories": [
-        "quant-ph",
-        "cs.LG"
-      ],
-      "keyword_score": 3,
-      "topics": [
-        "adaptive_resources"
-      ],
-      "keyword_matches": {
-        "adaptive_resources": [
-          "state preparation"
-        ]
-      },
-      "sources": [
-        "arxiv"
-      ],
-      "first_seen_at": "2026-12-25T06:15:30Z"
-    },
-    {
-      "doi": "",
-      "id": "2612.40270",
-      "version": 1,
-      "title": "CASCO: Communication-Aware Circuit Co-Design Compiler for Zoned Neutral-Atom Architectures",
-      "authors": [
-        "Zefan Du",
-        "Panayiotis Christou",
-        "Zhiding Liang",
-        "Ying Mao"
-      ],
-      "abstract": "Neutral-atom quantum computers (NAQCs) partition the atom array into long-lived storage zones and Rydberg-active entanglement zones. On such zoned hardware, atom transfer between zones takes ~42x longer than a Rydberg pulse, making movement the dominant compilation cost. Existing zoned compilers optimize placement and movement within the two-qubit dependency layering of the input circuit, but never move a two-qubit gate past a single-qubit operation or rewrite the circuit to expose new parallelism. This leaves cross-layer parallelism unrecoverable downstream. We present CASCO (Communication-Aware Circuit CO-design Compiler), the first NAQC compiler that treats two-qubit gates as logical communication events movable across layers of the gate dependency graph. CASCO couples a closed library of fourteen ZX-calculus rewrites over an extended native basis with a single global objective lex-prioritized on two-qubit depth $D_{2q}$, the Rydberg-stage count. The optimized circuit is then lowered through a zoned backend with multistep atom reuse and interaction-aware placement, together with a QEC frontend for surface-code syndrome rounds. Across all 71 QASMBench circuits, CASCO improves 15 with no regressions, an 11.0% geometric-mean $D_{2q}$ reduction over the in-layer floor that prior zoned compilers match. The gains concentrate on the circuit classes zoned NAQCs are built to run: CASCO eliminates every Rydberg stage on some arithmetic circuits, halves repetition-code syndrome depth, and holds surface-code atom transfers constant at 34 across rounds while input-order cost grows from 76 to 304. Head-to-head, it removes 4x more Rydberg stages than qiskit.transpile L3 (539 versus 132), and against a ZAC-style single-step-reuse baseline it cuts atom movement by up to 95.7% under a shared cost model. Cross-layer gate movement is a new optimization axis that composes with existing zoned compilers.",
-      "url": "https://arxiv.org/abs/2612.40270",
-      "pdf_url": "https://arxiv.org/pdf/2612.40270v1",
-      "published": "2026-12-24T03:58:31Z",
-      "updated": "2026-12-24T03:58:31Z",
-      "categories": [
-        "quant-ph",
-        "cs.AR"
-      ],
-      "keyword_score": 3,
-      "topics": [
-        "logical_qec"
-      ],
-      "keyword_matches": {
-        "logical_qec": [
-          "syndrome"
         ]
       },
       "sources": [
@@ -132399,15 +132847,25 @@
       "status": "keyword_rejected",
       "score": 0,
       "at": "2026-12-25T06:15:30Z"
+    },
+    "2612.41267": {
+      "status": "ai_rejected",
+      "score": 55,
+      "at": "2026-12-26T01:10:41Z"
+    },
+    "2612.41253": {
+      "status": "ai_rejected",
+      "score": 25,
+      "at": "2026-12-26T01:10:41Z"
     }
   },
   "last_successful_run": "2026-12-26T01:05:20Z",
   "last_run": {
     "fetched": 782,
     "keyword_candidates": 0,
-    "analyzed": 0,
-    "selected": 0,
-    "pending": 362,
+    "analyzed": 7,
+    "selected": 7,
+    "pending": 345,
     "lookback_days": 7,
     "source": "all",
     "date_basis": "initial_submission",
@@ -132416,11 +132874,11 @@
   },
   "is_demo": false,
   "last_collection_run": "2026-12-26T01:05:20Z",
-  "last_analysis_run": "2026-12-25T01:08:59Z",
+  "last_analysis_run": "2026-12-26T01:10:41Z",
   "last_analysis_batch": {
-    "analyzed": 10,
-    "selected": 6,
-    "pending": 337
+    "analyzed": 7,
+    "selected": 7,
+    "pending": 345
   },
   "topic_labels": {
     "benchmarking": "Benchmarking / SPAM",
