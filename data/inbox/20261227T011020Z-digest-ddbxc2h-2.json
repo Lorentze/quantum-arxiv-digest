@@ -1,0 +1,199 @@
+{
+  "analyses": [
+    {
+      "id": "2612.38153",
+      "version": 1,
+      "analysis": {
+        "summary": "作者用qubit-controlled loading建立有限rank thermal mixtures，再自适应增加qubit-qumode电路以最小化physical free energy。测量动力学observable提供未进入优化目标的额外检验。",
+        "problem": "混合bosonic及light-matter系统的热ensemble如何在hybrid设备制备，而不逐个制备大量本征态？",
+        "setting": "qubits与bosonic modes，尊重symmetry的finite-rank参考ensemble；Bose–Hubbard、Jaynes–Cummings–Hubbard等模型。",
+        "main_results": [
+          "作者报告可得到高精度finite-rank thermal states与较省的电路。",
+          "优化后计算autocorrelations和OTOCs，检验未纳入free-energy目标的dynamical observables。"
+        ],
+        "techniques": [
+          "controlled loading、symmetry约束与adaptive variational free-energy最小化。"
+        ],
+        "assumptions": [
+          "有限rank截断与ansatz可表达性是关键；“efficient”不等于已获所有系统的最坏情形poly bound。"
+        ],
+        "limitations": [
+          "摘要未给误差、rank增长、shot复杂度或门数；未审优化和截断误差。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "直接涉及thermal-state information access与adaptive资源；不是仅化学能量计算。"
+        ],
+        "follow_up": [
+          "读者建议：把loading ancilla、thermal rank、free-energy估计shots及correlation读出成本分账，检查优化目标外的误差。"
+        ],
+        "relevance_score": 85,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-27T01:10:00+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.38153v1"
+      }
+    },
+    {
+      "id": "2612.38028",
+      "version": 1,
+      "analysis": {
+        "summary": "两步GHZ distillation交替比较Z-type和X-type stabilizer syndromes，将subspace外一阶误差和剩余logical errors分开处理。保留所有兼容outcomes的资源优势依赖输入族与quantum memories。",
+        "problem": "多方GHZ资源如何用local operations、classical communication和postselection净化，并降低丢弃兼容outcomes的浪费？",
+        "setting": "N-qubit GHZ，CNOT-X与CNOT-H两个互补subprotocol，每个比较两input copies。",
+        "main_results": [
+          "作者称一个cycle将strength ε的weak perturbation压到O(ε²)。",
+          "global white noise下N增大可降低threshold fidelity、提高可容忍noise并加快收敛，原因是更多独立parity constraints。",
+          "GHZ-diagonal输入接受所有stabilizer-compatible outcomes与只接受单outcome给同一output，但有quantum memories时每cycle所需input copies可少2^N倍。",
+          "amplitude-imbalanced等其他输入，single-outcome postselection仍可能更有利。"
+        ],
+        "techniques": [
+          "互补parity checks、GHZ subspace与logical-error分解。"
+        ],
+        "assumptions": [
+          "O(ε²)为弱扰动结论；white-noise趋势与GHZ-diagonal等价各有输入条件。"
+        ],
+        "limitations": [
+          "摘要未给阈值函数、success概率和communication/memory数量；不能把2^N改善推广至任意输入或无memory设置。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "直接对应stabilizer资源distillation、measurement access及多copy成本。"
+        ],
+        "follow_up": [
+          "读者建议：在同output fidelity下同时计算input copies、postselection成功率、存储等待和通信轮次。"
+        ],
+        "relevance_score": 95,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-27T01:10:00+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.38028v1"
+      }
+    },
+    {
+      "id": "2612.37826",
+      "version": 1,
+      "analysis": {
+        "summary": "作者用battery的等能级population imbalance实现Gibbs-preserving channel的时间方向性，并以channel相对time reverse的测量可区分性定价。该资源是population ratio，不是energy gap或T-count。",
+        "problem": "详细平衡、无方向偏好的单次interaction怎样借助battery产生不对称的successive configurations？",
+        "setting": "满足detailed balance的单次interaction；battery中两个等能态的population ratio。",
+        "main_results": [
+          "作者称该imbalance足以在每个input上精确实现任意Gibbs-preserving quantum channel。",
+          "最小ratio是单个measurement outcome对channel相对time reverse的最大偏好factor。",
+          "molecular motor例子中只依赖forward/backward step概率比；spin precession中不确定朝向magnet可作optimal battery。"
+        ],
+        "techniques": [
+          "把thermodynamic arrow与channel measurement distinguishability联系，构造带population资源的实现。"
+        ],
+        "assumptions": [
+          "精确实现结论依赖文中允许的interaction、battery及time-reverse定义；不能把Gibbs-preserving直接等同任意固定thermal operation。"
+        ],
+        "limitations": [
+          "摘要未给ratio公式和必要资源维数；未审optimality证明或物理实现限制。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "有明确measurement information与channel resource的操作联系，相关性不来自热力学标题本身。"
+        ],
+        "follow_up": [
+          "读者建议：核对reverse定义、battery复用后状态及有限资源误差，分别计population ratio与work。"
+        ],
+        "relevance_score": 82,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-27T01:10:00+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.37826v1"
+      }
+    },
+    {
+      "id": "2612.40063",
+      "version": 1,
+      "analysis": {
+        "summary": "本文将qLDPC stabilizer Hamiltonian的Davies动力学低频谱，精确连接到Pauli-error经典Glauber链。核心是uncharged sectors上的显式intertwiner，加上charged sectors的系统尺寸一致正gap；不是整个量子动力学都可由经典概率过程完全替代。",
+        "problem": "给syndrome赋能量代价并不自动保证self-correction，关键是系统与thermal bath耦合后的动力学。已有分析常针对每种code单独构造经典错误过程再传回量子结论。作者给出统一比较，说明哪些慢模可直接读自经典模型，以及哪些量子sector已受常数gap控制。",
+        "setting": "n-qubit stabilizer Hamiltonian H=−Σ_i g_i，每个check weight≤w，每个qubit参加至多ℓ个check。Davies generator在Heisenberg picture中，以single-site X、Z为jump operators；rate γ连续、严格正并满足KMS γ(ω)=exp(−βω)γ(−ω)。weak-coupling和rotating-wave模型是动力学前提。",
+        "main_results": [
+          "对任意stabilizer code，S-invariant sectors间存在可逆线性ψ，使ψ L_c=L_q ψ；此步不需qLDPC。ψ不是algebra morphism，不能据此宣称保留任意算符乘积或把量子代数变成经典代数。",
+          "qLDPC条件给两种generator在charged sectors上gap≥c_β，其中c_β=γ_min/[wℓ(ℓ+1) exp(βℓ(w+1))]，γ_min=min_{x∈[−2ℓ,2ℓ]}γ(x)。固定β、ℓ、w和rates时才是尺寸无关常数。",
+          "因此−L_c与−L_q在[0,c_β)的谱含multiplicities完全相同；若任一gap低于c_β，则二者gap相等。不是所有温度的完整谱相同，也不是无条件所有gap都相等。",
+          "β<1/(4ℓw)时作者给classical gap≥γ_min/2、Davies gap≥c_β。对full-row-rank parity-check matrices H₁、H₂的hypergraph product，Davies gap至少为c_β及两个classical-factor Glauber gaps的最小值。"
+        ],
+        "techniques": [
+          "把Pauli group除去相位标记为2n个classical spins，每个configuration表示X、Z错误位置。Hamiltonian H_c=−Σχ_g给与syndrome对应的能量，单site Pauli错误按相同γ(ΔE)跃迁；CSS情形分成X、Z两经典部分。",
+          "利用S作用的weak symmetry将observable spaces分成charged/uncharged sectors。先建立uncharged线性intertwining，再对charged Dirichlet forms证明正gap，从而把可有尺寸相关慢模的部分隔离。"
+        ],
+        "assumptions": [
+          "bounded check weight与qubit degree是charged-sector常数界的必要输入；几何locality由code继承，不要求所有qLDPC在固定空间维数最近邻实现。",
+          "strictly positive rate、指定bath及Pauli coupling不能省略；结论不覆盖任意非Markovian环境或任意多体jump。",
+          "这里是Lindbladian relaxation gap，不是code Hamiltonian的first excitation gap；固定β下常数可很小，不能当成快速实际制备的数值承诺。"
+        ],
+        "limitations": [
+          "本次重点阅读v1开头约18500字符的模型、定理及应用；长篇sector-gap、intertwiner和附录证明未完整核查，总提取上限60000字符。",
+          "spectral gap控制relaxation，但实际mixing精度、prefactors及逻辑observable寿命需继续分析，不能仅见gap闭合就宣称某逻辑qubit成功自纠错。",
+          "未给实验bath实现、decoder或fault-tolerant circuit成本；高温gap结果不是新硬件memory实验。",
+          "本报告阅读指定 v1 的 HTML 正文节选，提取文本至多 60000 字符；未逐项核查全部证明、附录和图表，公式宏与图中文字可能提取不完整。作者结论不等于独立证明核验。"
+        ],
+        "relevance": [
+          "直接对应logical QEC物理噪声与memory假设，以及Gibbs sampling的动力学资源。比较将抽象量子慢模问题归到有明确locality的经典过程，适合检查自纠错论证的适用范围。"
+        ],
+        "follow_up": [
+          "读者建议：先为具体码列出ℓ、w、γ和β，再区分c_β以下的slow modes与完整relaxation问题。",
+          "读者建议：研究logical observables在ψ下的像及其寿命，分别记录gap、mixing-time误差和可恢复logical fidelity。"
+        ],
+        "relevance_score": 98,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-27T01:10:00+00:00",
+        "evidence_level": "full_text_excerpt",
+        "source_url": "https://arxiv.org/html/2612.40063v1"
+      }
+    },
+    {
+      "id": "2612.37819",
+      "version": 1,
+      "analysis": {
+        "summary": "本文用守粒子数fermionic shadows估计与Slater determinants的复overlap，不需新增ancillary modes，并把spin-sector symmetry用于降gate与经典后处理。主要性能提升是在同statistical accuracy下的经典成本；它不是design order提高导致总single-copy samples普遍下降的结论。",
+        "problem": "QC-AFQMC用quantum trial state引导classical walkers，需要反复求overlap ratios。Shadow数据可一次采集、多次复用，但每walker每time step对全部snapshots求和仍昂贵。作者让measurement ensemble匹配固定particle-number子空间，减少经典矩阵规模，而非为每个walker重新调用QPU。",
+        "setting": "η particles、m modes，目标为与Slater determinant的complex overlap。准备已知reference R和trial ψ的coherent superposition，再施加Haar U(m) passive Gaussian rotation、Fock-basis measurement。需要准确reference及其相干制备；无额外ancilla不等于只需不可控的ψ copies。",
+        "main_results": [
+          "单snapshot estimator经典计算O(mη²)。文中表列ordinary particle-number-preserving方案达到RMS ε所需snapshots为O(η logη/ε²)，spin-separated版为O(η_↑η_↓ logη_↑ logη_↓/ε²)。二者不是同一个variance bound，也不能把RMS保证替代固定高置信概率。",
+          "spin-up/down分别旋转时randomization双qubit gates为m(m−2)/2，普通方案为m(m−1)；spin-separated后处理O(m(η_↑²+η_↓²))。减少gate与矩阵尺寸可能伴随更高variance，需要按同accuracy比较。",
+          "作者在half filling给25–55倍经典成本改善，quarter filling最高约三数量级，均相对所用matchgate参考；实测和cost-model外推范围应分清。",
+          "IQM Emerald实验使用最多36-qubit active trial states，经virtual correlation extension处理inactive orbitals，使总basis达552 orbitals。552不是实际执行的qubit数；HF trial-state演示不能等同已用不可经典处理的强相关trial state获得普遍quantum advantage。"
+        ],
+        "techniques": [
+          "相位经R与ψ的相干交叉项读出；当⟨R∣ψ⟩=0时，complex overlap可由2E−⟨φ∣R⟩得到，一般trial还需确定reference overlap。",
+          "若spin sectors分别守恒，可用U(m/2)×U(m/2)及适当product target/reference分解，降低单sector矩阵大小，同时检查各sector particle number以做error detection。",
+          "在论文GTM噪声假设下，用trusted R的calibration snapshots估计noise parameters，再构造robust estimator；noise在spin sectors间factorize时可直接推广相应结果。"
+        ],
+        "assumptions": [
+          "相干reference制备、particle-number conservation和spin-separation条件影响可实施性；不具有这些结构时不能照搬门数和variance。",
+          "robust-shadow保证依赖GTM及noise parameter可校准，并非任意SPAM或任意drift下无条件纠正。",
+          "读取复overlap的精度与最终AFQMC能量bias不是同一误差，phaseless/constrained-path近似仍有trial-dependent系统误差。"
+        ],
+        "limitations": [
+          "本次阅读v1前约25000字符的overlap原理、resource table、robust calibration和cost比较；后半实验细节、全部证明及附录未逐项审阅，提取文本总长度约42124字符。",
+          "未独立核验所有variance bounds或experimental error bars；表中宏提取不完全，未据缺失宏补写置信界常数。",
+          "总工作量还含calibration shots、ensemble randomizations、每setting repetitions、walker数与projection time；单snapshot快不能直接变成总quantum samples更少。",
+          "本报告阅读指定 v1 的 HTML 正文节选，提取文本至多 60000 字符；未逐项核查全部证明、附录和图表，公式宏与图中文字可能提取不完整。作者结论不等于独立证明核验。"
+        ],
+        "relevance": [
+          "直接对应fermionic single-copy readout、classical shadows及ancilla/measurement-access tradeoffs。化学例子具明确readout方法贡献，符合profile，而非单纯chemistry energy计算。"
+        ],
+        "follow_up": [
+          "读者建议：在同ε和confidence下同时比较总shots、calibration、门数和classical wall time；分别列half/quarter filling。",
+          "读者建议：对更一般相关trial态验证reference superposition制备成本及AFQMC bias，检验实际瓶颈从后处理转移到何处。"
+        ],
+        "relevance_score": 99,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-27T01:10:00+00:00",
+        "evidence_level": "full_text_excerpt",
+        "source_url": "https://arxiv.org/html/2612.37819v1"
+      }
+    }
+  ]
+}
