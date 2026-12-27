@@ -1,0 +1,355 @@
+{
+  "analyses": [
+    {
+      "id": "2612.39954",
+      "version": 1,
+      "analysis": {
+        "summary": "本文提出以surface-code memory检验可能投影到spin-qubit自由度的额外collapse noise；不是已观测到objective collapse的实验。其主要可借鉴点是逻辑噪声可辨识性与距离缩放的条件。",
+        "problem": "怎样用不同码距的逻辑输出限制额外噪声，同时避免把普通environment noise误认为新物理？",
+        "setting": "拟在66个physical qubits同时运行d=3和d=5 rotated surface memories，模型是条件性的phenomenological描述。",
+        "main_results": [
+          "局域可纠正collapse channel不一定留下logical-error floor，是否存活取决于算符及相关性。",
+          "作者证明具有同一generator的collapse和environmental channels即使用adaptive syndrome也不能分别辨识。",
+          "给出可复现local-dephasing bound及idealized per-shot sensitivity公式；数值约束还需背景测量。",
+          "d=3,5间upturn只提示追加第三码距和独立characterization；d=3,5,7需163 qubits，是未来目标。"
+        ],
+        "techniques": [
+          "比较distance-dependent logical error及背景噪声模型，分析syndrome信息的可辨识极限。"
+        ],
+        "assumptions": [
+          "只有额外噪声非零投影至encoded degrees时才有检验意义；灵敏度结论依赖文中的背景和模型条件。"
+        ],
+        "limitations": [
+          "摘要没有具体灵敏度公式、shots预算或实际结果；power-spectrum monitoring仅为需校准测量模型的展望。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "具体连接logical QEC、syndrome与logical-output数据及物理噪声假设。"
+        ],
+        "follow_up": [
+          "读者建议：先建立相同generator的不可辨识等价类，再设计第三码距与独立背景对照；这属于读者的验证建议。"
+        ],
+        "relevance_score": 91,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-27T01:10:00+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.39954v1"
+      }
+    },
+    {
+      "id": "2612.39885",
+      "version": 1,
+      "analysis": {
+        "summary": "相关性筛查：本文研究经典输入坐标随机擦除下的半空间学习，不是量子态学习或quantum erasure correction。",
+        "problem": "带label但仅部分坐标可见的训练数据能否预测完整输入？",
+        "setting": "经典R^d unit ball上margin γ的halfspaces，坐标独立保留概率q。",
+        "main_results": [
+          "作者给固定q和常数accuracy/confidence下指数型distribution-free样本复杂度，并说明额外clean unlabeled samples可改变成本。"
+        ],
+        "techniques": [
+          "无偏gradient、convex polynomial loss及统计moment matching。"
+        ],
+        "assumptions": [
+          "按经典数据采样模型理解。"
+        ],
+        "limitations": [
+          "没有量子样本、measurement access、SPAM或logical QEC的具体连接。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "不满足profile的量子信息任务要求，低相关拒绝。"
+        ],
+        "follow_up": [],
+        "relevance_score": 25,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-27T01:10:00+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.39885v1"
+      }
+    },
+    {
+      "id": "2612.39792",
+      "version": 1,
+      "analysis": {
+        "summary": "作者刻画纯stabilizer态在commuting many-body Ising-type相互作用下的magic，强调interaction identities必须经过初态占据支撑筛选；仅统计bond和loop密度不足以决定资源。",
+        "problem": "纠缠和magic能否由相同相互作用几何描述，初态如何改变magic生成？",
+        "setting": "commuting Ising-type多体耦合，可含长程、无序、随时间变化和multispin terms。",
+        "main_results": [
+          "作者称任意时刻magic由初态非零振幅配置上的interaction identities和累积相位决定。",
+          "同一ladder在相同时刻可从横向极化态产生extensive magic，却从rung Bell pairs得到zero magic。",
+          "相同bulk bond/independent-loop density的chain和ladder可有不同magic per spin；改变方格frustration可改变magic而选定cut的entanglement不变。",
+          "弱transverse field可揭示zero-field magic未见的triangle frustration，初态还能把quadratic response改成quartic。"
+        ],
+        "techniques": [
+          "把相互作用在初态support上的等价与global phase项分离，比较几何及初态依赖。"
+        ],
+        "assumptions": [
+          "全时刻精确结构结论属于commuting Ising-type设置；transverse-field响应是另一个扰动问题。"
+        ],
+        "limitations": [
+          "摘要没有magic指标完整定义或显式公式，未审证明；不能直接转写为T-count、distillation rate或任意非对易动力学结论。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "直接对应magic/stabilizers及资源生成机制。"
+        ],
+        "follow_up": [
+          "读者建议：核对magic量与可操作资源的关系，在固定Hamiltonian下分开比较初态support和entanglement cut。"
+        ],
+        "relevance_score": 94,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-27T01:10:00+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.39792v1"
+      }
+    },
+    {
+      "id": "2612.38534",
+      "version": 1,
+      "analysis": {
+        "summary": "这些lecture notes把Bell/CHSH基础与device-independent quantum key distribution、randomness generation的安全性论证连接起来。本文是教学性综述，摘要没有新的协议资源定理。",
+        "problem": "如何由可观测Bell violation建立随机性和保密性保证，而不依赖器件内部实现？",
+        "setting": "Bell inequalities、CHSH、Tsirelson bound、state discrimination及entropy工具；device-independent协议。",
+        "main_results": [
+          "讲义从量子随机性和local realism转向基于Bell violation的密钥及随机数安全性。",
+          "包含density operators、channels、entropies和state discrimination，并讨论近期proof-of-principle实验。"
+        ],
+        "techniques": [
+          "Bell相关统计与量子信息安全性证明的教学组织。"
+        ],
+        "assumptions": [
+          "“不信任器件内部”不表示无任何协议假设；摘要未列完整device-independence条件。"
+        ],
+        "limitations": [
+          "未读正文，不能判定有限样本、安全参数、独立性或记忆假设，也不声称是新的实验或理论突破。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "与量子信息访问、非局域认证及测量统计的操作解释相关；不是固定目标gate fidelity估计。"
+        ],
+        "follow_up": [
+          "读者建议：阅读时列出每个安全性定理的输入假设、统计置信及实验门槛，区分概念教学与新的结果。"
+        ],
+        "relevance_score": 78,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-27T01:10:00+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.38534v1"
+      }
+    },
+    {
+      "id": "2612.38518",
+      "version": 1,
+      "analysis": {
+        "summary": "DT-SCR把一个control同时驱动两个target实现native CNOTNOT，实验将同一process-tomography口径下的门保真度与cluster-state应用都作比较，属于具体calibration及benchmarking连接。",
+        "problem": "顺序CR CNOT的长时长如何减少，simultaneous驱动是否引入mixed-target coherent error？",
+        "setting": "fixed-frequency transmons；在各target上可比CR amplitude，比较dual-target simultaneous和两顺序CNOT。",
+        "main_results": [
+          "DT-SCR时长为顺序两CNOT的一半；平均gate fidelity分别96.43%±0.41%与94.39%±0.52%，均由相同quantum process tomography取得。",
+          "两者coherent errors同样低，作者把主要增益归于缩短时长、约减半decoherence error。",
+          "error amplification检测到每DT-SCR约2 mrad unconditional mixed-target XX rotation，与effective Hamiltonian预测一致；顺序方案该旋转未能与零区分。",
+          "seven-qubit cluster-state制备entangling depth减半，state fidelity从72.6%±0.4%到83.6%±0.4%。"
+        ],
+        "techniques": [
+          "effective Hamiltonian、校准CR驱动、process tomography和小旋转error amplification。"
+        ],
+        "assumptions": [
+          "相同tomography procedure不自动意味着SPAM-free；比较依赖具体器件、pulse和幅度约定。"
+        ],
+        "limitations": [
+          "未取得shots、sequence length、tomography误差模型及漂移控制细节；不能把fidelity差直接当作所有设备上的保证。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "直接对应多qubit gate characterization、coherent/incoherent区分及可实现benchmark circuits。"
+        ],
+        "follow_up": [
+          "读者建议：核对SPAM误差和error-amplification序列的target-call成本，并验证2 mrad项对更深应用的累积影响。"
+        ],
+        "relevance_score": 97,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-27T01:10:00+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.38518v1"
+      }
+    },
+    {
+      "id": "2612.38474",
+      "version": 1,
+      "analysis": {
+        "summary": "相关性筛查：QSVM-MHTK面向经典图像分类，未给量子数据学习或量子测量保证。",
+        "problem": "通过多尺度树形kernel改善图像分类。",
+        "setting": "8-qubit QSVM及三个经典benchmark datasets。",
+        "main_results": [
+          "摘要报告test accuracy和计算效率相对所选模型的经验改善。"
+        ],
+        "techniques": [
+          "hierarchical kernel、bottom-up fusion和二叉树entanglement circuit。"
+        ],
+        "assumptions": [
+          "经验结果依赖数据及baseline。"
+        ],
+        "limitations": [
+          "没有具体SPAM认证、logical QEC、design或quantum-data样本复杂度联系。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "属于profile排除的经典数据通用QML，低相关拒绝。"
+        ],
+        "follow_up": [],
+        "relevance_score": 20,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-27T01:10:00+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.38474v1"
+      }
+    },
+    {
+      "id": "2612.38422",
+      "version": 1,
+      "analysis": {
+        "summary": "本文把stabilizer-code quantum weight enumerators映射为带局域gauge constraints的经典partition functions，提供从码算符分布到统计力学的统一计算工具。",
+        "problem": "怎样统一计算Shor–Laflamme、double及complete enumerators，并解释nontrivial syndrome的coset结构？",
+        "setting": "tensor enumerator formalism；1D、toric/surface code及2D cluster states。",
+        "main_results": [
+          "一般映射将enumerators转成经典spin Hamiltonian partition functions，1D可用transfer matrix高效解析计算。",
+          "GHZ和iceberg-code Choi dual对应1D Ising；1D cluster对应Z₂ gauge theory，Wilson line与tensor-network Pauli flow对应。",
+          "toric/surface double enumerator对应两解耦2D Ising，Shor–Laflamme及complete对应耦合的symmetric eight-vertex模型；作者给toric double的解析解及low-weight series。",
+          "2D cluster映射为带外场的耦合plaquette模型，tensor networks给到20×20的low-weight展开；nontrivial-syndrome cosets对应disorder。"
+        ],
+        "techniques": [
+          "tensor enumerators、spin mapping、transfer matrices及tensor-network series计算。"
+        ],
+        "assumptions": [
+          "解析可解性取决于映射模型及维度，不是任意码enumerator的通用高效算法。"
+        ],
+        "limitations": [
+          "摘要未给闭式表达和展开系数，未审映射证明；enumerator本身不等于完整circuit-level logical error。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "直接对应stabilizer结构、logical QEC及syndrome信息。"
+        ],
+        "follow_up": [
+          "读者建议：对具体noise channel检查需哪类enumerator，再把coset统计连接到固定recovery的性能而非只比较码距。"
+        ],
+        "relevance_score": 96,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-27T01:10:00+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.38422v1"
+      }
+    },
+    {
+      "id": "2612.38417",
+      "version": 1,
+      "analysis": {
+        "summary": "相关性筛查：本文刻画PQC训练中的data-independent conservation laws，当前应用为synthetic及CIFAR-10训练；未建立目标quantum-data任务或认证协议。",
+        "problem": "哪些参数方向因unitary冗余或readout不可见性而不受训练改变？",
+        "setting": "Basic Entangler、两层Strongly Entangling及带Clifford entangler的特定两层电路。",
+        "main_results": [
+          "作者区分Lie closure rank和瞬时Jacobian rank，并在显式readout/support条件下给完整性结果。"
+        ],
+        "techniques": [
+          "measurement-map differential geometry、matrix nullspace及stabilizer诱导不变量。"
+        ],
+        "assumptions": [
+          "noncommuting完整性限指定层数及读出条件。"
+        ],
+        "limitations": [
+          "读出几何本身尚未给SPAM辨识、logical QEC或quantum-data学习保证。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "有方法邻近性但不足以满足具体任务连接，低于70分拒绝。"
+        ],
+        "follow_up": [],
+        "relevance_score": 52,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-27T01:10:00+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.38417v1"
+      }
+    },
+    {
+      "id": "2612.38381",
+      "version": 1,
+      "analysis": {
+        "summary": "本文在quiver gauge theories中定义code space，研究gauged skew、logical area与非标准magic概念；属于QEC和holographic tensor-network的理论联系，不是可部署纠错方案。",
+        "problem": "将赋予skewed stabilizer code magic的小旋转gauged后，code和area operator如何变化？",
+        "setting": "D3-brane quiver gauge theories；Gauss law及F-term选出的protected chiral operators张成code。",
+        "main_results": [
+          "作者称non-abelian constraint给出exact intertwiner codes和logical area operator；rank-two态为spin-network叠加。",
+          "定义不依赖Pauli group的tripartite skew m为non-local magic；proto-area在skew二阶依赖logical entropy。",
+          "tensor-network cut cells面积算符给state-dependent Ryu–Takayanagi项，Seiberg duality可改correctable errors，wall crossing可改code。"
+        ],
+        "techniques": [
+          "Gauss constraint吸收skew，连接gauge intertwiners、logical area和tensor-network几何。"
+        ],
+        "assumptions": [
+          "本文magic是作者定义的skew分量，不可未经证明等同standard stabilizer magic或T资源。"
+        ],
+        "limitations": [
+          "摘要未给具体码参数、恢复算法或噪声阈值；未审exact-QEC和几何公式证明，数值radial-scaling例子不能视为普适律。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "有明确code、correctable errors和magic结构，相关性主要是理论形式。"
+        ],
+        "follow_up": [
+          "读者建议：先核对code Hilbert space、correctable algebra与skew定义，再研究是否存在与操作性纠错性能的直接连接。"
+        ],
+        "relevance_score": 81,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-27T01:10:00+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.38381v1"
+      }
+    },
+    {
+      "id": "2612.38341",
+      "version": 1,
+      "analysis": {
+        "summary": "BMPC在有限shot估计exchange coupling的同时制备Bell态，通过更新posterior改善deadline下的control。结果的主因是学习更新，不只是对多个情景取平均。",
+        "problem": "耦合不确定且有decoherence时，怎样把新测量信息转成有界控制序列？",
+        "setting": "两qubit Bell preparation，multinomial shot batches更新coupling posterior，逐control interval用Lindblad propagation。",
+        "main_results": [
+          "trace-distance sensitivity bound限制globally optimal Bayesian plan相对同一时刻、同一状态的known-coupling最优plan的regularized cost损失。",
+          "local regularity下另给局域已知耦合解的偏离界，含scenario compression和solver stationarity error。",
+          "低/高mismatch模拟中均胜nominal MPC；fixed-prior及certainty-equivalent对照显示posterior更新是主要增益。"
+        ],
+        "techniques": [
+          "Bayesian posterior、model predictive control及Lindblad情景传播。"
+        ],
+        "assumptions": [
+          "global-plan界要求全局最优；实际局域solver另需regularity和stationarity条件，不能混为无条件性能保证。"
+        ],
+        "limitations": [
+          "摘要未给shot预算、控制时长、具体fidelity或SPAM模型；证据为模拟。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "具体连接有限shot参数学习、自适应control与资源约束。"
+        ],
+        "follow_up": [
+          "读者建议：在同shot、同deadline下记录posterior校准和terminal fidelity，并验证SPAM失配会否被误吸收进coupling估计。"
+        ],
+        "relevance_score": 89,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-27T01:10:00+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.38341v1"
+      }
+    }
+  ]
+}
