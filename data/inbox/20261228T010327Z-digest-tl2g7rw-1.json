@@ -1,0 +1,356 @@
+{
+  "analyses": [
+    {
+      "id": "2612.36322",
+      "version": 1,
+      "analysis": {
+        "summary": "这篇综述按应用所需moment order组织unitary designs，重点提醒matching averages不保证重现variances。它是任务选择与构造/认证的综述，不是摘要中已声明一个新的统一最优design算法。",
+        "problem": "怎样为具体量子任务选择足够而不过高的design order，并识别平均值与波动保证的差别？",
+        "setting": "unitary designs的应用、构造与certification，含analytical/numerical examples和variational barren plateaus。",
+        "main_results": [
+          "综述通过例子解释不同任务所需design orders。",
+          "区分平均值匹配与variance匹配，并比较构造及认证时的depth、noise、measurement-error影响。"
+        ],
+        "techniques": [
+          "moment matching与应用对照，辅以解析及数值例子。"
+        ],
+        "assumptions": [
+          "每个任务需要控制的moment应由其操作量推导，不能只按random circuit标签选阶。"
+        ],
+        "limitations": [
+          "摘要未列具体阶数表、误差规范或resource bound，未读正文不能补写；综述本身不等于新实验认证结果。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "直接对应random circuits/designs及其资源与certification限制。"
+        ],
+        "follow_up": [
+          "读者建议：阅读时按目标量、variance、error norm、shots及depth制作对照，避免把tail改善当总样本复杂度下降。"
+        ],
+        "relevance_score": 95,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-28T01:03:08+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.36322v1"
+      }
+    },
+    {
+      "id": "2612.36304",
+      "version": 1,
+      "analysis": {
+        "summary": "作者给基于既定trapdoor one-way permutation假设的semi-quantum money正向构造，研究classical communication与量子note的验证接口。报告仅讨论协议功能及安全前提，不评估或改进密码问题求解。",
+        "problem": "能否在另一类标准安全假设下实现classical bank与quantum holder之间的minting和verification？",
+        "setting": "TDOWP-based、coherent NOVY commitment构造；private及public-verification两种设置。",
+        "main_results": [
+          "private memoryless方案中bank只保存固定secret key，honest verification消耗note。",
+          "public方案还需subexponential TDOWP及quantum-secure iO，minting有polynomial多轮classical communication。",
+          "holder可用classical public key验证，并能销毁note产生classically verifiable certificate。"
+        ],
+        "techniques": [
+          "从coherent commitment提供remote-state-preparation型接口，再构造money协议。"
+        ],
+        "assumptions": [
+          "private与public设置的安全假设、交互和消耗性不同，不能混成无条件协议。"
+        ],
+        "limitations": [
+          "未审安全证明、轮数常数、qubit数或noise tolerance；摘要没有实用实现或有限参数资源数据。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "与量子信息访问、verification及classical/quantum memory资源相关；不是gate benchmarking。"
+        ],
+        "follow_up": [
+          "读者建议：列出minting轮数、note内存和验证消耗，再判断接口能否容忍物理噪声。"
+        ],
+        "relevance_score": 81,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-28T01:03:08+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.36304v1"
+      }
+    },
+    {
+      "id": "2612.36297",
+      "version": 1,
+      "analysis": {
+        "summary": "本文把相关噪声的逻辑成本与单纯提高总体error intensity区分，作者发现不同code不能统一用一个简单independent-error model代替structured noise。",
+        "problem": "如何在比较correlated与independent noise时，避免只是增加错误总强度就得出相关性本身有害的结论？",
+        "setting": "不同quantum error-correcting codes及多种独立噪声参照；相关来源包括crosstalk、leakage、shared control等。",
+        "main_results": [
+          "作者报告structured-noise对logical performance的作用明显code-dependent。",
+          "不存在对所研究不同码统一捕捉该效应的单个简单独立错误模型。",
+          "因此提出按hardware-aware noise选择及优化code的方向。"
+        ],
+        "techniques": [
+          "通过多种independent-noise参照比较相关结构和logical performance。"
+        ],
+        "assumptions": [
+          "结论针对文中比较的码与模型；摘要没有给普遍量化correlation measure或所有码的不可能定理。"
+        ],
+        "limitations": [
+          "摘要未列具体code、decoder、noise rate、匹配强度约定或logical-error倍率；未审仿真和统计误差。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "直接对应logical QEC、物理噪声假设与hardware-aware模型，相关性高但不能补写数值。"
+        ],
+        "follow_up": [
+          "读者建议：逐一记录独立baseline匹配的是marginals、总fault weight还是single-gate infidelity，并在同recovery下比较logical输出。"
+        ],
+        "relevance_score": 98,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-28T01:03:08+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.36297v1"
+      }
+    },
+    {
+      "id": "2612.36218",
+      "version": 1,
+      "analysis": {
+        "summary": "作者把Haar pure state测量后的条件随机性提升到保留amplitude和phase的信息层面，并据此研究条件态树、Schmidt谱与Page entropy。",
+        "problem": "条件于子系统measurement outcome后，剩余态的随机性是否保持Haar形式，branch间有什么独立性？",
+        "setting": "Haar-random pure state的子系统条件化；结论依赖本文的measurement及reduced-space设置。",
+        "main_results": [
+          "作者称post-measurement剩余纯态为Haar且独立于outcome。",
+          "sequential conditioning在每个固定depth形成相互独立Haar vectors；对应tree tensor network包含独立branch probabilities及one-qubit leaf vectors。",
+          "大维度固定aspect ratio下rescaled squared Schmidt coefficients obey Marchenko–Pastur law；平均条件entropy obey剩余维数下的Page公式。"
+        ],
+        "techniques": [
+          "利用Haar measure在条件化下的结构，连接random-state amplitude与随机矩阵极限。"
+        ],
+        "assumptions": [
+          "Marchenko–Pastur是大维极限，Page是均值；不能当每个有限态的确定公式。"
+        ],
+        "limitations": [
+          "未读measurement具体限制及证明，不能推广至任意POVM、任意adaptive basis或有限阶design；tree中的固定层独立不表示所有祖先后代相互独立。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "直接对应随机态、measurement order与信息访问。"
+        ],
+        "follow_up": [
+          "读者建议：核对measurement basis和投影rank，单独研究有限design能在何种误差下保留条件态性质。"
+        ],
+        "relevance_score": 90,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-28T01:03:08+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.36218v1"
+      }
+    },
+    {
+      "id": "2612.35971",
+      "version": 1,
+      "analysis": {
+        "summary": "本文以stabilizer Rényi entropy研究integrable Ising field theories的ground-state magic，显示静态magic可读出boundary spectral/scattering信息；不同Rényi index的精确、重求和和猜想证据须区分。",
+        "problem": "magic的有限尺寸crossover究竟反映bulk还是boundary激发，是否与Rényi index有关？",
+        "setting": "thermal/magnetic massive Ising QFT，boundary partition-function表述。",
+        "main_results": [
+          "thermal free massive理论α=1/2有exact monotonic crossover；α=2的nonmonotonic重构由perturbative resummation及complete Pauli sums相互支持。",
+          "magnetic E₈中half-index与fixed/free-boundary g-functions有exact overlap correspondence。",
+          "leading infrared boundary energy ε_b=m₂/2=m₁ cos(π/5)低于m₁是数值及fusion arguments支持的conjecture。",
+          "作者提出generic α<1的αm₁、α≥1的m₁尺度机制，half index有例外抵消。"
+        ],
+        "techniques": [
+          "boundary partition functions、integrable overlap、microscopic expansions与Pauli-sum数值比较。"
+        ],
+        "assumptions": [
+          "需指定Rényi index及模型；conjectured infrared scale不能写成已证明普适律。"
+        ],
+        "limitations": [
+          "未审解析对应和重求和误差；magic spectral诊断不直接给T-count或可蒸馏率。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "直接研究magic/stabilizer指标及其物理意义。"
+        ],
+        "follow_up": [
+          "读者建议：把exact statements、数值重构和conjecture分表核对，再检验指标与操作性magic资源是否有桥梁。"
+        ],
+        "relevance_score": 88,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-28T01:03:08+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.35971v1"
+      }
+    },
+    {
+      "id": "2612.35827",
+      "version": 1,
+      "analysis": {
+        "summary": "相关性筛查：OrcheQ主要是LLM quantum-code生成、优化和软件验证系统，摘要中的QEC评分未形成具体logical-error或认证方法。",
+        "problem": "把自然语言请求转成跨framework quantum程序并自动运行。",
+        "setting": "多agent、RAG、semantic/syntax及cross-LLM verifier，HumanEval和软件benchmark。",
+        "main_results": [
+          "作者报告代码任务成功率和verifier F1等工程指标。"
+        ],
+        "techniques": [
+          "语义路由、生成—运行反馈和LLM critique。"
+        ],
+        "assumptions": [
+          "软件测试通过不等于物理量子协议正确性或可靠误差界。"
+        ],
+        "limitations": [
+          "没有具体SPAM认证、logical fidelity、design/decoupling或quantum-data资源保证。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "属于profile排除的软件工程benchmark，低相关拒绝。"
+        ],
+        "follow_up": [],
+        "relevance_score": 25,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-28T01:03:08+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.35827v1"
+      }
+    },
+    {
+      "id": "2612.35712",
+      "version": 1,
+      "analysis": {
+        "summary": "相关性筛查：本文主要展示TFLN nonlinear及photodetection器件，teleportation fidelity来自component-level模型，未给目标logical QEC或认证protocol。",
+        "problem": "改善光学计算measurement和feedforward带宽瓶颈。",
+        "setting": "nanophotonic amplifier与integrated photodiodes的器件实测。",
+        "main_results": [
+          "摘要给gain bandwidth约10 THz、off-chip squeezing−0.8±0.1 dB、detector efficiency57%及37 GHz bandwidth；全光teleportation fidelity是模型投影。"
+        ],
+        "techniques": [
+          "器件表征和component noise-model估算。"
+        ],
+        "assumptions": [
+          "有效98%检测效率依赖phase-sensitive amplification，不能视为探测器裸效率。"
+        ],
+        "limitations": [
+          "没有具体目标benchmark或逻辑资源保证；器件实测不能替代完整teleportation实验。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "有架构邻近性但当前以一般hardware building blocks为主，低于70分。"
+        ],
+        "follow_up": [],
+        "relevance_score": 58,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-28T01:03:08+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.35712v1"
+      }
+    },
+    {
+      "id": "2612.35688",
+      "version": 1,
+      "analysis": {
+        "summary": "作者给two-photon heralded linear optics的fidelity–success tradeoff，用target矩阵的Takagi singular values刻画可达性，并在integrated photonic processor检验。",
+        "problem": "引入measurement-induced nonlinearity后，exact state preparation与成功概率如何平衡？",
+        "setting": "two-photon states、一般heralding scheme；vacuum heralding有closed forms，实验比较two/three modes的相同随机targets。",
+        "main_results": [
+          "作者称最大fidelity、success概率及最优tradeoff由Takagi singular values决定。",
+          "给vacuum heralding闭式式子，并用full state tomography比较passive与conditional preparation。",
+          "可exact制备的scheme即使在noiseless情形也未必综合表现最优，实验imperfections下更明显。"
+        ],
+        "techniques": [
+          "two-photon矩阵表示及Takagi decomposition，结合tomography检验条件制备。"
+        ],
+        "assumptions": [
+          "结论限two photons及本文允许的heralding操作；不自动推广到任意多光子。"
+        ],
+        "limitations": [
+          "摘要没有explicit formulas、ancilla photons、失败重试或shots预算，未审optimality证明。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "具体对应measurement-assisted资源与postselection成功率，不是单纯光学材料。"
+        ],
+        "follow_up": [
+          "读者建议：对同target fidelity比较每accepted output的photons、shots、成功率和重试时间。"
+        ],
+        "relevance_score": 91,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-28T01:03:08+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.35688v1"
+      }
+    },
+    {
+      "id": "2612.35684",
+      "version": 1,
+      "analysis": {
+        "summary": "作者以精确zero-energy eigenstates研究接近infinite-temperature局域混合极限时所需nonstabilizerness；资源指标是stabilizer nullity，不应换写成T-count。",
+        "problem": "局域二体Hamiltonian本征态能多接近局域最大混合，该限制对magic意味着什么？",
+        "setting": "N-spin local two-body模型，具有文中指定symmetries的非可积Hamiltonian。",
+        "main_results": [
+          "energy-variance argument给每个eigenstate至少一个four-spin marginal与maximally mixed相差至少order1/N。",
+          "作者证明非可积模型接近此极限的eigenstate须有∝N的stabilizer nullity。",
+          "通过不同配对的Bell-product态叠加构造exact zero modes，兼有nearly maximal nullity及volume-law entanglement；generic符合symmetry的Hamiltonians非可积。"
+        ],
+        "techniques": [
+          "能量方差约束局域边缘，再用Bell配对叠加给exact eigenstates。"
+        ],
+        "assumptions": [
+          "距离度量、接近极限定义及symmetry条件需正文；generic非可积不表示任意二体模型都满足全部构造。"
+        ],
+        "limitations": [
+          "未审必要性证明或精确系数，nullity extensive不等价于相同数量T门、distillable magic或计算优势。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "直接对应magic/stabilizer结构与多体态资源。"
+        ],
+        "follow_up": [
+          "读者建议：核对局域marginal距离和nullity定义，并比较其他magic monotones是否也具有extensive scaling。"
+        ],
+        "relevance_score": 94,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-28T01:03:08+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.35684v1"
+      }
+    },
+    {
+      "id": "2612.35651",
+      "version": 1,
+      "analysis": {
+        "summary": "HPS用syndrome counts选择性替换独立制备的RHG resource states，在相同preparation budget下比较较小码距与标准较大码距。峰值live qubits与总制备成本是不同资源。",
+        "problem": "能否在不增加制备预算时，通过多层postselection提高measurement-based logical performance？",
+        "setting": "RHG lattice memory及logical Clifford、magic injection、teleportation和five-qubit random Clifford circuits。",
+        "main_results": [
+          "uniform circuit-level depolarizing noise、physical rate0.3–0.5%下，memory实验的median logical-error reduction44.8%，peak live-qubit median降低20.8%。",
+          "作者报告distance d的HPS在所测配置中可胜标准d+2，其他逻辑任务均有更低mean logical error。",
+          "已知目标logical observable还可在不增preparation cost下进一步抑错。"
+        ],
+        "techniques": [
+          "按syndrome counts层级筛选并重制resource states，利用目标observable先验。"
+        ],
+        "assumptions": [
+          "噪声假设、相同budget和所测配置是限定；不能推广所有噪声或所有logical observables。"
+        ],
+        "limitations": [
+          "摘要未给重试分布、wall time、完整budget口径和置信区间，未审模拟；median/mean不可混为统一改善倍率。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "直接对应logical QEC、自适应resource preparation及magic injection成本。"
+        ],
+        "follow_up": [
+          "读者建议：同时核对peak live qubits、总prepared qubits、失败重试tail及每accepted gadget的logical error。"
+        ],
+        "relevance_score": 97,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-28T01:03:08+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.35651v1"
+      }
+    }
+  ]
+}
