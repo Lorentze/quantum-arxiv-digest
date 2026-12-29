@@ -5939,6 +5939,555 @@
     },
     {
       "doi": "",
+      "id": "2612.34473",
+      "version": 1,
+      "title": "Gibbs-State Preparation with Flying Rydberg Atoms",
+      "authors": [
+        "Simeon Bentke",
+        "Mauro D'Arcangelo",
+        "Vittorio Vitale"
+      ],
+      "abstract": "Preparing quantum thermal states is a central task in quantum simulation, enabling the study of equilibrium properties. Dissipative preparation protocols based on repeated interactions with bath qubits require shaped couplings that are challenging to realize on analog hardware. We propose an implementation in Rydberg-atom arrays in which bath atoms fly along straight trajectories past stationary system atoms. The trajectories determine how the system exchanges energy with the bath through the distance-dependent van der Waals interaction, allowing the thermalization dynamics to be engineered through atomic motion. We derive the spectrum of the flyby coupling in closed form and optimize the trajectory parameters to approximate detailed balance at a prescribed temperature. For trajectories passing multiple system sites, we derive a phase-matching condition that preserves detailed-balance accuracy and enables faster convergence. Numerical simulations of transverse-field Ising models in one and two dimensions demonstrate preparation of states close to the target Gibbs state. In one-dimensional chains, phase-matched parallel flybys require an approximately size-independent number of preparation rounds over the sizes studied.",
+      "url": "https://arxiv.org/abs/2612.34473",
+      "pdf_url": "https://arxiv.org/pdf/2612.34473v1",
+      "published": "2026-12-21T10:26:52Z",
+      "updated": "2026-12-21T10:26:52Z",
+      "categories": [
+        "quant-ph"
+      ],
+      "keyword_score": 6,
+      "topics": [
+        "adaptive_resources",
+        "quantum_learning"
+      ],
+      "keyword_matches": {
+        "adaptive_resources": [
+          "state preparation"
+        ],
+        "quantum_learning": [
+          "Gibbs state"
+        ]
+      },
+      "sources": [
+        "arxiv"
+      ],
+      "first_seen_at": "2026-12-23T00:58:53Z",
+      "analysis": {
+        "summary": "作者提出让bath Rydberg atoms沿直线飞过固定system array，用原子运动塑造耗散耦合，近似指定温度的detailed balance。相关性在于有具体Gibbs-state preparation机制及收敛检验，而非器件材料本身。",
+        "problem": "反复bath-qubit interaction需要难以在analog hardware实现的shaped couplings，能否用轨迹工程代替？",
+        "setting": "distance-dependent van der Waals coupling，1D/2D transverse-field Ising数值模型。",
+        "main_results": [
+          "推导flyby coupling spectrum的closed form，并优化轨迹参数以近似detailed balance。",
+          "多site轨迹给phase-matching条件，在保持detailed-balance accuracy时加快收敛。",
+          "所测1D链中phase-matched parallel flybys所需preparation rounds约不随尺寸变化。"
+        ],
+        "techniques": [
+          "轨迹决定耦合的时间谱，以phase matching组织多site能量交换。"
+        ],
+        "assumptions": [
+          "约size-independent rounds仅是测试尺寸内的数值现象，不是任意规模或任意Hamiltonian的复杂度定理。"
+        ],
+        "limitations": [
+          "摘要未给目标态距离、温度范围、每round atom数或总interaction time；未审谱公式与近似误差，不能称硬件演示。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "具体连接量子热态访问及耗散制备资源。"
+        ],
+        "follow_up": [
+          "读者建议：在相同Gibbs误差下同时比较rounds、bath atoms、飞行时长与parallel资源，核对有限轨迹误差如何累积。"
+        ],
+        "relevance_score": 89,
+        "status": "analyzed",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.34473v1",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-29T01:01:19+00:00"
+      },
+      "selected_at": "2026-12-29T01:02:38Z"
+    },
+    {
+      "doi": "",
+      "id": "2612.34430",
+      "version": 1,
+      "title": "Syndrome-Verified Neural Pre-Decoding for Quantum Error Correction",
+      "authors": [
+        "Tianyi Bao",
+        "Mabiao Long",
+        "Zichao He",
+        "Yehui Tang",
+        "Junchi Yan"
+      ],
+      "abstract": "Practical fault-tolerant quantum computing requires decoders that combine high logical accuracy with low per-shot overhead under realistic circuit-level noise. However, classical algorithmic decoders repeatedly run costly iterative inference or algebraic search even on recurring local fault patterns, whereas standalone neural decoders rely on large models and massive training budgets while producing logical predictions that cannot be verified against the observed syndrome. Here we present a syndrome-verified, backend-agnostic neural pre-decoding framework operating directly on the circuit-level detector error model (DEM). Using a compact message-passing network ($\\sim 1.7\\times10^5$ parameters) restricted to $K$-hop active subgraphs around fired detectors, the pre-decoder estimates mechanism-level fault posteriors at a computational cost that scales with active syndrome volume rather than full decoding-graph size. Through a commit-or-defer routing rule (CoD), thresholded candidates are committed without invoking the backend (either directly or after lightweight posterior-guided local repair) only when they yield zero syndrome residual on the full DEM, while unresolved rare shots are deferred to a classical decoder guided by the same soft posteriors. Across 20 circuit-level benchmark configurations spanning bivariate bicycle (BB), random quantum Tanner, rotated surface, and triangular colour codes paired with BP-OSD, Relay-BP, and MWPM, CoD lowers the mean logical error rate (LER) in all 20 settings at $p=0.002$ (by up to 48.5%) while removing 90.4%-99.8% of backend calls. In our circuit-level comparisons with transformer decoders, CoD achieves lower observed LER with substantially fewer training samples. Trained on roughly $3\\times10^6$ shots per model, it outperforms full-graph neural message passing on BB72 and BB144 under code-capacity noise with 42-56x fewer neural inference FLOPs.",
+      "url": "https://arxiv.org/abs/2612.34430",
+      "pdf_url": "https://arxiv.org/pdf/2612.34430v1",
+      "published": "2026-12-21T09:58:36Z",
+      "updated": "2026-12-21T09:58:36Z",
+      "categories": [
+        "quant-ph"
+      ],
+      "keyword_score": 5,
+      "topics": [
+        "logical_qec"
+      ],
+      "keyword_matches": {
+        "logical_qec": [
+          "quantum error correction",
+          "logical error",
+          "syndrome"
+        ]
+      },
+      "sources": [
+        "arxiv"
+      ],
+      "first_seen_at": "2026-12-23T00:58:53Z",
+      "analysis": {
+        "summary": "CoD把neural fault posterior放在classical decoder前，只在full detector error model上syndrome residual为零时commit，否则尝试local repair或defer。它验证的是correction与syndrome一致，不是验证logical label正确；同syndrome的非平凡logical差仍可导致失败。",
+        "problem": "BP-OSD等方法对反复出现的局部fault pattern仍需迭代或代数搜索，而直接输出logical label的neural decoder又无法对label作syndrome检查。作者改为预测DEM机制级fault probabilities，使hard candidate可检查、soft posterior可供多种backend使用，同时只在active subgraph运行网络。",
+        "setting": "independent-mechanism DEM用H、L及prior π描述：fault vector y给syndrome s=Hy、logical flips=Ly，均在F₂上运算。compact network约1.7×10⁵参数，从fired detectors扩展K hops；每hop为detector–mechanism–detector。π在同noise model的shots间固定。",
+        "main_results": [
+          "20种circuit-level code/backend配置含BB、random Tanner、rotated surface、triangular color及BP-OSD、Relay-BP、MWPM；p=0.002时mean LER在20种均降低，最高48.5%，backend calls减少90.4–99.8%。这不等于总wall time按相同比例缩减。",
+          "每model约3×10⁶ training shots。BB72/BB144的code-capacity比较中，neural inference FLOPs比full-graph message passing少42–56倍；该数字不是同一circuit-level实验的end-to-end speedup。",
+          "posterior threshold产生candidate，full-DEM syndrome check通过才能直接commit；失败时先作posterior-guided local repair，仍未解决才交classical backend，并传同一组soft posteriors。",
+          "两个syndrome-consistent fault vectors的差在H的kernel；若logical作用不同，其差至少含DEM logical distance d_log个mechanisms。作者据此给committed logical failure的结构条件，不能解读成每次commit必然成功。"
+        ],
+        "techniques": [
+          "active bipartite graph保留相关fired及non-fired detector证据；sum/max aggregation加共享GRU更新，posterior head学习对prior log-odds的修正，inactive mechanisms保留priors。",
+          "输出mechanism-level probabilities与具体matching graph权重解耦，便于同一框架接不同backend；active-neural cost与full-DEM verification/local repair/backend成本分别存在。"
+        ],
+        "assumptions": [
+          "实验依赖指定DEM、noise rates和training分布；prior错误或DEM遗漏相关faults时，syndrome一致性并不补足模型失配。",
+          "同architecture跨code不表示单组weights可零训练泛化；active volume在密集syndrome时也会增长。",
+          "d_log是DEM mechanism计数，不可自动替换为physical code distance、gate depth或logical-qubit数。"
+        ],
+        "limitations": [
+          "本次重点阅读v1前约23500字符的动机、DEM、architecture及主要结果；60000字符提取后的全部算法、实验表和附录未逐项审核，未复算统计误差。",
+          "没有硬件在线闭环演示或P99 latency数据被本次阅读确认；减少backend calls和neural FLOPs不直接证明满足每轮deadline。",
+          "syndrome零残差只能作一致性筛选，仍需与真实logical标签比较LER；不能把它称为无噪声、无错或SPAM-independent认证。",
+          "本报告阅读指定 v1 的 HTML 正文节选，提取文本至多 60000 字符；未逐项核查全部证明、附录和图表，公式宏与图中文字可能提取不完整。作者结论不等于独立证明核验。"
+        ],
+        "relevance": [
+          "直接对应logical QEC、固定noise model下decoder及syndrome信息，兼顾学习与可检查结构。对方法比较尤其应保留“candidate可验证”与“logical success可保证”之间的差别。"
+        ],
+        "follow_up": [
+          "读者建议：在同LER下测active-graph构建、full check、repair及backend的总latency分布，记录rare-shot tail。",
+          "读者建议：在drift、biased/correlated faults及DEM失配下检验posterior calibration与commit风险；这是读者提议，不是已完成实验。"
+        ],
+        "relevance_score": 99,
+        "status": "analyzed",
+        "evidence_level": "full_text_excerpt",
+        "source_url": "https://arxiv.org/html/2612.34430v1",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-29T01:01:19+00:00"
+      },
+      "selected_at": "2026-12-29T01:02:38Z"
+    },
+    {
+      "doi": "",
+      "id": "2612.34378",
+      "version": 1,
+      "title": "No-go theorems for optimal quantum error correction with unknown noise",
+      "authors": [
+        "Caisheng Cheng",
+        "Chenxu Li"
+      ],
+      "abstract": "Quantum error correction can protect quantum information without identifying the error that occurred. For a fixed code, we show that no deterministic quantum protocol using a bounded number of queries can attain the optimal entanglement fidelity for every unknown noise channel. Allowing a small additive loss $δ>0$ in fidelity makes the task possible with finitely many queries, at a cost exponential in the number of physical qubits. For any known encoding of $k\\geq1$ logical qubits into $n>k$ physical qubits, the optimal number of additional queries is $Θ(4^n/δ^2)$. The same scaling holds for the worst-case entanglement fidelity. We believe our no-go results indicate that high-performance quantum error correction requires the receiver to acquire information about the noise or to rely on prior constraints on its structure.",
+      "url": "https://arxiv.org/abs/2612.34378",
+      "pdf_url": "https://arxiv.org/pdf/2612.34378v1",
+      "published": "2026-12-21T09:31:04Z",
+      "updated": "2026-12-21T09:31:04Z",
+      "categories": [
+        "quant-ph"
+      ],
+      "keyword_score": 3,
+      "topics": [
+        "logical_qec"
+      ],
+      "keyword_matches": {
+        "logical_qec": [
+          "quantum error correction"
+        ]
+      },
+      "sources": [
+        "arxiv"
+      ],
+      "first_seen_at": "2026-12-23T00:58:53Z",
+      "analysis": {
+        "summary": "本文区分“无需知道本次发生哪个error”与“无需知道产生errors的noise channel”。对任意固定已知encoding，要用同一deterministic有限query协议达到每个未知channel的最优entanglement fidelity是不可能的；允许additive δ损失后，统一query复杂度为Θ(4ⁿ/δ²)。",
+        "problem": "固定码的不同noise channels可能给同syndrome却需要不同logical recovery，因而syndrome不能唯一确定最优decoder。作者把channel作为可额外探测的黑盒，允许adaptive probe、quantum memory及joint processing，询问无结构先验的恢复最优性代价。",
+        "setting": "已知isometry编码k≥1 logical qubits到n>k physical qubits；同一memoryless channel N:B→B每次调用计一个additional query，含数据到来前的probe。允许对任意B输入及entangled memory查询，但只返回channel output，不提供environment或Stinespring访问。decoder不能访问传输数据的reference。",
+        "main_results": [
+          "δ=0时，任意有界query数的deterministic protocol都不能对所有N达到channel-dependent optimum，甚至允许queries无预定causal order的deterministic supermaps。",
+          "0<δ≤1/4时，Q_QEC(k,n,δ)=Θ(4ⁿ/δ²)，下界覆盖deterministic supermaps，Bell-input fidelity的upper bound可用parallel queries。指数来自physical n，不是logical k；即单logical qubit也不能规避无结构noise的worst case。",
+          "worst-case entanglement fidelity先对每decoder最小化logical input，再最大化decoder；同样Θ(4ⁿ/δ²)。其upper bound用adaptive circuit且可在data到达前仅作encoded probes，不能把parallel Bell-input构造直接当成该版本算法。",
+          "性能在internal measurement outcomes平均后定义，再对noise统一保证；这不是每次probe随机结果都高置信达到δ的额外声明。"
+        ],
+        "techniques": [
+          "exact no-go选择两个各自可完美纠正但无共同perfect decoder的channels；它们共享identity component，使任何有限query deterministic supermap的decoder仍有正权共同分量，和两者同时perfect correction矛盾。",
+          "近似lower bound用未知isometry family控制跨子空间coherence，说明syndrome式分块测量未必保留恢复所需相干信息。该思路是noise-learning资源限制，不是断言必须先重构整个physical channel。",
+          "upper bound在parallel encoded Bell probes上估计joint output state，再优化decoder score；effect norm与估计误差的维数因子相消，给2·2ⁿ/√q型平均loss上界。worst-input版本还需adaptive策略处理最弱保护子空间。"
+        ],
+        "assumptions": [
+          "结论对全部memoryless channels取worst case，已知Pauli/local/sparse结构或较弱目标不必支付同样成本。",
+          "n>k、k≥1、已知encoding及query-access规范均为定理条件；time drift不属于同一memoryless channel反复调用。",
+          "这里允许很强probe与quantum-memory能力，不能未经证明直接等同仅syndrome readout、无可信reference制备的实验设置。"
+        ],
+        "limitations": [
+          "本次阅读v1前约20500字符的定义、定理与证明概览，60000字符提取中的完整Supplemental、lower-bound细节和worst-case adaptive proof未全部核查。",
+          "query upper bound不等于efficient classical optimization、低gate depth或少ancillas；论文主量不是physical shots、sequence length或recovery runtime。",
+          "“最优”相对每channel的best decoder，不是给固定decoder估计某个fidelity；δ也是additive fidelity loss而非diamond-norm noise误差。",
+          "本报告阅读指定 v1 的 HTML 正文节选，提取文本至多 60000 字符；未逐项核查全部证明、附录和图表，公式宏与图中文字可能提取不完整。作者结论不等于独立证明核验。"
+        ],
+        "relevance": [
+          "直接对应logical QEC、noise identifiability与信息访问资源，清楚说明无结构通用恢复与特定noise-aware decoder之间的区别。其结论支持明确噪声先验，而不否定高效纠正已知error set。"
+        ],
+        "follow_up": [
+          "读者建议：在固定code/recovery/gadget任务中明确需学哪些noise功能量，避免把全channel minimax界误用为每个实验标定的shot下界。",
+          "读者建议：对local或低参数CPTP family分别定义probe access、drift和SPAM，再研究达到相同δ所需queries、shots与最长sequence。"
+        ],
+        "relevance_score": 99,
+        "status": "analyzed",
+        "evidence_level": "full_text_excerpt",
+        "source_url": "https://arxiv.org/html/2612.34378v1",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-29T01:01:19+00:00"
+      },
+      "selected_at": "2026-12-29T01:02:38Z"
+    },
+    {
+      "doi": "",
+      "id": "2612.34376",
+      "version": 1,
+      "title": "The quantum state is arbitrarily close to being real in sufficiently large-dimensional Hilbert spaces: A $ψ$-ontology theorem without auxiliary assumptions",
+      "authors": [
+        "Debashis Saha",
+        "Sagnik Ray",
+        "Satyaki Manna",
+        "Matthew Leifer"
+      ],
+      "abstract": "In a $ψ$-epistemic ontological model, quantum states represent mere knowledge of an underlying reality, so the indistinguishability of nonorthogonal states can be attributed to the overlap of their probability distributions over ontic states. Existing no-go theorems for $ψ$-epistemic models that rely on no auxiliary assumptions do not conclusively rule out such an explanation, since they bound the epistemic overlap only for pairs of states whose quantum overlap also tends to zero. Here we prove that, in every ontological model that reproduces the predictions of quantum theory, there are families of states in which the epistemic overlap vanishes for almost all pairs, while the quantum overlap of every pair tends to unity as the dimension grows. Moreover, if the ontological model is extended to transformations, the epistemic overlap must vanish for every pair of distinct pure states. To prove these results, we derive three noise-robust inequalities that bound the total epistemic overlap of a set of pure states from above in terms of operational quantities, namely state discrimination and exclusion probabilities. Using low-overlap spherical codes and random frames, we show that, for any fixed nonzero quantum overlap, the required dimension grows only logarithmically with the number of states, so that the mean epistemic overlap decays exponentially with the dimension. Conversely, we construct ontological models showing that neither a finite set of states nor a fixed dimension can force the epistemic overlap of arbitrarily close states to vanish.",
+      "url": "https://arxiv.org/abs/2612.34376",
+      "pdf_url": "https://arxiv.org/pdf/2612.34376v1",
+      "published": "2026-12-21T09:30:09Z",
+      "updated": "2026-12-21T09:30:09Z",
+      "categories": [
+        "quant-ph"
+      ],
+      "keyword_score": 3,
+      "topics": [
+        "data_hiding"
+      ],
+      "keyword_matches": {
+        "data_hiding": [
+          "state discrimination"
+        ]
+      },
+      "sources": [
+        "arxiv"
+      ],
+      "first_seen_at": "2026-12-23T00:58:53Z",
+      "analysis": {
+        "summary": "本文用state discrimination/exclusion的操作概率约束ontological model中的epistemic overlap。它讨论量子基础的可操作不等式，不能把“状态近于实在”解释为实验噪声下已获得态认证。",
+        "problem": "不加辅助假设的ψ-ontology论证能否排除把高度重叠量子态的不可区分性归于ontic distributions重叠？",
+        "setting": "复现量子预测的ontological models；高维pure-state families及扩展到transformations的模型。",
+        "main_results": [
+          "作者构造families使almost all pairs的epistemic overlap趋零，而每对quantum overlap趋一。",
+          "若模型也包含transformations，作者称任意不同pure states的epistemic overlap须零。",
+          "三条noise-robust inequalities以discrimination/exclusion概率界total epistemic overlap；固定非零quantum overlap时所需dimension随state数对数增长。",
+          "反向模型说明有限态集或固定dimension不能强迫任意近态的epistemic overlap消失。"
+        ],
+        "techniques": [
+          "low-overlap spherical codes、random frames及操作概率不等式。"
+        ],
+        "assumptions": [
+          "必须区分almost all pairs与every pair，以及只含states和含transformations的模型前提。"
+        ],
+        "limitations": [
+          "摘要未给不等式公式、测量设置和robustness常数，未审证明；dimension渐近结论不等于有限shots保证。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "与quantum state discrimination和measurement access有明确方法联系，主要价值属于基础理论。"
+        ],
+        "follow_up": [
+          "读者建议：核对noise-robust不等式的观测量与置信要求，再判断是否存在可行的有限维实验检验。"
+        ],
+        "relevance_score": 81,
+        "status": "analyzed",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.34376v1",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-29T01:01:19+00:00"
+      },
+      "selected_at": "2026-12-29T01:02:38Z"
+    },
+    {
+      "doi": "",
+      "id": "2612.34371",
+      "version": 1,
+      "title": "Noise-protected quantum state transfer between distant nodes in a quantum network",
+      "authors": [
+        "Syeda Aliya Batool",
+        "Iñigo Arrazola",
+        "Peter Rabl"
+      ],
+      "abstract": "Low-frequency noise and slow parameter drifts represent a major practical limitation for many quantum information processing technologies. While dynamical decoupling techniques are widely employed to mitigate such effects in stationary qubits, low-frequency noise still remains a significant obstacle for long-distance quantum communication, where it impacts the conversion between stationary and propagating photonic quantum states. To address this open problem, we investigate two complementary noise-mitigation strategies based on continuous and pulsed dynamical decoupling techniques. The two approaches target different experimental regimes and, taken together, provide a broadly applicable framework to protect qubit-photon interfaces against quasistatic frequency shifts, while retaining control over the shape of the emitted and reabsorbed photonic wavepackets. Our results provide practical guidelines for implementing noise-resilient qubit-photon interfaces and establish a pathway toward robust, high-fidelity quantum state transfer in long-distance quantum networks.",
+      "url": "https://arxiv.org/abs/2612.34371",
+      "pdf_url": "https://arxiv.org/pdf/2612.34371v1",
+      "published": "2026-12-21T09:25:39Z",
+      "updated": "2026-12-21T09:25:39Z",
+      "categories": [
+        "quant-ph"
+      ],
+      "keyword_score": 3,
+      "topics": [
+        "logical_qec"
+      ],
+      "keyword_matches": {
+        "logical_qec": [
+          "decoupling"
+        ]
+      },
+      "sources": [
+        "arxiv"
+      ],
+      "first_seen_at": "2026-12-23T00:58:53Z",
+      "analysis": {
+        "summary": "作者用continuous和pulsed dynamical decoupling保护stationary-qubit到photon的接口，重点同时保留wavepacket shaping能力。",
+        "problem": "quasistatic frequency shifts如何影响发射、吸收及长距state transfer，stationary-qubit DD能否延伸至转换过程？",
+        "setting": "两种互补实验regimes的qubit-photon interface，针对low-frequency noise与slow drifts。",
+        "main_results": [
+          "两类DD策略抑制准静态frequency shifts，同时控制emitted/reabsorbed wavepacket形状。",
+          "作者给noise-resilient interface的实施指引；摘要未列定量fidelity或实验结果。"
+        ],
+        "techniques": [
+          "continuous与pulsed DD在conversion过程中的噪声抑制。"
+        ],
+        "assumptions": [
+          "保护针对文中低频/准静态噪声条件，不应推广到任意高频或非Markovian channel。"
+        ],
+        "limitations": [
+          "未读具体pulse、noise spectrum和time scales；没有shot或target-call成本，不能补写相对所有transfer协议的增益。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "有具体noise-mitigation方法及接口控制任务，关联物理噪声和可靠信息传输。"
+        ],
+        "follow_up": [
+          "读者建议：比较相同wavepacket目标下的额外pulse、总时长、loss与transfer fidelity，检查DD是否引入新control error。"
+        ],
+        "relevance_score": 87,
+        "status": "analyzed",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.34371v1",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-29T01:01:19+00:00"
+      },
+      "selected_at": "2026-12-29T01:02:38Z"
+    },
+    {
+      "doi": "",
+      "id": "2612.33981",
+      "version": 1,
+      "title": "A code-agnostic streaming AI decoder for real-time quantum error correction",
+      "authors": [
+        "Samira Sayedsalehi",
+        "Fabian Finger",
+        "Krysta Svore",
+        "Nader Bagherzadeh",
+        "Taylor L. Patti"
+      ],
+      "abstract": "Realizing fault-tolerant quantum computation will require accurate real-time decoders and ongoing code innovation. However, many decoders target just one code family, operate offline, or process every detector even when few events occur. To address these limitations, we introduce the Generalized Sparse Mamba Decoder (GSMD), a neural decoder for real-time streaming across diverse codes. It processes sparse sequences of detection events in linear time, avoiding the quadratic cost of full self-attention. We train its selective state-space models using the circuit's detector error model to capture memory-experiment event correlations. In simulations of 120 syndrome extraction rounds under SI1000 circuit-level noise, the same architecture decodes surface, color, and bivariate bicycle codes at $3.9$ to $18.3~μ\\mathrm{s}$ per round on one NVIDIA GB200 GPU, faster than all matched GPU baselines. GSMD is less accurate than offline TCBP-JOBS, but decodes 2.8x to 90.2x faster. On the surface code, GSMD lowers the logical error rate by up to 68\\% relative to uncorrelated minimum-weight perfect matching and outperforms correlated matching through~$d=7$. On the superdense color code, its mean logical error rate is 67\\% to 85\\% lower than that of Chromobius at~$d=5$ to~$11$. On the~$[[72,12,6]]$ bivariate bicycle code, it achieves 83 times the throughput of sliding-window Relay-BP at a 37\\% higher logical error rate, and with 64 parallel blocks the compute cost falls to $0.24~μ\\mathrm{s}$ per logical qubit per round. On experimental data from Google's Sycamore and Willow processors, three-model ensembles match or outperform tensor-network decoding at~$d=3$ and~$5$ and come within 1\\% of the Libra decoder at~$d=7$ in the~$X$-basis. These results demonstrate that a single sparse architecture with linear attention can decode fundamentally distinct quantum codes with competitive accuracy in real-time.",
+      "url": "https://arxiv.org/abs/2612.33981",
+      "pdf_url": "https://arxiv.org/pdf/2612.33981v1",
+      "published": "2026-12-21T04:17:44Z",
+      "updated": "2026-12-21T04:17:44Z",
+      "categories": [
+        "quant-ph"
+      ],
+      "keyword_score": 5,
+      "topics": [
+        "logical_qec"
+      ],
+      "keyword_matches": {
+        "logical_qec": [
+          "quantum error correction",
+          "logical error",
+          "syndrome"
+        ]
+      },
+      "sources": [
+        "arxiv"
+      ],
+      "first_seen_at": "2026-12-22T06:48:27Z",
+      "analysis": {
+        "summary": "GSMD以sparse detection events和selective state-space model处理streaming QEC，展示统一架构可用于不同码。速度优势与准确度代价必须按同code、noise和baseline分开。",
+        "problem": "如何避免全detector处理与quadratic self-attention，使memory decoder在稀疏events下持续运行？",
+        "setting": "120轮memory simulation，SI1000 circuit-level noise；surface、color与BB codes，NVIDIA GB200。",
+        "main_results": [
+          "每轮3.9–18.3 μs，快于所配GPU baselines；比offline TCBP-JOBS准确度低，但快2.8–90.2倍。",
+          "surface LER相对uncorrelated MWPM最高降低68%，correlated matching优势到d=7；color在d=5–11相对Chromobius mean LER低67–85%。",
+          "BB[[72,12,6]]相对sliding-window Relay-BP throughput高83倍，但LER高37%；64 parallel blocks的0.24 μs是每logical qubit每round的摊销compute cost。",
+          "Sycamore/Willow experimental data上三model ensemble在d=3/5匹配或胜tensor-network，X-basis d=7距Libra 1%内。"
+        ],
+        "techniques": [
+          "DEM训练、sparse event sequence与Mamba selective state-space models。"
+        ],
+        "assumptions": [
+          "同架构不表示同一组weights零重训适用于所有码；批量摊销时间不等于单shot end-to-end latency。"
+        ],
+        "limitations": [
+          "摘要未给完整tail latency、I/O与training预算；实验数据解码不等于已实时闭环运行decoder硬件。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "直接对应logical QEC、streaming memory与算力资源。"
+        ],
+        "follow_up": [
+          "读者建议：按等LER比较吞吐及P99 latency，单列batching、ensemble、I/O和每码training成本。"
+        ],
+        "relevance_score": 97,
+        "status": "analyzed",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.33981v1",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-29T01:01:19+00:00"
+      },
+      "selected_at": "2026-12-29T01:02:38Z"
+    },
+    {
+      "doi": "",
+      "id": "2612.33759",
+      "version": 1,
+      "title": "Running the Quantum Bus: Color Code to Surface Code State Teleportation on a Superconducting Quantum Processor",
+      "authors": [
+        "Hans Hohenfeld",
+        "Moritz Schmidt",
+        "Elie Mounzer",
+        "Linnea Grans-Samuelsson"
+      ],
+      "abstract": "Mixed-code setups, such as using separate codes for storage and compute, provide a larger design space than single-code setups. We demonstrate logical state teleportation at distance 3 between a color code and a surface code on IQM's 54-qubit square-lattice superconducting QPU Emerald. To account for resets performed via readout and classically controlled correction, as well as higher readout noise rates and slower speeds than other circuit components, we augment the merge measurements with distance d=2 repetition codes. We implement a neural network decoder that outputs soft information and show that post-selecting on decoder uncertainty improves logical error rates from 0.3459(33) (no post-selection) to 0.0494(48) with a 10% survival rate. We compare to Tesseract and a sliding-window lookup table decoder. Furthermore, we show how to adapt color-to-surface code lattice surgery to larger distances and to yoking of the surface code, accounting for the different boundary orientations between rotated surface code with canonical syndrome extraction and triangular color code with superdense syndrome extraction on a square lattice. We benchmark the full circuits in simulation, and also perform stability simulations of the merge steps. Finally, we explore using a simple effective logical error model to estimate the logical error rates of larger circuits. Effective models enable fast cost estimation for optimization and compilation, including for decisions on when to switch between codes.",
+      "url": "https://arxiv.org/abs/2612.33759",
+      "pdf_url": "https://arxiv.org/pdf/2612.33759v1",
+      "published": "2026-12-21T00:01:05Z",
+      "updated": "2026-12-21T00:01:05Z",
+      "categories": [
+        "quant-ph"
+      ],
+      "keyword_score": 4,
+      "topics": [
+        "logical_qec"
+      ],
+      "keyword_matches": {
+        "logical_qec": [
+          "logical error",
+          "syndrome"
+        ]
+      },
+      "sources": [
+        "arxiv"
+      ],
+      "first_seen_at": "2026-12-22T06:48:27Z",
+      "analysis": {
+        "summary": "作者在超导QPU展示distance-3 color-to-surface logical state teleportation，并按decoder uncertainty后选择。显著低LER必须和10%survival共同报告。",
+        "problem": "storage/compute采用不同code时，怎样跨不同boundary orientation做lattice-surgery传态并处理readout/reset瓶颈？",
+        "setting": "IQM Emerald 54-qubit square lattice，distance-3 color/surface codes；merge measurement加d=2 repetition codes。",
+        "main_results": [
+          "实验LER从无postselection的0.3459(33)降至0.0494(48)，survival为10%。",
+          "神经decoder输出soft information，并与Tesseract及sliding-window lookup table比较。",
+          "给larger-distance、surface-code yoking的调整，full-circuit及merge stability证据来自simulation。",
+          "探索simple effective logical-error model用于larger circuit的快速cost估计。"
+        ],
+        "techniques": [
+          "repetition-augmented merge、soft decoder与uncertainty postselection，适配两种syndrome extraction及boundary。"
+        ],
+        "assumptions": [
+          "repetition加入是为较高readout noise、较慢速度及基于readout的reset；不是一般平台的统一配置。"
+        ],
+        "limitations": [
+          "未读完整资源及误差模型；postselection conditional LER不是deterministic gate performance，effective model需另作validation。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "直接对应跨码logical primitive、syndrome数据与resource tradeoff。"
+        ],
+        "follow_up": [
+          "读者建议：比较每accepted teleportation的qubits、时间、重试和LER，核对effective logical model在新深度及code switching上的预测误差。"
+        ],
+        "relevance_score": 98,
+        "status": "analyzed",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.33759v1",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-29T01:01:19+00:00"
+      },
+      "selected_at": "2026-12-29T01:02:38Z"
+    },
+    {
+      "doi": "",
+      "id": "2612.33713",
+      "version": 1,
+      "title": "Thermally stable fracton orders in bootstrapped homological product codes",
+      "authors": [
+        "Meng-Yuan Li"
+      ],
+      "abstract": "Topological codes offer a promising route to protecting quantum information by encoding it in topologically ordered phases, yet pure topological order restricts the number of logical qubits to a constant on a fixed manifold. Fracton topological order lifts this constraint through a subextensively growing ground-state degeneracy, but whether fracton order can coexist with thermal stability remains an open question. In this Letter, we construct a family of thermally stable fracton stabilizer codes through the \\emph{bootstrapped homological product} (BHP), which enriches the homological product code construction with the bootstrap product. In particular, we present a five-dimensional model dubbed the \\emph{quintuple code}. On a five-torus $\\mathbb{T}^5$ of linear size $L$, it has parameters $[[9L^5,18L-9,L^2]]$, hosts spatially extended excitations with restricted mobility and deformability, and achieves a linear energy barrier $Δ=Θ(L)$. More generally, we establish thermal stability for a broad class of BHP codes, including the quintuple code and its generalizations to arbitrarily high dimensions, thereby providing a general platform for exploring thermally stable fracton orders.",
+      "url": "https://arxiv.org/abs/2612.33713",
+      "pdf_url": "https://arxiv.org/pdf/2612.33713v1",
+      "published": "2026-12-20T22:50:05Z",
+      "updated": "2026-12-20T22:50:05Z",
+      "categories": [
+        "quant-ph",
+        "cond-mat.str-el"
+      ],
+      "keyword_score": 3,
+      "topics": [
+        "magic_stabilizer"
+      ],
+      "keyword_matches": {
+        "magic_stabilizer": [
+          "stabilizer"
+        ]
+      },
+      "sources": [
+        "arxiv"
+      ],
+      "first_seen_at": "2026-12-22T06:48:27Z",
+      "analysis": {
+        "summary": "作者以bootstrapped homological product构造thermal stability与fracton order共存的stabilizer codes。其quintuple code位于5D，不能直接当作低维硬件实现。",
+        "problem": "fracton order的subextensive ground-state degeneracy能否与thermal stability同时存在？",
+        "setting": "BHP codes，五维torus T⁵、linear size L及高维generalizations。",
+        "main_results": [
+          "quintuple family参数[[9L⁵,18L−9,L²]]，有受限mobility/deformability的extended excitations。",
+          "作者给linear energy barrier Δ=Θ(L)，并对含该码及任意高维推广的一大类BHP建立thermal stability。"
+        ],
+        "techniques": [
+          "homological product中引入bootstrap product，结合excitation结构分析。"
+        ],
+        "assumptions": [
+          "Δ在摘要指energy barrier而非Hamiltonian first spectral gap或Lindbladian gap；5D几何是构造前提。"
+        ],
+        "limitations": [
+          "摘要未给bath假设、temperature范围、memory lifetime函数或decoder；未审stability证明，不由barrier单独推导lifetime。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "直接对应logical QEC与thermal memory的噪声/资源条件。"
+        ],
+        "follow_up": [
+          "读者建议：核对thermal stability的操作定义、允许bath及logical observable，再比较barrier、lifetime和encoded-qubit数。"
+        ],
+        "relevance_score": 94,
+        "status": "analyzed",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.33713v1",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-29T01:01:19+00:00"
+      },
+      "selected_at": "2026-12-29T01:02:38Z"
+    },
+    {
+      "doi": "",
       "id": "2612.31343",
       "version": 1,
       "title": "Flexible quantum error correction in silicon",
@@ -71916,107 +72465,6 @@
     },
     {
       "doi": "",
-      "id": "2612.33981",
-      "version": 1,
-      "title": "A code-agnostic streaming AI decoder for real-time quantum error correction",
-      "authors": [
-        "Samira Sayedsalehi",
-        "Fabian Finger",
-        "Krysta Svore",
-        "Nader Bagherzadeh",
-        "Taylor L. Patti"
-      ],
-      "abstract": "Realizing fault-tolerant quantum computation will require accurate real-time decoders and ongoing code innovation. However, many decoders target just one code family, operate offline, or process every detector even when few events occur. To address these limitations, we introduce the Generalized Sparse Mamba Decoder (GSMD), a neural decoder for real-time streaming across diverse codes. It processes sparse sequences of detection events in linear time, avoiding the quadratic cost of full self-attention. We train its selective state-space models using the circuit's detector error model to capture memory-experiment event correlations. In simulations of 120 syndrome extraction rounds under SI1000 circuit-level noise, the same architecture decodes surface, color, and bivariate bicycle codes at $3.9$ to $18.3~μ\\mathrm{s}$ per round on one NVIDIA GB200 GPU, faster than all matched GPU baselines. GSMD is less accurate than offline TCBP-JOBS, but decodes 2.8x to 90.2x faster. On the surface code, GSMD lowers the logical error rate by up to 68\\% relative to uncorrelated minimum-weight perfect matching and outperforms correlated matching through~$d=7$. On the superdense color code, its mean logical error rate is 67\\% to 85\\% lower than that of Chromobius at~$d=5$ to~$11$. On the~$[[72,12,6]]$ bivariate bicycle code, it achieves 83 times the throughput of sliding-window Relay-BP at a 37\\% higher logical error rate, and with 64 parallel blocks the compute cost falls to $0.24~μ\\mathrm{s}$ per logical qubit per round. On experimental data from Google's Sycamore and Willow processors, three-model ensembles match or outperform tensor-network decoding at~$d=3$ and~$5$ and come within 1\\% of the Libra decoder at~$d=7$ in the~$X$-basis. These results demonstrate that a single sparse architecture with linear attention can decode fundamentally distinct quantum codes with competitive accuracy in real-time.",
-      "url": "https://arxiv.org/abs/2612.33981",
-      "pdf_url": "https://arxiv.org/pdf/2612.33981v1",
-      "published": "2026-12-21T04:17:44Z",
-      "updated": "2026-12-21T04:17:44Z",
-      "categories": [
-        "quant-ph"
-      ],
-      "keyword_score": 5,
-      "topics": [
-        "logical_qec"
-      ],
-      "keyword_matches": {
-        "logical_qec": [
-          "quantum error correction",
-          "logical error",
-          "syndrome"
-        ]
-      },
-      "sources": [
-        "arxiv"
-      ],
-      "first_seen_at": "2026-12-22T06:48:27Z"
-    },
-    {
-      "doi": "",
-      "id": "2612.33759",
-      "version": 1,
-      "title": "Running the Quantum Bus: Color Code to Surface Code State Teleportation on a Superconducting Quantum Processor",
-      "authors": [
-        "Hans Hohenfeld",
-        "Moritz Schmidt",
-        "Elie Mounzer",
-        "Linnea Grans-Samuelsson"
-      ],
-      "abstract": "Mixed-code setups, such as using separate codes for storage and compute, provide a larger design space than single-code setups. We demonstrate logical state teleportation at distance 3 between a color code and a surface code on IQM's 54-qubit square-lattice superconducting QPU Emerald. To account for resets performed via readout and classically controlled correction, as well as higher readout noise rates and slower speeds than other circuit components, we augment the merge measurements with distance d=2 repetition codes. We implement a neural network decoder that outputs soft information and show that post-selecting on decoder uncertainty improves logical error rates from 0.3459(33) (no post-selection) to 0.0494(48) with a 10% survival rate. We compare to Tesseract and a sliding-window lookup table decoder. Furthermore, we show how to adapt color-to-surface code lattice surgery to larger distances and to yoking of the surface code, accounting for the different boundary orientations between rotated surface code with canonical syndrome extraction and triangular color code with superdense syndrome extraction on a square lattice. We benchmark the full circuits in simulation, and also perform stability simulations of the merge steps. Finally, we explore using a simple effective logical error model to estimate the logical error rates of larger circuits. Effective models enable fast cost estimation for optimization and compilation, including for decisions on when to switch between codes.",
-      "url": "https://arxiv.org/abs/2612.33759",
-      "pdf_url": "https://arxiv.org/pdf/2612.33759v1",
-      "published": "2026-12-21T00:01:05Z",
-      "updated": "2026-12-21T00:01:05Z",
-      "categories": [
-        "quant-ph"
-      ],
-      "keyword_score": 4,
-      "topics": [
-        "logical_qec"
-      ],
-      "keyword_matches": {
-        "logical_qec": [
-          "logical error",
-          "syndrome"
-        ]
-      },
-      "sources": [
-        "arxiv"
-      ],
-      "first_seen_at": "2026-12-22T06:48:27Z"
-    },
-    {
-      "doi": "",
-      "id": "2612.33713",
-      "version": 1,
-      "title": "Thermally stable fracton orders in bootstrapped homological product codes",
-      "authors": [
-        "Meng-Yuan Li"
-      ],
-      "abstract": "Topological codes offer a promising route to protecting quantum information by encoding it in topologically ordered phases, yet pure topological order restricts the number of logical qubits to a constant on a fixed manifold. Fracton topological order lifts this constraint through a subextensively growing ground-state degeneracy, but whether fracton order can coexist with thermal stability remains an open question. In this Letter, we construct a family of thermally stable fracton stabilizer codes through the \\emph{bootstrapped homological product} (BHP), which enriches the homological product code construction with the bootstrap product. In particular, we present a five-dimensional model dubbed the \\emph{quintuple code}. On a five-torus $\\mathbb{T}^5$ of linear size $L$, it has parameters $[[9L^5,18L-9,L^2]]$, hosts spatially extended excitations with restricted mobility and deformability, and achieves a linear energy barrier $Δ=Θ(L)$. More generally, we establish thermal stability for a broad class of BHP codes, including the quintuple code and its generalizations to arbitrarily high dimensions, thereby providing a general platform for exploring thermally stable fracton orders.",
-      "url": "https://arxiv.org/abs/2612.33713",
-      "pdf_url": "https://arxiv.org/pdf/2612.33713v1",
-      "published": "2026-12-20T22:50:05Z",
-      "updated": "2026-12-20T22:50:05Z",
-      "categories": [
-        "quant-ph",
-        "cond-mat.str-el"
-      ],
-      "keyword_score": 3,
-      "topics": [
-        "magic_stabilizer"
-      ],
-      "keyword_matches": {
-        "magic_stabilizer": [
-          "stabilizer"
-        ]
-      },
-      "sources": [
-        "arxiv"
-      ],
-      "first_seen_at": "2026-12-22T06:48:27Z"
-    },
-    {
-      "doi": "",
       "id": "2612.33670",
       "version": 1,
       "title": "Quantum and Classical Independence Testing in Hellinger Distance and Mutual Information",
@@ -72645,174 +73093,6 @@
       "keyword_matches": {
         "random_designs": [
           "Haar-random"
-        ]
-      },
-      "sources": [
-        "arxiv"
-      ],
-      "first_seen_at": "2026-12-23T00:58:53Z"
-    },
-    {
-      "doi": "",
-      "id": "2612.34473",
-      "version": 1,
-      "title": "Gibbs-State Preparation with Flying Rydberg Atoms",
-      "authors": [
-        "Simeon Bentke",
-        "Mauro D'Arcangelo",
-        "Vittorio Vitale"
-      ],
-      "abstract": "Preparing quantum thermal states is a central task in quantum simulation, enabling the study of equilibrium properties. Dissipative preparation protocols based on repeated interactions with bath qubits require shaped couplings that are challenging to realize on analog hardware. We propose an implementation in Rydberg-atom arrays in which bath atoms fly along straight trajectories past stationary system atoms. The trajectories determine how the system exchanges energy with the bath through the distance-dependent van der Waals interaction, allowing the thermalization dynamics to be engineered through atomic motion. We derive the spectrum of the flyby coupling in closed form and optimize the trajectory parameters to approximate detailed balance at a prescribed temperature. For trajectories passing multiple system sites, we derive a phase-matching condition that preserves detailed-balance accuracy and enables faster convergence. Numerical simulations of transverse-field Ising models in one and two dimensions demonstrate preparation of states close to the target Gibbs state. In one-dimensional chains, phase-matched parallel flybys require an approximately size-independent number of preparation rounds over the sizes studied.",
-      "url": "https://arxiv.org/abs/2612.34473",
-      "pdf_url": "https://arxiv.org/pdf/2612.34473v1",
-      "published": "2026-12-21T10:26:52Z",
-      "updated": "2026-12-21T10:26:52Z",
-      "categories": [
-        "quant-ph"
-      ],
-      "keyword_score": 6,
-      "topics": [
-        "adaptive_resources",
-        "quantum_learning"
-      ],
-      "keyword_matches": {
-        "adaptive_resources": [
-          "state preparation"
-        ],
-        "quantum_learning": [
-          "Gibbs state"
-        ]
-      },
-      "sources": [
-        "arxiv"
-      ],
-      "first_seen_at": "2026-12-23T00:58:53Z"
-    },
-    {
-      "doi": "",
-      "id": "2612.34430",
-      "version": 1,
-      "title": "Syndrome-Verified Neural Pre-Decoding for Quantum Error Correction",
-      "authors": [
-        "Tianyi Bao",
-        "Mabiao Long",
-        "Zichao He",
-        "Yehui Tang",
-        "Junchi Yan"
-      ],
-      "abstract": "Practical fault-tolerant quantum computing requires decoders that combine high logical accuracy with low per-shot overhead under realistic circuit-level noise. However, classical algorithmic decoders repeatedly run costly iterative inference or algebraic search even on recurring local fault patterns, whereas standalone neural decoders rely on large models and massive training budgets while producing logical predictions that cannot be verified against the observed syndrome. Here we present a syndrome-verified, backend-agnostic neural pre-decoding framework operating directly on the circuit-level detector error model (DEM). Using a compact message-passing network ($\\sim 1.7\\times10^5$ parameters) restricted to $K$-hop active subgraphs around fired detectors, the pre-decoder estimates mechanism-level fault posteriors at a computational cost that scales with active syndrome volume rather than full decoding-graph size. Through a commit-or-defer routing rule (CoD), thresholded candidates are committed without invoking the backend (either directly or after lightweight posterior-guided local repair) only when they yield zero syndrome residual on the full DEM, while unresolved rare shots are deferred to a classical decoder guided by the same soft posteriors. Across 20 circuit-level benchmark configurations spanning bivariate bicycle (BB), random quantum Tanner, rotated surface, and triangular colour codes paired with BP-OSD, Relay-BP, and MWPM, CoD lowers the mean logical error rate (LER) in all 20 settings at $p=0.002$ (by up to 48.5%) while removing 90.4%-99.8% of backend calls. In our circuit-level comparisons with transformer decoders, CoD achieves lower observed LER with substantially fewer training samples. Trained on roughly $3\\times10^6$ shots per model, it outperforms full-graph neural message passing on BB72 and BB144 under code-capacity noise with 42-56x fewer neural inference FLOPs.",
-      "url": "https://arxiv.org/abs/2612.34430",
-      "pdf_url": "https://arxiv.org/pdf/2612.34430v1",
-      "published": "2026-12-21T09:58:36Z",
-      "updated": "2026-12-21T09:58:36Z",
-      "categories": [
-        "quant-ph"
-      ],
-      "keyword_score": 5,
-      "topics": [
-        "logical_qec"
-      ],
-      "keyword_matches": {
-        "logical_qec": [
-          "quantum error correction",
-          "logical error",
-          "syndrome"
-        ]
-      },
-      "sources": [
-        "arxiv"
-      ],
-      "first_seen_at": "2026-12-23T00:58:53Z"
-    },
-    {
-      "doi": "",
-      "id": "2612.34378",
-      "version": 1,
-      "title": "No-go theorems for optimal quantum error correction with unknown noise",
-      "authors": [
-        "Caisheng Cheng",
-        "Chenxu Li"
-      ],
-      "abstract": "Quantum error correction can protect quantum information without identifying the error that occurred. For a fixed code, we show that no deterministic quantum protocol using a bounded number of queries can attain the optimal entanglement fidelity for every unknown noise channel. Allowing a small additive loss $δ>0$ in fidelity makes the task possible with finitely many queries, at a cost exponential in the number of physical qubits. For any known encoding of $k\\geq1$ logical qubits into $n>k$ physical qubits, the optimal number of additional queries is $Θ(4^n/δ^2)$. The same scaling holds for the worst-case entanglement fidelity. We believe our no-go results indicate that high-performance quantum error correction requires the receiver to acquire information about the noise or to rely on prior constraints on its structure.",
-      "url": "https://arxiv.org/abs/2612.34378",
-      "pdf_url": "https://arxiv.org/pdf/2612.34378v1",
-      "published": "2026-12-21T09:31:04Z",
-      "updated": "2026-12-21T09:31:04Z",
-      "categories": [
-        "quant-ph"
-      ],
-      "keyword_score": 3,
-      "topics": [
-        "logical_qec"
-      ],
-      "keyword_matches": {
-        "logical_qec": [
-          "quantum error correction"
-        ]
-      },
-      "sources": [
-        "arxiv"
-      ],
-      "first_seen_at": "2026-12-23T00:58:53Z"
-    },
-    {
-      "doi": "",
-      "id": "2612.34376",
-      "version": 1,
-      "title": "The quantum state is arbitrarily close to being real in sufficiently large-dimensional Hilbert spaces: A $ψ$-ontology theorem without auxiliary assumptions",
-      "authors": [
-        "Debashis Saha",
-        "Sagnik Ray",
-        "Satyaki Manna",
-        "Matthew Leifer"
-      ],
-      "abstract": "In a $ψ$-epistemic ontological model, quantum states represent mere knowledge of an underlying reality, so the indistinguishability of nonorthogonal states can be attributed to the overlap of their probability distributions over ontic states. Existing no-go theorems for $ψ$-epistemic models that rely on no auxiliary assumptions do not conclusively rule out such an explanation, since they bound the epistemic overlap only for pairs of states whose quantum overlap also tends to zero. Here we prove that, in every ontological model that reproduces the predictions of quantum theory, there are families of states in which the epistemic overlap vanishes for almost all pairs, while the quantum overlap of every pair tends to unity as the dimension grows. Moreover, if the ontological model is extended to transformations, the epistemic overlap must vanish for every pair of distinct pure states. To prove these results, we derive three noise-robust inequalities that bound the total epistemic overlap of a set of pure states from above in terms of operational quantities, namely state discrimination and exclusion probabilities. Using low-overlap spherical codes and random frames, we show that, for any fixed nonzero quantum overlap, the required dimension grows only logarithmically with the number of states, so that the mean epistemic overlap decays exponentially with the dimension. Conversely, we construct ontological models showing that neither a finite set of states nor a fixed dimension can force the epistemic overlap of arbitrarily close states to vanish.",
-      "url": "https://arxiv.org/abs/2612.34376",
-      "pdf_url": "https://arxiv.org/pdf/2612.34376v1",
-      "published": "2026-12-21T09:30:09Z",
-      "updated": "2026-12-21T09:30:09Z",
-      "categories": [
-        "quant-ph"
-      ],
-      "keyword_score": 3,
-      "topics": [
-        "data_hiding"
-      ],
-      "keyword_matches": {
-        "data_hiding": [
-          "state discrimination"
-        ]
-      },
-      "sources": [
-        "arxiv"
-      ],
-      "first_seen_at": "2026-12-23T00:58:53Z"
-    },
-    {
-      "doi": "",
-      "id": "2612.34371",
-      "version": 1,
-      "title": "Noise-protected quantum state transfer between distant nodes in a quantum network",
-      "authors": [
-        "Syeda Aliya Batool",
-        "Iñigo Arrazola",
-        "Peter Rabl"
-      ],
-      "abstract": "Low-frequency noise and slow parameter drifts represent a major practical limitation for many quantum information processing technologies. While dynamical decoupling techniques are widely employed to mitigate such effects in stationary qubits, low-frequency noise still remains a significant obstacle for long-distance quantum communication, where it impacts the conversion between stationary and propagating photonic quantum states. To address this open problem, we investigate two complementary noise-mitigation strategies based on continuous and pulsed dynamical decoupling techniques. The two approaches target different experimental regimes and, taken together, provide a broadly applicable framework to protect qubit-photon interfaces against quasistatic frequency shifts, while retaining control over the shape of the emitted and reabsorbed photonic wavepackets. Our results provide practical guidelines for implementing noise-resilient qubit-photon interfaces and establish a pathway toward robust, high-fidelity quantum state transfer in long-distance quantum networks.",
-      "url": "https://arxiv.org/abs/2612.34371",
-      "pdf_url": "https://arxiv.org/pdf/2612.34371v1",
-      "published": "2026-12-21T09:25:39Z",
-      "updated": "2026-12-21T09:25:39Z",
-      "categories": [
-        "quant-ph"
-      ],
-      "keyword_score": 3,
-      "topics": [
-        "logical_qec"
-      ],
-      "keyword_matches": {
-        "logical_qec": [
-          "decoupling"
         ]
       },
       "sources": [
@@ -133465,9 +133745,9 @@
   "last_run": {
     "fetched": 450,
     "keyword_candidates": 0,
-    "analyzed": 0,
-    "selected": 0,
-    "pending": 318,
+    "analyzed": 8,
+    "selected": 8,
+    "pending": 310,
     "lookback_days": 7,
     "source": "all",
     "date_basis": "initial_submission",
@@ -133476,11 +133756,11 @@
   },
   "is_demo": false,
   "last_collection_run": "2026-12-29T00:58:44Z",
-  "last_analysis_run": "2026-12-28T01:03:58Z",
+  "last_analysis_run": "2026-12-29T01:02:38Z",
   "last_analysis_batch": {
-    "analyzed": 10,
+    "analyzed": 8,
     "selected": 8,
-    "pending": 318
+    "pending": 310
   },
   "topic_labels": {
     "benchmarking": "Benchmarking / SPAM",
