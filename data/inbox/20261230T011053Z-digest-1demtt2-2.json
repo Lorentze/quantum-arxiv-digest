@@ -1,0 +1,366 @@
+{
+  "analyses": [
+    {
+      "id": "2612.45311",
+      "version": 1,
+      "analysis": {
+        "summary": "相关性筛查：本文主要研究chiral-current ensemble的return、localization及non-Gaussian correlations，虽含固定frame的stabilizer-purity诊断，未给目标量子信息任务。",
+        "problem": "区分intensity kernel与coherent loop-phase return。",
+        "setting": "一维random chiral-current模型，weak density interaction。",
+        "main_results": [
+          "作者报告connected return的不同scaling及四mode non-Gaussianity/stabilizer-purity比较。"
+        ],
+        "techniques": [
+          "resolvent、direct diagonalization及orbital-overlap tensor。"
+        ],
+        "assumptions": [
+          "纯度诊断依赖occupation frame，不能当作basis-independent magic cost。"
+        ],
+        "limitations": [
+          "未建立benchmark/SPAM、logical QEC、design/decoupling或quantum-data资源保证。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "具体任务连接不足，低于70分拒绝。"
+        ],
+        "follow_up": [],
+        "relevance_score": 58,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-30T01:10:34+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.45311v1"
+      }
+    },
+    {
+      "id": "2612.45283",
+      "version": 1,
+      "analysis": {
+        "summary": "相关性筛查：MonSobel面向经典图像Sobel edge detection，未有目标quantum-data或认证保证。",
+        "problem": "用angle-encoded circuits求图像梯度。",
+        "setting": "小tile QCrank电路及三台Heron实验。",
+        "main_results": [
+          "作者报告2×2 tiles的gradient误差及64×64重构图像SSIM，且未胜classical operator。"
+        ],
+        "techniques": [
+          "image encoding、量子加权算术及tile分割。"
+        ],
+        "assumptions": [
+          "图像是classical input；shot数影响输出重构。"
+        ],
+        "limitations": [
+          "Pauli twirling实验不自动构成新gate-certification方法，未见profile目标任务连接。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "低相关拒绝。"
+        ],
+        "follow_up": [],
+        "relevance_score": 25,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-30T01:10:34+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.45283v1"
+      }
+    },
+    {
+      "id": "2612.45257",
+      "version": 1,
+      "analysis": {
+        "summary": "作者比较局部two-qubit SRE与long-range XXZ系统的global magic，强调部分访问提供互补诊断，而不是用局部SRE无条件重建global resource。",
+        "problem": "仅测少量spins能捕捉哪些global nonstabilizerness及interaction信息？",
+        "setting": "1D long-range spin-1/2 XXZ，nearest/distant pairs、不同bipartitions及global quenches。",
+        "main_results": [
+          "nearest-neighbor reduced SRE保留不同phase中的部分full-state SRE特征。",
+          "distant pairs可有显著SRE而concurrence小；missing couplings对二者影响不同。",
+          "nonlocal min-relative entropy定义的magic较entanglement entropy更依赖bipartition，quench后entanglement增加时局部SRE可下降。"
+        ],
+        "techniques": [
+          "比较SRE、concurrence及nonlocal magic的空间模式。"
+        ],
+        "assumptions": [
+          "局部特征相关不等于完整重建或certified global lower bound；需要指定magic定义和basis。"
+        ],
+        "limitations": [
+          "摘要未给sample complexity、估计误差或普适公式，未审数值范围。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "直接连接magic/stabilizers和partial measurement access。"
+        ],
+        "follow_up": [
+          "读者建议：在同shot预算下测试局部指标对held-out coupling defects的识别能力，并区别经验特征与严格certificate。"
+        ],
+        "relevance_score": 92,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-30T01:10:34+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.45257v1"
+      }
+    },
+    {
+      "id": "2612.45182",
+      "version": 1,
+      "analysis": {
+        "summary": "作者研究untrusted测量装置下classical shadows究竟能认证什么，并通过self-tested measurement stations改变实验以恢复device-independent entanglement测试。",
+        "problem": "普通shadow readout依赖trusted devices，去掉此前提后原entanglement criteria还有效吗？",
+        "setting": "random Pauli shadow records及Bell experiment；每个share经teleportation进入self-tested stations。",
+        "main_results": [
+          "作者指出classical devices可伪造任意大小GHZ的普通shadow entanglement test。",
+          "新记录等价于source经local operations和local transpositions后的honest shadow。",
+          "事后选择的separability criterion成为DI entanglement test，linear witnesses有explicit robustness bounds。"
+        ],
+        "techniques": [
+          "把shadow记录解释为Bell数据，再用teleportation/self-testing约束measurement接口。"
+        ],
+        "assumptions": [
+          "local transposition ambiguity须保留；不信任测量装置不表示无Bell实验的locality或其他协议条件。"
+        ],
+        "limitations": [
+          "摘要未给robustness公式、shots、station资源及finite-statistics，未审证明；不将理论结论称硬件演示。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "直接对应quantum-data readout、certification和measurement trust assumptions。"
+        ],
+        "follow_up": [
+          "读者建议：核对self-testing误差如何传到witness置信区间，并计入teleportation、额外stations及总copies。"
+        ],
+        "relevance_score": 98,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-30T01:10:34+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.45182v1"
+      }
+    },
+    {
+      "id": "2612.45178",
+      "version": 1,
+      "analysis": {
+        "summary": "Pauli-frame adjudication在同一及不同logical classes内先细化candidate，再比cost，提升high-rate qLDPC multi-round decoding。",
+        "problem": "candidate logical class比较是否因未充分局部细化而误判，能否不改更强基础decoder就改善？",
+        "setting": "training-free tiered BP加spacetime Pauli-frame refinement，多个code/noise条件。",
+        "main_results": [
+          "BB[[144,12,12]]在p=0.1% circuit-level模型下LER8.7×10⁻¹⁰/cycle，0.76 ms one-shot，较Relay-BP最高40倍改善。",
+          "Mitten[[300,60,14]]在p=0.2%时7.9×10⁻¹⁰/cycle、3.6 ms，较所引telescoping结果低39倍。",
+          "Kasai[[1152,580]]在phenomenological p=1.5%时1.0×10⁻¹⁰/logical-qubit/round、0.73 ms；不能和前两者circuit-level数值直接比较。"
+        ],
+        "techniques": [
+          "logical-class内/间candidate refinement和lightweight tiered BP。"
+        ],
+        "assumptions": [
+          "cost-based比较不自动等同exact maximum-likelihood class probability；噪声、LER分母及计时平台必须对齐。"
+        ],
+        "limitations": [
+          "摘要未给rare-event估计方法、置信度或latency tail，未审极低LER数据。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "直接对应logical QEC与decoder resource tradeoff。"
+        ],
+        "follow_up": [
+          "读者建议：核对low-LER抽样/外推与error bars，在同noise、time budget下重做baseline比较。"
+        ],
+        "relevance_score": 98,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-30T01:10:34+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.45178v1"
+      }
+    },
+    {
+      "id": "2612.44978",
+      "version": 1,
+      "analysis": {
+        "summary": "作者把2D容量—距离约束扩展到uniformly gapped local Hamiltonian的整个ground space，允许frustration及noncommuting interactions。",
+        "problem": "在2D用gapped local memory实现good qLDPC同等k和d需多少空间及encoding depth？",
+        "setting": "square lattice n sites，entire ground space作为code，uniform spectral gap。",
+        "main_results": [
+          "作者给kd²≤Cn。",
+          "匹配length m good-qLDPC的k,d=Θ(m)需Ω(m³)sites，local encoding circuit depth需Ω(m)。",
+          "两界可同时达到至constant factors。"
+        ],
+        "techniques": [
+          "将ground-space locality及gap结构连接code参数和local circuit约束。"
+        ],
+        "assumptions": [
+          "uniform gap、完整ground-space、local interaction及local dimension等条件须按正文；不能套到gap随size闭合或只选ground subspace的情况。"
+        ],
+        "limitations": [
+          "摘要未列C的gap依赖和证明，未核查matching construction；space lower bound不直接是thermal lifetime或decoder成本。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "直接对应logical QEC、locality及preparation depth资源。"
+        ],
+        "follow_up": [
+          "读者建议：核对interaction强度、gap、local dimension的统一规范，再比较subspace选取或closing-gap构造是否落在前提外。"
+        ],
+        "relevance_score": 97,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-30T01:10:34+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.44978v1"
+      }
+    },
+    {
+      "id": "2612.44829",
+      "version": 1,
+      "analysis": {
+        "summary": "相关性筛查：本文主要展示SiC vanadium ensemble coherence protection，未给具体gate认证或logical QEC任务。",
+        "problem": "用clock transition和DD抑制spin dephasing。",
+        "setting": "commercial SiC、natural isotopic abundance的spin ensemble。",
+        "main_results": [
+          "Hahn echo使T₂*约647 ns提升到T₂^Hahn约1.45 ms，多pulse DD达20 ms以上。"
+        ],
+        "techniques": [
+          "ZEFOZ transition及Hahn/multipulse decoupling。"
+        ],
+        "assumptions": [
+          "数据属于ensemble coherence及指定环境。"
+        ],
+        "limitations": [
+          "未见shots、gate-fidelity certification或logical-error保证，不能由T₂直接推出处理器性能。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "一般hardware/materials主导，低于70分拒绝。"
+        ],
+        "follow_up": [],
+        "relevance_score": 55,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-30T01:10:34+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.44829v1"
+      }
+    },
+    {
+      "id": "2612.44697",
+      "version": 1,
+      "analysis": {
+        "summary": "本文建立single-copy single-qubit measurement的feedforward-round hierarchy：多一轮可把指数小discrimination bias提升到perfect，甚至输入态fully separable。",
+        "problem": "单copy读取classical信息需要多少sequential adaptivity，entanglement是否是这种优势的必要来源？",
+        "setting": "独立unentangled-qubit chains编码string，允许各chain测量依赖此前所有chains结果，但限制rounds和single-qubit measurements。",
+        "main_results": [
+          "每个depth都有少一轮时optimal advantage随chain数指数下降、多一轮perfect的separation。",
+          "读取一个parity bit无误所需rounds与读取全string相同；exact bias product rule排除跨chains adaptivity额外增益。",
+          "72-qubit实验中36生成random string、36编码12条三qubit chains；第二轮使success56.0%→74.52%，超过ideal one-round optimum58.90%。"
+        ],
+        "techniques": [
+          "chain-encoded measurement dependency、discrimination bias product rule与superconducting readout实验。"
+        ],
+        "assumptions": [
+          "perfect是ideal protocol结论，实验74.52%不是perfect；单qubit、single-copy及round规范不可省。"
+        ],
+        "limitations": [
+          "摘要未给所有depth的精确bias公式、shot count或SPAM处理，未审定理。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "直接对应measurement order、classical side information timing和quantum-data access。"
+        ],
+        "follow_up": [
+          "读者建议：按相同copies、单qubit controls及latency记录round优势，分别计random-string生成qubits与encoding qubits。"
+        ],
+        "relevance_score": 99,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-30T01:10:34+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.44697v1"
+      }
+    },
+    {
+      "id": "doi:10.1103/wc67-wdlm",
+      "version": 1,
+      "analysis": {
+        "summary": "RALLY把random-amplitude pulses组织成每layer一个optimization parameter，尝试兼顾unitary exploration与低维control search。",
+        "problem": "如何减少optimal-control参数，同时避免搜索受限于低expressivity？",
+        "setting": "RALLY T优化layer durations，random amplitudes预先固定、可取少数离散值；RALLY A优化每layer的共同amplitude scaling。",
+        "main_results": [
+          "作者声称pulse数增加时unitary ensemble指数收敛到Haar。",
+          "unitary synthesis、ground-state preparation及state transfer数值例中接近参数数的信息论下界，gradient-free search以较少figure-of-merit evaluations取得更高精度。"
+        ],
+        "techniques": [
+          "random layers和分层参数共享。"
+        ],
+        "assumptions": [
+          "Haar收敛规范、rate及control可达性条件须正文核实；不是任意noisy hardware的design保证。"
+        ],
+        "limitations": [
+          "出版社403，本报告仅用exact DOI Crossref摘要；未审证明、prior-art比较或数值成本，不能补写阶数、shots、pulse time。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "具体连接random unitary constructions、control资源与gate synthesis。"
+        ],
+        "follow_up": [
+          "读者建议：比较同target error的parameter count、evaluations、总pulse数和实验shots，检验随机幅度固定后对drift的鲁棒性。"
+        ],
+        "relevance_score": 92,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-30T01:10:34+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://api.crossref.org/works/10.1103/wc67-wdlm",
+        "publication_significance": [
+          "读者推断，非实际编辑或审稿理由：新意在于随机pulse amplitudes与layer共享参数结合，以小参数集探索unitary space。",
+          "读者推断：针对expressivity与optimization维数之间的障碍，RALLY T与A分开调duration或共同amplitude。",
+          "读者推断：证据为正式摘要中的Haar收敛声明及数值任务比较；未审正文，无法判断证明质量、收敛常数和完整prior-art优势。",
+          "读者推断：物理意义是可能降低pulse control搜索及figure-of-merit evaluations，但摘要未提供硬件闭环或shot数据。",
+          "读者推断：覆盖unitary synthesis、state preparation及transfer，适用范围仍依赖control setting。",
+          "读者推断：量子control与随机unitary方法符合PRX Quantum的研究议题；仅凭摘要不作实际录用原因或完整优越性判断。"
+        ]
+      }
+    },
+    {
+      "id": "2612.44210",
+      "version": 1,
+      "analysis": {
+        "summary": "本文证明在maximal Bell score self-test纯entangled target的条件下，消除weak local noise的一阶score loss强制存在能纠正leading errors的quantum subsystem。与此同时，有限噪声下只恢复一个logical qubit未必取得最高Bell score：保留classical error information可改变最优测量。",
+        "problem": "Bell experiment最终只要classical outputs，看似比保存整个quantum state更弱。作者不预设encoding，反过来由maximal score的一阶保护推导recovery结构，并把这一渐近结论与finite-noise目标的差别分开。",
+        "setting": "A1要求attained quantum maximum self-test pure target且各local logical support full rank；A2固定finite-dimensional shared state及local dimensions、不随noise strength t改变；A3弱局域jump expansion remainder的trace norm为o(t)。噪声后允许local recovery、fresh local ancillas及t-dependent POVMs，但laboratories不能通信、取得外部error record或postselect。",
+        "main_results": [
+          "在A1–A3下，optimal deficit Δ_opt(t)=o(t)当且仅当shared state已有target⊗auxiliary的local-isometry编码，且每lab的leading jumps连同I满足subsystem Knill–Laflamme条件。存在t-independent recovery/measurements使deficit为O(∥R_t∥₁)。",
+          "条件仅约束leading irreversible local errors，不是要求完整first-order generator所有项都独立满足相同误差集合条件。",
+          "independent depolarizing D_p(τ)=(1−p)τ+pI/2时，每noisy laboratory至少5 physical qubits才能使maximal CHSH deficit从linear变为O(p²)，five-qubit code可达到。p是replace-by-maximally-mixed probability，各nonidentity Pauli概率p/4。",
+          "finite one-sided phase-flip CHSH中，每增加physical qubit都能改善最高score；odd→next even的leading loss降41.4%，但optimal entanglement fidelity和worst-case memory error不改善。该gain来自保留classical error信息并调整Bell measurement，不是更好的单qubit recovery。"
+        ],
+        "techniques": [
+          "Bell operator满足β_QI−B≥0，故linear loss消失要求同一maximizing strategy在原态及每个非零jump branch都达maximum。self-testing为这些branches给共同extraction maps；target local full rank把jump在logical subsystem的作用限制为identity，进一步得到subsystem error-overlap条件。",
+          "对independent stochastic noise推广到固定高阶，保护至o(pʳ)对应纠正weight≤r的相关local errors；已读定理还给fixed code-distance约束到score exponent的连接。"
+        ],
+        "assumptions": [
+          "五qubit是code-capacity storage/transmission模型下的channel-only minimum；encoding、syndrome extraction、recovery、measurement理想。circuit-level fault tolerance另需gadget和ancillas，不能把5当完整实验total qubits。",
+          "first-order theorem要求maximal self-testing score，不是任意低于maximum的Bell violation都强制同样QEC结构。",
+          "finite-noise phase-flip例与两边depolarizing阈值是不同noise/目标，不能交叉套用41.4%或5-qubit结论。"
+        ],
+        "limitations": [
+          "本次阅读v1前约19000字符的假设、主定理、机制和depolarizing推论；60000字符提取的完整finite-noise优化证明、附录未全部核查。41.4%保留为摘要作者声明，未独立复算。",
+          "没有有限shots、SPAM失配或实验gate budget；数学POVM最优分数不自动给易实现measurement。",
+          "classical side information指本地恢复保留的信息，不是违背禁止外部error record或labs通信的设定。",
+          "本报告阅读指定 v1 的 HTML 正文节选，提取文本至多 60000 字符；未逐项核查全部证明、附录和图表，公式宏与图中文字可能提取不完整。作者结论不等于独立证明核验。"
+        ],
+        "relevance": [
+          "直接连接nonlocal certification、logical QEC和measurement access，说明Bell相关保护的resource minima及任务目标差异。保留error information能改善某个观测任务，而不改变state-recovery metric，是本文关键操作区分。"
+        ],
+        "follow_up": [
+          "读者建议：在固定noise与same physical control下同时报告Bell deficit、logical-state fidelity和classical record处理成本。",
+          "读者建议：研究finite-statistics、非maximal初态或有噪声Bell measurements时哪些结论仍稳健；这些是读者后续问题。"
+        ],
+        "relevance_score": 99,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-30T01:10:34+00:00",
+        "evidence_level": "full_text_excerpt",
+        "source_url": "https://arxiv.org/html/2612.44210v1"
+      }
+    }
+  ]
+}
