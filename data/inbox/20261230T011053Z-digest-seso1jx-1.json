@@ -1,0 +1,348 @@
+{
+  "analyses": [
+    {
+      "id": "2612.44580",
+      "version": 1,
+      "analysis": {
+        "summary": "相关性筛查：本文以unitary work extraction的ergotropy为目标，摘要未连接到目标认证、逻辑纠错、design或量子数据读出任务。",
+        "problem": "迭代合成可提取更多平均能量的unitaries。",
+        "setting": "Riemannian gradient descent及double-bracket quantum algorithm。",
+        "main_results": [
+          "作者分析purity和Hamiltonian non-degeneracy的作用，并数值观察少步可提取较大ergotropy比例。"
+        ],
+        "techniques": [
+          "Hamiltonian evolution及density-matrix exponentiation。"
+        ],
+        "assumptions": [
+          "少步效果来自所测数值设置。"
+        ],
+        "limitations": [
+          "未给目标信息处理任务的误差或资源保证，不把热力学work直接等同magic或测量样本优势。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "具体任务连接不足，低于70分拒绝。"
+        ],
+        "follow_up": [],
+        "relevance_score": 58,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-30T01:10:34+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.44580v1"
+      }
+    },
+    {
+      "id": "2612.44489",
+      "version": 1,
+      "analysis": {
+        "summary": "作者从长期T1/T2 calibration records提取entropy与conditional mutual information，研究decoherence fluctuations的时间结构。记录中的memory signature不等于已确认某个microscopic bath机制。",
+        "problem": "仅用均值和variance是否遗漏decoherence conditions的时间变化？",
+        "setting": "IBM superconducting processors长期empirical relaxation/dephasing times。",
+        "main_results": [
+          "摘要报告stationarity主要在短观测窗成立。",
+          "entropy揭示有效decoherence条件的多样性，CMI与autocorrelation共同提示temporal memory。"
+        ],
+        "techniques": [
+          "entropy、conditional mutual information和时间相关统计。"
+        ],
+        "assumptions": [
+          "解释依赖时间窗、采样和估计方法；不能由CMI直接推断量子process的Markovian性。"
+        ],
+        "limitations": [
+          "摘要未给样本量、bias correction、显著性或gate-level predictive validation，未审数据分析。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "有具体noise characterization及drift假设连接，关联benchmark数据的可重复性。"
+        ],
+        "follow_up": [
+          "读者建议：核对时间窗口和估计bias，再测试这些统计量能否预测held-out circuit performance。"
+        ],
+        "relevance_score": 86,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-30T01:10:34+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.44489v1"
+      }
+    },
+    {
+      "id": "2612.44488",
+      "version": 1,
+      "analysis": {
+        "summary": "本文提出parity-protected integer-fluxonium surface-code architecture，logical性能来自带明确硬件目标及假设的simulation。",
+        "problem": "如何将主导leakage被动恢复并防止多轮累积？",
+        "setting": "zero-flux g/f编码，transmon couplers、resonator-assisted LRU及XZZX/surface-code模拟。",
+        "main_results": [
+          "420 ns LRU在ancilla readout期间把98.8%的e泵回f，修复后留下phase error；95 ns CZ的simulated infidelity为8.3×10⁻⁴、20 mK。",
+          "d=7时每1796 ns cycle logical error2.7×10⁻⁵，Λ₅/₇=5.0，较matched transmon simulation低22倍；d=9的Λ₇/₉=5.8。",
+          "需resonators/couplers低于约40 mK，readout从3.7%改善至1%或使用较长cycle等条件。"
+        ],
+        "techniques": [
+          "parity selection、dynamic coupler parking、explicit trajectory simulation及correlated matching。"
+        ],
+        "assumptions": [
+          "使用published fluxonium coherence、single-qubit errors并假设coupler coherence和readout target；不是已建processor。"
+        ],
+        "limitations": [
+          "摘要未给完整噪声相关及统计误差，未审LRU和logical simulations；不能只摘最佳LER而省去冷却与读出要求。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "明确连接leakage handling、syndrome cycle及logical QEC。"
+        ],
+        "follow_up": [
+          "读者建议：按实测可达coherence/readout重新计算cycle和LER，比较LRU误差与热逆泵效应。"
+        ],
+        "relevance_score": 97,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-30T01:10:34+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.44488v1"
+      }
+    },
+    {
+      "id": "2612.44463",
+      "version": 1,
+      "analysis": {
+        "summary": "作者证明固定维有限程spin Hamiltonians的log-partition Hessian具有volume-independent正下界，应用于inverse Gibbs inference。",
+        "problem": "非对易系统在无clustering假设下，局部耦合变化的热响应能否仍保持可辨识？",
+        "setting": "所有β>0、固定lattice dimension及文中standard local-interaction assumptions。",
+        "main_results": [
+          "给∇² logZ≽β²exp[−O(1+β)]I，常数不随体积增长。",
+          "推导relative entropy、SLD QFI下界及inverse Gibbs expectation map的global Lipschitz stability，并改进Hamiltonian-learning samples及优化收敛分析。"
+        ],
+        "techniques": [
+          "GNS内积中的gradient interpolation，以spectrally filtered local observables及其quasi-local GNS adjoints分离敏感度和summability。"
+        ],
+        "assumptions": [
+          "不需Gibbs clustering不等于不需interaction规范和可辨识参数基；β依赖可能很差。"
+        ],
+        "limitations": [
+          "摘要未列sample公式、常数或测量访问模型，未审证明，不能推出固定noisy gate的SPAM鲁棒学习。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "有明确Gibbs-state learning和quantum information geometry任务。"
+        ],
+        "follow_up": [
+          "读者建议：核对参数归一化和identity冗余，分别记录condition number、测量shots和classical optimization成本。"
+        ],
+        "relevance_score": 94,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-30T01:10:34+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.44463v1"
+      }
+    },
+    {
+      "id": "2612.44297",
+      "version": 1,
+      "analysis": {
+        "summary": "作者研究单态能在多大比例balanced bipartitions上maximally entangled，并把结果联系到预先固定unitary的recovery。",
+        "problem": "任意pure state可同时满足多少balanced maximal-entanglement条件？",
+        "setting": "qubits、normalized quantum extremal number；Hayden–Preskill中message sites固定、unitary在抽样outputs前选定。",
+        "main_results": [
+          "作者给even/odd qubits的渐近比例c₄=∏(1−4⁻ʲ)≈68.85%，任意vanishing relative-purity tolerance有同limit，stabilizer sequence达到一般pure-state bound。",
+          "message-sized outputs完美恢复比例趋c₄，多一qubit趋4c₄/3≈91.81%，同一Clifford sequence可达；decoder有early radiation并知道所收outputs。"
+        ],
+        "techniques": [
+          "extremal entanglement结构，连接Clifford recovery、sequential-emission memory及erasure coding。"
+        ],
+        "assumptions": [
+          "渐近perfect-recovery比例不是每个output set保证，也不同于平均fidelity；side information条件不可省。"
+        ],
+        "limitations": [
+          "摘要未给有限尺寸界和memory公式，未审普适上界证明。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "直接对应stabilizers、erasure recovery和memory/access资源。"
+        ],
+        "follow_up": [
+          "读者建议：按固定message和decoder side information比较有限尺寸成功集合与所需memory。"
+        ],
+        "relevance_score": 96,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-30T01:10:34+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.44297v1"
+      }
+    },
+    {
+      "id": "2612.44285",
+      "version": 1,
+      "analysis": {
+        "summary": "相关性筛查：本文研究经典offline bandit minimax risk与reward classes，未提供量子数据或量子信息任务连接。",
+        "problem": "固定behavior policy下刻画统计决策样本复杂度。",
+        "setting": "compact convex reward classes及metric action spaces。",
+        "main_results": [
+          "作者以decision-entropy modulus改善复杂度刻画的log factors。"
+        ],
+        "techniques": [
+          "局部L₂几何、covering和多尺度分解。"
+        ],
+        "assumptions": [
+          "按经典bandit采样解释。"
+        ],
+        "limitations": [
+          "不是quantum bandit、quantum-state access或measurement certification。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "低相关拒绝。"
+        ],
+        "follow_up": [],
+        "relevance_score": 20,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-30T01:10:34+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.44285v1"
+      }
+    },
+    {
+      "id": "2612.44122",
+      "version": 1,
+      "analysis": {
+        "summary": "作者把停止syndrome并释放memory与完成recovery分开，得到两种不同操作目标的matching stopping-time bounds。",
+        "problem": "若下游receiver还能恢复，当前controller可少等几轮？",
+        "setting": "两个各300 data qubits的planar non-Pauli codes，每轮两种measurement orders；限定至多两circuit faults或每region两phase errors，readout-count预算B≥6。",
+        "main_results": [
+          "ideal receiver可无旧reports完成恢复时，optimal worst-case release为B+8 rounds。",
+          "还要求final round无fault时controller在release处恢复则需2B+7；省B−1轮release不保证更早full recovery。"
+        ],
+        "techniques": [
+          "用相同reports但需不同corrections的histories证明lower bounds，构造matching rules。"
+        ],
+        "assumptions": [
+          "B是文中readout错误计数预算，不是physical error probability；理想receiver及fault promises至关重要。"
+        ],
+        "limitations": [
+          "摘要未给code构造与实现资源，未审optimality证明；不适用于任意stochastic noise。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "直接对应logical QEC、syndrome信息和动态释放时序。"
+        ],
+        "follow_up": [
+          "读者建议：对照receiver能力及所保留records，分别报告release、full recovery和最终logical fidelity。"
+        ],
+        "relevance_score": 95,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-30T01:10:34+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.44122v1"
+      }
+    },
+    {
+      "id": "2612.44107",
+      "version": 1,
+      "analysis": {
+        "summary": "相关性筛查：本文用coherent simulation和amplitude estimation认证金融decision loss，不是量子器件或量子数据认证。",
+        "problem": "给金融decision rule相对最优选择的value-loss certificate。",
+        "setting": "financial-path simulator oracle及quadratic smoothing certificate。",
+        "main_results": [
+          "摘要报告特定oracle设置的query优势及金融例子。"
+        ],
+        "techniques": [
+          "uncompute内部模拟后amplitude estimation。"
+        ],
+        "assumptions": [
+          "假设coherent simulator访问，query不是physical shots。"
+        ],
+        "limitations": [
+          "没有profile所需benchmarking/SPAM、logical QEC、design或quantum-data任务连接。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "低相关拒绝，不因使用certification一词入选。"
+        ],
+        "follow_up": [],
+        "relevance_score": 45,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-30T01:10:34+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.44107v1"
+      }
+    },
+    {
+      "id": "2612.44030",
+      "version": 1,
+      "analysis": {
+        "summary": "作者构造asymptotically good projective qLDPC及线性多个addressable transversal diagonal gates，第三层的作用范围是预先安排的logical triples。",
+        "problem": "如何避免高Pontryagin power构造的空间维数指数增长，并保留可寻址logical phase gates？",
+        "setting": "六维arithmetic complexes；一般固定hierarchy level h≥3用2h-dimensional complexes。",
+        "main_results": [
+          "每triple内可任意单点T、任意pair CS及整triple CCZ，不代表跨全部logical qubits任意triple。",
+          "twisted Pontryagin power配对degree-h cocycles以检测self-intersection，用2h维取代2ʰ维，physical rotation为2π/2ʰ。",
+          "允许固定h的constant-depth circuits时check weight≤6且不依赖h。"
+        ],
+        "techniques": [
+          "twisted cohomology operation和arithmetic code complexes。"
+        ],
+        "assumptions": [
+          "h固定的constant-depth不等于h随size增长仍常数；抽象complex维度也不等于固定物理几何成本。"
+        ],
+        "limitations": [
+          "摘要未给rate/distance常数、decoder或threshold，未审good-code及transversal证明。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "直接对应logical QEC、addressability与non-Clifford资源。"
+        ],
+        "follow_up": [
+          "读者建议：逐项核对logical triples、routing、物理旋转精度和syndrome成本，再比较完整gate-set overhead。"
+        ],
+        "relevance_score": 99,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-30T01:10:34+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.44030v1"
+      }
+    },
+    {
+      "id": "2612.43855",
+      "version": 1,
+      "analysis": {
+        "summary": "本文把辅助entanglement的formation/conversion cost与分布式QEC可节省quantum communication联系；不可蒸馏态仍可能节省通信。",
+        "problem": "辅助态的价值应以可distill Bell pairs还是其制备成本衡量？",
+        "setting": "各laboratory持有memory一部分、恢复到指定laboratory，classical communication免费，独立一份辅助态对应一个stored register。",
+        "main_results": [
+          "若y每copy需c Bell pairs制备，长block每register节省至多c qubits并可逼近。",
+          "connected network上用y替换x的最大saving等于copy-for-copy conversion cost，含vanishing和exponentially small block error。",
+          "固定维及容差可构造一个memory供所有x近似读出conversion cost；universal encoding的进一步等价依赖unassisted classical capacities additivity。"
+        ],
+        "techniques": [
+          "通过操作性memory/recovery任务连接资源conversion及communication savings。"
+        ],
+        "assumptions": [
+          "长block渐近、free classical messages和independent auxiliary copies是前提；最后additivity等价不是已证明容量总可加。"
+        ],
+        "limitations": [
+          "摘要未给protocol、finite-block overhead或proof，不能从saving直接推算gate/shot预算。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "直接对应logical information recovery、entanglement与communication resources。"
+        ],
+        "follow_up": [
+          "读者建议：固定network及error exponent分别记录encoded memory、helper态、quantum通信和classical轮次。"
+        ],
+        "relevance_score": 95,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-30T01:10:34+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.43855v1"
+      }
+    }
+  ]
+}
