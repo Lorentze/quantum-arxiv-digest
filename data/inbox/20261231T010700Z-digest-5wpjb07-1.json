@@ -1,0 +1,346 @@
+{
+  "analyses": [
+    {
+      "id": "2612.47183",
+      "version": 1,
+      "analysis": {
+        "summary": "摘要提出面向相对论 X2C 化学 Hamiltonian 的量子模拟与资源估算，包含复数积分分解及随机化演化。其主要目标仍是分子能量计算，未给出与 shadows、量子数据测量或费米子信息论的具体联系，按当前配置低相关性筛除。",
+        "problem": "在自旋轨道耦合使积分变复数后，如何控制化学模拟资源。",
+        "setting": "X2C Hamiltonian 的容错算法资源估算。",
+        "main_results": [
+          "作者报告复数积分下的 qubitization 与 Trotter 路径，比较逻辑比特和 Toffoli 成本。"
+        ],
+        "techniques": [
+          "复数双因子分解、随机化 Pauli 演化。"
+        ],
+        "assumptions": [
+          "资源依赖作者所选活性空间、精度与算法模型。"
+        ],
+        "limitations": [
+          "未审阅完整资源推导。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "缺少配置明确要求的测量、shadows 或费米子信息论连接；不因资源数字较大而入选。"
+        ],
+        "follow_up": [],
+        "relevance_score": 55,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-31T01:06:44+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.47183v1"
+      }
+    },
+    {
+      "id": "2612.47182",
+      "version": 1,
+      "analysis": {
+        "summary": "Matrix-product（MP）码常被用来构造量子纠错码，但经典乘积型距离下界不总是紧的。作者给出何时达到该下界、何时严格超过它的条件，并用特殊定义矩阵构造超过常用设计距离估计的 QECC。价值在于把“设计下界”与“实际最小距离”区分，避免据松界高估或低估纠错能力。",
+        "problem": "对 MP 码的距离，什么结构决定标准下界是否取等，如何把改进用于量子码构造。",
+        "setting": "定义矩阵 A 为满秩 N×M 矩阵，分量码为 C₁,…,C_N；比较 d≥minᵢ Dᵢ(A)dᵢ。",
+        "main_results": [
+          "摘要声称给出达到上述下界及严格超过它的必要充分条件。",
+          "引入 τ-optimal 定义矩阵，构造距离超过 minᵢ(N−i+1)dᵢ 的 QECC。",
+          "对 N=2，给出一族 pure QECC，并确定其精确最小距离。"
+        ],
+        "techniques": [
+          "MP 码结构与定义矩阵性质相结合，再用于量子纠错码构造。"
+        ],
+        "assumptions": [
+          "结论针对满足文中矩阵与分量码条件的构造；摘要未列出全部条件及具体码参数。"
+        ],
+        "limitations": [
+          "摘要没有给出编码电路、syndrome 测量、恢复算法或噪声阈值，距离改进不能直接换算成逻辑错误率。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "直接关联 logical QEC 的码距离与可纠正误差能力；可为固定码及恢复方案的后续资源评估提供输入。"
+        ],
+        "follow_up": [
+          "读者建议：先检查具体构造的长度、编码率、距离和退化性，再评估 syndrome 读取与恢复的实际成本。"
+        ],
+        "relevance_score": 92,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-31T01:06:44+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.47182v1"
+      }
+    },
+    {
+      "id": "2612.47155",
+      "version": 1,
+      "analysis": {
+        "summary": "作者计算稀疏随机纯态的纠缠，并说明 Page 型接近最大纠缠并不必然意味着态在整个 Hilbert 空间内遍历。超过支持度阈值后，子系统纠缠可能掩盖整体态的分形性；这使纠缠熵作为 scrambling 或随机态诊断指标时需要谨慎解释。",
+        "problem": "随机非遍历分形态在何种子系统比例下呈现 Page 行为，纠缠谱还能分辨哪些结构。",
+        "setting": "总 Hilbert 空间维数 N，随机支持大小 N^D，子系统维数 N_A=N^(1/s)；N 不是比特数。",
+        "main_results": [
+          "摘要给出 D>1/s 时近最大纠缠，而阈值以下主要受支持大小限制。",
+          "半分割时，D>1/2 的 Rényi 熵含 Catalan 数修正，D<1/2 则为 D log N 加阶数相关修正；纠缠谱从 Marchenko–Pastur 型转向指数型。",
+          "von Neumann 熵在上侧遵循 log N_A−1/2 的 Page 形式；多重分形推广把逆参与率贡献与子系统随机矩阵贡献相比较。",
+          "作者将结果用于随机置换电路的长时间行为。"
+        ],
+        "techniques": [
+          "稀疏随机态平均、纠缠谱和 Rényi 熵分析，并推广到 multifractal 情形。"
+        ],
+        "assumptions": [
+          "依赖指定随机态系综、支持与振幅分布及大维数设定；不能推广为任意非遍历态的统一公式。"
+        ],
+        "limitations": [
+          "尚未核查有限尺寸误差、收敛条件或电路达到该系综的时间；没有从熵公式推出 unitary design 阶数或单拷贝样本复杂度。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "直接关联随机电路、scrambling 与信息可见性；提示接近 Page 熵不足以单独认证全局随机性。"
+        ],
+        "follow_up": [
+          "读者建议：比较相同纠缠熵下可区分该系综的观测量，并单独计算其测量与样本成本。"
+        ],
+        "relevance_score": 87,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-31T01:06:44+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.47155v1"
+      }
+    },
+    {
+      "id": "2612.47042",
+      "version": 1,
+      "analysis": {
+        "summary": "面向能够同时独立调节三对 ZZ 相互作用的平台，作者提出无 ancilla 的三比特精确综合方案，以8层 parallel-ZZ 实现 SU(8)。其改进来自改变原生纠缠层，而非把传统两比特门计数直接压缩成同一成本单位。摘要还给出编译精度成本、递归调用数及噪声模拟比较。",
+        "problem": "当硬件允许同一层并行施加可独立调角的 ZZ 耦合时，三比特任意酉所需纠缠深度能降低多少。",
+        "setting": "单比特控制加三对独立连续 ZZ 角度的并行层，无辅助比特；目标为三比特 SU(8)。",
+        "main_results": [
+          "CZZD 架构用8个 parallel-ZZ 层及63个实参数；摘要对照单个两比特 controlled gate 原语下至少11个纠缠步骤。",
+          "给定足够准确的 O(p)-bit 输入，作者声称编译达到 operator-norm 误差小于 2^(−p)，bit operations 为 Õ(p)，编码长度为63p+O(log p)。",
+          "递归 n≥3 综合的三比特 parallel-ZZ 层调用数不超过 4^(n−1)−2^n。",
+          "在两比特误差0.5%的 Haar 三比特模拟中，相比串行 BlockZXZ，median average infidelity 分别改善41.32%（离子模型）及20.26%（中性原子模型）。"
+        ],
+        "techniques": [
+          "以匹配 SU(8) 维数的连续参数分解和递归综合组织并行纠缠层。"
+        ],
+        "assumptions": [
+          "需要三对 ZZ 角度独立可编程、可信单比特控制及指定输入精度；噪声收益依赖模拟模型。"
+        ],
+        "limitations": [
+          "连续角度层、单个两比特门、T-count 与物理时间并非同一资源；摘要未给出 ancilla 或适应测量方案的全局最优性比较。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "直接对应无辅助综合、原生门调用数与精度成本的联合权衡，也为固定多比特门认证提供清晰的目标原语。"
+        ],
+        "follow_up": [
+          "读者建议：在固定控制与噪声模型下分别核算并行层持续时间、target calls 和校准误差，再比较认证的 shots 成本。"
+        ],
+        "relevance_score": 97,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-31T01:06:44+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.47042v1"
+      }
+    },
+    {
+      "id": "2612.46958",
+      "version": 1,
+      "analysis": {
+        "summary": "摘要给出强耦合平衡子系统 Hamiltonian of mean force 的精确表示与计算方法，重点是热力学约化态及 spin-boson 模型。本条没有识别出与指定的量子认证、逻辑纠错或量子数据访问任务的具体连接，低分筛除。",
+        "problem": "强耦合环境下如何计算子系统平衡态的有效 Hamiltonian。",
+        "setting": "有限维系统线性耦合谐振子浴。",
+        "main_results": [
+          "作者声称用时间排序图展开处理任意耦合和温度，并与数值方法比较。"
+        ],
+        "techniques": [
+          "图展开及 spin-history 求和。"
+        ],
+        "assumptions": [
+          "依赖文中系统—浴模型。"
+        ],
+        "limitations": [
+          "精确性与收敛范围未经正文核查。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "一般强耦合热力学不足以满足当前任务相关性门槛。"
+        ],
+        "follow_up": [],
+        "relevance_score": 58,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-31T01:06:44+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.46958v1"
+      }
+    },
+    {
+      "id": "2612.46937",
+      "version": 1,
+      "analysis": {
+        "summary": "作者提出由完全经典 verifier 与单个量子 prover 交互的量子采样验证协议。摘要的技术重点是处理计算自测试所留下的相关误差，再用带认证的 magic-state distillation 压低偏离。以下仅概述正向验证构造与其安全假设，不将计算安全等同于信息论安全或实验噪声容限。",
+        "problem": "完全经典验证者如何认证量子采样输出，并使交互协议的 soundness error 可忽略。",
+        "setting": "单 prover 的交互式量子采样验证；假设存在 quantum-secure trapdoor claw-free functions。",
+        "main_results": [
+          "摘要声称输出在计算上不可区分于拒绝或诚实理想采样输出，soundness error 为 negligible。",
+          "先建立验证者仅需制备有限组固定量子态的信息论前身，再以 remote state preparation 和计算自测试实现经典验证者。",
+          "自测试产生的各个 inverse-polynomial 误差可能相关；作者把状态分成理想项及偏离项，分别控制大量偏离，并蒸馏少量偏离。"
+        ],
+        "techniques": [
+          "Measurement-based quantum computation、带认证的 MSD、remote state preparation 与计算自测试组合。"
+        ],
+        "assumptions": [
+          "安全性依赖所述计算假设和协议模型；不能把量子安全假设删去或替换成对任意攻击的信息论结论。"
+        ],
+        "limitations": [
+          "摘要未列出完整交互轮数、prover 电路深度、认证资源及精度依赖；未审查安全证明，也不据此报告实际实验阈值。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "对应 quantum certification、magic 资源与相关误差控制，关注可验证输出而非仅判断计算装置是否量子化。"
+        ],
+        "follow_up": [
+          "读者建议：阅读正式协议后分别整理 completeness、soundness 和拒绝概率，并列出实现采样所需的量子与经典资源。"
+        ],
+        "relevance_score": 90,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-31T01:06:44+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.46937v1"
+      }
+    },
+    {
+      "id": "2612.46871",
+      "version": 1,
+      "analysis": {
+        "summary": "摘要研究高阶 Quantum Boltzmann Machine 在合成数据及 UCI 心脏数据上的分类表现，数值比较第三阶与第二阶模型。本条属于经典数据上的模型实验，未给出严格量子数据优势或认证保证，按配置排除。",
+        "problem": "高阶相互作用能否改善分类模型的参数与训练成本。",
+        "setting": "经典数据集上的 QBM 仿真。",
+        "main_results": [
+          "作者报告较少隐藏单元及训练 epochs，并讨论未来利用 GQET 的可能性。"
+        ],
+        "techniques": [
+          "高阶能量模型及数值训练。"
+        ],
+        "assumptions": [
+          "结果依赖数据与训练设定。"
+        ],
+        "limitations": [
+          "仿真表现不构成量子数据学习或采样复杂度优势。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "命中经典数据 VQML 类排除项，不公开长报告。"
+        ],
+        "follow_up": [],
+        "relevance_score": 30,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-31T01:06:44+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.46871v1"
+      }
+    },
+    {
+      "id": "2612.46835",
+      "version": 1,
+      "analysis": {
+        "summary": "摘要为核晶格有效场论提出 qubitization 等端到端模拟资源估算，并改进玻色截断界。虽包含具体逻辑比特与 T 成本，但核心目标是核模型模拟，尚未给出与指定认证、逻辑读出、随机设计或量子数据学习的具体联系，未达当前门槛。",
+        "problem": "在静态或动态 pion 模型下如何降低核晶格模拟成本。",
+        "setting": "核 lattice EFT 的态制备、演化与相位估计过滤。",
+        "main_results": [
+          "作者报告 block-encoding 与截断改进，以及较大核模拟约10³–10⁴逻辑比特、10¹⁰–10¹²个 T 门的估算。"
+        ],
+        "techniques": [
+          "优化 block-encoding、qubitization 及玻色模式截断。"
+        ],
+        "assumptions": [
+          "资源依赖模型、截断和目标精度。"
+        ],
+        "limitations": [
+          "未核查各数量级比较的独立基线；资源估算并非硬件实验。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "只有通用模拟成本连接，缺少配置研究问题中的具体任务，因此低于70分。"
+        ],
+        "follow_up": [],
+        "relevance_score": 64,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-31T01:06:44+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.46835v1"
+      }
+    },
+    {
+      "id": "2612.46790",
+      "version": 1,
+      "analysis": {
+        "summary": "作者用算符支持大小的完整统计研究置换对称 kicked-Ising 系统的 scrambling。结果强调：最大熵式普适部分可以与反映非遍历性的细结构共存。对随机电路诊断而言，平均算符大小可能遗漏动力学约束，但该工作本身不等同于证明电路形成高阶 design。",
+        "problem": "置换对称动力学中，Heisenberg 算符扩散怎样保留半经典混沌及近可积性的痕迹。",
+        "setting": "完全置换对称 kicked-Ising 模型；考察算符权重的长时间统计及不同 Hilbert 扇区。",
+        "main_results": [
+          "摘要声称分布包含普适最大熵成分和非普适的 ergodicity-breaking 结构。",
+          "算符演化映射到少量 bosonic 自由度，联系深层 Hilbert 扇区的 KAM 型转变。",
+          "Ruelle–Pollicott resonance 谱与有限平均支持、近守恒算符之间建立联系。"
+        ],
+        "techniques": [
+          "置换对称约化、算符空间映射、完整计数统计与动力学谱分析。"
+        ],
+        "assumptions": [
+          "结论针对模型的对称性和参数区间；摘要未给出所有极限与收敛条件。"
+        ],
+        "limitations": [
+          "未提供 operational decoupling 误差、design 阶数、样本复杂度或实验认证协议；不能把混沌谱诊断直接当作随机酉认证。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "对 scrambling 与随机性诊断有具体方法联系，提示不仅跟踪一阶平均算符权重。"
+        ],
+        "follow_up": [
+          "读者建议：检查同一平均算符大小下高阶统计能否区分参数区间，并估算读取这些统计的测量成本。"
+        ],
+        "relevance_score": 80,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-31T01:06:44+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.46790v1"
+      }
+    },
+    {
+      "id": "2612.46488",
+      "version": 1,
+      "analysis": {
+        "summary": "摘要构造四参数 Rule 54 量子元胞自动机的可积结构，重点为 transfer matrix、守恒荷和边界映射。当前未出现指定量子信息任务的操作性连接，低相关性筛除。",
+        "problem": "如何为可积 IRF 电路建立对易转移矩阵。",
+        "setting": "Rule 54 变形和开放翻转边界。",
+        "main_results": [
+          "作者给出 star-triangle 结构及到 six-vertex brickwork 的相似变换。"
+        ],
+        "techniques": [
+          "可积模型与转移矩阵方法。"
+        ],
+        "assumptions": [
+          "依赖特定可积电路和边界。"
+        ],
+        "limitations": [
+          "brickwork 一词不等于随机电路或 design 结论。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "一般可积性研究未满足认证、纠错、随机设计或信息访问的具体任务要求。"
+        ],
+        "follow_up": [],
+        "relevance_score": 35,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-31T01:06:44+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.46488v1"
+      }
+    }
+  ]
+}
