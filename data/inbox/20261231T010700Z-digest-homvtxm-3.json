@@ -1,0 +1,92 @@
+{
+  "analyses": [
+    {
+      "id": "2612.47101",
+      "version": 1,
+      "analysis": {
+        "summary": "本文研究素数维 qudit 的 magic-state distillation，目标不是只让渐近开销指数小于1，而是在几百至几千 qudit 的块长内获得实际低目标误差收益。作者以 exponent-weighted Reed–Muller 构造绕开非加权取点限制，在 p=7、17、19 得到小于2000个 qudit 的 sublogarithmic-overhead 码。p=7 的代表码为 [[592,94,8]]₇，γ≈0.885；一个被接受的块返回94个输出，而非单个 magic state。正文把精确小码曲线、大码误差上界和有限 Monte Carlo 检查区分，且强调输出间相关性会影响级联。",
+        "problem": "MSD 的指数 γ=ln(n/k)/ln d 只描述递归时 raw-state 数随 log(1/δ) 的增长。已有低 γ 码可能过长或输出逻辑门非对角，无法直接形成实用的多输出 factory。本文问：小素数维上能否同时控制块长、产率和真实接受成本，并在有限目标误差下胜过已知协议库。",
+        "setting": "p 维 stabilizer 操作、Clifford gates 与 Pauli measurements 理想，输入 magic states 承担噪声。p≥5 的目标是 cubic-phase U 的 magic state，非 qubit T state。标准模型为各输入独立发生 Z^j 错误，总错误率 ε，非零 j 均匀；twirling 只保证对角化，非零值均匀是额外假设。接受条件为 stabilizer syndrome 全零。",
+        "main_results": [
+          "作者构造 p=7、17、19 的 n<2000、γ<1 码；p=7 最佳 [[592,94,8]]₇ 只需一种 raw magic state，阈值被证明至少1.47%，不是精确阈值。",
+          "以同一素数、给定已知码库中至多五轮的最省协议为基线，ε₀=10⁻² 到 δ=10⁻³⁰ 时，允许该新码的期望 raw states/output 为47.3，基线210.3，改善4.44倍。ε₀=10⁻³ 时若仅提供一种 raw state，基线175对38.1，改善约4.60倍；若基线允许多种 raw state，数字与比值不同。",
+          "成本按每轮 n/(k P_acc) 的乘积核算。正文指出改善主要在很低目标误差出现；较低 γ 并不自动使所有输入率和目标下都获益。",
+          "小码由权重枚举得到精确接受率与每输出错误曲线；大码使用计数界控制高权重错误。Monte Carlo 对小码曲线交叉检查，大码零失败采样只给有限置信上限，不能直接验证10⁻³⁰。"
+        ],
+        "techniques": [
+          "Triorthogonality 使 transversal cubic phase 作用为输出上的非 Clifford 门；带指数权重 g(x) 的构造允许去除零点并选择 punctures。",
+          "成本计算区分至少一个输出出错的 block error 与平均每输出 error；同一逻辑错误可同时损坏很多输出，不能把 block error 简单除以 k。",
+          "级联成本要求后一轮每个输入来自不同前轮块，并且不共享更早的祖先块，以避免复用相关输出破坏独立模型。"
+        ],
+        "assumptions": [
+          "资源比较固定 p、输入错误模型、协议库及目标；默认 raw-state 成本不包含 Clifford gates。作者另作 encoder 成本估算，但这不是带噪物理布局的完整时空体积。",
+          "独立且均匀的 Z 噪声、理想 Clifford 操作及无共同祖先的跨轮调度是重要前提；摘要中的“约四倍”须放在这些条件下理解。",
+          "搜索未在 p=3、11、13 的小 punctured Reed–Muller 码中找到 γ<1，不是所有码族的不可能定理。"
+        ],
+        "limitations": [
+          "阅读了 v1 HTML 的前60000字符，涵盖构造、资源比较与部分 Monte Carlo 章节；后续相关输出分析余文、biased-noise 讨论和附录未完整读取。",
+          "大码的1.47%为保守下界；零失败样本的统计上界与代数上界不能混用。没有独立复算码距离、全部枚举或完整证明。",
+          "raw qudit magic states、两 qudit Clifford gates、物理比特和 factory latency 是不同成本，不能把本文 raw-state 比值直接当作硬件加速比。",
+          "本报告阅读指定 v1 的 HTML 正文节选，提取文本至多 60000 字符；未逐项核查全部证明、附录和图表，公式宏与图中文字可能提取不完整。作者结论不等于独立证明核验。"
+        ],
+        "relevance": [
+          "直接对应 magic consumption、逻辑码结构和多输出资源权衡，尤其有助于检验在目标错误率固定时渐近指数是否转化为实际收益。",
+          "对 logical benchmarking，本文也提示必须记录输出关联、postselection 与跨轮调度，而非只给一个平均输出错误率。"
+        ],
+        "follow_up": [
+          "读者建议：固定物理噪声、Clifford 错误与调度后，加入存储、连通性和 factory depth 成本重算 Pareto 曲线。",
+          "读者建议：为每输出与整块失败分别设定目标，检查独立输入的调度是否在有限硬件上可实现。"
+        ],
+        "relevance_score": 99,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-31T01:06:44+00:00",
+        "evidence_level": "full_text_excerpt",
+        "source_url": "https://arxiv.org/html/2612.47101v1"
+      }
+    },
+    {
+      "id": "2612.46273",
+      "version": 1,
+      "analysis": {
+        "summary": "本文把 locality-preserving logical gates 的层级限制推广到任意有限维量子码。关键是用码所允许的 transversal logical group 作为参考群，而非预先固定 Pauli group；因此得到的是 relative Clifford hierarchy。对非 Abelian 码，某些通常看来“高级”的逻辑门可以横向实现，但这不意味着其他门也能保持浅层。作者给出由门集内部相互制约导出的 spread 与深度下界，并以带边界 quantum double 和 coset surface code 展示方向不对称的门成本。",
+        "problem": "Pauli stabilizer 码的 Bravyi–König 限制依赖其代数结构；二维非 Abelian 码可横向实现 Toffoli 或多控制 Z，不能直接套标准层级。问题是：不依赖 Pauli stabilizer 假设，已知横向门能否限制同一码的其他 locality-preserving gates。",
+        "setting": "有限个有限维 qudit、任意站点度量、维数至少2的码子空间；编码是等距映射 J。correctable set 指该区域擦除可完全恢复，即区域内任意算符限制到逻辑空间为标量。code-preserving unitary 精确保码。spread s 同时约束 U 与 U† 对算符支持的传播；transversal 表示单站点酉的张量积。",
+        "main_results": [
+          "令 R 为横向实现的逻辑作用群。若任取 r₁,…,r_m∈R，都能选择横向实现 P_j，使邻域交集 ∩ⱼ N_(2^(j−1)s)(supp P_j) 可纠正，则任意 spread≤s 的保码 U，其逻辑作用属于 C_m(R)。这是一条有明确支持条件的限制，不是无条件将所有量子码的门归到标准 Clifford hierarchy。",
+          "作者给出 cleaning sequence 作为充分条件：每个参考群元素都能选横向实现，其膨胀支持落在指定集合内，且这些集合的交集可纠正。局部 D 维 Pauli stabilizer 码在相应尺度条件下取 m=D，恢复 Bravyi–König 结论。",
+          "在带边界 D₄^(k−1)×Z₂ quantum double 示例中，任何把逻辑计算基态映射为叠加的门，其 spread 至少(L−2)/4。若物理门支撑直径≤r、电路深度 h，则 h≥(L−2)/(4r)。",
+          "在三逻辑比特的 coset surface code 中，指向第三比特的 CCX₁₂₃、CX₁₃、CX₂₃ 可深度一实现；反向 CX₃₁、CX₃₂ 或其乘积却要求 h≥(L−1)/r。该方向性说明一个横向 Toffoli 不自动带来整个通用浅层门集。"
+        ],
+        "techniques": [
+          "反复取群交换子 [U,P]=UPU†P†：与横向门交换会把支持缩到原支持和 P 支持邻域的交集，而 spread 的上界每步翻倍。",
+          "当 m 重交换子的支持落入可纠正区域，其逻辑作用变为标量；把此性质写成相对层级的递归定义，连接几何支持与逻辑代数。"
+        ],
+        "assumptions": [
+          "需要精确保码、精确可纠正性及所述参考群的横向实现存在性；清除序列是需验证的条件，不是任意码自动具有。",
+          "深度换算使用固定的物理门支撑直径 r；不同连通性、非局域门、测量与 feedforward 不能未经分析沿用该下界。"
+        ],
+        "limitations": [
+          "正文明确把完整证明置于 Supplemental Material。本报告阅读 v1 HTML 前60000字符中的主文及部分补充内容，未完整核查所有示例证明与代数分类。",
+          "没有将精确结论扩展到近似 QEC、带噪逻辑门或概率恢复；也未由层级界推出 ancilla、magic 或 shots 的联合最优界。",
+          "作者仍将增长码距的码族是否能拥有通用 locality-preserving 门集列为开放问题，本文并未全部解决。",
+          "本报告阅读指定 v1 的 HTML 正文节选，提取文本至多 60000 字符；未逐项核查全部证明、附录和图表，公式宏与图中文字可能提取不完整。作者结论不等于独立证明核验。"
+        ],
+        "relevance": [
+          "直接连接 logical QEC、transversal/non-Clifford 资源与几何深度下界；相对参考群避免把非 Abelian 码错误归入 Pauli 码结论。",
+          "对固定码和 gadget 的资源比较，可先列出已有横向门及可纠正区域，再判断另一逻辑门是否必然需要增长深度。"
+        ],
+        "follow_up": [
+          "读者建议：针对目标码显式构造 cleaning sequence，记录站点度量、边界和 spread 尺度，再与可实现电路比较。",
+          "读者建议：单独研究有辅助比特、适应测量或近似恢复时条件如何变化，避免将纯酉下界直接作为这些模型的结论。"
+        ],
+        "relevance_score": 99,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-31T01:06:44+00:00",
+        "evidence_level": "full_text_excerpt",
+        "source_url": "https://arxiv.org/html/2612.46273v1"
+      }
+    }
+  ]
+}
