@@ -1,0 +1,369 @@
+{
+  "analyses": [
+    {
+      "id": "2612.46410",
+      "version": 1,
+      "analysis": {
+        "summary": "作者提出从两个 Krylov 子空间的交叉矩阵元重建有限温度动力学关联函数，避免显式制备热态以及直接实施目标的物理实时演化。量子装置读取一组数据，随后可在经典端改变温度与频率参数；关键资源问题因此转移为子空间生成、矩阵元测量和误差传播。",
+        "problem": "如何复用一次量子测量数据来求不同温度、频率下的动力学关联函数。",
+        "setting": "双 Krylov 子空间与 stochastic trace 框架；系统误差由温度、谱展宽和子空间截断控制。",
+        "main_results": [
+          "摘要声称单一量子测量数据集可重建温度及频率依赖，而不需逐个参数重新制备热态。",
+          "给出充分 query depth 对 Hamiltonian 范数、逆温度 β、逆谱展宽呈多项式依赖，对系统误差倒数呈对数依赖。",
+          "Hubbard 模型数值中，Chebyshev 方案在每个矩阵元固定 sampling budget 下对有限采样噪声表现稳健。"
+        ],
+        "techniques": [
+          "交叉子空间矩阵元、Krylov 重建、随机迹估计及 Chebyshev 展开。"
+        ],
+        "assumptions": [
+          "需要文中 Hamiltonian 访问模型、可测量的子空间矩阵元和指定的谱展宽；对数精度依赖指系统误差。"
+        ],
+        "limitations": [
+          "固定每个矩阵元 shots 不等于固定总 shots，矩阵元数量也随子空间增长；摘要未给出所有测量与 state preparation 开销及其最优性。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "直接联系量子信息读出、参数扫描中的数据复用，以及 query depth 与测量样本成本的区别。"
+        ],
+        "follow_up": [
+          "读者建议：将矩阵元数、每项 shots、态制备和 target calls 统一列账，再比较逐温度热态方案。"
+        ],
+        "relevance_score": 94,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-31T01:06:44+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.46410v1"
+      }
+    },
+    {
+      "id": "2612.46409",
+      "version": 1,
+      "analysis": {
+        "summary": "QShell 把逻辑纠错中的 syndrome 流、解码服务和 Pauli frame 作为共享 FPGA 服务组织，目标是减少依赖主机的实时往返。其信息联系在于固定恢复链路的时间与接口资源，而非一般软件框架。摘要报告来自 RTL 仿真及资源模型的数字，需要与真实 QPU 闭环区分。",
+        "problem": "多个 decoder 如何共享 FPGA 并保持 syndrome 到恢复更新的低延迟接口。",
+        "setting": "面向 FTQC 的 FPGA shell，统一服务 contract、能力描述与 timing；示例为 U280/V80 上的 Helios 和 MicroBlossom。",
+        "main_results": [
+          "设计包含不经 host 的 syndrome fast path，以及 Pauli-frame 服务和动态共享资源。",
+          "模型中10个 Helios 服务占 V80 LUT 的50.9%，shell 与 adapters 约增加1.8个百分点 LUT。",
+          "Helios d=9 adapter 报告44 ns，约为所比较原生/接口延迟的3%。"
+        ],
+        "techniques": [
+          "硬件服务接口、资源复用、syndrome streaming 与 Pauli-frame 管理。"
+        ],
+        "assumptions": [
+          "数字针对指定 decoder、码距和 FPGA 模型；不同负载的吞吐与截止时间需分别检查。"
+        ],
+        "limitations": [
+          "证据为 RTL 仿真及资源模型，不是完整量子处理器闭环实验，也未证明所有 decoder 的最坏情况延迟或逻辑错误率保证。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "直接关联 logical QEC 中 syndrome 到 recovery 的实时资源和 memory 假设，具有明确纠错链路用途。"
+        ],
+        "follow_up": [
+          "读者建议：在固定噪声、syndrome 速率及恢复期限下检查排队和丢包，并测量整个闭环的逻辑性能。"
+        ],
+        "relevance_score": 90,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-31T01:06:44+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.46409v1"
+      }
+    },
+    {
+      "id": "2612.46386",
+      "version": 1,
+      "analysis": {
+        "summary": "作者从暗空间的动力学不变量解释级联 bosonic 网络中的受保护量子态传输限制。仅扩大暗空间未必改善可控性：不变量可能锁住部分自由度。摘要给出四节点例子，并通过缩小受保护空间来允许任意二维编码态传输，体现保护与信息访问之间的权衡。",
+        "problem": "在无额外 Hamiltonian 控制时，暗空间保护会怎样限制可传输的量子信息。",
+        "setting": "N 节点 cascaded bosonic 网络及可调暗空间；四节点例子关注受保护参数空间。",
+        "main_results": [
+          "作者声称完全保护的动力学带有 N−2 个不变量，限制可达传输。",
+          "四节点、三维暗空间参数设置中仅开放一条传输通道。",
+          "把受保护空间由三维降为二维，可实现任意编码二维态的传输且无需额外 Hamiltonian 控制。"
+        ],
+        "techniques": [
+          "暗空间动力学、不变量与可达传输通道分析。"
+        ],
+        "assumptions": [
+          "结论依赖级联网络和控制限制；N−2 是不变量数量，不是可传输逻辑比特数。"
+        ],
+        "limitations": [
+          "摘要未给出完整噪声模型、非理想暗空间泄漏、传输时间或误差界；未确认实验实现与纠错恢复能力。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "对受保护态的可控访问及编码信息传输有具体联系，提示保护维数不能单独衡量可用信息通道。"
+        ],
+        "follow_up": [
+          "读者建议：比较同一噪声下缩小暗空间所增加的可控性与泄漏风险，明确传输 fidelity 和时间成本。"
+        ],
+        "relevance_score": 82,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-31T01:06:44+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.46386v1"
+      }
+    },
+    {
+      "id": "2612.46369",
+      "version": 1,
+      "analysis": {
+        "summary": "作者在超过100个锶原子光学 qubit 上实现高保真单比特 Clifford 控制，并用误差表征与解析模型解释控制参数的影响。报告关注实际门表征证据，但摘要没有交代完整 SPAM 处理或序列模型，因此不能据单一 fidelity 数字宣称任意门认证已解决。",
+        "problem": "如何在大规模光学频率编码原子阵列中维持高保真单比特门，并识别主要误差来源。",
+        "setting": "超过100个 strontium optical qubits；比较文中激光条件及商业激光条件。",
+        "main_results": [
+          "摘要报告单比特 Clifford gate fidelity 为0.9999606(14)。",
+          "使用商业激光时报告0.9999509(18)。",
+          "作者结合误差表征及解析模型研究不同参数下的性能。"
+        ],
+        "techniques": [
+          "原子阵列门控制、误差表征及解析误差模型。"
+        ],
+        "assumptions": [
+          "括号不确定度沿用作者原始记法；数值仅属于所述单比特 Clifford 与实验条件。"
+        ],
+        "limitations": [
+          "摘要未说明具体 benchmarking 序列、shots、目标门调用数、SPAM 稳健性及误差相关模型；不可外推到多比特门、逻辑门或完整算法 fidelity。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "直接联系 gate benchmarking 与可扩展实验表征，适合追问固定门和非重复 SPAM 下的可信性。"
+        ],
+        "follow_up": [
+          "读者建议：阅读方法后区分平均门保真度、每序列误差与逐站点分布，并核查其对 SPAM 和漂移的假设。"
+        ],
+        "relevance_score": 96,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-31T01:06:44+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.46369v1"
+      }
+    },
+    {
+      "id": "2612.46354",
+      "version": 1,
+      "analysis": {
+        "summary": "摘要研究 hBN 中硼空位自旋浴、退相干与 dynamical decoupling 的材料依赖。尽管包含 coherence 和脉冲控制，本条没有具体门认证或纠错方案，按材料/硬件排除项筛除。",
+        "problem": "缺陷密度、薄层厚度和自旋浴如何影响自旋相干。",
+        "setting": "hBN 缺陷 ensemble 的实验及数值模型。",
+        "main_results": [
+          "作者指出高密度 ensemble 中的 instantaneous diffusion 限制不能简单由 dynamical decoupling 消除。"
+        ],
+        "techniques": [
+          "自旋浴模拟与相干测量。"
+        ],
+        "assumptions": [
+          "结论依赖材料和密度条件。"
+        ],
+        "limitations": [
+          "相干时间不等价于逻辑 fidelity 或 SPAM 稳健门认证。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "没有当前研究问题所需的具体表征或纠错连接。"
+        ],
+        "follow_up": [],
+        "relevance_score": 40,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-31T01:06:44+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.46354v1"
+      }
+    },
+    {
+      "id": "2612.46352",
+      "version": 1,
+      "analysis": {
+        "summary": "摘要修正周期 XXZ 链中 Bethe string 的计数与概率描述，属于可积多体模型的热力学研究。未识别出配置中的操作性量子信息任务，低分筛除。",
+        "problem": "如何正确描述典型 Bethe 解的 string 结构及热力学概率。",
+        "setting": "周期 XXZ 链。",
+        "main_results": [
+          "作者讨论根的共振、string 密度及 thermodynamic Bethe ansatz。"
+        ],
+        "techniques": [
+          "Bethe 解与统计分析。"
+        ],
+        "assumptions": [
+          "依赖特定可积模型。"
+        ],
+        "limitations": [
+          "未建立与量子数据学习、随机设计或 logical QEC 的连接。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "一般可积多体研究不足以满足当前筛选门槛。"
+        ],
+        "follow_up": [],
+        "relevance_score": 25,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-31T01:06:44+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.46352v1"
+      }
+    },
+    {
+      "id": "doi:10.1038/s41534-026-01368-y",
+      "version": 1,
+      "analysis": {
+        "summary": "作者在同位素工程金刚石的单 NV 中心上结合环境噪声 feedforward 与定制 dynamical decoupling，报告秒级电子自旋相干，同时保留窄光学跃迁。本条的相关性来自明确的退耦控制方法；相干时间和光学线宽本身尚不足以认证门或逻辑存储性能。",
+        "problem": "能否同时保持可用于 spin-photon entanglement 的光学相干与长寿命基态自旋相干。",
+        "setting": "(111) 生长金刚石、精确控制的 ¹³C 浓度与低 ppb 氮浓度中的单 NV 中心。",
+        "main_results": [
+          "摘要报告 Hahn echo T₂=6.8(1) ms，定制 DD 下 T₂^DD=11.2(8) s。",
+          "结合实时 feedforward 抑制50 Hz噪声；光学均匀线宽16.9(4) MHz，在515 nm照明下非均匀展宽222(3) MHz，并表征 spectral diffusion。"
+        ],
+        "techniques": [
+          "同位素工程、实时 feedforward、定制退耦序列与自旋/光学相干测量。"
+        ],
+        "assumptions": [
+          "数字针对指定样品、照明与控制条件；括号不确定度按原文记载。"
+        ],
+        "limitations": [
+          "出版社正文未能读取，依据精确 DOI 的 Crossref 摘要；未获脉冲数、总序列长度、控制误差预算、shots 或受保护门的 fidelity，不能把 T₂ 延长直接换算为逻辑错误率。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "以具体噪声频率补偿及 DD 方法连接退耦和量子存储控制，相关性有限但达到门槛；并非仅因期刊或材料指标入选。"
+        ],
+        "follow_up": [
+          "读者建议：检查 feedforward 的噪声跟踪延迟、DD 脉冲数和总误差，比较运行逻辑门时的保护效果。"
+        ],
+        "relevance_score": 74,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-31T01:06:44+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://api.crossref.org/works/10.1038/s41534-026-01368-y",
+        "publication_significance": [
+          "以下均为依据摘要的读者推断，不是编辑或审稿人的实际录用理由：新意在于把工程化低杂质样品、50 Hz feedforward 和定制 DD 组合，同时展示长自旋相干与窄光学跃迁。",
+          "所针对的障碍是固态自旋节点需兼顾光学接口和存储相干，而不只是延长孤立自旋寿命。",
+          "证据为作者报告的相干与线宽实验数字；仅凭摘要不能判断误差条定义、对照完整性、机制归因或与全部先前工作的比较。",
+          "物理意义推断：有助于探索网络节点的存储与光学互连兼容性；没有据此证明已实现高质量分布式纠缠。",
+          "适用广度推断主要限于类似 NV 样品及退耦控制条件，能否迁移到其他平台仍需验证。",
+          "与 npj Quantum Information 的契合度推断在于量子网络节点的控制和信息存储条件；摘要证据不足以评价全文质量、理论证明及完整 prior-art 比较。"
+        ]
+      }
+    },
+    {
+      "id": "doi:10.1038/s41534-026-01371-3",
+      "version": 1,
+      "analysis": {
+        "summary": "量子 deletion 与 insertion 会改变系统中的 qubit 数量，不能直接当作固定寄存器上的 Pauli 噪声。作者针对 permutation-invariant codes 研究插入—删除等价关系，列出插入可纠正条件，再推广到联合 insdel 和 qudit 情形。摘要提供理论范围，尚不提供具体恢复电路或实验性能。",
+        "problem": "经典同步误差中的插入—删除等价关系，在置换不变量子码上如何成立。",
+        "setting": "Permutation-invariant qubit codes；考虑 t 个 insertion 及 (t,s)-insdel，并推广到 qudit permutation-invariant codes。",
+        "main_results": [
+          "摘要声称解决该码类的 quantum insertion-deletion equivalence，并详述 t-insertion 可纠正条件。",
+          "对混合 insertion-deletion，提出更严格的一组可纠正条件。",
+          "把方法扩展到 qudit 的同步误差。"
+        ],
+        "techniques": [
+          "利用置换不变量子码的结构，分析改变系统长度的误差与恢复条件。"
+        ],
+        "assumptions": [
+          "等价关系局限于文中码类及条件；摘要没有列出必要的代数细节，不能推广为所有量子码等价。"
+        ],
+        "limitations": [
+          "出版社正文未能读取，依据精确 DOI 的 Crossref 摘要；未审阅证明、完整必要/充分性边界、恢复开销或误差模型，也没有物理噪声阈值。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "直接关联 logical QEC 在非固定长度噪声下的可纠正性，为固定码及恢复方案的表征明确新模型。"
+        ],
+        "follow_up": [
+          "读者建议：先核对条件究竟是必要、充分还是等价，并在小码上显式构造 recovery，统计长度检测和恢复资源。"
+        ],
+        "relevance_score": 95,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-31T01:06:44+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://api.crossref.org/works/10.1038/s41534-026-01371-3",
+        "publication_significance": [
+          "以下为基于摘要的读者推断，不是实际编辑或审稿理由：新意是面向 permutation-invariant codes 建立量子插入—删除等价及可纠正条件。",
+          "障碍在于同步误差改变量子系统长度，传统固定位置误差框架不能直接照搬；混合 insdel 条件更严格。",
+          "作者提供理论条件并推广至 qudit；仅有摘要，无法判断证明质量、条件的最优性或完整 prior-art 对照。",
+          "物理意义推断是为量子同步、粒子丢失与插入等模型的编码保护提供结构性工具，并非已展示实验纠错增益。",
+          "广度推断覆盖所述置换不变 qubit/qudit 码，不能据摘要外推到任意 stabilizer 或拓扑码。",
+          "与 npj Quantum Information 的契合度推断在于量子纠错基础及信息保护；具体恢复实现和资源价值仍需全文判断。"
+        ]
+      }
+    },
+    {
+      "id": "doi:10.1038/s41534-026-01377-x",
+      "version": 1,
+      "analysis": {
+        "summary": "摘要提出并实验展示无外置调制器的 QKD 发射架构，通过注入锁定和干涉实现相位及强度直接调制。主要贡献是接入网络的光学硬件简化，未给出当前配置关注的认证、逻辑纠错或信息访问任务，低分筛除。",
+        "problem": "如何降低 QKD 接入层发射机的调制器成本与复杂度。",
+        "setting": "兼容 time-bin 接收机的直接调制发射架构。",
+        "main_results": [
+          "作者报告在30 dB信道损耗下4.78 kbps的 secure key rate。"
+        ],
+        "techniques": [
+          "Optical injection locking 与 coherent interference。"
+        ],
+        "assumptions": [
+          "性能依赖文中 QKD 实现和安全模型。"
+        ],
+        "limitations": [
+          "依据精确 DOI Crossref 摘要，未审阅安全证明或实验方法。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "一般 QKD 光学硬件并非当前指定研究主题；不因 npj 期刊而入选。"
+        ],
+        "follow_up": [],
+        "relevance_score": 42,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-31T01:06:44+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://api.crossref.org/works/10.1038/s41534-026-01377-x",
+        "publication_significance": [
+          "基于摘要的相关性判断：贡献聚焦 QKD 接入层光学架构，缺少当前研究问题所需的具体连接，低分筛除；不作期刊契合度或实际录用理由判断。"
+        ]
+      }
+    },
+    {
+      "id": "doi:10.1103/863w-jxzp",
+      "version": 1,
+      "analysis": {
+        "summary": "摘要用 unitary weight concentration 重塑 LCU 表示，结合单 ancilla 的 Trotter QPE 和部分随机化演化估算早期容错化学计算成本。虽然资源路线具体，目标仍主要是分子基态能量，缺少当前配置要求的 shadows、量子数据测量或费米子信息论连接，未达入选门槛。",
+        "problem": "在部分容错、有限比特与深度条件下怎样降低化学精度 QPE 的成本。",
+        "setting": "STAR 架构下20–50 spatial orbitals 活性空间的端到端估算。",
+        "main_results": [
+          "作者估算每处理器约10⁵物理比特、运行数天至数周；这不是已完成的实验。"
+        ],
+        "techniques": [
+          "单 ancilla QPE、部分随机化演化和 LCU 权重优化。"
+        ],
+        "assumptions": [
+          "数字依赖架构、初态与误差预算等正文设定。"
+        ],
+        "limitations": [
+          "依据精确 DOI Crossref 摘要；未审阅完整容错模型与资源表。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "按与 arXiv 相同的化学主题排除门槛处理，不因 PRX Quantum 发表而加分。"
+        ],
+        "follow_up": [],
+        "relevance_score": 62,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2026-12-31T01:06:44+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://api.crossref.org/works/10.1103/863w-jxzp",
+        "publication_significance": [
+          "基于摘要的相关性判断：资源估算有明确方法，但核心化学能量目标与当前研究问题连接不足，低分筛除；不据此推测 PRX Quantum 的编辑或审稿决定。"
+        ]
+      }
+    }
+  ]
+}
