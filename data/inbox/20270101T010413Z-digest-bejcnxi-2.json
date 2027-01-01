@@ -1,0 +1,381 @@
+{
+  "analyses": [
+    {
+      "id": "2612.48434",
+      "version": 1,
+      "analysis": {
+        "summary": "θ-cache为重复旋转角预制可复用catalyst，用量子memory摊销逐次旋转的T成本。其平方根对数改进的资源模型包含角度专属催化态，不能与无memory单次综合直接视为同一任务。",
+        "problem": "重复同一角度时能否降低每次旋转的精度依赖。",
+        "setting": "按角度预制小catalyst，酉电路借用后将其原样返回；精度ε。",
+        "main_results": [
+          "作者证明每旋转O(√log(1/ε))个T gates，并给匹配下界；无memory编译需Ω(log(1/ε))。",
+          "实例声称11个T和至多5-qubit catalyst可将任意旋转编译误差压到2×10⁻⁹以下。"
+        ],
+        "techniques": [
+          "催化态缓存与重复借用的综合。"
+        ],
+        "assumptions": [
+          "需预先按角度准备catalyst，成本由多次调用摊销；“returned intact”按文中理想编译模型理解。"
+        ],
+        "limitations": [
+          "摘要未给催化态制备成本、近似误差累积、噪声维护或所有ancilla计数；不是每个全新角度免费。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "直接联系magic consumption、可复用memory与精度成本的权衡。"
+        ],
+        "follow_up": [
+          "读者建议：把预制、缓存寿命和重复次数加入总T成本，并检查催化态噪声是否跨调用累积。"
+        ],
+        "relevance_score": 98,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2027-01-01T01:04:11+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.48434v1"
+      }
+    },
+    {
+      "id": "2612.48410",
+      "version": 1,
+      "analysis": {
+        "summary": "作者在49-qubit超导阵列上用global echo逆转scrambling，提取空间磁场信息。相互作用既扩散局域信号，也能在受控时间反演后作为主动读出资源。",
+        "problem": "怎样避免较长演化造成的非局域扩散妨碍空间成像。",
+        "setting": "二维超导qubit grid，不抑制相互作用的global echo；与local echo比较。",
+        "main_results": [
+          "作者声称uniform-field QFI随时间平方、qubit数线性增长，达到非相互作用极限约90%。",
+          "global echo用于重建49-qubit阵列的若干磁场图样；local echo可提取信息受与尺寸无关的界限制。"
+        ],
+        "techniques": [
+          "受控时间反演与scrambling echo成像。"
+        ],
+        "assumptions": [
+          "QFI标度针对均匀场；图样重建是另一实验任务，不能把前者的全部最优性直接转给每个局域像素。"
+        ],
+        "limitations": [
+          "摘要未说明总shots、反演误差、空间分辨率及估计器偏差；QFI不自动等于实际经典读出信息。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "直接连接scrambling与量子信息访问。"
+        ],
+        "follow_up": [
+          "读者建议：比较同一总shots和演化预算下的成像误差，并量化反演失配的影响。"
+        ],
+        "relevance_score": 90,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2027-01-01T01:04:11+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.48410v1"
+      }
+    },
+    {
+      "id": "2612.48311",
+      "version": 1,
+      "analysis": {
+        "summary": "作者将Gaussian dynamical decoupling的脉冲时序设计推广到较低温度，以解析近似降低优化时重复积分成本，再用精确退相干核检验性能。改进被报告为适度且系统性，不能称为任意浴上的全局最优序列。",
+        "problem": "原先高温Gaussian近似离开适用区后，怎样修正谱匹配的DD时序。",
+        "setting": "球形GaAs/InGaAs quantum dot的ground/exciton qubit，声子谱为三次频率乘Gaussian cutoff。",
+        "main_results": [
+          "保留thermal factor的小变量展开首个修正，以及单独采用极低温渐近式，得到两组代数时序最优性方程。",
+          "中间低温首修正方案较优，极低温渐近方案更优；精确核数值优化对照显示最佳解析GDD成员在代表实例中接近数值最优。"
+        ],
+        "techniques": [
+          "谱适配filter设计、温度渐近展开及exact-kernel评估。"
+        ],
+        "assumptions": [
+          "指定声子谱和近似温区；解析优化与最终精确性能计算分开。"
+        ],
+        "limitations": [
+          "摘要无脉冲数、有限脉宽误差和收益数值；代表实例不证明所有参数全局最优。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "具体DD方法符合退耦主题，不仅是材料coherence表征。"
+        ],
+        "follow_up": [
+          "读者建议：固定脉冲数及总时长后检查温度误设和有限脉宽的稳健性。"
+        ],
+        "relevance_score": 85,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2027-01-01T01:04:11+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.48311v1"
+      }
+    },
+    {
+      "id": "2612.48293",
+      "version": 1,
+      "analysis": {
+        "summary": "作者按已知声子谱优化π脉冲位置，区别于不利用特定谱形的Uhrig DD。工作提供的是指定bath模型下的时序条件与数值收益，尚无普适实验门保护保证。",
+        "problem": "如何把quantum-dot声子浴的谱结构用于DD时序。",
+        "setting": "ground/exciton编码的球形GaAs/InGaAs dot，三次频率及Gaussian cutoff声子谱。",
+        "main_results": [
+          "推导可数值求解的脉冲时序最优性条件，并展示优化序列优于Uhrig DD。"
+        ],
+        "techniques": [
+          "环境filter匹配与脉冲位置数值优化。"
+        ],
+        "assumptions": [
+          "依赖指定qubit/bath模型与控制设定。"
+        ],
+        "limitations": [
+          "摘要没有给出脉冲数、温度范围、改善倍数、控制误差或全局最优性证明。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "具体dynamical decoupling设计直接相关。"
+        ],
+        "follow_up": [
+          "读者建议：对相同脉冲数与总时间比较exact decoherence，再评估谱失配的敏感性。"
+        ],
+        "relevance_score": 84,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2027-01-01T01:04:11+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.48293v1"
+      }
+    },
+    {
+      "id": "2612.47788",
+      "version": 1,
+      "analysis": {
+        "summary": "摘要改进Gaussian polynomial threshold functions的moment-matching近似界，属于经典伪随机与分析结果。未提出量子态、量子电路或指定信息任务，按低相关性筛除。",
+        "problem": "有限阶moment matching能否逼近Gaussian阈值函数。",
+        "setting": "经典Gaussian输入和多项式阈值函数。",
+        "main_results": [
+          "作者给出近猜想量级的独立性阶数与逼近保证。"
+        ],
+        "techniques": [
+          "Anticoncentration和Ornstein–Uhlenbeck平滑。"
+        ],
+        "assumptions": [
+          "属于摘要所述经典模型。"
+        ],
+        "limitations": [
+          "未审阅证明；不能因anticoncentration关键词就当作量子随机电路工作。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "无具体量子认证、纠错或量子数据连接。"
+        ],
+        "follow_up": [],
+        "relevance_score": 15,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2027-01-01T01:04:11+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.47788v1"
+      }
+    },
+    {
+      "id": "2612.47748",
+      "version": 1,
+      "analysis": {
+        "summary": "作者用每shot的syndrome条件化GNN调整circuit error-mechanism priors，再交给已有qLDPC decoder。神经网络服务于具体逻辑纠错任务，符合相关性门槛；收益应按同一shots、含prior生成与传输的端到端延迟理解。",
+        "problem": "固定训练错误率的prior校准能否跨物理错误率提高decoder正确率和截止时间表现。",
+        "setting": "三个BB码含Gross code，30-block spacetime GNN在一个率训练、七个率测试；BP及BP-OSD。",
+        "main_results": [
+          "相同decoding shots下BP LER/round平均相对降低71.7%；BP-OSD对非零基线设置平均降低48.8%。其余设置两者各在百万shots无逻辑失败。",
+          "两decoder各在21设置的19个降低含prior生成/传输的平均端到端latency，几何平均加速3.10及3.68倍。",
+          "10/21设置中校准BP同时优于原prior BP-OSD的准确度与延迟。",
+          "20 ms deadline下正确解码比例：Relay-BP由42.84%升98.29%，Tesseract由0.96%升99.70%。"
+        ],
+        "techniques": [
+          "Syndrome-conditioned spacetime GNN及现有decoder组合。"
+        ],
+        "assumptions": [
+          "结论针对所测码、训练与噪声模型；向non-Clifford extraction推广仅是有兼容图表示时的可能性。"
+        ],
+        "limitations": [
+          "零失败不等于零LER；摘要未给分布漂移、训练成本和最坏情况latency。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "明确联系logical QEC、syndrome与恢复资源。"
+        ],
+        "follow_up": [
+          "读者建议：核查跨噪声机制迁移，并同时报告LER置信界、tail latency和训练摊销。"
+        ],
+        "relevance_score": 96,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2027-01-01T01:04:11+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.47748v1"
+      }
+    },
+    {
+      "id": "2612.47623",
+      "version": 1,
+      "analysis": {
+        "summary": "作者提供cycle-level FTQC架构模拟器，把syndrome测量周期、decoder延迟和runtime反馈的同步作为可配置组件。其相关性来自明确纠错反馈链路，证据限于架构case studies。",
+        "problem": "控制、网络、解码及runtime的延迟怎样合成系统瓶颈。",
+        "setting": "工作负载与系统配置分离的FTQC cycle-level模型。",
+        "main_results": [
+          "案例捕捉不同带宽下packet queueing，以及syndrome间隔、decoder处理和反馈latency的关系；支持反馈同步与execution trace。"
+        ],
+        "techniques": [
+          "可复用timing组件与周期级模拟。"
+        ],
+        "assumptions": [
+          "时序可信度依赖各组件参数及负载设定。"
+        ],
+        "limitations": [
+          "摘要无具体码、噪声、逻辑fidelity或实验验证；不能据模拟器本身声称提高纠错阈值。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "以具体syndrome-to-feedback链路达到相关性门槛；不将一般软件性能当作研究结果。"
+        ],
+        "follow_up": [
+          "读者建议：固定码、恢复与syndrome到达过程，用真实latency分布验证反馈截止时间。"
+        ],
+        "relevance_score": 72,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2027-01-01T01:04:11+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.47623v1"
+      }
+    },
+    {
+      "id": "doi:10.1103/tv5x-scmc",
+      "version": 1,
+      "analysis": {
+        "summary": "作者把surface code在局域测量下的拓扑秩序破坏，与观察者从classical snapshots学习逻辑态的能力相联系。测量毁掉量子存储不必意味着逻辑信息完全丢失：在某些方向，完整逻辑层析信息被转移进经典记录；在偏向Pauli方向时却只保留某个逻辑分量。",
+        "problem": "同一组物理测量怎样同时决定码的存活与逻辑信息对观察者的可见性。",
+        "setting": "对surface-code态的所有底层qubits在给定basis测量，改变measurement angle与strength；研究Born概率加权的snapshot系综。",
+        "main_results": [
+          "远离Clifford X/Y/Z方向的一般角度，如X+Y+Z，作者声称弱测量下拓扑秩序稳健；projective极限下态坍缩，但形成tomographically complete的逻辑classical shadow。",
+          "偏向X或Z存在learning transition，越过阈值后不再包含完整层析信息，而仅相当于逻辑X或Z测量。",
+          "projective一般角度的二维tensor network可fermionize为DIII类disordered free-fermion network，其Majorana metal与学习相对应；转变描述为metal-insulator。",
+          "各向异性insulating角度另有测量强度阈值，码在其上破坏，通常属Nishimori universality；摘要还指出coherent errors下syndrome测量亦可能跨越learnability阈值而泄露逻辑信息。"
+        ],
+        "techniques": [
+          "Born-weighted tensor network、自由费米子network映射与学习相变分析。"
+        ],
+        "assumptions": [
+          "角度、测量强度、projective极限与弱测量结论须分开；“完整shadow”指经典统计记录可支持层析，不是单次snapshot恢复未知量子态。"
+        ],
+        "limitations": [
+          "出版社返回403，报告依据精确DOI的Crossref摘要；未核查全文证明、临界角/强度数值、尺寸极限及层析样本复杂度。不能把topological order稳健直接换算成某固定recovery的logical fidelity。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "直接连接logical QEC、classical shadows、测量访问与逻辑信息泄露，尤其提醒syndrome读出在coherent errors下未必信息中性。"
+        ],
+        "follow_up": [
+          "读者建议：对固定恢复和噪声模型，计算logical-output fidelity及snapshot学习成本，并检查有限尺寸的阈值证据。"
+        ],
+        "relevance_score": 99,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2027-01-01T01:04:11+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://api.crossref.org/works/10.1103/tv5x-scmc",
+        "publication_significance": [
+          "以下为依据摘要的读者推断，不是编辑或审稿人的实际录用理由：新意在于将surface-code测量相变与逻辑信息可学习性连接，区分拓扑态坍缩与经典记录信息流失。",
+          "所处理障碍是高度相关的Born加权snapshots难以用单粒子测量直觉解释；作者以二维tensor network及DIII自由费米子network刻画学习转变。",
+          "证据为摘要所述理论映射、相区及universality结论；仅凭摘要不能判断证明完整性、有限尺寸控制或相对prior art的新颖性幅度。",
+          "物理意义推断是揭示测量角度与coherent errors如何改变逻辑信息是否暴露给观察者，对syndrome设计具有启发，但没有据此宣称新实验阈值。",
+          "广度推断覆盖所述surface-code测量模型，并提示向syndrome场景推广；不能未经证明外推至任意qLDPC、任意噪声或一般读出协议。",
+          "与PRX Quantum契合度的读者推断在于把量子纠错、层析信息和多体测量相变连接；全文证明质量、完整先前工作比较及可实现性仍待审阅。"
+        ]
+      }
+    },
+    {
+      "id": "2612.48678",
+      "version": 1,
+      "analysis": {
+        "summary": "本文把“少测量的纠错是否必须使用magic”化为恢复中非线性syndrome决策的资源问题。Clifford酉只能确定性计算仿射Boolean函数；通常恢复却要根据syndrome非线性地决定逻辑Pauli修正。测量可把决策交给免费经典处理，或用magic保持相干。作者证明二者不能同时任意减少，并定义码的recovery complexity。结论针对理想恢复且达到完整纠错半径，不是带噪解码器的实验阈值或普适运行时间下界。",
+        "problem": "对固定stabilizer码，在允许适应交错测量、magic和经典反馈时，精确恢复需要多少两类资源；同样[n,k,d]参数是否决定恢复难度。",
+        "setting": "[[n,k,d]] stabilizer code，k≥1、d≥3；恢复必须对任意编码态及重量≤t=⌊(d−1)/2⌋的所有Pauli误差精确成功，无postselection。错误发生在理想恢复之前。M为binary Pauli measurements、T为原生T/T†门的最坏分支数；Clifford、stabilizer ancillas、discard和经典处理免费。",
+        "main_results": [
+          "定理1：若2^M≤t，M+T≥2t+k；若t<2^M<d，M+T≥2t+⌈k/2⌉；若2^M≥d，M+T≥2t。因此普遍为Ω(d)，少测量2^M<d时T单独需Ω(d+k)。该额外k项不能无条件推广至任意测量预算。",
+          "定义R_t=min(M+T)。对d≥5给出cd log₂(2+k/d)≤R_t≤Cd log₂(2+n/d)，常数通用。常数率码的上下界匹配为Θ(d log₂(2+n/d))；渐近好码为Θ(n)。",
+          "低率时参数不够：对相同[[d²,1,d]] CSS参数、奇数d增长，构造R_t从Θ(d)到Θ(d log d)之间的全部标度，说明logical operator结构也是资源。",
+          "若测量与magic的effective weight分别≤w_M,w_T，定理4给w_M M+w_T T≥2(k+d+t−1)。常数权重时任意预算下M+T=Ω(d+k)。rotated surface code共同cap w下为Θ(d+d²/w)，常数w导致Θ(n)而非无约束的Θ(√n)。"
+        ],
+        "techniques": [
+          "先从syndrome修正函数的次数和独立性看必要非线性：每逻辑qubit对应两项独立非线性修正，次数至少t+1；再把恢复电路转成对这些函数的资源限制。",
+          "参数界上限用随机syndrome parity压缩正确误差的区分信息，下限跟踪固定无错分支可执行的测试数量。",
+          "结构性下界考察错误后微弱logical Pauli信号的放大：作者给2^(M+T/2)v≥1；不是把v直接当作完整逻辑保真度。"
+        ],
+        "assumptions": [
+          "effective weight通过把测量Pauli或T旋转轴沿此前酉反向传播、略去测量投影后，统计其输入data支持；它不同于物理门当时作用的qubit数。",
+          "允许非局域高权重测量的免费实现假设会显著改变结论；适应分支按所有允许输入中可发生者取最坏数。",
+          "定理中的d≥3、参数双边界中的d≥5及完整纠错半径必须保留。"
+        ],
+        "limitations": [
+          "阅读v1 HTML前60000字符，涵盖主文与部分附录；未逐项核验后续完整证明、构造细节和所有常数。",
+          "M不是shots，T不是任意non-Clifford门的一次调用；Clifford及ancilla免费，不代表物理时空开销小。",
+          "理想精确恢复结论未自动覆盖近似QEC、有限失败概率、circuit-level noise或硬件latency，文章将这些方向留待后续。",
+          "本报告阅读指定 v1 的 HTML 正文节选，提取文本至多 60000 字符；未逐项核查全部证明、附录和图表，公式宏与图中文字可能提取不完整。作者结论不等于独立证明核验。"
+        ],
+        "relevance": [
+          "直接连接magic、logical QEC与adaptive resources，解释减少读出反馈如何把非线性计算转移到量子资源。",
+          "为比较不同固定码的恢复方案提供M/T与effective-weight两个维度，而非只比较码率和距离。"
+        ],
+        "follow_up": [
+          "读者建议：在平台特定测量延迟、T态代价及Clifford错误下建立加权成本，单独测试近似恢复会否放宽界。",
+          "读者建议：对目标码记录可用parity测量的effective weight和传播风险，再比较混合恢复方案。"
+        ],
+        "relevance_score": 100,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2027-01-01T01:04:11+00:00",
+        "evidence_level": "full_text_excerpt",
+        "source_url": "https://arxiv.org/html/2612.48678v1"
+      }
+    },
+    {
+      "id": "2612.47878",
+      "version": 1,
+      "analysis": {
+        "summary": "本文证明native-gate compilation本身就是频谱filter。同一校准π/2脉冲组成不同Clifford表，可能抑制或放大低频detuning噪声，使RB及IRB的拟合误差显著变化。对固定目标门认证，重要之处是区分孤立门质量与参考电路中的跨门相关误差；更低RB decay不总意味着单个pulse本征误差更低。作者在Si/SiGe single-spin qubit上用注入单频噪声直接检验理论响应。",
+        "problem": "在脉冲不变时，编译如何改变随机Clifford序列对频偏噪声的响应； unequal-duration gates的跨门相关如何影响benchmark解释。",
+        "setting": "旋转框架H=πf_R(t)[cosφ σ_x+sinφ σ_y]+πδ(t)σ_z；弱、stationary detuning噪声使用two-sided PSD。Clifford表由共享80 ns square π/2 pulses与零时长virtual-Z组成；比较XY、XmY、X3、PM和ZSX五种编译。",
+        "main_results": [
+          "定义F_RB(f)=lim_m E_seq[∣Y_seq(f)∣²]/m，detuning贡献r=(2π)²/6 ∫S(f)F_RB(f)df。闭式响应含单门平均项和跨Clifford相关项；不等时长时矩阵resolvent重求和所有间隔的相关，而非只保留邻接门。",
+          "静态一阶误差可吸收到共同reference frame，当且仅当native pulses至多使用两个不互为相反的物理驱动轴。XY/XmY的F_RB(0)=0，理想静态RB residual为O(δ⁴)；X3/PM/ZSX保留O(δ²)。端点frame误差进入SPAM幅度，而非内部累积decay。",
+          "实验对20个0.05–10 MHz注入频率得到与无拟合参数理论一致的响应；XY/XmY平均3.08 pulses/Clifford仍能低频优于仅2.00 pulses的ZSX。但约2.6 MHz峰值反而更高，编译不存在全频普适优胜者。",
+          "在Δ=0的IRB中，XY参考的physical Xπ/2给r_X=3.82×10⁻⁴，virtual-Zπ/2给r_Z=1.61×10⁻³；ZSX参考分别为3.93×10⁻³和−3.5×10⁻⁴，后者统计上与零一致，不能解释为负物理infidelity。"
+        ],
+        "techniques": [
+          "单门toggling-frame轴积分形成Y_c(f)，随机Clifford平均给F_RB；相邻及远距离相关决定filter。",
+          "注入δ=a cos(2πft+φ₀)，均匀随机初相使过程stationary；成对有/无注入RB之差满足Δr=(2π)²a²F_RB/12。",
+          "每长度30随机序列，m=1,2,4,…,1024，两个recovery分别映到0/1；差分D(m)=Ap^m减轻readout offset及慢漂移，r=(1−p)/2，bootstrap给68%区间。每序列和recovery的五种编译同waveform顺次执行、重复1000次。"
+        ],
+        "assumptions": [
+          "理论为weak-noise leading order；共同frame保护针对low-frequency detuning，不保护任意振幅噪声或任意漂移。",
+          "无frame-breaking额外驱动轴、virtual-Z或有限idle时保护可扩展到该native集合组成的电路；加入这些操作需重算。",
+          "滤波sum rule为∫F_RB df=n̄ t_g，在固定n̄下压低低频会转移高频权重。"
+        ],
+        "limitations": [
+          "完整v1提取37460字符，报告重点阅读主文；补充材料证明、全部编译表和统计细节未逐项核查。",
+          "实验未分辨理想纯quartic标度，因本底涨落引入quadratic贡献、慢漂移和拟合不确定度，不能写成已经精确观测δ⁴。",
+          "此协议仍拟合decay；不是不依赖重复性SPAM的任意多比特固定门认证，也未独立给出总shots或所有target-call成本。",
+          "本报告阅读指定 v1 的 HTML 正文节选，提取文本至多 60000 字符；未逐项核查全部证明、附录和图表，公式宏与图中文字可能提取不完整。作者结论不等于独立证明核验。"
+        ],
+        "relevance": [
+          "直接对应SPAM与相关噪声下benchmark解释。不同参考的IRB值反映目标门如何改变误差累积，不能不经模型地视为同一孤立门fidelity。",
+          "编译可作为与噪声谱匹配的设计变量，而非只最小化pulse数；shots、最大序列长度、总门调用应分别记录。"
+        ],
+        "follow_up": [
+          "读者建议：针对固定noisy target gate和trusted local controls，检查可否构造filter互补的参考序列识别相关参数，并避免把reference保护当作目标门改善。",
+          "读者建议：用同shots、相同序列长度范围比较编译，另测频谱失配与非重复SPAM的估计偏差。"
+        ],
+        "relevance_score": 100,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2027-01-01T01:04:11+00:00",
+        "evidence_level": "full_text_excerpt",
+        "source_url": "https://arxiv.org/html/2612.47878v1"
+      }
+    }
+  ]
+}
