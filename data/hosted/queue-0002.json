@@ -4,6 +4,87 @@
       "kind": "analysis",
       "paper": {
         "doi": "",
+        "id": "2612.43791",
+        "version": 1,
+        "title": "Online Logical-Ambiguity Estimation and Postselection for Fault-Tolerant Quantum Computing",
+        "authors": [
+          "Jubo Xu",
+          "Zhenyu Cai",
+          "Hongxiang Fan"
+        ],
+        "abstract": "In fault-tolerant quantum computing, estimates of logical reliability can guide quantum execution and classical post-processing. Obtaining this soft information from decoders or trained models can introduce delays or require adaptation across codes, protocols, and noise models. We introduce PGE, which estimates logical ambiguity from streaming syndromes without decoding or training. PGE combines syndrome-guided fault exploration with incremental linear algebra to identify fault configurations with identical syndromes but different logical effects. It supports general detector error models, reports ambiguity per logical observable, and uses a configurable exploration budget. Dedicated hardware accelerates updates as syndromes arrive. This soft information could guide downstream decoding, quantum error mitigation in error-corrected circuits, and adaptive fault-tolerant protocols. In this work, we focus on how such information can enhance post-selection in three ways. First, PGE can further filter shots accepted under a protocol's existing rules. In a representative colour-code memory experiment, it reduces the logical error rate (LER) by $39.3\\times$ while rejecting $15.0\\%$ of shots. Second, PGE can serve as the first tier before decoder-based confidence estimation, avoiding downstream decoding for shots rejected during execution. In magic-state cultivation, this saves $6.1\\%$ of decoder calls at $90\\%$ acceptance with comparable LER. Finally, PGE can replace a protocol's reject-on-detection rule, enabling a tunable trade-off between rejection and LER without changing the quantum circuit. In fold-transversal magic-state cultivation, this reduces rejection by 14.8 percentage points at nearly unchanged LER. In FPGA timing simulations, PGE meets every syndrome-round deadline at 1 ms intervals in all tested configurations and at 1 $μ$s intervals in selected smaller instances.",
+        "url": "https://arxiv.org/abs/2612.43791",
+        "pdf_url": "https://arxiv.org/pdf/2612.43791v1",
+        "published": "2026-12-27T16:56:32Z",
+        "updated": "2026-12-27T16:56:32Z",
+        "categories": [
+          "quant-ph",
+          "cs.AR"
+        ],
+        "keyword_score": 9,
+        "topics": [
+          "benchmarking",
+          "logical_qec"
+        ],
+        "keyword_matches": {
+          "benchmarking": [
+            "error mitigation"
+          ],
+          "logical_qec": [
+            "logical error",
+            "syndrome",
+            "transversal"
+          ]
+        },
+        "sources": [
+          "arxiv"
+        ],
+        "first_seen_at": "2026-12-29T07:17:33Z"
+      }
+    },
+    {
+      "kind": "analysis",
+      "paper": {
+        "doi": "",
+        "id": "2612.43703",
+        "version": 1,
+        "title": "Isometric Tensor Networks for Local Two-Dimensional Stabilizer States",
+        "authors": [
+          "Kaito Kobayashi",
+          "Frank Pollmann"
+        ],
+        "abstract": "Isometric tensor network states (isoTNS) impose local isometry constraints that simplify tensor contractions and allow for efficient sequential quantum state preparation, properties not guaranteed by general two-dimensional tensor networks. However, their expressive power remains incompletely understood, with exact representations known for only a few classes of states. Here we prove by explicit construction that every two-dimensional stabilizer state whose full stabilizer group has bounded-range generators admits an exact isoTNS representation with system-size-independent bond dimensions. We further show that this representability is preserved under finite-depth local-unitary deformations, thereby extending the reach of exact isoTNS representations to a broad family of stabilizer and nonstabilizer many-body states.",
+        "url": "https://arxiv.org/abs/2612.43703",
+        "pdf_url": "https://arxiv.org/pdf/2612.43703v1",
+        "published": "2026-12-27T15:38:45Z",
+        "updated": "2026-12-27T15:38:45Z",
+        "categories": [
+          "quant-ph",
+          "cond-mat.str-el"
+        ],
+        "keyword_score": 6,
+        "topics": [
+          "magic_stabilizer",
+          "adaptive_resources"
+        ],
+        "keyword_matches": {
+          "magic_stabilizer": [
+            "stabilizer"
+          ],
+          "adaptive_resources": [
+            "state preparation"
+          ]
+        },
+        "sources": [
+          "arxiv"
+        ],
+        "first_seen_at": "2026-12-29T07:17:33Z"
+      }
+    },
+    {
+      "kind": "analysis",
+      "paper": {
+        "doi": "",
         "id": "2612.43117",
         "version": 1,
         "title": "Probing Magic-State Complexity with the Critical Transverse-Field Ising Chain",
@@ -1556,82 +1637,6 @@
         "keyword_matches": {
           "magic_stabilizer": [
             "stabilizer"
-          ]
-        },
-        "sources": [
-          "arxiv"
-        ],
-        "first_seen_at": "2026-12-22T06:48:27Z"
-      }
-    },
-    {
-      "kind": "analysis",
-      "paper": {
-        "doi": "",
-        "id": "2612.33396",
-        "version": 1,
-        "title": "Measurement Limits and a Segal-Bargmann Framework for Bosonic State Tomography",
-        "authors": [
-          "Jie Xu"
-        ],
-        "abstract": "A bosonic quantum memory can preserve the populations of a logical qubit while losing the relative phase of a superposition. We determine how many copies of a dephased state are needed to estimate its fidelity to the initial state and when parity measurements determine this fidelity. For the initial state $(|0\\rangle+|n\\rangle)/\\sqrt{2}$ with known $n$ and real coherence after dephasing, displaced parity requires $Θ(n^{1/2})$ copies at fixed worst-case root mean square error (RMSE) $0<δ<1/4$. A detector that resolves photon numbers through $\\lfloor n/4\\rfloor$ requires $Θ(n^{1/4})$ copies with a suitable one-bit readout and $Θ((n/\\log n)^{1/4})$ with the full count record. For two modes, we show that a parity scan can uniquely identify a number state without determining the fidelity of other states to it. We derive a sharp stability bound for general observables. To reconstruct bosonic states and their Wigner functions from sparse, noisy parity scans, we develop a tiered Segal-Bargmann framework. A regressor learns a penalty for each Fock amplitude from angular moments of an estimated wave function and its first covariant derivative. At cutoff $d\\geq 3$, $2d-3$ real moments are necessary and sufficient for local recovery of almost every pure state up to global phase and rotation. With the learned parameters fixed after training on shallow circuits, fidelity exceeds $0.98$ in 895 of 900 simulations of deeper circuits, cat states and Haar-random states. On ten digitized experimental grid-state scans, the Wigner estimator uses 729 of 6,561 sites per scan and reduces mean RMSE at the remaining sites by 44 percent relative to published neural network predictions.",
-        "url": "https://arxiv.org/abs/2612.33396",
-        "pdf_url": "https://arxiv.org/pdf/2612.33396v1",
-        "published": "2026-12-20T15:40:08Z",
-        "updated": "2026-12-20T15:40:08Z",
-        "categories": [
-          "quant-ph",
-          "math.ST"
-        ],
-        "keyword_score": 4,
-        "topics": [
-          "random_designs"
-        ],
-        "keyword_matches": {
-          "random_designs": [
-            "Haar-random"
-          ]
-        },
-        "sources": [
-          "arxiv"
-        ],
-        "first_seen_at": "2026-12-22T06:48:27Z"
-      }
-    },
-    {
-      "kind": "analysis",
-      "paper": {
-        "doi": "",
-        "id": "2612.33181",
-        "version": 1,
-        "title": "Compiling High-Dimensional Grover's Algorithm with Programmable Multi-Plane Light Conversion",
-        "authors": [
-          "Zhaoxian Zhang",
-          "Peiming Li",
-          "Han Xu",
-          "Xiaojin Chen",
-          "Chaohui Zhou",
-          "Yafei Sun",
-          "Xiaofeng Song",
-          "Mengyu Xie",
-          "C. L. Liu",
-          "Baoqing Sun"
-        ],
-        "abstract": "Programmable unitary transformations are essential to photonic quantum information processing and the development of quantum processors. By exploiting the transverse spatial modes of photons, multi-plane light conversion (MPLC) provides a versatile platform for manipulating high-dimensional quantum states. While previous studies have extensively explored its capabilities in quantum state manipulation and measurement, here we investigate MPLC as a programmable platform for computational operations. We represent the prescribed coherent evolution of a computational task as a single target unitary and jointly optimize the phase profiles of a multi-plane light converter to approximate it. We demonstrate this approach using Grover's algorithm by programming the same 5-plane system for different search-space dimensions, marked-state configurations, and iteration counts. In the 4-dimensional search space, process tomography of all four single-target Grover operators yields a mean process fidelity of 88.63\\(\\%\\). In 8- and 16-dimensional search spaces, we measure the output distributions for both single- and multiple-target configurations and observe the rise and fall of the single-target probability as the compiled iteration count increases. These results demonstrate the task-level reconfigurability of MPLC and highlight its potential for programmable high-dimensional photonic quantum information processing.",
-        "url": "https://arxiv.org/abs/2612.33181",
-        "pdf_url": "https://arxiv.org/pdf/2612.33181v1",
-        "published": "2026-12-20T12:11:55Z",
-        "updated": "2026-12-20T12:11:55Z",
-        "categories": [
-          "quant-ph"
-        ],
-        "keyword_score": 4,
-        "topics": [
-          "benchmarking"
-        ],
-        "keyword_matches": {
-          "benchmarking": [
-            "process fidelity"
           ]
         },
         "sources": [
