@@ -1,0 +1,359 @@
+{
+  "analyses": [
+    {
+      "id": "2612.51143",
+      "version": 1,
+      "analysis": {
+        "summary": "作者从stabilizer码的归一化投影态出发，把多方GHZ提取及conference key distillation与zero-sum组合结构联系。正的密钥可蒸馏性不是仅由码参数或子系统熵决定，多源组合还可能激活单源不可见的资源。",
+        "problem": "哪些稳定子子空间源可经局域操作提取共享GHZ资源，多个源怎样激活。",
+        "setting": "素数局域维数、pure distance-two quantum MDS stabilizer code的归一化projector；以及此类源的乘积。",
+        "main_results": [
+          "作者给出正conference key capacity的zero-sum子集刻画和显式局域GHZ蒸馏协议。",
+          "导出sharp existence threshold，并证明码参数及子系统熵不足以决定可蒸馏性。",
+          "乘积源有精确activation criterion，achievable rates由commutation rank控制；full-rank时可确定性提取GHZ。",
+          "例子中三个单独及两两组合均零容量的源，三者联合产生完美qutrit GHZ。"
+        ],
+        "techniques": [
+          "零和组合结构、stabilizer对易秩及局域GHZ提取构造。"
+        ],
+        "assumptions": [
+          "结论限于文中MDS、维数、纯码与源模型；不把三源例子外推到任意零容量态。"
+        ],
+        "limitations": [
+          "摘要未列出阈值公式、有限块资源和完整证明；容量存在性不同于实验有限样本安全率。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "关联stabilizer资源、局域信息访问及activation，并非一般密钥分发硬件。"
+        ],
+        "follow_up": [
+          "读者建议：明确局域操作与经典通信资源后，检查GHZ提取的块长和非理想输入稳健性。"
+        ],
+        "relevance_score": 93,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2027-01-02T01:02:43+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.51143v1"
+      }
+    },
+    {
+      "id": "2612.51063",
+      "version": 1,
+      "analysis": {
+        "summary": "作者研究arbitrary graph上coined quantum walk的一步精确电路深度，明确区分Grover反射coin和任意unitary coin。其指数改进相对于特定线性编译日程，不能表述为所有既有分解的指数突破。",
+        "problem": "图最大度、辅助比特和coin自由度如何决定并行实现深度。",
+        "setting": "每条有向边一个qubit，任意两qubits可交互；最大度Δ，ancilla预算A。",
+        "main_results": [
+          "每张图的exact Grover step最优深度Θ(log(Δ+1))，无ancilla可达；即使无限ancilla也不能改善阶数。",
+          "独立加权反射也有匹配界。",
+          "任意unitary coins的最坏深度为Θ(log(Δ+1)+Σ_v d_v²/(2∣E∣+A))，正则图无ancilla时可线性依赖Δ。",
+          "其他controlled-phase分解也能在walk子空间达到对数深度。"
+        ],
+        "techniques": [
+          "Unary state preparation、reflection综合和深度下界。"
+        ],
+        "assumptions": [
+          "all-to-all连接及walk子空间编码；不同coin类与全空间行为须区分。"
+        ],
+        "limitations": [
+          "摘要未给精度/T-count成本、局域连接映射或全部证明；深度不是总gate count。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "直接关联depth/ancilla联合权衡及反射综合。"
+        ],
+        "follow_up": [
+          "读者建议：按同一连接和编码比较深度、qubit总数及非Clifford成本，核对只要求walk子空间作用的条件。"
+        ],
+        "relevance_score": 96,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2027-01-02T01:02:43+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.51063v1"
+      }
+    },
+    {
+      "id": "2612.51020",
+      "version": 1,
+      "analysis": {
+        "summary": "SOFT v3针对可编译为对易X型旋转且测量可推迟的电路，研究coherent noise下magic cultivation和surface-code memory。相关贡献不仅是模拟吞吐，还包括相干ZZ幅度变化对postselection与logical error的显著影响。",
+        "problem": "如何准确评估非Pauli相干误差下的纠错电路，而不将其简单随机Pauli化。",
+        "setting": "d=3、5的cultivation和memory；残余ZZ使42-qubit d=5 cultivation出现2150个non-Clifford rotations。",
+        "main_results": [
+          "Generalized stabilizer tableau配合tensor contraction压缩readout空间、复用conditional states。",
+          "p=0.1%随机Pauli噪声及exp(0.02 i ZZ)下，64核CPU steady-state cultivation吞吐相对所测最快对手提升875倍、321倍。",
+          "d=5、p=0.1%时将exp(0.01 i ZZ)变为exp(0.02 i ZZ)，discard由93.55%升99.16%，postselection后LER由3.97×10⁻⁷升3.59×10⁻⁵。"
+        ],
+        "techniques": [
+          "结构化精确模拟、条件态复用与逻辑输出统计。"
+        ],
+        "assumptions": [
+          "只适用于满足对易旋转及可推迟测量结构的电路；吞吐数字摊销了precomputation。"
+        ],
+        "limitations": [
+          "摘要未给独立误差条、预计算内存及短任务成本；discard概率与条件LER不同，不能忽略接受成本。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "具体连接logical QEC和magic资源中coherent error敏感性，超过一般simulator工程比较。"
+        ],
+        "follow_up": [
+          "读者建议：同时报告每接受输出的成本、无条件失败概率和相干误差扫描，避免只比较每秒shots。"
+        ],
+        "relevance_score": 86,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2027-01-02T01:02:43+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.51020v1"
+      }
+    },
+    {
+      "id": "2612.50999",
+      "version": 1,
+      "analysis": {
+        "summary": "作者展示移动ancilla经过静止data的中性原子streaming架构关键组件，利用运动与内态操作解耦实现并行控制和读出。当前证据为组件演示，尚不是完整syndrome反馈或fault-tolerant周期。",
+        "problem": "能否在ancilla持续移动时完成控制、纠缠和测量，减少停走调度。",
+        "setting": "ancilla arrays以0.55 m/s经过静止data；原子内态作为qubit。",
+        "main_results": [
+          "展示Doppler-enabled局域控制、≥约97%的two-qubit gate fidelity、四原子GHZ和两种测量方法。",
+          "一种方案用galvo mirror使移动原子的荧光在相机固定位置成像。"
+        ],
+        "techniques": [
+          "运动辅助寻址、移动门与跟踪成像。"
+        ],
+        "assumptions": [
+          "数字限于组件实验、指定速度及条件，不能当作码的逻辑fidelity。"
+        ],
+        "limitations": [
+          "摘要未提供完整syndrome extraction、feedforward latency、ancilla重复使用噪声或时空资源表。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "以ancilla流和运行中测量连接adaptive resources；相关性有限，需后续纠错链路验证。"
+        ],
+        "follow_up": [
+          "读者建议：固定码与syndrome周期后，将移动、读出与反馈延迟统一核算，并测data扰动。"
+        ],
+        "relevance_score": 74,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2027-01-02T01:02:43+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.50999v1"
+      }
+    },
+    {
+      "id": "2612.50904",
+      "version": 1,
+      "analysis": {
+        "summary": "作者研究由非对易单qubit酉乘积checks固定的码空间，刻画超越Pauli stabilizer维数优势需要怎样的检查结构。非对易checks的共同固定空间可定义编码，但不等于它们可像stabilizer syndrome一样同时测量。",
+        "problem": "允许noncommuting product checks后，distance≥2的码维数能超过Pauli最优多少，何时唯一。",
+        "setting": "products of single-qubit unitaries组成的群之common fixed space；奇数n≥5的距离至少2码。",
+        "main_results": [
+          "对易product checks在distance≥2时仅给局域酉等价的Pauli stabilizer码。",
+          "维数超过Pauli optimum 2^(n−3)者均局域等价于已知Q_n，维数(2^(n−1)−1)/3，两checks生成S₃。",
+          "更大的distance-two码至多有一个非平凡product check，且占checks共同固定空间不足一半；单check情形给sharp维数界。"
+        ],
+        "techniques": [
+          "局域酉等价、product-check群及固定空间结构分析。"
+        ],
+        "assumptions": [
+          "common fixed space、作为其真子空间的编码及check数限制不可混同；结果含长度与距离条件。"
+        ],
+        "limitations": [
+          "摘要未给恢复协议、噪声阈值和可实现检查电路；维数优势不是更高fault tolerance的证明。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "直接连接非stabilizer QEC结构与编码能力。"
+        ],
+        "follow_up": [
+          "读者建议：构造小实例并区分check约束与可测syndrome，评估实际恢复和逻辑读出。"
+        ],
+        "relevance_score": 95,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2027-01-02T01:02:43+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.50904v1"
+      }
+    },
+    {
+      "id": "2612.50877",
+      "version": 1,
+      "analysis": {
+        "summary": "作者利用固定多qubit Ising相互作用与局域控制综合multi-controlled gates，将持续时间也纳入优化。速度收益来自原生global interaction模型，不能直接换算成标准CNOT模型下的最优gate count。",
+        "problem": "已有多体耦合能否降低multi-controlled gates运行时间和优化参数量。",
+        "setting": "Parametrized circuits配固定multi-qubit Ising相互作用；含trapped-ion Magnetic Gradient-Induced Coupling的噪声案例。",
+        "main_results": [
+          "相对GRAPE类方法减少优化参数并优化duration，与已知quantum speed limits详细比较。",
+          "数值案例对CNOT+local标准分解有3–7倍speedup，对generic two-qubit controlled unitary分解有2–3倍，并报告相应fidelity收益。"
+        ],
+        "techniques": [
+          "参数化综合、时间目标优化及原生全局耦合利用。"
+        ],
+        "assumptions": [
+          "MAGIC在此是离子耦合架构缩写，不是resource theory of magic；结果为指定模型数值。"
+        ],
+        "limitations": [
+          "未证明所有实例全局最优；摘要无完整幅度限制、校准开销或容错T成本。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "直接关联多比特目标门编译与运行时间资源。"
+        ],
+        "follow_up": [
+          "读者建议：在同一原生Hamiltonian、幅度和噪声下比较序列，并单列深度、总时间与target calls。"
+        ],
+        "relevance_score": 91,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2027-01-02T01:02:43+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.50877v1"
+      }
+    },
+    {
+      "id": "2612.50839",
+      "version": 1,
+      "analysis": {
+        "summary": "作者研究self-correcting memory在小扰动下的统一稳定性，超出精确可解Hamiltonian的结论。重点是perturbed Gibbs态中logical与syndrome近似解耦，以及指定thermal dynamics仍保留指数存储时间。",
+        "problem": "被动量子存储的长寿命能否对非理想Hamiltonian及低温一致稳健。",
+        "setting": "4D toric code、linearly confined qLDPC类及指定3D memory；volume-quasilocal Lindblad与exact noncommutative Gibbs sampler两种热动力学。",
+        "main_results": [
+          "作者声称足够小扰动下保留指数长memory time，允许扰动耦合任意距离和多个qubits。",
+          "稳定界可统一到零温，常数不依赖尺寸、温度及扰动强度。",
+          "平衡perturbed Gibbs态与每个thermally encoded state局域不可区分，logical及syndrome近似decoupled。"
+        ],
+        "techniques": [
+          "热动力学稳定性、局域不可区分与logical/syndrome解耦。"
+        ],
+        "assumptions": [
+          "“足够小”须按正文的扰动范数和结构条件理解，不是每一项小而总强度任意大；结论限于列出的动力学和码族。"
+        ],
+        "limitations": [
+          "摘要未列温区、扰动阈值、memory指标或指数常数，未核查完整证明；不能推广到任意bath。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "直接关联QEC、decoupling及被动logical storage稳健性。"
+        ],
+        "follow_up": [
+          "读者建议：明确扰动范数与生成元条件，再检查目标硬件的噪声是否属于允许类。"
+        ],
+        "relevance_score": 98,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2027-01-02T01:02:43+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.50839v1"
+      }
+    },
+    {
+      "id": "2612.50811",
+      "version": 1,
+      "analysis": {
+        "summary": "作者在离子处理器实现binary sparse SYK的teleportation协议，并用symmetry-based quantum subspace expansion提高信号。量子信息联系是scrambling后coherence的恢复及post-processing mitigation，不能把wormhole类比当作真实引力传播。",
+        "problem": "深电路噪声下怎样保留SYK信息传输信号，并利用现有数据改进读出。",
+        "setting": "IonQ trapped-ion平台、chaotic binary sparse N=8 SYK；native all-to-all连接。",
+        "main_results": [
+          "观察由mutual information量化的sign-dependent teleportation signal。",
+          "S-QSE提升mutual information与测得态准确度，未增加额外quantum circuits或hardware runs。",
+          "作者将coherence恢复识别为信号增强机制。"
+        ],
+        "techniques": [
+          "Sparse Hamiltonian、编译优化与symmetry verification/QSE。"
+        ],
+        "assumptions": [
+          "不加新电路不代表零classical代价或无估计方差；N=8模型与具体硬件条件须保留。"
+        ],
+        "limitations": [
+          "摘要未给shots、误差条、成功率或mitigation偏差，不能推断大规模可扩展性。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "具体关联scrambling、信息传输与受噪读出。"
+        ],
+        "follow_up": [
+          "读者建议：检查相同原始数据的统计放大及物理性约束，分别比较signal、bias和总资源。"
+        ],
+        "relevance_score": 82,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2027-01-02T01:02:43+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.50811v1"
+      }
+    },
+    {
+      "id": "2612.50799",
+      "version": 1,
+      "analysis": {
+        "summary": "AtomLossFEED对中性原子延迟erasure把未知loss times先在固定fault configuration下求和，形成effective energy，再按logical-class free energy解码。关键是擦除位置已知而时间未知，不能用即时已知loss模型替代。",
+        "problem": "如何把未知loss时刻纳入最可能logical class而控制计算成本。",
+        "setting": "读出才识别lost atoms；有效能量由loss-time belief propagation估计，作为返回fault configurations的decoder之post-processor。",
+        "main_results": [
+          "在[[144,12,12]] BB码、loss与Pauli各半的circuit-level模型，0.2–0.6%物理错误率下LER比文献BLT-8低3.6–5.6倍。",
+          "surface code上匹配文献integer-programming most-likely-error decoding准确度。"
+        ],
+        "techniques": [
+          "Born–Oppenheimer式先求和的类比、belief propagation与FEED。"
+        ],
+        "assumptions": [
+          "比较基线BLT-8是latency-limited方案；摘要未给相同latency预算，不可据准确率宣称速度也更优。"
+        ],
+        "limitations": [
+          "未核查loss-time先验、BP近似误差与各平台运行时间；effective energy是算法量而非实际热平衡能量。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "直接关联delayed erasure、syndrome和logical recovery。"
+        ],
+        "follow_up": [
+          "读者建议：在相同deadline下比较LER和tail latency，并测试loss与Pauli相关或loss-time先验漂移。"
+        ],
+        "relevance_score": 97,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2027-01-02T01:02:43+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.50799v1"
+      }
+    },
+    {
+      "id": "2612.50766",
+      "version": 1,
+      "analysis": {
+        "summary": "摘要给出特定自旋Gibbs态跨所有二分割可分而非完全可分的温度窗口与有限尺寸证书。尚无配置指定的量子信息访问、认证协议或logical QEC任务，低相关性筛除。",
+        "problem": "怎样严格区分多体可分性的不同层次。",
+        "setting": "全连接Heisenberg型cluster及Kac归一化；亦含六自旋单键缺陷。",
+        "main_results": [
+          "作者给出size-uniform及有限尺寸温区，明确尚未经实验验证。"
+        ],
+        "techniques": [
+          "Filtered separable balls与可分性证书。"
+        ],
+        "assumptions": [
+          "归一化不同导致温度区间按N变化。"
+        ],
+        "limitations": [
+          "未审阅证明及常数；数学certificate不同于可操作实验认证方法。",
+          "本条分析仅依据论文摘要，未核查正文证明和摘要中未说明的假设。"
+        ],
+        "relevance": [
+          "一般热态多体纠缠不自动符合指定研究问题。"
+        ],
+        "follow_up": [],
+        "relevance_score": 50,
+        "status": "analyzed",
+        "model": "ChatGPT hosted",
+        "analyzed_at": "2027-01-02T01:02:43+00:00",
+        "evidence_level": "abstract",
+        "source_url": "https://arxiv.org/abs/2612.50766v1"
+      }
+    }
+  ]
+}
